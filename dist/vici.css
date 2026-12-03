@@ -1322,6 +1322,16 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  /* Vici.figure() draws the mark across a figure a decision changed, left to right, and nothing else on a page
+     moves on its own; under reduced motion the mark is simply there. */
+  @keyframes vc-highlight-draw {
+    from { background-size: 0% 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(mark, .vc-mark)[data-vc-draw] {
+      animation: vc-highlight-draw var(--vc-highlight-duration) var(--vc-ease-enter);
+    }
+  }
 
   :where(abbr[title]) {
     text-decoration: underline dotted;
@@ -4557,6 +4567,31 @@
     overflow-y: auto;
   }
   .vc-guide__chapter { max-width: 46rem; }
+  /* With scripting off the guide can't open as a dialog, so its chapters stand in the page where its markup
+     sits, after the main content: the band with its title, then every chapter in order. The controls that need
+     the script (close, the count, Back and Next) stay out. With scripting on nothing changes, so a page never
+     shows the guide in place before vici.js opens it. */
+  @media (scripting: none) {
+    .vc-guide:not([open]) {
+      display: block;
+      position: static;
+      width: auto;
+      max-width: var(--vc-dialog-width);
+      height: auto;
+      max-height: none;
+      margin: var(--vc-space-12) auto;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .vc-guide > .vc-dialog__header > [data-vc-close],
+    .vc-guide__footer { display: none; }
+    .vc-guide__chapters { overflow: visible; }
+    .vc-guide__chapter + .vc-guide__chapter {
+      margin-top: var(--vc-space-10);
+      padding-top: var(--vc-space-8);
+      border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+    }
+  }
   .vc-guide__chapter[hidden] { display: none; }
   /* A chapter's heading is its claim: what the chapter shows, in the serif. */
   .vc-guide__chapter > h3 {

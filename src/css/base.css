@@ -143,6 +143,16 @@
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+  /* Vici.figure() draws the mark across a figure a decision changed, left to right, and nothing else on a page
+     moves on its own; under reduced motion the mark is simply there. */
+  @keyframes vc-highlight-draw {
+    from { background-size: 0% 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(mark, .vc-mark)[data-vc-draw] {
+      animation: vc-highlight-draw var(--vc-highlight-duration) var(--vc-ease-enter);
+    }
+  }
 
   :where(abbr[title]) {
     text-decoration: underline dotted;

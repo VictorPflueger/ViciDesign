@@ -2,10 +2,10 @@
  * Vici — small behaviours for the Vici design system.
  * No dependencies. Load with <script src="dist/vici.js" defer></script>.
  * Everything works without it except: theme toggle, tabs, toasts, dialog triggers,
- * the mobile header menu (without it the links stay visible), the How it works guide, menu positioning (menus
- * open centred), slider fill, carousel dots, table sorting, copy buttons and printing a report alone with its
- * footer (Vici.report). Tooltips work without it too; with it they move to the top layer, so no container can
- * clip them.
+ * the mobile header menu (without it the links stay visible), the How it works guide (with scripting off its
+ * chapters stand in the page instead), menu positioning (menus open centred), slider fill, carousel dots, table
+ * sorting, copy buttons, setting a key figure (Vici.figure) and printing a report alone with its footer
+ * (Vici.report). Tooltips work without it too; with it they move to the top layer, so no container can clip them.
  */
 (function () {
   'use strict';
@@ -353,8 +353,6 @@
     var left = Math.min(Math.max(8, center - w / 2), window.innerWidth - w - 8);
     tip.style.left = left + 'px';
     tip.style.top = top + 'px';
-    tip.style.setProperty('--_arrow-x', (center - left) + 'px');
-    tip.toggleAttribute('data-below', below);
   }
   function initTooltips(scope) {
     if (!popoverSupport) return;
@@ -1239,10 +1237,52 @@
   document.addEventListener('mouseout', clearDismissed);
   document.addEventListener('focusout', clearDismissed);
 
+  /* ---------------------------------------------------------- key figures */
+  // Vici.figure(el, text, options) sets a key figure and puts the highlighter on it, as a decision that moved
+  // it should: base.css draws the mark left to right for --vc-highlight-duration, and under reduced motion it
+  // is simply there. el is a key figure (.vc-stat or [data-vc-kpi]), its value, any other element, or an id.
+  // text replaces the figure's number and keeps a unit that stands beside it (.vc-stat__unit); leave it out to
+  // mark the figure as it stands. With { mark: false } the figure is set without a mark, and loses one it had.
+  // The figure that changed carries data-vc-changed while it is marked. Returns the mark, or the text node.
+  function figure(el, text, options) {
+    var target = typeof el === 'string' ? document.getElementById(el) : el;
+    if (!target || !target.closest) return null;
+    var host = target.closest('.vc-stat, [data-vc-kpi]') || target;
+    var value = target.matches('.vc-stat, [data-vc-kpi]') ? (target.querySelector('.vc-stat__value') || target) : target;
+    var unit = null;
+    var number = '';
+    for (var n = value.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 1 && n.classList.contains('vc-stat__unit')) unit = unit || n;
+      else number += n.textContent;
+    }
+    if (text !== undefined && text !== null) number = String(text);
+    else number = number.trim();
+    Array.prototype.slice.call(value.childNodes).forEach(function (c) { if (c !== unit) value.removeChild(c); });
+    var marked = !(options && options.mark === false);
+    var node;
+    if (marked) {
+      node = document.createElement('mark');
+      node.textContent = number;
+      // A new mark each time, so the stroke draws again; the attribute goes once it has drawn, so moving the
+      // figure later never replays it. Under reduced motion there is nothing to draw.
+      if (!reducedMotion()) {
+        node.setAttribute('data-vc-draw', '');
+        node.addEventListener('animationend', function () { node.removeAttribute('data-vc-draw'); }, { once: true });
+      }
+      host.setAttribute('data-vc-changed', '');
+    } else {
+      node = document.createTextNode(number);
+      host.removeAttribute('data-vc-changed');
+    }
+    value.insertBefore(node, unit);
+    return node;
+  }
+
   window.Vici = {
     version: '__VICI_VERSION__',
     init: init,
     toast: toast,
+    figure: figure,
     theme: { get: resolvedTheme, set: setTheme },
     copy: copyText,
     report: { prepare: prepareReport, print: printReport, html: reportHtml },

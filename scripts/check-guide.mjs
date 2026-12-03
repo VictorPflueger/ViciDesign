@@ -38,7 +38,7 @@ for (const [en, de] of Object.entries(KPI_DE)) {
   dialogDe = dialogDe.replace(`<th scope="row">${en}</th>`, `<th scope="row">${de}</th>`);
   twoLanguages = twoLanguages.replace(`data-vc-kpi="${en}"`, `data-vc-kpi="${en}" data-vc-kpi-de="${de}"`);
 }
-twoLanguages = twoLanguages.replace('</body>', `${dialogDe}\n</body>`);
+twoLanguages = twoLanguages.replace(/(<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>)/, `$1\n${dialogDe}`);
 const planted = {
   'no guide': good.replace(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/, ''),
   'title off pattern': good.replace('>How the prototype works</h2>', '>About this prototype</h2>'),
@@ -48,6 +48,7 @@ const planted = {
   'step without a sentence to say': good.replace(/(<ol class="vc-guide__path">\s*<li><strong>[^<]*<\/strong>) “[^”]*”/, '$1'),
   'list of six items': good.replace(/<div class="vc-table-wrap"><table class="vc-table vc-table--compact">\s*<caption>This morning's run<\/caption>[\s\S]*?<\/table><\/div>/, `<ul>${'<li>An item</li>'.repeat(6)}</ul>`),
   'does not open by itself': good.replace(' data-vc-guide-auto', ''),
+  'guide after the byline': good.replace(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/, '').replace('</body>', `${good.match(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/)[0]}\n</body>`),
   'eyebrow inside': good.replace('<h3>', '<p class="vc-eyebrow">Chapter 1 of 3</p><h3>'),
   'key figure the guide never names': good.replace('<main', '<p class="vc-stat" data-vc-kpi="Pallets per hour">48</p><main'),
   'key figure explained outside How it works': good

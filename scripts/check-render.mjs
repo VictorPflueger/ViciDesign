@@ -12,6 +12,7 @@
 // The exhibit components (claim, key figures, exhibit, bars, decision bar) are rendered from a fixture too, and
 // printed to PDF without background graphics: the highlighter, the bars and the point row must print. The How
 // it works guide is opened from a fixture: its header is the band, the chapter on show under the highlighter.
+// Vici.figure() is run from a fixture, and the same page is opened with the script off and with storage blocked.
 // Needs Playwright with Chromium: `npm i -D playwright && npx playwright install chromium`.
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -329,6 +330,176 @@ let guideRuns = 0;
   }
 }
 
+// Behaviour (Task 9, review focus 4). Vici.figure(el, text) sets a key figure, puts the highlighter on it and
+// draws it left to right for --vc-highlight-duration, keeping a unit that stands beside the number; under reduced
+// motion the mark is there at once and still; { mark: false } sets the figure without a mark. With the script
+// off, figures and marks still show, the guide's chapters stand in the page with its controls hidden, and the
+// theme follows the system; with the script on and the guide closed, the guide stays out of the page (the
+// control). With storage blocked, the page runs without errors, the guide opens and the theme toggle works.
+let behaviourRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-behaviour-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  const js = pathToFileURL(join(ROOT, 'dist/vici.js')).href;
+  const themeJs = pathToFileURL(join(ROOT, 'dist/vici-theme.js')).href;
+  const chapter = (id, nav, h) => `<section class="vc-guide__chapter" data-vc-chapter="${id}" data-vc-nav="${nav}"><h3>${h}</h3><p class="vc-guide__lead">One sentence of lead.</p></section>`;
+  writeFileSync(join(dir, 'figures.html'), `<!DOCTYPE html><html lang="en-GB" data-vc-theme-default="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Figures</title><link rel="stylesheet" href="${css}"><script src="${themeJs}"></script><script src="${js}" defer></script></head><body>
+<div class="vc-band"><span>Duty Radar</span><button type="button" class="vc-icon-button" id="theme" data-vc-theme-toggle aria-label="Dark theme" aria-pressed="false"><span class="vc-icon vc-icon--moon" aria-hidden="true"></span></button></div>
+<main class="vc-container" id="main"><h1 class="vc-claim">Merging the two reports saves <mark id="claim-mark">up to €1.51m a year</mark>.</h1>
+<div class="vc-figures"><div class="vc-stat" data-vc-kpi="Relief" id="relief"><p class="vc-stat__label">Relief</p><p class="vc-stat__value" id="relief-value">€1.51m<span class="vc-stat__unit">a year</span></p></div><div class="vc-stat" data-vc-kpi="Cases" id="cases"><p class="vc-stat__label">Cases</p><p class="vc-stat__value">22,217</p></div></div></main>
+<dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}">
+<header class="vc-dialog__header"><h2 class="vc-dialog__title" id="guide-title">How the prototype works</h2><button type="button" class="vc-icon-button" id="guide-close" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button></header>
+<div class="vc-guide__chapters">${chapter('what', 'What it does', 'Shows what the agent does')}${chapter('how', 'How it works', 'Three figures show what it is worth')}${chapter('present', 'How to present', 'Show it in five minutes')}</div>
+<footer class="vc-dialog__footer vc-guide__footer" id="guide-footer"><span class="vc-guide__count"></span><button type="button" class="vc-button vc-button--ghost" data-vc-guide-back>Back</button><button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next</button></footer></dialog>
+<footer class="vc-footer"><p>Built by the fixture</p></footer></body></html>`);
+  const url = pathToFileURL(join(dir, 'figures.html')).href;
+  const visible = () => (id) => { const e = document.getElementById(id); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  try {
+    // 1. With motion allowed: the figure, its mark, the unit, the flag, and a 400 ms draw from zero width.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'no-preference' });
+      const page = await context.newPage();
+      await page.goto(url + '?guide=0', { waitUntil: 'load' });
+      const r = await page.evaluate(() => {
+        const out = [];
+        if (!window.Vici || typeof window.Vici.figure !== 'function') return ['Vici.figure is not a function'];
+        const relief = document.getElementById('relief');
+        window.Vici.figure(relief, '€2.10m');
+        const value = document.getElementById('relief-value');
+        const mark = value.querySelector('mark');
+        if (!mark) return ['Vici.figure put no <mark> in the figure'];
+        if (mark.textContent !== '€2.10m') out.push(`the mark reads "${mark.textContent}", not "€2.10m"`);
+        const unit = value.querySelector('.vc-stat__unit');
+        if (!unit || unit.textContent !== 'a year') out.push('the unit beside the number is gone');
+        if (value.textContent.replace(/\s+/g, '') !== '€2.10mayear') out.push(`the figure reads "${value.textContent}"`);
+        if (!relief.hasAttribute('data-vc-changed')) out.push('the changed figure lacks data-vc-changed');
+        const want = parseFloat(getComputedStyle(mark).getPropertyValue('--vc-highlight-duration'));
+        const anims = mark.getAnimations();
+        if (!anims.length) out.push('the highlighter is not drawn: the mark has no animation');
+        else {
+          const timing = anims[0].effect.getTiming();
+          if (!(want > 0) || Math.abs(Number(timing.duration) - want) > 1) out.push(`the highlighter draws for ${timing.duration} ms, not --vc-highlight-duration (${want} ms)`);
+          const first = anims[0].effect.getKeyframes()[0] || {};
+          if (!/^0(%|px)?\b/.test(String(first.backgroundSize || ''))) out.push(`the highlighter does not start at zero width (first keyframe: ${first.backgroundSize})`);
+        }
+        return out;
+      });
+      for (const p of r) failures.push(`Vici.figure: ${p}`);
+      await page.waitForTimeout(600);
+      const after = await page.evaluate(() => {
+        const mark = document.querySelector('#relief-value mark');
+        return mark ? { size: getComputedStyle(mark).backgroundSize, running: mark.getAnimations().length } : null;
+      });
+      if (!after || after.size !== '100% 100%' || after.running) failures.push(`Vici.figure: once drawn, the highlighter should span the figure (${after && after.size}, ${after && after.running} animation(s) left)`);
+      const r2 = await page.evaluate(() => {
+        const out = [];
+        if (typeof window.Vici?.figure !== 'function') return out;
+        window.Vici.figure('cases', '22,400');
+        const cases = document.getElementById('cases');
+        if (!cases.querySelector('.vc-stat__value mark') || cases.querySelector('.vc-stat__value').textContent !== '22,400') out.push('an id did not reach its figure');
+        const relief = document.getElementById('relief');
+        window.Vici.figure(relief, '€1.51m', { mark: false });
+        const value = document.getElementById('relief-value');
+        if (value.querySelector('mark')) out.push('{ mark: false } left a mark');
+        if (relief.hasAttribute('data-vc-changed')) out.push('{ mark: false } left data-vc-changed');
+        if (value.textContent.replace(/\s+/g, '') !== '€1.51mayear') out.push(`{ mark: false } left the figure reading "${value.textContent}"`);
+        return out;
+      });
+      for (const p of r2) failures.push(`Vici.figure: ${p}`);
+      await context.close();
+      behaviourRuns++;
+    }
+    // 2. Under reduced motion: the mark is there at once and still.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await page.goto(url + '?guide=0', { waitUntil: 'load' });
+      const r = await page.evaluate(() => {
+        if (typeof window.Vici?.figure !== 'function') return null;
+        window.Vici.figure(document.getElementById('relief'), '€2.10m');
+        const mark = document.querySelector('#relief-value mark');
+        return mark ? { anims: mark.getAnimations().length, size: getComputedStyle(mark).backgroundSize } : null;
+      });
+      if (!r) failures.push('Vici.figure under reduced motion: no mark');
+      else if (r.anims || r.size !== '100% 100%') failures.push(`Vici.figure under reduced motion: the mark should be in place and still (${r.anims} animation(s), background-size ${r.size})`);
+      await context.close();
+      behaviourRuns++;
+    }
+    // 3. Script off, the system in dark: figures, marks and the guide's content show; its controls don't.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, javaScriptEnabled: false, colorScheme: 'dark' });
+      const page = await context.newPage();
+      await page.goto(url, { waitUntil: 'load' });
+      const r = await page.evaluate((isVisible) => {
+        const vis = eval(isVisible);
+        const out = [];
+        for (const id of ['relief-value', 'claim-mark', 'guide-title']) if (!vis(id)) out.push(`#${id} does not show`);
+        const mark = document.getElementById('claim-mark');
+        if (!/linear-gradient/.test(getComputedStyle(mark).backgroundImage)) out.push('the claim\'s mark lost its highlighter');
+        const chapters = [...document.querySelectorAll('.vc-guide__chapter > h3')];
+        const shown = chapters.filter((h) => { const b = h.getBoundingClientRect(); return b.width > 0 && b.height > 0; }).length;
+        if (shown !== chapters.length) out.push(`${shown} of the guide's ${chapters.length} chapters show`);
+        for (const id of ['guide-footer', 'guide-close']) if (vis(id)) out.push(`#${id} shows, though it does nothing without the script`);
+        const main = document.getElementById('main');
+        const guide = document.getElementById('guide');
+        if (guide.getBoundingClientRect().top < main.getBoundingClientRect().bottom - 1) out.push('the guide does not stand after the main content');
+        const bg = getComputedStyle(document.body).backgroundColor;
+        if (bg !== 'rgb(19, 6, 11)') out.push(`with the system in dark the page is ${bg}, not the dark paper`);
+        return out;
+      }, `(${visible.toString()})()`);
+      for (const p of r) failures.push(`script off: ${p}`);
+      await context.close();
+      behaviourRuns++;
+    }
+    // 4. The control: with the script on and the guide closed, the guide is not in the page.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      const page = await context.newPage();
+      await page.goto(url + '?guide=0', { waitUntil: 'load' });
+      if (await page.evaluate(() => { const r = document.getElementById('guide').getBoundingClientRect(); return r.width > 0 && r.height > 0; })) failures.push('script on, guide closed: the guide still stands in the page');
+      await context.close();
+      behaviourRuns++;
+    }
+    // 5. Storage blocked: no errors, the guide opens on load, the theme toggle works for the visit.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+      await context.addInitScript(() => {
+        for (const name of ['localStorage', 'sessionStorage']) {
+          Object.defineProperty(window, name, { configurable: true, get() { throw new DOMException('The operation is insecure.', 'SecurityError'); } });
+        }
+      });
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      await page.goto(url, { waitUntil: 'load' });
+      await page.waitForTimeout(150);
+      const r = await page.evaluate(() => {
+        const out = [];
+        let blocked = false;
+        try { window.localStorage.getItem('x'); } catch { blocked = true; }
+        if (!blocked) out.push('the fixture failed to block storage');
+        if (!document.getElementById('guide').open) out.push('the guide did not open on load');
+        document.getElementById('guide-close').click();
+        document.getElementById('theme').click();
+        if (document.documentElement.getAttribute('data-theme') !== 'dark') out.push('the theme toggle did not switch to dark');
+        if (document.getElementById('theme').getAttribute('aria-pressed') !== 'true') out.push('the theme toggle is not pressed');
+        if (typeof window.Vici?.figure !== 'function') out.push('Vici.figure is not a function');
+        else {
+          window.Vici.figure(document.getElementById('relief'), '€2.10m');
+          if (!document.querySelector('#relief-value mark')) out.push('Vici.figure put no mark');
+        }
+        return out;
+      });
+      for (const p of [...r, ...errors.map((e) => `page error: ${e}`)]) failures.push(`storage blocked: ${p}`);
+      await context.close();
+      behaviourRuns++;
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // Print (review focus 2): a browser drops backgrounds when a page prints without its background graphics,
 // and the highlighter, the bars and the table's point row are backgrounds. Printed to PDF with backgrounds
 // off, as a person prints from the dialog's default, the exhibit keeps them: the claim's highlighter, the
@@ -502,6 +673,7 @@ console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round 
 console.log(`Under forced colours ${forcedMarks} highlighted words keep their mark; a plain highlight loses it.`);
 console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its words, focus ring and selection readable on it; the current section and step marked in rose along its bottom edge, the others not; a band painted white is caught. Under forced colours the marks and the side navigation's current page take the Highlight colour.`);
 console.log(`The guide in ${guideRuns} renders (light, dark, toggled dark, a phone, forced colours): its header the merlot band with its title and focus ring readable on it, chapter rows of 40 px with the one on show under the highlighter, 40 px squares on a phone, Highlight under forced colours.`);
+console.log(`Behaviour in ${behaviourRuns} runs: Vici.figure() sets a key figure and draws its highlighter left to right for --vc-highlight-duration, keeps its unit, and places the mark at once under reduced motion; with the script off the figures, marks and the guide's chapters show and the theme follows the system, while a scripted page keeps the closed guide out; with storage blocked the guide opens and the theme toggle works.`);
 console.log(`Printed without background graphics, the exhibit keeps ${printParts} of its parts that are backgrounds (the claim's highlighter, the point's and the rest's bars, the point row); with economy forced, the control loses them.`);
 console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, no overflow, nothing under 13 px.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);

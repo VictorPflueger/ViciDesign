@@ -62,18 +62,25 @@ export function guideProblems(html) {
 function guideOnly(html) {
   const dialogs = [...html.matchAll(/<dialog\b([^>]*\bclass="[^"]*\bvc-guide\b[^"]*"[^>]*)>([\s\S]*?)<\/dialog>/g)];
   if (!dialogs.length) return ['no How it works guide'];
+  // With scripting off the guide's chapters stand in the page where its markup sits (overlays.css), so the
+  // markup comes before the byline, which stays at the end of the page.
+  const byline = html.search(/<[a-z]+\b[^>]*\bclass="[^"]*\bvc-byline\b/);
+  const order = dialogs.filter((d) => byline >= 0 && d.index > byline).map((d) => {
+    const id = (d[1].match(/\bid="([^"]+)"/) || [])[1] || '?';
+    return `guide "${id}" comes after the byline: put its markup before the byline, so that with scripting off its chapters don't stand after it`;
+  });
   if (dialogs.length === 1) {
     const page = primary((html.match(/<html\b([^>]*)>/) || [])[1] || '');
-    return oneGuide(html, dialogs[0], primary(dialogs[0][1]) || page, false);
+    return [...order, ...oneGuide(html, dialogs[0], primary(dialogs[0][1]) || page, false)];
   }
   const langs = dialogs.map(([, attrs]) => primary(attrs));
   if (langs.some((l) => !l) || new Set(langs).size !== langs.length) {
     return [`${dialogs.length} guides, expected one, or one per language, each saying its own language in lang`];
   }
-  return dialogs.flatMap((d, i) => {
+  return [...order, ...dialogs.flatMap((d, i) => {
     const id = (d[1].match(/\bid="([^"]+)"/) || [])[1] || '?';
     return oneGuide(html, d, langs[i], true).map((p) => `guide "${id}" (${langs[i]}): ${p}`);
-  });
+  })];
 }
 
 /** One guide's problems; `lang` is its primary language, `several` true on a page with one per language. */
