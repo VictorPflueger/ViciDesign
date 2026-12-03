@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../../../../dist/vici.css">
   <script src="../../../../dist/vici-theme.js"></script>
   <script src="../../../../dist/vici.js" defer></script>
+  <script src="screen.js" defer></script>
   <style>
     /* The screen's layout only; every part is a Vici component. On a laptop and a projector the decision
        bar and the byline stay in view while the exhibits scroll. */
@@ -17,14 +18,15 @@
     body { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; height: 100dvh; margin: 0; }
     .vc-header__inner { gap: var(--vc-space-5); }
     .vc-header__brand .vc-icon { --vc-icon-size: 1.25rem; }
-    .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--vc-space-6) var(--vc-space-10); align-items: end; padding: var(--vc-space-5) var(--gutter); border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--vc-space-6) var(--vc-space-10); align-items: end; padding: var(--vc-space-4) var(--gutter); border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
     .head .vc-claim { margin: 0 0 var(--vc-space-3); }
-    .head__account { max-width: 64ch; margin: 0; color: var(--vc-text-muted); }
-    .exhibits { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-10); align-items: start; padding: var(--vc-space-5) var(--gutter); overflow: auto; }
+    .head__account { max-width: 84ch; margin: 0; color: var(--vc-text-muted); }
+    .exhibits { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-10); align-items: start; padding: var(--vc-space-4) var(--gutter) var(--vc-space-2); overflow: auto; }
     .exhibits .vc-exhibit { margin: 0; }
     .exhibit-note { margin: var(--vc-space-3) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
     .compare :is(th, td) { vertical-align: top; }
-    .compare thead th > span { display: block; color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
+    .compare .items { columns: 2; column-gap: var(--vc-space-6); margin: 0; }
+    .compare .items > li { break-inside: avoid; }
     .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vc-space-1) var(--vc-space-4); padding: 0 var(--gutter); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
     @media (max-width: 1000px), (max-height: 600px) {
       body { display: block; height: auto; }
@@ -56,12 +58,12 @@
   <section class="head" aria-label="This step">
     <div>
       <h1 class="vc-claim">Merging the two reports saves businesses <mark>up to €1.51m a year</mark>.</h1>
-      <p class="head__account">An AI agent read 31 laws and found two monthly reports that ask the same businesses for the same four items. It prices three ways to handle them; a person decides. This is a replay: no model is called.</p>
+      <p class="head__account">An AI agent read 31 laws and found two monthly reports that ask the same businesses for the same four items. It prices three ways to handle them; a person decides.</p>
     </div>
     <div class="vc-figures">
       <button type="button" class="vc-stat" data-vc-kpi="Asked twice"><span class="vc-stat__label">Asked twice</span><span class="vc-stat__value">203<span class="vc-stat__unit">of 745</span></span><span class="vc-stat__note">duties in clusters</span></button>
       <button type="button" class="vc-stat" data-vc-kpi="Relief at stake a year"><span class="vc-stat__label">Relief at stake a year</span><span class="vc-stat__value"><span class="vc-stat__unit vc-stat__unit--before">up to</span>€1.51m</span><span class="vc-stat__note">assumed: 22,217 file both</span></button>
-      <button type="button" class="vc-stat" data-vc-kpi="Reporting duties cut"><span class="vc-stat__label">Reporting duties cut</span><span class="vc-stat__value">0<span class="vc-stat__unit">of 107</span></span><span class="vc-stat__note">a third of 320</span></button>
+      <button type="button" class="vc-stat" id="kpi-cut" data-vc-kpi="Reporting duties cut"><span class="vc-stat__label">Reporting duties cut</span><span class="vc-stat__value">0<span class="vc-stat__unit">of 107</span></span><span class="vc-stat__note">a third of 320</span></button>
     </div>
   </section>
 
@@ -69,35 +71,37 @@
     <figure class="vc-exhibit">
       <figcaption><span class="vc-exhibit__no">Exhibit 4.1</span>Net relief a year by option, in € million</figcaption>
       <div class="vc-bars" role="img" aria-label="Net relief a year: merge up to 1.51, register lookup up to 1.45, keep both 0, in € million">
-        <div class="vc-bars__row is-point"><span class="vc-bars__label">Merge<small>The production survey's own report is repealed; its data travels with the monthly trade and services report.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 100"></span></span><span class="vc-bars__value">€1.51m</span></div>
-        <div class="vc-bars__row"><span class="vc-bars__label">Register lookup<small>The monthly trade and services report applies only where the data cannot be retrieved from the business register.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 96.3"></span></span><span class="vc-bars__value">€1.45m</span></div>
-        <div class="vc-bars__row"><span class="vc-bars__label">Keep both<small>Nothing changes.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0"></span></span><span class="vc-bars__value">€0</span></div>
+        <div class="vc-bars__row is-point"><span class="vc-bars__label">Merge<small>Both ask for the same items</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 100"></span></span><span class="vc-bars__value">€1.51m</span></div>
+        <div class="vc-bars__row"><span class="vc-bars__label">Register lookup<small>The register holds the data</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 96.3"></span></span><span class="vc-bars__value">€1.45m</span></div>
+        <div class="vc-bars__row"><span class="vc-bars__label">Keep both<small>Both reports stay as they are</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0"></span></span><span class="vc-bars__value">€0</span></div>
         <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span></div>
       </div>
-      <p class="exhibit-note">Register lookup nets businesses' €1.85m a year against the administration's €0.39m a year of lookups; connecting the register costs €0.25m once.</p>
+      <p class="exhibit-note">Register lookup nets businesses' €1.85m a year against the administration's €0.39m of lookups, plus €0.25m once.</p>
       <p class="vc-exhibit__source">Source: the federal compliance-cost method (Destatis guide, February 2026): €38.60 an hour, 10 minutes a report, 12 reports a year. At most 22,217 businesses can file both (public counts for 2025); the figures assume all of them do.</p>
     </figure>
 
     <figure class="vc-exhibit">
       <figcaption><span class="vc-exhibit__no">Exhibit 4.2</span>Two monthly reports, four items asked in both</figcaption>
-      <table class="vc-table compare">
-        <thead><tr><th scope="col"><span class="vc-visually-hidden">Compared</span></th><th scope="col">§ 11 HdlDlStatG<span>Trade and services statistics act</span></th><th scope="col">§ 9 ProdGewStatG<span>Production statistics act</span></th></tr></thead>
+      <div class="vc-table-wrap">
+      <table class="vc-table vc-table--compact compare">
+        <thead><tr><th scope="col"><span class="vc-visually-hidden">Compared</span></th><th scope="col">§ 11 HdlDlStatG</th><th scope="col">§ 9 ProdGewStatG</th></tr></thead>
         <tbody>
           <tr><th scope="row">Who files</th><td>Businesses</td><td>Businesses</td></tr>
           <tr><th scope="row">How often</th><td>Monthly</td><td>Monthly</td></tr>
           <tr><th scope="row">Sent to</th><td colspan="2">The statistical offices of the Länder</td></tr>
-          <tr class="is-point"><th scope="row">Asked in both</th><td colspan="2"><ul><li>Company master data</li><li>Number of persons employed</li><li>Turnover</li><li>Sector</li></ul></td></tr>
+          <tr class="is-point"><th scope="row">Asked in both</th><td colspan="2"><ul class="items"><li>Company master data</li><li>Number of persons employed</li><li>Turnover</li><li>Sector</li></ul></td></tr>
         </tbody>
       </table>
-      <p class="vc-exhibit__source">Source: the laws as gesetze-im-internet.de published them on 19 November 2026: consolidated texts, not the official version.</p>
+      </div>
+      <p class="vc-exhibit__source">Source: § 11 HdlDlStatG, the trade and services statistics act, and § 9 ProdGewStatG, the production statistics act, as gesetze-im-internet.de published them on 19 November 2026: consolidated texts, not the official version.</p>
     </figure>
   </main>
 
   <div class="vc-turn" role="region" aria-label="Your turn">
-    <p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Choose what goes into the dossier. Only your decision moves the key figures.</p>
-    <button type="button" class="vc-button">Approve merge</button>
-    <button type="button" class="vc-button vc-button--secondary">Approve register lookup</button>
-    <button type="button" class="vc-button vc-button--secondary">Keep both</button>
+    <p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong><span id="turn-ask" aria-live="polite">Decide what goes into the dossier. Only your decision moves the key figures.</span></p>
+    <button type="button" class="vc-button" data-decide="merge" aria-pressed="false"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Approve merge</button>
+    <button type="button" class="vc-button vc-button--secondary" data-decide="register" aria-pressed="false"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Approve register lookup</button>
+    <button type="button" class="vc-button vc-button--secondary" data-decide="keep" aria-pressed="false"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Keep both</button>
   </div>
 
   <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}" data-vc-guide-rail="Chapters">

@@ -323,7 +323,7 @@
     margin: 0 0 var(--vc-space-6);
     color: var(--vc-text);
     font-size: var(--vc-font-size-lg);
-    line-height: var(--vc-leading-snug);
+    line-height: 1.4;
   }
   .vc-guide__chapter > figure { margin: 0; }
   .vc-guide__chapter > figure > figcaption {

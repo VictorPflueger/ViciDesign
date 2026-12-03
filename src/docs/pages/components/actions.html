@@ -37,6 +37,13 @@ description: Buttons, hexagon icon buttons, toggle buttons, button groups, links
 <!-- /demo -->
 <p>A toggle button keeps its state in <code>aria-pressed</code>. With <code>vici.js</code> loaded, clicking flips it. A busy button gets <code>aria-busy="true"</code> and a spinner; keep its label meaningful (“Saving…”).</p>
 
+<h3>A choice that shows it was made</h3>
+<!-- demo -->
+<button type="button" class="vc-button" aria-pressed="true"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Approve</button>
+<button type="button" class="vc-button vc-button--outline" aria-pressed="false"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Keep as is</button>
+<!-- /demo -->
+<p>Where buttons offer a choice and the primary among them is filled already, give each a check: <code>&lt;span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"&gt;</code>. It shows only while its button is pressed, so the choice reads in a mark as well as in the fill. Keep the label as it is, and say in words on the page what was chosen.</p>
+
 <h3>Full width and groups</h3>
 <!-- demo stack -->
 <button type="button" class="vc-button vc-button--block">Continue to payment</button>
@@ -56,6 +63,7 @@ description: Buttons, hexagon icon buttons, toggle buttons, button groups, links
     <tr><th scope="row"><code>--sm</code> · <code>--lg</code></th><td>32&nbsp;px · 48&nbsp;px</td></tr>
     <tr><th scope="row"><code>--block</code></th><td>Full width</td></tr>
     <tr><th scope="row"><code>--toggle</code> + <code>aria-pressed</code></th><td>Two-state button</td></tr>
+    <tr><th scope="row"><code>.vc-button__check</code></th><td>A check shown only while its button is pressed</td></tr>
     <tr><th scope="row"><code>.vc-button-group</code></th><td>Joins adjacent buttons</td></tr>
   </tbody>
 </table>

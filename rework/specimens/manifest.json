@@ -99,6 +99,11 @@
       "projector": {
         "light": "shots/exhibit-system-screen-1280-light.png",
         "dark": "shots/exhibit-system-screen-1280-dark.png"
+      },
+      "decided": {
+        "note": "at 1280 x 720 after Approve merge: the button pressed with its check, the bar naming the choice, the cut figure moved and marked",
+        "light": "shots/exhibit-system-screen-decided-1280-light.png",
+        "dark": "shots/exhibit-system-screen-decided-1280-dark.png"
       }
     },
     {

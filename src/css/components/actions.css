@@ -106,8 +106,12 @@
     width: 100%;
   }
   /* .vc-button--toggle: vici.js flips its aria-pressed on click. Any pressed button (toggle
-     buttons, theme pickers) fills with ink, so the state reads in light as well as hue. */
+     buttons, theme pickers) fills with ink, so the state reads in light as well as hue. A choice
+     among buttons, where a primary is filled already, also shows a check while pressed, as a toggle
+     chip does: <span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true">. Its
+     label stays as it is; the page says in words what was chosen. */
   .vc-button--toggle { user-select: none; }
+  .vc-button:not([aria-pressed='true']) > .vc-button__check { display: none; }
   .vc-button[aria-pressed='true'] {
     --_bg: var(--vc-accent);
     --_bg-hover: var(--vc-accent-hover);

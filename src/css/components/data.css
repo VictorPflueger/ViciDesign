@@ -207,10 +207,11 @@
   .vc-stat__delta > .vc-icon { width: 1em; height: 1em; }
   .vc-stat__delta--up { --_bg: var(--vc-success-bg); --_fg: var(--vc-success-text); }
   .vc-stat__delta--down { --_bg: var(--vc-danger-bg); --_fg: var(--vc-danger-text); }
-  /* the qualifier under the figure: what it counts, or what it assumes */
+  /* the qualifier under the figure: what it counts, or what it assumes; 14 px, so a projector shows it */
   .vc-stat__note {
     color: var(--vc-text-subtle);
-    font-size: var(--vc-font-size-xs);
+    font-size: var(--vc-font-size-sm);
+    line-height: 1.4;
   }
   /* What a figure leaves out on purpose, where the screen shows it: a figure that covers part of the data
      (data-vc-part) says under its value, in words, what lies lower outside that part. */

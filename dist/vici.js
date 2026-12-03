@@ -402,8 +402,8 @@
   window.addEventListener('scroll', placeOpenTips, true);
 
   /* ------------------------------------------------------- scroll regions */
-  // Tables, charts and code that scroll must be reachable by keyboard (WCAG 2.1.1): while a
-  // wrapper actually overflows it becomes focusable. When it has a caption or chart title it is
+  // Tables, charts, code and the band's steps that scroll must be reachable by keyboard (WCAG 2.1.1):
+  // while a wrapper actually overflows it becomes focusable. When it has a caption or chart title it is
   // also a named region (names are kept unique); otherwise it stays an unnamed, focusable box.
   var regionNames = {};
   function regionLabel(el) {
@@ -434,13 +434,47 @@
     }
   }
   var regionObserver = typeof ResizeObserver === 'function'
-    ? new ResizeObserver(function (entries) { entries.forEach(function (en) { syncScrollRegion(en.target); }); })
+    ? new ResizeObserver(function (entries) {
+      entries.forEach(function (en) {
+        syncScrollRegion(en.target);
+        if (en.target.__vcSteps) revealStep(en.target);
+      });
+    })
     : null;
+
+  // The run's steps on the band scroll sideways where they don't fit (a phone). The step on show is
+  // kept in view: at start-up, once the fonts are in, when the band changes size and when the run
+  // moves on to another step.
+  var BAND_STEPS = '.vc-band .vc-stepper, .vc-header .vc-stepper';
+  function revealStep(list) {
+    var step = list.querySelector('[aria-current="step"], .vc-step--current');
+    if (!step || list.scrollWidth <= list.clientWidth + 1) return;
+    var box = list.getBoundingClientRect();
+    var at = step.getBoundingClientRect();
+    if (at.left >= box.left - 1 && at.right <= box.right + 1) return;
+    list.scrollLeft += at.left + at.width / 2 - (box.left + box.width / 2);
+  }
+  var stepObserver = typeof MutationObserver === 'function'
+    ? new MutationObserver(function (records) {
+      records.forEach(function (rec) {
+        var list = rec.target.closest && rec.target.closest('.vc-stepper');
+        if (list && list.__vcSteps) revealStep(list);
+      });
+    })
+    : null;
+  function initBandSteps(list) {
+    list.__vcSteps = true;
+    revealStep(list);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { revealStep(list); });
+    if (stepObserver) stepObserver.observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class'] });
+  }
+
   function initScrollRegions(scope) {
-    $all('.vc-table-wrap, .vc-chart__plot, pre', scope).forEach(function (el) {
+    $all('.vc-table-wrap, .vc-chart__plot, pre, ' + BAND_STEPS, scope).forEach(function (el) {
       if (el.__vcScroll) return;
       el.__vcScroll = true;
       syncScrollRegion(el);
+      if (el.matches(BAND_STEPS)) initBandSteps(el);
       if (regionObserver) regionObserver.observe(el);
     });
   }

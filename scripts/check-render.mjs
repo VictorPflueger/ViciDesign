@@ -169,6 +169,62 @@ let bandRuns = 0;
   }
 }
 
+// The run's steps on the band, on a phone (Task 11's finish review): the steps scroll sideways inside the
+// band with the step on show in view, also once the run moves on, and nothing makes the page wider than the
+// window. On a desk every step shows, unscrolled. vici.js keeps the step on show in view, so the fixture loads it.
+let trackerRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-tracker-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  const js = pathToFileURL(join(ROOT, 'dist/vici.js')).href;
+  const steps = ['The target', 'It reads', 'Asked twice', 'It prices', 'You decide']
+    .map((name, i) => `<li class="vc-step${i === 3 ? ' vc-step--current' : ''}" id="step-${i + 1}"${i === 3 ? ' aria-current="step"' : ''}><span class="vc-step__marker">${i + 1}</span><span class="vc-step__label">${name}</span></li>`)
+    .join('');
+  writeFileSync(join(dir, 'tracker.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracker</title><link rel="stylesheet" href="${css}"><script src="${js}" defer></script></head><body>
+<header class="vc-header"><div class="vc-header__inner"><span class="vc-header__brand">Duty Radar</span><span class="vc-tag vc-tag--lg">SIMULATION</span><ol class="vc-stepper" aria-label="The run" id="run">${steps}</ol>
+<div class="vc-header__actions"><button type="button" class="vc-button vc-button--secondary vc-button--sm">How it works</button></div></div></header><main class="vc-container"><p>The step on show.</p></main></body></html>`);
+  const settle = (page) => page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
+  const inView = (id) => {
+    const run = document.getElementById('run').getBoundingClientRect();
+    const step = document.getElementById(id).getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    return step.left >= run.left - 1 && step.right <= run.right + 1 && step.left >= -1 && step.right <= vw + 1 ? '' : `${id} runs from ${Math.round(step.left)} to ${Math.round(step.right)} px, outside the steps' ${Math.round(run.left)} to ${Math.round(run.right)} px in a ${vw} px window`;
+  };
+  try {
+    for (const width of [1280, 390, 320]) {
+      const context = await browser.newContext({ viewport: { width, height: 600 } });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(join(dir, 'tracker.html')).href, { waitUntil: 'load' });
+      await settle(page);
+      const problems = await page.evaluate(() => {
+        const out = [];
+        const vw = document.documentElement.clientWidth;
+        if (document.documentElement.scrollWidth > vw + 1) out.push(`the page is ${document.documentElement.scrollWidth} px wide in a ${vw} px window`);
+        if (vw >= 1000 && document.getElementById('run').scrollLeft !== 0) out.push('on a desk the steps are scrolled');
+        return out;
+      });
+      const first = await page.evaluate(inView, 'step-4');
+      if (first) problems.push(`the step on show: ${first}`);
+      // The run moves on: the next step becomes the one on show and comes into view
+      await page.evaluate(() => {
+        const [now, next] = [document.getElementById('step-4'), document.getElementById('step-5')];
+        now.classList.remove('vc-step--current');
+        now.removeAttribute('aria-current');
+        next.classList.add('vc-step--current');
+        next.setAttribute('aria-current', 'step');
+      });
+      await settle(page);
+      const moved = await page.evaluate(inView, 'step-5');
+      if (moved) problems.push(`after the run moves on: ${moved}`);
+      await context.close();
+      trackerRuns++;
+      for (const p of problems) failures.push(`the run's steps on the band [${width}px]: ${p}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // The exhibit components (Vici 2.0's screen): the claim in the serif with its figure under the highlighter, key
 // figures in serif numerals, an exhibit with its caption over an ink rule, bars in grey with the one point in the
 // point colour, a table whose point row carries the highlighter, a source line and the decision bar. Rendered from
@@ -182,11 +238,13 @@ let exhibitRuns = 0;
 <h1 class="vc-claim" id="claim">Merging the two reports saves businesses <mark id="claim-mark">up to €1.51m a year</mark>.</h1>
 <div class="vc-figures" id="figures"><div class="vc-stat" data-vc-kpi="Asked twice"><p class="vc-stat__label">Asked twice</p><p class="vc-stat__value" id="figure-value">203<span class="vc-stat__unit">of 745</span></p><p class="vc-stat__note">duties in clusters</p></div><button type="button" class="vc-stat" id="figure-button" data-vc-kpi="Relief" aria-controls="exhibit"><span class="vc-stat__label">Relief at stake a year</span><span class="vc-stat__value">€1.51m</span><span class="vc-stat__note">assumed: 22,217 file both</span></button></div>
 <figure class="vc-exhibit" id="exhibit"><figcaption id="caption"><span class="vc-exhibit__no">Exhibit 4.1</span>Net relief a year by option, in € million</figcaption>
-<div class="vc-bars" role="img" aria-label="Net relief a year by option"><div class="vc-bars__row is-point"><span class="vc-bars__label">Merge<small>The production survey's own report is repealed.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" id="bar-point" style="--value: 100"></span></span><span class="vc-bars__value" id="value-point">€1.51m</span></div>
-<div class="vc-bars__row"><span class="vc-bars__label">Register lookup</span><span class="vc-bars__track"><span class="vc-bars__bar" id="bar-rest" style="--value: 96.3"></span></span><span class="vc-bars__value" id="value-rest">€1.45m</span></div></div>
+<div class="vc-bars" role="img" aria-label="Net relief a year by option"><div class="vc-bars__row is-point"><span class="vc-bars__label" id="bar-label">Merge<small id="bar-note">The production survey's own report is repealed; its data travels with the monthly trade and services report.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" id="bar-point" style="--value: 100"></span></span><span class="vc-bars__value" id="value-point">€1.51m</span></div>
+<div class="vc-bars__row"><span class="vc-bars__label">Register lookup</span><span class="vc-bars__track"><span class="vc-bars__bar" id="bar-rest" style="--value: 96.3"></span></span><span class="vc-bars__value" id="value-rest">€1.45m</span></div>
+<div class="vc-bars__row"><span class="vc-bars__label">Keep both<small>Nothing changes.</small></span><span class="vc-bars__track" id="track-zero"><span class="vc-bars__bar" style="--value: 0"></span></span><span class="vc-bars__value">€0</span></div>
+<div class="vc-bars__axis" id="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span></div></div>
 <p class="vc-exhibit__source" id="source">Source: the federal compliance-cost method, February 2026.</p></figure>
 <figure class="vc-exhibit"><figcaption><span class="vc-exhibit__no">Exhibit 4.2</span>Two reports</figcaption><table class="vc-table"><tbody><tr><td>Who files</td><td>Businesses</td></tr><tr class="is-point" id="row-point"><td>Asked in both</td><td>Turnover</td></tr></tbody></table><p class="vc-exhibit__source">Source: the laws as published.</p></figure>
-</main><div class="vc-turn" role="region" aria-label="Your turn" id="turn"><p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Choose what goes into the dossier.</p><button type="button" class="vc-button">Approve merge</button><button type="button" class="vc-button vc-button--secondary">Keep both</button></div></body></html>`);
+</main><div class="vc-turn" role="region" aria-label="Your turn" id="turn"><p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Choose what goes into the dossier.</p><button type="button" class="vc-button" id="chosen" aria-pressed="true"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Approve merge</button><button type="button" class="vc-button vc-button--secondary" id="not-chosen" aria-pressed="false"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Keep both</button></div></body></html>`);
   try {
     for (const run of [{ width: 1280, scheme: 'light' }, { width: 1280, scheme: 'dark' }, { width: 320, scheme: 'light' }]) {
       const context = await browser.newContext({ viewport: { width: run.width, height: 900 }, colorScheme: run.scheme });
@@ -231,8 +289,61 @@ let exhibitRuns = 0;
         const sep = getComputedStyle($('figure-button'));
         if (sep.borderInlineStartStyle === 'none' || parseFloat(sep.borderInlineStartWidth) < 1) problems.push('the second key figure (a button) has no hairline before it');
         if (getComputedStyle($('figures').firstElementChild).borderInlineStartStyle !== 'none') problems.push('the first key figure has a hairline before it');
+        // Read across a lit room (Task 11's finish review): a bar's note, a key figure's note and the axis
+        // numbers at 14 px or more, notes with lines at least 1.35 apart; the caption and a bar's label at least 1.3.
+        const leading = (el) => parseFloat(getComputedStyle(el).lineHeight) / parseFloat(getComputedStyle(el).fontSize);
+        for (const [name, el, min] of [['a bar\'s note', $('bar-note'), 1.35], ['a key figure\'s note', document.querySelector('.vc-stat__note'), 1.35], ['an axis number', $('axis').firstElementChild, 0]]) {
+          const size = parseFloat(getComputedStyle(el).fontSize);
+          if (size < 14) problems.push(`${name} is set at ${size} px, under 14`);
+          if (min && !(leading(el) >= min - 0.005)) problems.push(`${name}'s lines are ${leading(el).toFixed(2)} apart, under ${min}`);
+        }
+        for (const [name, el] of [['the caption', $('caption')], ['a bar\'s label', $('bar-label')]]) {
+          if (!(leading(el) >= 1.295)) problems.push(`${name}'s lines are ${leading(el).toFixed(2)} apart, under 1.3`);
+        }
+        // Each axis number centred on its tick: n + 1 numbers at 0, 1/n ... 1 of the track's width
+        const zero = $('track-zero').getBoundingClientRect();
+        const numbers = [...$('axis').children];
+        numbers.forEach((label, i) => {
+          const range = document.createRange();
+          range.selectNodeContents(label);
+          const box = range.getBoundingClientRect();
+          const off = box.left + box.width / 2 - (zero.left + (i * zero.width) / (numbers.length - 1));
+          if (Math.abs(off) > 1.5) problems.push(`the axis number ${label.textContent} sits ${off.toFixed(1)} px off its tick`);
+        });
+        if (/repeating-/.test(getComputedStyle($('track-zero')).backgroundImage)) problems.push('the track draws its ticks as a repeating gradient, which stops a tick short');
+        // A pressed button shows its check, so the choice reads in a mark and not in the fill alone; one not pressed doesn't
+        const shows = (el) => el.checkVisibility() && el.getBoundingClientRect().width > 0;
+        if (!shows($('chosen').querySelector('.vc-button__check'))) problems.push('the pressed button shows no check');
+        if (shows($('not-chosen').querySelector('.vc-button__check'))) problems.push('control: a button not pressed shows the check');
         return problems;
       });
+      // The track's hairlines, as painted: n + 1 of them, the first at its start and the last at its end
+      const track = page.locator('#track-zero');
+      const width = (await track.boundingBox()).width;
+      const lines = await page.evaluate(async (b64) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${b64}`;
+        await img.decode();
+        const c = document.createElement('canvas');
+        c.width = img.width;
+        c.height = img.height;
+        const g = c.getContext('2d');
+        g.drawImage(img, 0, 0);
+        const row = Math.floor(img.height / 2);
+        const d = g.getImageData(0, row, img.width, 1).data;
+        const ref = Math.round(img.width / 6) * 4;
+        const runs = [];
+        for (let x = 0; x < img.width; x++) {
+          if (Math.abs(d[x * 4] - d[ref]) + Math.abs(d[x * 4 + 1] - d[ref + 1]) + Math.abs(d[x * 4 + 2] - d[ref + 2]) <= 9) continue;
+          if (runs.length && runs[runs.length - 1].end === x - 1) runs[runs.length - 1].end = x;
+          else runs.push({ start: x, end: x });
+        }
+        return runs.map((run) => (run.start + run.end + 1) / 2);
+      }, (await track.screenshot()).toString('base64'));
+      const ticks = [0, 1, 2, 3].map((i) => (i < 3 ? (i * width) / 3 + 0.5 : width - 0.5));
+      if (lines.length !== ticks.length || ticks.some((t, i) => Math.abs(lines[i] - t) > 1.5)) {
+        r.push(`the track paints hairlines at ${lines.map((x) => x.toFixed(1)).join(', ')} px, not at its ${ticks.length} ticks ${ticks.map((x) => x.toFixed(1)).join(', ')} px`);
+      }
       await context.close();
       exhibitRuns++;
       for (const p of r) failures.push(`the exhibit components [${run.scheme} ${run.width}px]: ${p}`);
@@ -288,6 +399,9 @@ let guideRuns = 0;
         if (buttons.length !== 3) return [`the rail holds ${buttons.length} chapter buttons, not 3`];
         const current = buttons[1];
         if (current.getAttribute('aria-current') !== 'step') problems.push('the chapter on show is not the rail\'s current step');
+        // the chapter's lead, a sentence that wraps, with its lines at least 1.3 apart (Task 11's finish review)
+        const lead = getComputedStyle(dlg.querySelector('.vc-guide__lead'));
+        if (!(parseFloat(lead.lineHeight) / parseFloat(lead.fontSize) >= 1.295)) problems.push(`the chapter's lead has its lines ${(parseFloat(lead.lineHeight) / parseFloat(lead.fontSize)).toFixed(2)} apart, under 1.3`);
         const bg = (el) => getComputedStyle(el).backgroundColor;
         if (run.forced) {
           const HL = getComputedStyle(document.getElementById('hl')).backgroundColor;
@@ -678,9 +792,10 @@ console.log(`${renders} renders (${pages.length} pages × light, dark, 375 px, 3
 console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round only for the radio dot, the switch thumb, the spinner and the ring's orbit; ${textChecked} text elements at 13 px or more.`);
 console.log(`Under forced colours ${forcedMarks} highlighted words keep their mark; a plain highlight loses it.`);
 console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its words, focus ring and selection readable on it; the current section and step marked in rose along its bottom edge, the others not; a band painted white is caught. Under forced colours the marks and the side navigation's current page take the Highlight colour.`);
+console.log(`The run's steps on the band in ${trackerRuns} widths (1280, 390 and 320 px): on a phone they scroll inside the band with the step on show in view, also after the run moves on, and the page stays as wide as the window; on a desk none is scrolled.`);
 console.log(`The guide in ${guideRuns} renders (light, dark, toggled dark, a phone, forced colours): its header the merlot band with its title and focus ring readable on it, chapter rows of 40 px with the one on show under the highlighter, 40 px squares on a phone, Highlight under forced colours.`);
 console.log(`Behaviour in ${behaviourRuns} runs: Vici.figure() sets a key figure and draws its highlighter left to right for --vc-highlight-duration, keeps its unit, and places the mark at once under reduced motion; with the script off the figures, marks and the guide's chapters show and the theme follows the system, while a scripted page keeps the closed guide out; with storage blocked the guide opens and the theme toggle works.`);
 console.log(`Printed without background graphics, the exhibit keeps ${printParts} of its parts that are backgrounds (the claim's highlighter, the point's and the rest's bars, the point row); with economy forced, the control loses them.`);
-console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, no overflow, nothing under 13 px.`);
+console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, no overflow, nothing under 13 px; notes and axis numbers at 14 px or more, notes 1.35 apart, captions and bar labels 1.3; every axis number centred on its tick and the track painting all of its ticks, the last at its end; a pressed button's check shown and one not pressed hidden.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log('RENDER OK');
