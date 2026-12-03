@@ -9,13 +9,13 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 | 0. Set up | Done, 3 December 2026 |
 | 1. Diagnose and brief | Done, 3 December 2026 |
 | 2. Direction (Stop 1) | Done, 3 December 2026: Victor chose Exhibit |
-| 3. Plan (Stop 2) | Written, 3 December 2026; waiting for Victor's approval |
-| 4. Build the system | Not started |
+| 3. Plan (Stop 2) | Done, 3 December 2026: Victor approved the plan with all recommendations |
+| 4. Build the system | Next: Task 0, then Tasks 1–11 |
 | 5. Docs and starters | Not started |
 | 6. Make Vici travel | Not started |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Stop 2. Victor approves or changes the Plan below (and decisions D2–D10). Then Task 0 of the plan.
+Now: Task 0 of the Plan (the oracle modes of G47–G52), then Phase 4 from Task 1. Victor approved the plan and D2–D10 at Stop 2 on 3 December 2026.
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
@@ -73,15 +73,15 @@ Measured on 3 December 2026 on `main` at `4398d82` (pull request #57), Node 22.2
 | Id | Decision | Recommendation | Answer | Status |
 |---|---|---|---|---|
 | D1 | The direction for Vici 2.0 | Comes with the specimens at Stop 1 | Exhibit, chosen at Stop 1 with the question tool on 3 December 2026; Abfahrt is the challenger on record | answered, 3 December 2026 |
-| D2 | Class and token names | Keep `vc-` and every name whose role survives (Plan, section 3) | | open |
-| D3 | The drops: hexagon primitives, `vc-tint-*`, `vc-progress-hex`, `vc-shadow-sm` and `-md`, the pastel families and series, cell and hexagon tokens, the bounce easing, and the fonts Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask | Approve; each gets a replacement in the migration guide | | open |
-| D4 | What may be round | Only the radio dot, the switch thumb and the spinner | | open |
-| D5 | The highlighter's hard-edged band, drawn with a background gradient | Approve as the one exception to the gradient ban | | open |
-| D6 | Charts | Grey with one point; six colour-blind-safe series; beyond six, a table or small multiples | | open |
-| D7 | The caption word in German | "Abbildung" (English "Exhibit") | | open |
-| D8 | Component docs | Family pages, code first, plus a generated A–Z class index | | open |
-| D9 | The app starter's sidebar | Drop it; steps in the band's tracker, byline in the footer strip | | open |
-| D10 | The vendored layout | Keep `vici/dist/` plus `vici/assets/fonts/` | | open |
+| D2 | Class and token names | Keep `vc-` and every name whose role survives (Plan, section 3) | Approved as recommended at Stop 2 | answered, 3 December 2026 |
+| D3 | The drops: hexagon primitives, `vc-tint-*`, `vc-progress-hex`, `vc-shadow-sm` and `-md`, the pastel families and series, cell and hexagon tokens, the bounce easing, and the fonts Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask | Approve; each gets a replacement in the migration guide | Approved as recommended at Stop 2 | answered, 3 December 2026 |
+| D4 | What may be round | Only the radio dot, the switch thumb and the spinner | Approved as recommended at Stop 2 | answered, 3 December 2026 |
+| D5 | The highlighter's hard-edged band, drawn with a background gradient | Approve as the one exception to the gradient ban | Approved as recommended at Stop 2 | answered, 3 December 2026 |
+| D6 | Charts | Grey with one point; six colour-blind-safe series; beyond six, a table or small multiples | Approved as recommended at Stop 2 | answered, 3 December 2026 |
+| D7 | The caption word in German | "Abbildung" (English "Exhibit") | Approved as recommended at Stop 2 | answered, 3 December 2026 |
+| D8 | Component docs | Family pages, code first, plus a generated A–Z class index | Approved as recommended at Stop 2 | answered, 3 December 2026 |
+| D9 | The app starter's sidebar | Drop it; steps in the band's tracker, byline in the footer strip | Approved as recommended at Stop 2 | answered, 3 December 2026 |
+| D10 | The vendored layout | Keep `vici/dist/` plus `vici/assets/fonts/` | Approved as recommended at Stop 2 | answered, 3 December 2026 |
 
 ## Requirements
 
@@ -119,7 +119,7 @@ Everything 1.x ships, as of 3 December 2026 (`4398d82`). Fates are provisional u
 | C04 | component | Content: `vc-card`, `vc-accordion`, `vc-list`, `vc-list-group`, `vc-list-item`, `vc-divider`, `vc-tag`, `vc-badge`, `vc-badge-anchor`, `vc-avatar`, `vc-avatar-wrap`, `vc-avatar-group`, `vc-presence`, `vc-timeline`, `vc-code`, `vc-platform-mark`, `vc-prose` | change | `scripts/check-render.mjs` | Avatars, badges, presence and timeline markers are hexagons today; the form language decides their shape |
 | C05 | component | Byline: `vc-byline` | change | `scripts/check-byline.mjs` | Fixed: its parts and placement stay, its look may change completely |
 | C06 | component | Navigation: `vc-header`, `vc-sidenav`, `vc-footer`, `vc-tabs`, `vc-breadcrumb`, `vc-pagination`, `vc-stepper`, `vc-step`, `vc-carousel`, `vc-skip-link` | change | `scripts/check-render.mjs` | Steps as buttons (the guide's rail) and `--vc-step-fill` carry over |
-| C07 | component | Feedback: `vc-alert`, `vc-callout`, `vc-toast`, `vc-toast-region`, `vc-tooltip`, `vc-tooltip-anchor`, `vc-progress`, `vc-progress-field`, `vc-progress-hex`, `vc-spinner`, `vc-skeleton`, `vc-skeleton-lines`, `vc-empty` | change | `scripts/check-callout.mjs`, `scripts/check-docs.mjs` | Tooltips only on focusable elements and never the only place for what the story needs (Sovereignty Assessment); callout ink follows the new palette |
+| C07 | component | Feedback: `vc-alert`, `vc-callout`, `vc-toast`, `vc-toast-region`, `vc-tooltip`, `vc-tooltip-anchor`, `vc-progress`, `vc-progress-field`, `vc-spinner`, `vc-skeleton`, `vc-skeleton-lines`, `vc-empty` | change | `scripts/check-callout.mjs`, `scripts/check-docs.mjs` | Tooltips only on focusable elements and never the only place for what the story needs (Sovereignty Assessment); callout ink follows the new palette |
 | C08 | component | Overlays: `vc-dialog`, `vc-popover`, `vc-menu` | change | `scripts/check-dialog-render.mjs` | Reduced motion stills the backdrop; a scrolling body shows its focus ring inside the edge |
 | C09 | component | How it works guide: `vc-guide` | change | `scripts/check-guide.mjs`, `scripts/check-guide-render.mjs` | Fixed: content and behaviour stay as section 3 of `V2_PLAN.md` defines them; look, classes and markup may change |
 | C10 | component | Live-run dialog: `vc-live` | change | `scripts/check-live.mjs`, `scripts/check-live-fit.mjs` | Built for SWOT Challenger; the AI notice, the key field's rules and the fit from 1280 × 720 to 1920 × 1080 carry over |
@@ -129,10 +129,12 @@ Everything 1.x ships, as of 3 December 2026 (`4398d82`). Fates are provisional u
 | C14 | component | Framework view: `vc-framework`, `vc-item` | change | `scripts/check-framework.mjs` | Built for SWOT and Business Model Canvas Challengers; states as a mark and a word |
 | C15 | component | Ring: `vc-ring` | change | `scripts/check-ring.mjs` | Built for PESTEL Challenger; six hexagon cells around a centre today, so its form follows the form language |
 | C16 | component | Report: `vc-report`, `vc-report-file` | change | `scripts/check-report.mjs`, `scripts/check-report-print.mjs` | Prints alone on A4 with its footer; light scheme in print |
-| S01 | component | Shape primitives: `vc-hex`, `vc-hex-ring`, `vc-capsule`, `vc-cell`, `vc-hex-img`, `vc-icon`, `vc-honeycomb`, `vc-tile`, `vc-bg-honeycomb`, `vc-rounded` | change | `scripts/check-hex.mjs`, `scripts/check-render.mjs` | The hexagon may stay, change or go (the brief opens it). If it goes, these become the new form language's primitives or leave with a migration line; the honeycomb's print and edge rules go with it |
+| S01 | component | Shape primitives: `vc-hex`, `vc-hex-ring`, `vc-capsule`, `vc-cell`, `vc-hex-img`, `vc-honeycomb`, `vc-tile`, `vc-bg-honeycomb`, `vc-rounded`, and `vc-progress-hex` | drop | `scripts/check-shape.mjs` | Approved by Victor at Stop 2 (D3), 3 December 2026: the hexagon leaves with the Exhibit world; each gets its replacement in the migration guide (Plan, section 3), and `check-shape` keeps boxes square |
+| S02 | component | Icon sizing: `vc-icon` | keep | `scripts/check-render.mjs` | Behaviour, not shape |
 | U01 | component | Layout: `vc-container`, `vc-section`, `vc-stack`, `vc-flow`, `vc-cluster`, `vc-grid`, `vc-grid-12`, `vc-span-*`, `vc-split`, `vc-center` | change | `scripts/check-render.mjs` | Spacing scale and rhythm come from the new world (refactoring-ui) |
 | U02 | component | Type utilities: `vc-display`, `vc-h1`, `vc-h2`, `vc-h3`, `vc-h4`, `vc-h5`, `vc-h6`, `vc-lead`, `vc-caption`, `vc-text-xs`, `vc-text-sm`, `vc-text-md`, `vc-text-lg`, `vc-text-muted`, `vc-text-subtle`, `vc-text-accent`, `vc-tabular`, `vc-mono`, `vc-medium`, `vc-semibold`, `vc-balance`, `vc-truncate`, `vc-nowrap`, `vc-align-center`, `vc-align-end` | change | `scripts/check-figures.mjs` | The type scale and faces come from web-typography |
-| U03 | component | Surfaces: `vc-surface`, `vc-surface-subtle`, `vc-surface-inverse`, `vc-tint-*`, `vc-shadow-sm`, `vc-shadow-md`, `vc-shadow-lg`, `vc-border` | change | `scripts/check-tokens.mjs` | Tints are the eight pastel families today; the palette is open |
+| U03 | component | Surfaces: `vc-surface`, `vc-surface-subtle`, `vc-surface-inverse`, `vc-shadow-lg`, `vc-border` | change | `scripts/check-tokens.mjs` | Ruled surfaces; one shadow for overlays |
+| U05 | component | Tints and small shadows: `vc-tint-*`, `vc-shadow-sm`, `vc-shadow-md` | drop | `scripts/check-tokens.mjs` | Approved by Victor at Stop 2 (D3), 3 December 2026: the pastel families go; `vc-surface-subtle` or `vc-mark` and `vc-border` replace them |
 | U04 | component | Visibility: `vc-visually-hidden`, `vc-hide`, `vc-hide-mobile`, `vc-hide-desktop`, `vc-when-light`, `vc-when-dark`, `vc-js` | keep | `scripts/check-render.mjs` | Behaviour, not look; `vc-when-light` and `vc-when-dark` carry the header logo under a strict policy |
 | B01 | behaviour | `vici.js`: theme toggle and theme set (`data-vc-theme-toggle`, `data-vc-theme-set`), `vici-theme.js` before first paint | keep | `scripts/check-policy.mjs`, `scripts/check-storage.mjs` | Only `vc-theme` persists |
 | B02 | behaviour | `vici.js`: dialogs, menus, popovers, tabs, carousel, accordion, dismissable alerts, toasts (`Vici.toast`), copy buttons (`Vici.copy`), sortable tables, select status, indeterminate checkboxes, slider fill and currency output | keep | `scripts/check-dialog-render.mjs`, `scripts/check-render.mjs` | Every visible word comes from the markup, so German pages need no script change |
@@ -179,7 +181,8 @@ Everything 1.x ships, as of 3 December 2026 (`4398d82`). Fates are provisional u
 | P03 | page | The prototype brief (`src/docs/prototype-brief.md`) | change | | Rewritten with writing-for-agents; its rules carry over |
 | P04 | page | Integrations: Power BI themes, Streamlit themes and byline helper, Python palette, Tailwind theme | change | `scripts/check-integrations.mjs` | Regenerated from the new tokens |
 | P05 | page | Icons: 86 in `src/icons/` | change | `scripts/check-hex.mjs` | Round forms are hexagons today; the form language decides |
-| P06 | page | Tokens (`src/tokens/tokens.json`, `scripts/palette.mjs`) and fonts (`assets/fonts/`, Vici Mask) | change | `scripts/check-tokens.mjs`, `scripts/check-fonts.mjs` | Rebuilt in three layers: primitive, semantic, component |
+| P06 | page | Tokens (`src/tokens/tokens.json`, `scripts/palette.mjs`) and fonts (`assets/fonts/`) | change | `scripts/check-tokens.mjs`, `scripts/check-fonts.mjs` | Rebuilt in three layers: primitive, semantic, component; Source Serif 4, Source Sans 3 and Source Code Pro |
+| P08 | page | The 1.x fonts: Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask in `assets/fonts/` | drop | `scripts/check-fonts.mjs` | Approved by Victor at Stop 2 (D3), 3 December 2026: replaced by the Source families |
 | P07 | page | Victor's marks (`assets/logo/`, `assets/brand/`, `scripts/lib/logos.mjs`, `src/brand/wordmarks.json`) and `src/brand/profile.json` | keep | `scripts/check-logo.mjs` | Fixed |
 | N01 | new | Search in the docs, from a generated static index | new | | V2 decision D8; the trunk test fails without it |
 | N02 | new | `llms.txt`, generated by the build | new | | V2 decision D9 and the brief |
@@ -352,7 +355,7 @@ Corrected while building: the Abfahrt guide had shortened Duty Radar's lead and 
 
 ## Plan
 
-Written on 3 December 2026 with superpowers:writing-plans, for Victor's approval at Stop 2. Nothing is built before that. The design doc is the Exhibit direction contract above plus this file; the brief is `rework/BRIEF.md`.
+Written on 3 December 2026 with superpowers:writing-plans. Victor approved it at Stop 2 the same day, with every recommendation (D2–D10) and no changes. The design doc is the Exhibit direction contract above plus this file; the brief is `rework/BRIEF.md`.
 
 > **For agentic workers:** execute inline with superpowers:executing-plans, on `rework/ground-up` in the clone, no extra worktree (the brief's choice). Copy each "Task N: complete" line into Status; a new chat resumes from those lines and `git log`.
 
@@ -646,6 +649,7 @@ Skill bans that give way to a choice Victor approved (fonts, italics, capitals, 
 
 | Skill | Ban | Approved choice | Date |
 |---|---|---|---|
+| Impeccable's craft floor; Vici's rule R19 | Gradients | The highlighter `vc-mark`: a hard-edged band drawn with a background gradient, the only gradient in Vici; no soft gradients or glows (D5) | 3 December 2026 |
 
 ## Travel
 

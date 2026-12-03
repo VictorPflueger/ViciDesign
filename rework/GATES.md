@@ -12,8 +12,8 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G1: Victor chose the direction at the first stop, and REWORK.md records it as Impeccable's direction contract with the date
   EVIDENCE: Victor answered "Exhibit" to the Stop 1 question on 3 December 2026; REWORK.md (Decisions D1; Direction, "The direction contract (Exhibit, chosen 3 December 2026)") and .impeccable/surfaces/src-starters-app-html.md record the six blocks, the seed reference and the FINISH line
 
-- [ ] G2: Victor approved the plan at the second stop before anything was built, and REWORK.md records the approval and any changes he made
-  EVIDENCE: pending
+- [x] G2: Victor approved the plan at the second stop before anything was built, and REWORK.md records the approval and any changes he made
+  EVIDENCE: Victor answered "Approve, all recommendations" to the Stop 2 question on 3 December 2026, before any build task; REWORK.md records it (Status, Plan header, Decisions D2-D10 answered, no changes)
 
 - [x] G3: every decision Victor left open is answered or listed as open in REWORK.md
   CHECK: node rework/gates/records.mjs decisions
