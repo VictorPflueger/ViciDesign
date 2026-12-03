@@ -5,137 +5,95 @@ section: Components
 order: 7
 icon: chart-bar
 layout: wide
-description: Tables with sorting, sticky headers and tabular numbers; KPI stat cards with sparklines; counts that open what they count; legends with hexagon swatches; chart frames; a risk matrix of impact and likelihood, and a horizon strip of when its issues arrive.
+description: Ruled tables with sorting, sticky headers and selection; counts that open what they count; sparklines; legends; chart frames; a risk matrix of impact and likelihood, and a horizon strip of when its issues arrive.
 -->
 <header class="doc-hero">
   <h1>Data display</h1>
-  <p class="vc-lead">Components for numbers. Tables align figures on tabular digits, stat cards put a key number up front with its trend, and every series swatch is a small hexagon.</p>
+  <p class="vc-lead">The parts for numbers that aren't an exhibit yet: ruled tables with figures on tabular digits, counts that open what they count, sparklines, legends and the frame around a chart you draw. They follow the exhibit's rule of grey with one point. The claim, the key figures and the bars are on <a href="{{root}}components/exhibits.html">Exhibits</a>.</p>
 </header>
 
-<h2>Table</h2>
-<p>Wrap tables in <code>.vc-table-wrap</code> so they scroll sideways on small screens instead of breaking the layout. While a wrapper scrolls, <code>vici.js</code> makes it focusable and names it after the table's caption, so keyboard users can scroll it too. Mark numeric columns with <code>.vc-num</code>: it right-aligns them and sets tabular figures, so the digits line up. Only number cells set them, because Inter's tabular figures also give the hyphen a figure's width, and a word such as person-days would read “person - days”. Add <code>data-vc-sortable</code> and a <code>.vc-table__sort</code> button in each sortable header, and <code>vici.js</code> sorts the rows and sets <code>aria-sort</code>. Cells can carry a <code>data-value</code> for exact sorting.</p>
+<h2 id="table">Table</h2>
+<p>Tables are ruled, not boxed: the header in sentence case over an ink rule, rows between hairlines, a total under an ink rule. Wrap a table in <code>.vc-table-wrap</code> so it scrolls sideways on a small screen instead of breaking the layout; while it scrolls, <code>vici.js</code> makes it focusable and names it after the table's caption, so the keyboard can scroll it too. Mark numeric columns with <code>.vc-num</code>: it right-aligns them and sets tabular figures, so the digits line up. Only number cells set them, as tabular figures also give a hyphen a figure's width. Add <code>data-vc-sortable</code> and a <code>.vc-table__sort</code> button in each sortable header, and <code>vici.js</code> sorts the rows and sets <code>aria-sort</code>; a cell can carry a <code>data-value</code> for exact sorting.</p>
 <!-- demo block -->
 <div class="vc-table-wrap">
   <table class="vc-table" data-vc-sortable>
-    <caption>Top suppliers by spend, 2026 year to date</caption>
+    <caption>Gates met after Tasks 11 to 15 of Vici 2.0's rebuild, of 53</caption>
     <thead>
       <tr>
-        <th scope="col" aria-sort="none"><button type="button" class="vc-table__sort">Supplier</button></th>
-        <th scope="col">Category</th>
-        <th scope="col" class="vc-num" aria-sort="descending"><button type="button" class="vc-table__sort">Spend (€ k)</button></th>
-        <th scope="col" class="vc-num"><button type="button" class="vc-table__sort">Δ vs. 2025</button></th>
-        <th scope="col">Status</th>
+        <th scope="col" class="vc-num" aria-sort="ascending"><button type="button" class="vc-table__sort">Task</button></th>
+        <th scope="col">What it built</th>
+        <th scope="col" class="vc-num"><button type="button" class="vc-table__sort">Gates met</button></th>
       </tr>
     </thead>
     <tbody>
-      <tr><th scope="row">Nordlicht Logistik</th><td><span class="vc-tag vc-tag--sm vc-tag--teal">Logistics</span></td><td class="vc-num">4,820</td><td class="vc-num" data-value="12.4">+12.4&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--success">Preferred</span></td></tr>
-      <tr><th scope="row">Rheinwerk Components</th><td><span class="vc-tag vc-tag--sm vc-tag--fjord">Hardware</span></td><td class="vc-num">3,915</td><td class="vc-num" data-value="-3.1">−3.1&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--warning">Review</span></td></tr>
-      <tr><th scope="row">Alpenglanz Services</th><td><span class="vc-tag vc-tag--sm vc-tag--apricot">Services</span></td><td class="vc-num">2,640</td><td class="vc-num" data-value="5.8">+5.8&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--success">Preferred</span></td></tr>
-      <tr><th scope="row">Kranich Software</th><td><span class="vc-tag vc-tag--sm vc-tag--lilac">Software</span></td><td class="vc-num">1,980</td><td class="vc-num" data-value="21">+21.0&nbsp;%</td><td><span class="vc-tag vc-tag--sm">Standard</span></td></tr>
-      <tr><th scope="row">Elbufer Facility</th><td><span class="vc-tag vc-tag--sm vc-tag--honey">Facility</span></td><td class="vc-num">1,204</td><td class="vc-num" data-value="-11.6">−11.6&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--danger">At risk</span></td></tr>
+      <tr><td class="vc-num">11</td><td>Specimens on the system, DESIGN.md</td><td class="vc-num">28</td></tr>
+      <tr><td class="vc-num">12</td><td>The docs shell</td><td class="vc-num">30</td></tr>
+      <tr><td class="vc-num">13</td><td>Home and changelog</td><td class="vc-num">30</td></tr>
+      <tr><td class="vc-num">14</td><td>Start</td><td class="vc-num">31</td></tr>
+      <tr><td class="vc-num">15</td><td>Guidelines</td><td class="vc-num">31</td></tr>
     </tbody>
     <tfoot>
-      <tr><th scope="row">Total</th><td></td><td class="vc-num">14,559</td><td class="vc-num">+4.9&nbsp;%</td><td></td></tr>
+      <tr><th scope="row" colspan="2">Gates in the ledger</th><td class="vc-num">53</td></tr>
     </tfoot>
   </table>
 </div>
 <!-- /demo -->
 
 <h3>Compact and striped</h3>
+<p><code>--compact</code> tightens the rows and <code>--striped</code> tints every other one. <code>.vc-table-wrap--scroll</code> limits the height to <code>--vc-table-height</code> and keeps the header in view.</p>
 <!-- demo block -->
 <div class="vc-table-wrap vc-table-wrap--scroll" style="--vc-table-height: 13rem">
   <table class="vc-table vc-table--compact vc-table--striped">
-    <thead><tr><th scope="col">Run</th><th scope="col">Model</th><th scope="col" class="vc-num">Precision</th><th scope="col" class="vc-num">Recall</th><th scope="col" class="vc-num">Latency (ms)</th></tr></thead>
+    <caption>The prototypes on the VIP site, 3 December 2026</caption>
+    <thead><tr><th scope="col">Prototype</th><th scope="col">Group</th><th scope="col">Kind</th></tr></thead>
     <tbody>
-      <tr><td class="vc-mono">run-0412</td><td>baseline</td><td class="vc-num">0.812</td><td class="vc-num">0.774</td><td class="vc-num">142</td></tr>
-      <tr><td class="vc-mono">run-0413</td><td>+ retrieval</td><td class="vc-num">0.861</td><td class="vc-num">0.809</td><td class="vc-num">188</td></tr>
-      <tr><td class="vc-mono">run-0414</td><td>+ reranker</td><td class="vc-num">0.884</td><td class="vc-num">0.823</td><td class="vc-num">231</td></tr>
-      <tr><td class="vc-mono">run-0415</td><td>+ guardrails</td><td class="vc-num">0.879</td><td class="vc-num">0.818</td><td class="vc-num">246</td></tr>
-      <tr><td class="vc-mono">run-0416</td><td>distilled</td><td class="vc-num">0.871</td><td class="vc-num">0.815</td><td class="vc-num">96</td></tr>
-      <tr><td class="vc-mono">run-0417</td><td>distilled + cache</td><td class="vc-num">0.871</td><td class="vc-num">0.815</td><td class="vc-num">41</td></tr>
-      <tr><td class="vc-mono">run-0418</td><td>final</td><td class="vc-num">0.889</td><td class="vc-num">0.831</td><td class="vc-num">58</td></tr>
+      <tr><td>Rebate Hunter</td><td>Procurement</td><td>Prototype</td></tr>
+      <tr><td>Price Variance Agent</td><td>Procurement</td><td>Prototype</td></tr>
+      <tr><td>Data Quality Agent</td><td>Procurement</td><td>Prototype</td></tr>
+      <tr><td>Business Model Canvas Challenger</td><td>Strategy</td><td>Prototype</td></tr>
+      <tr><td>SWOT Challenger</td><td>Strategy</td><td>Prototype</td></tr>
+      <tr><td>PESTEL Challenger</td><td>Strategy</td><td>Prototype</td></tr>
+      <tr><td>Duty Radar</td><td>Public sector</td><td>Prototype</td></tr>
+      <tr><td>Sovereignty Assessment</td><td>Public sector</td><td>Prototype</td></tr>
+      <tr><td>Timetable Translator</td><td>Rail</td><td>Prototype</td></tr>
+      <tr><td>Dispatch Lab</td><td>Rail</td><td>Prototype</td></tr>
+      <tr><td>Navigator</td><td>Supply chain</td><td>Prototype</td></tr>
+      <tr><td>Repack Pilot</td><td>Logistics</td><td>Showcase</td></tr>
+      <tr><td>Prototype Ideator</td><td>Innovation</td><td>Prototype</td></tr>
     </tbody>
   </table>
 </div>
 <!-- /demo -->
-<p>Modifiers: <code>--compact</code>, <code>--striped</code>. <code>.vc-table-wrap--scroll</code> limits the height (<code>--vc-table-height</code>) and keeps the header sticky.</p>
 
 <h3>Row selection and bulk actions</h3>
 <p>Put a checkbox in the first cell of each row. The row tint follows the checkbox, so the state is visible and announced. With <code>data-vc-select="#toolbar-id"</code> on the table, <code>vici.js</code> keeps a select-all checkbox in the header (checked, mixed or empty) and a <code>.vc-table-toolbar</code> with the count in sync. The toolbar stays hidden while nothing is selected, and a polite live region announces “2 of 3 selected” (change the wording with <code>data-vc-select-status="{n} von {total} ausgewählt"</code> and <code>data-vc-select-none</code>). Don't rely on <code>aria-selected</code> in a plain table: it only has a meaning in a grid widget.</p>
 <!-- demo block -->
-<div class="vc-table-toolbar" id="invoice-actions" hidden>
+<div class="vc-table-toolbar" id="prototype-actions" hidden>
   <span><strong data-vc-count>0</strong> selected</span>
   <button type="button" class="vc-button vc-button--sm vc-button--secondary"><span class="vc-icon vc-icon--download" aria-hidden="true"></span>Export</button>
-  <button type="button" class="vc-button vc-button--sm vc-button--ghost">Assign</button>
+  <button type="button" class="vc-button vc-button--sm vc-button--ghost">Compare</button>
 </div>
 <div class="vc-table-wrap">
-  <table class="vc-table vc-table--compact" data-vc-select="#invoice-actions">
-    <thead><tr><th scope="col" class="vc-table__select"><label class="vc-checkbox"><input type="checkbox" aria-label="Select all invoices"></label></th><th scope="col">Invoice</th><th scope="col">Supplier</th><th scope="col" class="vc-num">Amount (€)</th></tr></thead>
+  <table class="vc-table vc-table--compact" data-vc-select="#prototype-actions">
+    <thead><tr><th scope="col" class="vc-table__select"><label class="vc-checkbox"><input type="checkbox" aria-label="Select all prototypes"></label></th><th scope="col">Prototype</th><th scope="col">Group</th></tr></thead>
     <tbody>
-      <tr><td class="vc-table__select"><label class="vc-checkbox"><input type="checkbox" aria-label="Select INV-20931"></label></td><td class="vc-mono">INV-20931</td><td>Nordlicht Logistik</td><td class="vc-num">48,210.00</td></tr>
-      <tr><td class="vc-table__select"><label class="vc-checkbox"><input type="checkbox" checked aria-label="Select INV-20918"></label></td><td class="vc-mono">INV-20918</td><td>Rheinwerk Components</td><td class="vc-num">31,775.40</td></tr>
-      <tr><td class="vc-table__select"><label class="vc-checkbox"><input type="checkbox" aria-label="Select INV-20907"></label></td><td class="vc-mono">INV-20907</td><td>Kranich Software</td><td class="vc-num">12,400.00</td></tr>
+      <tr><td class="vc-table__select"><label class="vc-checkbox"><input type="checkbox" aria-label="Select SWOT Challenger"></label></td><td>SWOT Challenger</td><td>Strategy</td></tr>
+      <tr><td class="vc-table__select"><label class="vc-checkbox"><input type="checkbox" checked aria-label="Select PESTEL Challenger"></label></td><td>PESTEL Challenger</td><td>Strategy</td></tr>
+      <tr><td class="vc-table__select"><label class="vc-checkbox"><input type="checkbox" aria-label="Select Business Model Canvas Challenger"></label></td><td>Business Model Canvas Challenger</td><td>Strategy</td></tr>
     </tbody>
   </table>
 </div>
 <!-- /demo -->
 
-<h2>Stat card</h2>
-<p>A KPI card: a label, one big number in the display face with tabular figures, a trend in a hex capsule, and an optional sparkline. Trends combine colour, an arrow and a sign.</p>
+<h2 id="sparkline">Sparkline</h2>
+<p>A word-sized line under a key figure that shows where it came from: the line and its faint ground in the rest's grey, and the latest reading a square in the point colour. It is an image without words, so hide it from screen readers and say the trend in the figure's note. Set <code>--vc-series</code> to give one a colour of its own.</p>
 <!-- demo block -->
-<div class="vc-grid" style="--vc-grid-min: 13rem">
-  <article class="vc-stat">
-    <p class="vc-stat__label"><span class="vc-icon vc-icon--trend-up" aria-hidden="true"></span>Savings identified</p>
-    <p class="vc-stat__value">€ 2.41<span class="vc-stat__unit">M</span></p>
-    <p class="vc-stat__delta vc-stat__delta--up"><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>+18.2&nbsp;%</p>
-    <p class="vc-stat__note">vs. previous quarter</p>
-    <!-- @chart gates-sparkline -->
-  </article>
-  <article class="vc-stat">
-    <p class="vc-stat__label"><span class="vc-icon vc-icon--clock" aria-hidden="true"></span>Median cycle time</p>
-    <p class="vc-stat__value">3.6<span class="vc-stat__unit">days</span></p>
-    <p class="vc-stat__delta vc-stat__delta--up"><span class="vc-icon vc-icon--arrow-down" aria-hidden="true"></span>−1.2 days</p>
-    <p class="vc-stat__note">shorter is better</p>
-    <!-- @chart gates-sparkline -->
-  </article>
-  <article class="vc-stat">
-    <p class="vc-stat__label"><span class="vc-icon vc-icon--warning" aria-hidden="true"></span>Open exceptions</p>
-    <p class="vc-stat__value">128</p>
-    <p class="vc-stat__delta vc-stat__delta--down"><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>+23</p>
-    <p class="vc-stat__note">since Monday</p>
-    <!-- @chart gates-sparkline -->
-  </article>
-  <article class="vc-stat">
-    <p class="vc-stat__label"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Agent accuracy</p>
-    <p class="vc-stat__value">94.1<span class="vc-stat__unit">%</span></p>
-    <p class="vc-stat__delta"><span class="vc-icon vc-icon--minus" aria-hidden="true"></span>±0.0</p>
-    <p class="vc-stat__note">stable for 6 weeks</p>
-    <!-- @chart gates-sparkline -->
-  </article>
-</div>
-<!-- /demo -->
-<p>Colour follows meaning, not direction. Shorter cycle times are good, so a falling number gets the sage <code>--up</code> tone, and the arrow still shows the direction.</p>
-<p>When a decision moves a figure during a demo, the tile keeps where it came from: the old value in an <code>s.vc-stat__was</code> before the new one, struck through, with an arrow between them. The note says what moved it.</p>
-<!-- demo -->
-<div class="vc-grid" style="--vc-grid-min: 16rem; max-width: 34rem">
-  <article class="vc-stat">
-    <p class="vc-stat__label">Unexplained a year</p>
-    <p class="vc-stat__value"><s class="vc-stat__was">€14,146</s>€1,644</p>
-    <p class="vc-stat__note">€12,501 a year approved</p>
-  </article>
-</div>
-<!-- /demo -->
-
-<p id="stat-also">A figure that covers part of the data on purpose never contradicts the screen. The weakest critical link counts only the blocks a service can't run without; when a block outside that part sits lower, a <code>p.vc-stat__also</code> line under the value says so in words, and the tile names the part it covers in <code>data-vc-part</code>. A visitor who sees level 4 on the tile and level 0 on the stage then reads why, instead of doubting both.</p>
-<!-- demo -->
-<div class="vc-grid" style="--vc-grid-min: 18rem; max-width: 34rem">
-  <article class="vc-stat" data-vc-part="critical blocks">
-    <p class="vc-stat__label">Weakest critical link</p>
-    <p class="vc-stat__value">Level 4<span class="vc-stat__unit">of 4</span></p>
-    <p class="vc-stat__note">Data centre and 4 more at this level</p>
-    <p class="vc-stat__also">Lowest overall: SDK distribution, level 0, not critical</p>
-  </article>
-</div>
+<article class="vc-stat" style="max-width:16rem">
+  <p class="vc-stat__label">Gates met</p>
+  <p class="vc-stat__value">31<span class="vc-stat__unit">of 53</span></p>
+  <p class="vc-stat__note">up from 24 after Task 4</p>
+  <!-- @chart gates-sparkline -->
+</article>
 <!-- /demo -->
 
 <h2 id="count">A count that opens what it counts</h2>
@@ -187,51 +145,52 @@ description: Tables with sorting, sticky headers and tabular numbers; KPI stat c
   <li><code>countProblems(html)</code> from <code>scripts/lib/counts.mjs</code> reports a count that isn't a button, holds no number or opens nothing on the page. <code>scripts/check-dialog-render.mjs</code> opens the count above with <kbd>Enter</kbd>, counts what its list holds and closes it with <kbd>Esc</kbd>.</li>
 </ul>
 
-<h2>Legend</h2>
-<p>Series swatches are hexagons that follow the categorical order automatically, or take any colour through <code>--vc-series</code>.</p>
+<h2 id="legend">Legend</h2>
+<p>Square keys in the order of the six colour-blind-safe series; from the seventh on, a key takes the rest's grey, and beyond six series a table or small multiples say more (see <a href="{{root}}guidelines/data-viz.html#palettes">Palettes</a>). <code>--vc-series</code> gives a key any colour.</p>
 <!-- demo -->
 <ul class="vc-legend">
-  <li>Hardware</li>
-  <li>Services</li>
-  <li>Software</li>
-  <li>Consulting</li>
-  <li style="--vc-series: var(--vc-data-7)">Other</li>
+  <li>Procurement</li>
+  <li>Strategy</li>
+  <li>Public sector</li>
+  <li>Rail</li>
+  <li>Supply chain</li>
+  <li>Logistics</li>
+  <li>Innovation</li>
 </ul>
 <!-- /demo -->
 
-<h2>Chart frame</h2>
-<p><code>.vc-chart</code> is a <code>&lt;figure&gt;</code> with a title, a subtitle, the chart, a legend and a source line. Vici doesn't include a charting library. Draw with SVG, D3, Observable Plot or Vega-Lite and use the <code>--vc-data-*</code> tokens for colour. Recommended chart types and the palettes are on <a href="{{root}}guidelines/data-viz.html">Data visualisation</a>.</p>
+<h2 id="chart-frame">Chart frame</h2>
+<p><code>.vc-chart</code> is a <code>&lt;figure&gt;</code> with a title, a subtitle, the chart, a legend and a source line, unboxed; inside an exhibit, the exhibit gives the caption, the rule and the source. Vici includes no charting library: draw with SVG, D3, Observable Plot or Vega-Lite, grey with one point, and take the colours from the <code>--vc-data-*</code> tokens. Which form to choose is on <a href="{{root}}guidelines/data-viz.html#forms">Exhibits and charts</a>.</p>
 <!-- @chart gates -->
 
 <h3>Anatomy</h3>
-<p>The frame around a chart you draw yourself. Give the SVG a <code>width</code> and <code>height</code> (the size you drew it at) and wrap it in <code>.vc-chart__plot</code>: the chart keeps that size, so its 11&nbsp;px labels stay 11&nbsp;px, and in narrower columns the plot scrolls sideways (with <code>vici.js</code>, it then also becomes focusable, so keyboards can scroll it). Label bars directly where you can, and add a <code>.vc-legend</code> only when there are several series.</p>
+<p>The frame around a chart you draw yourself. Give the SVG a <code>width</code> and <code>height</code>, the size you drew it at, and wrap it in <code>.vc-chart__plot</code>: the chart keeps that size, so its labels keep theirs, and in a narrower column the plot scrolls sideways (with <code>vici.js</code> it also takes the focus, so the keyboard can scroll it). Label the bars directly, and draw them square.</p>
 <!-- demo block -->
 <figure class="vc-chart">
   <figcaption>
-    <p class="vc-chart__title">Tickets by channel</p>
-    <p class="vc-chart__subtitle">Share of this month’s volume</p>
+    <p class="vc-chart__title">Net relief a year by option</p>
+    <p class="vc-chart__subtitle">In € million</p>
   </figcaption>
   <div class="vc-chart__plot">
-    <svg viewBox="0 0 560 104" width="560" height="104" role="img" aria-label="Bar chart: agent 64 percent, assistant 22 percent, manual 14 percent.">
-      <line class="vc-chart__grid" x1="96" x2="96" y1="0" y2="104"/>
-      <text class="vc-chart__axis" x="88" y="23" text-anchor="end">Agent</text>
-      <rect x="96" y="8" width="256" height="22" rx="2" style="fill: var(--vc-data-1)"/>
-      <text class="vc-chart__axis" x="360" y="23" style="fill: var(--vc-text)">64&nbsp;%</text>
-      <text class="vc-chart__axis" x="88" y="57" text-anchor="end">Assistant</text>
-      <rect x="96" y="42" width="88" height="22" rx="2" style="fill: var(--vc-data-2)"/>
-      <text class="vc-chart__axis" x="192" y="57" style="fill: var(--vc-text)">22&nbsp;%</text>
-      <text class="vc-chart__axis" x="88" y="91" text-anchor="end">Manual</text>
-      <rect x="96" y="76" width="56" height="22" rx="2" style="fill: var(--vc-data-7)"/>
-      <text class="vc-chart__axis" x="160" y="91" style="fill: var(--vc-text)">14&nbsp;%</text>
+    <svg viewBox="0 0 560 104" width="560" height="104" role="img" aria-label="Bar chart: merge up to 1.51, register lookup up to 1.45, keep both 0, in € million.">
+      <line class="vc-chart__grid" x1="128" x2="128" y1="0" y2="104"/>
+      <text class="vc-chart__axis" x="120" y="23" text-anchor="end">Merge</text>
+      <rect x="128" y="8" width="242" height="22" style="fill: var(--vc-data-point)"/>
+      <text class="vc-chart__axis" x="378" y="23" style="fill: var(--vc-point); font-weight: 600">€1.51m</text>
+      <text class="vc-chart__axis" x="120" y="57" text-anchor="end">Register lookup</text>
+      <rect x="128" y="42" width="232" height="22" style="fill: var(--vc-data-rest)"/>
+      <text class="vc-chart__axis" x="368" y="57" style="fill: var(--vc-text)">€1.45m</text>
+      <text class="vc-chart__axis" x="120" y="91" text-anchor="end">Keep both</text>
+      <text class="vc-chart__axis" x="136" y="91" style="fill: var(--vc-text)">€0</text>
     </svg>
   </div>
-  <p class="vc-chart__source">Source: help desk export, sample data</p>
+  <p class="vc-chart__source">Source: Duty Radar, step 4, after the federal compliance-cost method (Destatis guide, February 2026).</p>
 </figure>
 <!-- /demo -->
 
 <h2 id="risk-matrix">Risk matrix</h2>
 <p>Issues placed by how much they would hurt and how likely they are, both from 1 to 5: impact up, likelihood across. A cell's band follows impact times likelihood: low from 1 to 4, medium from 5 to 9, high from 10 to 15, critical from 16 to 25. Every cell shows its score in the corner and the key names the bands in words, so the bands never rest on colour alone. The bands use the status colours because the data really is good or bad.</p>
-<p>Each issue is a numbered hexagon marker in its cell. What is left of an issue after an answer is the same marker, hollow, in its new cell. Selecting a card elsewhere sets <code>aria-current="true"</code> on its marker. The numbers sit in a table one click away, as every chart in Vici offers them.</p>
+<p>Each issue is a numbered ink square in its cell. What is left of an issue after an answer is the same marker, hollow, in its new cell, and a marker a card points at stands under the highlighter (<code>aria-current="true"</code>). The numbers sit in a table one click away, as every chart in Vici offers them.</p>
 <p>Where a marker's size tells what the issue puts at stake, as a canvas's expected euros a year do, it takes <code>vc-risk__marker--sm</code> or <code>vc-risk__marker--lg</code> either side of the default: three steps the prototype draws from its own figures, such as thirds of the largest. The key names each size used in words and the table carries the figures, so a size never stands for a number on its own.</p>
 <!-- demo -->
 <figure class="vc-risk" aria-labelledby="rm-title">

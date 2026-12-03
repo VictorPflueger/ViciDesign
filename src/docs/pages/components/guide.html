@@ -61,7 +61,7 @@ description: The standard talk track: the short guide that opens with every prot
       <p class="vc-guide__lead">Four steps, five minutes in all. Start on the exception list.</p>
       <ol class="vc-guide__path">
         <li><strong>Open the exception list.</strong> “Each morning the agent leaves only these for a person.” <span class="vc-guide__time">1 min</span></li>
-        <li><strong>Read the lilac banner.</strong> “Lilac marks what the agent did: it matched 342 invoices without help.” <span class="vc-guide__time">1 min</span></li>
+        <li><strong>Read the AI notice.</strong> “The sparkle marks what the agent did: it matched 342 invoices without help.” <span class="vc-guide__time">1 min</span></li>
         <li><strong>Filter by Price mismatch.</strong> “Here a person decides whether a price difference is acceptable.” <span class="vc-guide__time">1 min</span></li>
         <li><strong>Open New rule.</strong> “A rule lets the agent settle this kind of difference by itself next time.” <span class="vc-guide__time">2 min</span></li>
       </ol>
@@ -269,10 +269,10 @@ try {
 <ul>
   <li>The guide is a modal dialog: Escape and the close button close it, focus stays inside, and closing returns focus to whatever opened it.</li>
   <li>When it opens, focus goes to Next. On every change of chapter, focus moves to the new chapter's heading, so a screen reader reads each chapter once. There is no live region.</li>
-  <li>From 900&nbsp;px the rail lists the chapters with numbers in hexagons. Below that it shrinks to a strip of numbers, and at 600&nbsp;px and below the guide fills the screen.</li>
+  <li>From 900&nbsp;px the rail lists the chapters as rows, the chapter on show under the highlighter. Below that it shrinks to a strip of numbered squares, and at 600&nbsp;px and below the guide fills the screen.</li>
   <li>The rail's items are buttons, and the current one has <code>aria-current="step"</code>.</li>
   <li>The footer shows the count in tabular figures, Back, which is disabled on the first chapter, and Next. On the last chapter Next closes the guide.</li>
-  <li>Chapters change without animation, and the hexagon markers keep their outlines in Windows contrast themes.</li>
+  <li>Chapters change without animation, and the rail's squares keep their outlines in Windows contrast themes.</li>
 </ul>
 
 <h2 id="opening">Opening</h2>
