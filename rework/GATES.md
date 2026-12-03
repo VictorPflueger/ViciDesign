@@ -93,7 +93,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=2f54841440bd9bfe4d508d6dd1179ca818b3412ab74b02db80243c93e7de112f; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=926086d7bfac/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=704df9c9e89f801cb93f791178acfcaccb296e9245ac4113ee6f2972cfbd8869; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=926086d7bfac/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
