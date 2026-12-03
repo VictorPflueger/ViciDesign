@@ -9,13 +9,13 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 | 0. Set up | Done, 3 December 2026 |
 | 1. Diagnose and brief | Done, 3 December 2026 |
 | 2. Direction (Stop 1) | Done, 3 December 2026: Victor chose Exhibit |
-| 3. Plan (Stop 2) | Next |
+| 3. Plan (Stop 2) | Written, 3 December 2026; waiting for Victor's approval |
 | 4. Build the system | Not started |
 | 5. Docs and starters | Not started |
 | 6. Make Vici travel | Not started |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Phase 3, the plan (superpowers:writing-plans, with Impeccable's shape answered from the brief and Phase 1), ending at Stop 2 where Victor approves it. The direction is Exhibit; its contract is under Direction and in `.impeccable/surfaces/src-starters-app-html.md`.
+Now: Stop 2. Victor approves or changes the Plan below (and decisions D2–D10). Then Task 0 of the plan.
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
@@ -73,6 +73,15 @@ Measured on 3 December 2026 on `main` at `4398d82` (pull request #57), Node 22.2
 | Id | Decision | Recommendation | Answer | Status |
 |---|---|---|---|---|
 | D1 | The direction for Vici 2.0 | Comes with the specimens at Stop 1 | Exhibit, chosen at Stop 1 with the question tool on 3 December 2026; Abfahrt is the challenger on record | answered, 3 December 2026 |
+| D2 | Class and token names | Keep `vc-` and every name whose role survives (Plan, section 3) | | open |
+| D3 | The drops: hexagon primitives, `vc-tint-*`, `vc-progress-hex`, `vc-shadow-sm` and `-md`, the pastel families and series, cell and hexagon tokens, the bounce easing, and the fonts Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask | Approve; each gets a replacement in the migration guide | | open |
+| D4 | What may be round | Only the radio dot, the switch thumb and the spinner | | open |
+| D5 | The highlighter's hard-edged band, drawn with a background gradient | Approve as the one exception to the gradient ban | | open |
+| D6 | Charts | Grey with one point; six colour-blind-safe series; beyond six, a table or small multiples | | open |
+| D7 | The caption word in German | "Abbildung" (English "Exhibit") | | open |
+| D8 | Component docs | Family pages, code first, plus a generated A–Z class index | | open |
+| D9 | The app starter's sidebar | Drop it; steps in the band's tracker, byline in the footer strip | | open |
+| D10 | The vendored layout | Keep `vici/dist/` plus `vici/assets/fonts/` | | open |
 
 ## Requirements
 
@@ -343,7 +352,271 @@ Corrected while building: the Abfahrt guide had shortened Duty Radar's lead and 
 
 ## Plan
 
-Phase 3.
+Written on 3 December 2026 with superpowers:writing-plans, for Victor's approval at Stop 2. Nothing is built before that. The design doc is the Exhibit direction contract above plus this file; the brief is `rework/BRIEF.md`.
+
+> **For agentic workers:** execute inline with superpowers:executing-plans, on `rework/ground-up` in the clone, no extra worktree (the brief's choice). Copy each "Task N: complete" line into Status; a new chat resumes from those lines and `git log`.
+
+**Goal:** Vici 2.0.0: the Exhibit world as tokens, components and checks, the docs site and four starters rebuilt by its rules, and Vici available to every future Claude session.
+
+**Architecture:** One token source (`src/tokens/tokens.json`) in three layers feeds one build (`scripts/build.mjs`) that writes `dist/`, the integrations, the docs, `llms.txt`, the search index and the skill's references. Every rule that can be decided by a script is a check in `npm run check` or `npm run check:render`, changed in the same task as the rule it enforces.
+
+**Tech stack:** plain HTML, CSS and one optional script; Node 22 for the build and checks; Playwright with Chromium for the render checks. No framework, nothing to install for users.
+
+**Spec:** `rework/BRIEF.md`; Direction ("The direction contract") and the Phase 1 records in this file; `.impeccable/surfaces/src-starters-app-html.md`.
+
+### Global constraints
+
+- Fixed: nothing under `assets/logo/` or `assets/brand/` changes; `scripts/lib/logos.mjs` and `src/brand/wordmarks.json` change only for new token names; the goal node stays `#c77d74`.
+- Byline: "Built by", Victor's name, LinkedIn and website from `src/brand/profile.json`, both `rel="author"`, at the end of every page, never in the guide or a dialog.
+- Guide: titles "How the prototype/demo/challenge/showcase works" (German forms too), chapters what, how, present (3–8), a presenting chapter of 3–7 timed steps, once per tab, `?guide=0`, `?guide=present`, translatable words.
+- Plain HTML and CSS plus an optional script; works from a vendored `vici/` copy, offline; nothing from a third-party host; fonts and icons self-hosted under OFL-like licences.
+- WCAG 2.2 AA for every colour pair in every theme, checked by the build; full keyboard use; visible focus; reduced motion; Windows contrast themes; reflow at 320 px.
+- Light and dark; British English and German, every built-in word translatable; tabular figures; a colour-blind-safe chart palette; every number with its unit; reports print cleanly.
+- Never delete or weaken a check to make it pass; edit sources only; end every task with `node scripts/build.mjs` and `npm run check`.
+
+### Review focus
+
+Five conditions no task's main test exercises, most likely first, each pinned by a test in the task that owns it:
+
+1. Windows contrast themes: the highlighter is a background, which forced colours remove. The marked words must stay marked (Task 3).
+2. Print: browsers drop backgrounds, so the highlighter, the bars and the point would print blank (Task 7).
+3. German at 1280 px: longer step names and "Abbildung" captions must not wrap or overflow the band (Task 19).
+4. No script or blocked storage: key figures, marks and the guide's content still render; the theme falls back to the system's (Task 9).
+5. Short screens, 1280 × 720 and 1024 × 768: the decision bar and the byline stay in view while the exhibits scroll (Task 19).
+
+### 1. Architecture
+
+**Token layers**, all in `src/tokens/tokens.json` (DTCG style, as today):
+
+| Layer | Group | What it holds | Emitted as |
+|---|---|---|---|
+| Primitive | `color.*` ramps of 11 steps, `font`, `space`, `radius`, `control`, `stroke`, `duration`, `easing`, `z`, `breakpoint`, `container`, `shadow` | Raw values | `--vc-<group>-<name>` |
+| Semantic | `theme.light`, `theme.dark` | Roles: paper, ink, rules, band, point, highlight, status, data | `--vc-<role>`, switched by `[data-vc-theme]` and `prefers-color-scheme` |
+| Component | `component.*` (new) | Values components share and integrations read: band height, tracker mark, exhibit rule, claim and figure sizes, highlight duration | `--vc-<component>-<prop>` |
+
+Colour primitives, from `scripts/palette.mjs`:
+
+- `merlot`, anchored: 950 `#250010` (ink and band), 800 `#5c1230` (the point), 700 `#8f2f42` (links), 400 `#c77d74` (the goal node, the marker), 200 `#f3cfc9` (the highlighter); the other steps interpolated in OKLCH.
+- `neutral`: merlot-tinted greys for rules, muted text and the grey data; 50 `#f7f3f1`.
+- `red`, `amber`, `green`, `blue`: status families at print-like chroma (replace `coral`, `honey`, `sage`, `fjord`).
+- `night`: the dark theme's merlot-black grounds, from `#13060b`.
+- Data: `--vc-data-point`, `--vc-data-rest` and six categorical series `--vc-data-1` to `--vc-data-6`, colour-blind-safe; `--vc-seq-*` (merlot, one hue) and `--vc-div-*` (blue to merlot through neutral).
+
+Semantic names keep 1.x's where the role survives (`bg`, `bg-subtle`, `surface*`, `text*`, `border*`, `accent*` for the primary action, `focus`, `scrim`, `info-*`, `success-*`, `warning-*`, `danger-*`, `neutral-*`), with new values. New roles: `band`, `band-hover`, `on-band`, `on-band-muted`, `point`, `highlight`, `marker` (always `#c77d74`). The full map is in section 3.
+
+`scripts/palette.mjs` keeps its interface (`STEPS`, print by default, `--write` updates the `color` group) and its OKLCH maths; the families, anchors and ladders change as above. The pastel ladder goes.
+
+`scripts/build.mjs` keeps every output it has and adds:
+
+| New output | Made by | Checked by |
+|---|---|---|
+| `component` tokens in `dist/vici-tokens.css` and `dist/tokens.json` | `tokensCss()`, `tokensJson()` | `build --check`, `check-tokens` |
+| `llms.txt` at the root | `renderLlms()` in new `scripts/lib/llms.mjs` | `build --check` (G37) |
+| `search-index.json` at the root, for the docs search | `searchIndex()` in new `scripts/lib/search.mjs` | `build --check`, `check-trunk` |
+| `404.html` and redirect pages for moved addresses, from `src/docs/redirects.json` | `renderDocs()` | `check-docs`, G52 |
+| The skill's references under `integrations/claude/skills/vici/references/` | `skillReferences()` in new `scripts/lib/skill.mjs` | `build --check` (G32) |
+| DESIGN.md's frontmatter colours against the light theme | `designMdProblems()` in new `scripts/lib/design-md.mjs`, run by `--check` | G28, G29 |
+
+`dist/` ships what it ships today: `vici.css`, `vici.min.css`, `vici-tokens.css`, `vici.js`, `vici-theme.js`, `vici-icons.svg`, `tokens.json`. The vendored layout stays `vici/dist/` plus `vici/assets/fonts/`, so a 1.x prototype upgrades by copying the same two folders.
+
+Fonts: Source Serif 4, Source Sans 3 (with italic) and Source Code Pro as variable WOFF2 from `@fontsource-variable` (OFL-1.1), latin and latin-ext, in `assets/fonts/` with their licences. Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask leave (decision D3).
+
+### 2. The inventory's fates
+
+The Phase 1 inventory stands; with Exhibit chosen, these are the final fates of the rows that change. Rows not listed keep the fate the inventory gives them. A `drop` waits for Victor's approval (D3).
+
+| Id | Fate | What changes |
+|---|---|---|
+| C01 Actions | change | Square; primary in ink, secondary outlined, quiet link; `vc-attention` becomes a rose outline that settles |
+| C02 Forms | change | Square fields with hairline borders, labels above; radio dot and switch stay round (D4) |
+| C03 Drop zone | change | Ruled area with a dashed edge; rule kept |
+| C04 Content | change | `vc-card` becomes a ruled panel without shadow; square avatars with the name beside them; tags at 13 px or more |
+| C05 Byline | change | Look only; parts and placement are Fixed |
+| C06 Navigation | change | `vc-header` becomes the merlot band; `vc-stepper` in the band is the deck's tracker with the rose underline; `vc-sidenav` lists the current section only; `vc-tabs` underline in rose |
+| C07 Feedback | change | Callouts and alerts ruled, not pastel; `vc-progress-hex` dropped into `vc-progress` |
+| C08 Overlays | change | Square; one overlay shadow |
+| C09 Guide | change | Look only: merlot head, chapter list with the highlighter on the current chapter |
+| C10 Live-run dialog | change | Look only |
+| C11 Data display | change | `vc-stat` is the key figure (serif numerals); new exhibit components (below) |
+| C12 Risk matrix | change | Markers become numbered squares |
+| C13 Horizon strip | change | Look only |
+| C14 Framework view | change | Ruled cells; state as mark and word |
+| C15 Ring | change | A hairline circle with six labelled stations around the centre |
+| C16 Report | change | Prints as a deck: numbered exhibits with sources, A4 landscape |
+| S01 Shape primitives | drop, except `vc-icon` (keep) | `vc-hex`, `vc-hex-ring`, `vc-hex-img`, `vc-capsule`, `vc-cell`, `vc-honeycomb`, `vc-tile`, `vc-bg-honeycomb`, `vc-rounded` |
+| U01 Layout | keep names, change values | Spacing from the new scale |
+| U02 Type utilities | keep names, change values | `vc-display` and `vc-h*` in Source Serif 4 |
+| U03 Surfaces | change; `vc-tint-*`, `vc-shadow-sm`, `vc-shadow-md` drop | Ruled surfaces; one shadow for overlays |
+| U04 Visibility | keep | |
+| B01–B04 | keep | |
+| B05 (new) | new | `Vici.figure(el, text)`: sets a key figure and draws the highlighter; instant under reduced motion |
+| K01 check-tokens | change | Anchors 950 `#250010` and 400 `#c77d74`; highlighter and band pairs; pastel rules go; status and series separations stay |
+| K02 check-hex | replaced by `check-shape` | Square corners except the allowlist (D4); listed under Changed checks |
+| K03 check-fonts | change | The three Source families, self-hosted, licences beside them |
+| K04 check-integrations | change | New values |
+| K05 check-render | change | The hexagon and roundness tests become a rendered-shape test; adds the 13 px text floor and the forced-colours mark |
+| K06 check-docs | change | Required topics follow the new structure; the gradient ban allows the highlighter's hard-edged band only (D5) |
+| K07, K08 | keep | Class names stay (D2) |
+| K09–K11, K13 | keep | K11's risk and ring checks follow the new markers |
+| K12 check-callout | change | New callout tones |
+| K14 build --check | change | Adds DESIGN.md, `llms.txt`, the search index, redirects and the skill's references |
+| R17 Cells, not circles | change | Becomes "square corners; round only for the radio dot, the switch thumb and the spinner", enforced by `check-shape` |
+| R18 Merlot `#250010` is the deep base | keep | Ink and band |
+| R19 Flat grounds | change | Flat paper and merlot fields; no soft gradients or glows; the highlighter's hard-edged band is the one gradient (D5) |
+| R22 Address only in profile.json | keep, now checked | New `scripts/check-profile.mjs` |
+| R23 (new) | new | Every exhibit has a numbered caption and a source line, and at most one point: `exhibitProblems()` in `scripts/check-exhibit.mjs` |
+| R24 (new) | new | No visible text under 13 px: in `check-render` |
+| P01 Docs | change | Section 4 |
+| P02 Starters | change | Section 5 |
+| P05 Icons | change | `hexagon`, `honeycomb` and `globe-hex` redrawn as `square`, `grid` and `globe`; the rest keep their names |
+| P06 Tokens and fonts | change | Section 1 |
+| N01–N08 | new | As listed; N08 is `scripts/check-trunk.mjs` |
+
+### 3. Class and token names, and the old-to-new map
+
+Names stay where the role survives (D2): `vc-` for classes and `--vc-` for custom properties, the same component names, the same BEM shape. A 1.x page keeps working after a copy of the new `dist/`, minus what this table removes.
+
+New classes:
+
+| Class | What it is |
+|---|---|
+| `vc-band` | The merlot band at the top of a prototype screen or docs page (`vc-header` gets the same look; `vc-band` is the bare strip) |
+| `vc-claim` | The action title: one sentence, serif, its figure in `vc-mark` |
+| `vc-mark` | The highlighter on words in a claim or a cell |
+| `vc-exhibit`, `vc-exhibit__no`, `vc-exhibit__source` | A `figure` with its numbered caption and source line |
+| `vc-bars` | A bar chart in HTML rows: label, track, value; `is-point` on the one marked row |
+| `vc-figures` | The row of key figures (`vc-stat` inside) |
+| `vc-turn` | The "Your turn" decision bar with its one primary action |
+
+Removed or renamed (the migration guide lists each with its replacement):
+
+| 1.x | 2.0 |
+|---|---|
+| `vc-hex`, `vc-hex-ring`, `vc-hex-img`, `vc-capsule`, `vc-cell`, `vc-tile`, `vc-rounded` | Removed; use the component itself (`vc-badge`, `vc-avatar`, `vc-tag`) or a plain box |
+| `vc-honeycomb`, `vc-bg-honeycomb` | Removed; `vc-grid` |
+| `vc-progress-hex` | `vc-progress` |
+| `vc-tint-*` | Removed; `vc-surface-subtle`, or `vc-mark` for a highlight |
+| `vc-shadow-sm`, `vc-shadow-md` | `vc-border` |
+| `--vc-coral-*`, `--vc-honey-*`, `--vc-sage-*`, `--vc-fjord-*` | `--vc-red-*`, `--vc-amber-*`, `--vc-green-*`, `--vc-blue-*` |
+| `--vc-apricot-*`, `--vc-teal-*`, `--vc-lilac-*` | Removed; `--vc-data-1` to `--vc-data-6` for series |
+| `--vc-data-7`, `--vc-data-8`, `--vc-data-pastel-*` | Removed; six series, then a table (D6) |
+| `--vc-feature-*` | `--vc-info-*` |
+| `--vc-accent-soft`, `--vc-accent-soft-hover`, `--vc-on-accent-soft` | `--vc-highlight`, `--vc-text` |
+| `--vc-night-accent`, `--vc-night-feature`, `--vc-night-info`, `--vc-night-success`, `--vc-night-warning`, `--vc-night-danger` | Removed; the dark theme's semantic roles |
+| `--vc-cell-*`, `--vc-hex`, `--vc-hex-pointy`, `--vc-hex-ratio`, `--vc-honeycomb-*`, `--vc-capsule-height`, `--vc-progress-hex-size`, `--vc-skeleton-hex`, `--vc-ring-cell*` | Removed; `--vc-control-*` or `--vc-space-*` |
+| `--vc-shadow-sm`, `--vc-shadow-md` | Removed; `--vc-border` |
+| `--vc-ease-bounce` | `--vc-ease-standard` |
+| `--vc-font-size-2xs` | `--vc-font-size-xs` (the floor, 13 px) |
+| `--vc-svg-hexagon`, `--vc-svg-honeycomb`, `--vc-svg-globe-hex` | `--vc-svg-square`, `--vc-svg-grid`, `--vc-svg-globe` |
+| `--vc-radius-*` | Kept, all 0; `--vc-radius-round` (new) for the allowlist |
+
+Everything else in 1.x's list (the other 170 custom properties and 150 class roots) keeps its name. Gate G40 checks the migration guide against `dist/` at `main`.
+
+### 4. The docs structure (Impeccable's shape)
+
+The shape brief, answered from the brief and Phase 1:
+
+- Job and audience: Victor and cold-start agents look up a rule, a class or a token and copy it; a partner sometimes reads a guideline. Read mode.
+- Outcome and proof: from any page, search finds a class or token in one step; Getting started hands over a starter that passes every check; each component page leads with its class string and code.
+- Direction: the Exhibit world; docs pages are exhibits (an action title, numbered exhibits with captions, sources where a figure has one).
+- Scope: every page rebuilt; addresses kept where the page survives; moved pages leave a redirect page; the release log leaves the home page.
+- States: search with no results says so and offers the A–Z index; a phone shows the section and page name under the band, with the section's pages behind a menu button; 404 offers search.
+- Layout: band with Vertex, wordmark, sections, search and theme; the current section's pages on the left; "On this page" on the right from 1200 px; the byline in the footer.
+- Open: nothing; D8 decides component pages.
+
+Old-to-new page map (every 1.x address resolves; G52):
+
+| 1.x | 2.0 |
+|---|---|
+| `index.html` | Kept: what Vici is, the four starters with Copy, the way into components; the release log moves out |
+| `start/getting-started.html`, `prototypes.html`, `starters.html`, `theming.html`, `tokens.html`, `integrations.html`, `licence.html` | Kept, rewritten |
+| | `start/migration.html` (new): Moving from 1.x, the migration guide |
+| `guidelines/principles.html`, `writing.html`, `colour.html`, `typography.html`, `layout.html`, `motion.html`, `icons.html`, `data-viz.html`, `accessibility.html` | Kept, rewritten; `data-viz` becomes "Exhibits and charts" |
+| `guidelines/hexagon.html`, `guidelines/elevation.html` | Redirect pages to `guidelines/form.html` (new: corners, rules, the one shadow) |
+| `components/actions.html`, `forms.html`, `content.html`, `navigation.html`, `feedback.html`, `overlays.html`, `data.html`, `framework.html`, `guide.html`, `report.html` | Kept, code first, demo second |
+| | `components/exhibits.html` (new): claim, mark, exhibit, bars, figures, decision bar |
+| | `components/classes.html` (new, generated): every class A–Z with its page |
+| `brand/logo.html`, `brand/profile-links.html` | Kept |
+| | `changelog.html`, `404.html` (new) |
+
+### 5. Starters and integrations
+
+| Starter | 2.0 |
+|---|---|
+| App (`src/starters/app.html`) | A prototype screen in the contract's first viewport: band with SIMULATION and the run's steps, claim, two to four key figures that open what they count, an exhibit of the agent's decisions (what it compared, what it suggests, how sure it is), the decision bar; chips filter, Review opens the case, Approve moves the row, the tab and the figures and can be undone; names, not initials; the sidebar goes (D9); How the prototype works |
+| Dashboard | A demo of figures: claim, key figures, four exhibits (bars, line, table, sequence), one point each, sources; How the demo works |
+| Blank | The band, one claim, an empty exhibit, the guide's skeleton, the byline; runs under the strict policy |
+| Landing | Persuade: the merlot cover with the claim and two actions, Exhibit 1 of the work, the byline; example text stays an example for Victor to replace; Hallmark audits it |
+
+Integrations, regenerated by the build from the tokens: Power BI (light and dark: six series, point and rest, ink and paper), Streamlit (light and dark configs, the byline helper unchanged in what it says), Python (`POINT`, `REST`, `CATEGORICAL`, `use_matplotlib()`, `plotly_template()`, grey with one point by default), Tailwind (`@theme` variables).
+
+### 6. Order of work
+
+Each task names its files and its test; the test is written first and fails, then the change, then `node scripts/build.mjs && npm run check` (and `npm run check:render` where named), then a commit and push. A check that changes is listed under Changed checks in the same commit.
+
+**Task 0: Gate oracles for the plan.** Write the oracle modes of G47–G52 (`rework/gates/negative.mjs shape|exhibit`, `render.mjs text-floor|app`, `assets.mjs profile`, `artefacts.mjs addresses`), read them, approve them; each runs and fails for the right reason before Task 1.
+
+**Phase 4: the system**
+
+- **Task 1: Fonts.** Test: `check-fonts` requires Source Serif 4, Source Sans 3 and Source Code Pro, each WOFF2 under `assets/fonts/` with an OFL text naming it, and no other family. Files: `scripts/check-fonts.mjs`, `src/css/fonts.css`, `assets/fonts/*`, `src/tokens/tokens.json` (`font.family`). Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask leave with D3.
+- **Task 2: Palette and tokens.** Test: `check-tokens` asserts merlot 950 `#250010` and 400 `#c77d74`, `marker` `#c77d74` in both themes, AA for every pair including ink on `highlight`, `on-band` on `band` and `point` on `bg`, status separations and the six series apart under protan, deutan and tritan simulation. Files: `scripts/palette.mjs`, `src/tokens/tokens.json` (three layers), `scripts/lib/tokens.mjs`, `scripts/build.mjs` (`tokensCss()`, `tokensJson()` emit the component layer), `scripts/check-tokens.mjs`.
+- **Task 3: Base, layout and form.** Tests: new `scripts/check-shape.mjs` (`shapeProblems(css)` in `scripts/lib/shape.mjs`, self-test with planted rounded rules) passes with the allowlist `.vc-radio`, `.vc-switch` thumb, `.vc-spinner`; `check-render`'s rendered-shape test, its 13 px text floor, and under `forced-colors: active` a `vc-mark` keeps a system-colour background (`Mark`) or an underline. Files: `src/css/base.css`, `layout.css`, `shape.css` (rewritten as form), `forced-colors.css`, `utilities.css`; `scripts/check-hex.mjs` removed from the chain only when `check-shape` replaces it in the same commit.
+- **Task 4: Actions, forms, drop zone** (C01–C03). Tests: `check-targets` (40 px), `check-dropzone`, `check-render`. Files: `src/css/components/actions.css`, `forms.css`, `dropzone.css`.
+- **Task 5: Content, navigation, feedback, overlays** (C04, C06–C08). Tests: `check-callout` (new tones), `check-dialog-render`, `check-render`. Files: `content.css`, `navigation.css` (`vc-header` as the band, `vc-stepper` as the tracker), `feedback.css`, `overlays.css`, new `src/css/components/band.css`.
+- **Task 6: Exhibit components** (new). Test first: `scripts/check-exhibit.mjs` with `exhibitProblems(html)` in `scripts/lib/exhibit.mjs`: a `figure.vc-exhibit` without `.vc-exhibit__no` containing a digit, without `.vc-exhibit__source`, or with two `.is-point` fails; self-test with planted exhibits. Files: new `src/css/components/exhibit.css` (`vc-claim`, `vc-mark`, `vc-exhibit`, `vc-bars`, `vc-figures`, `vc-turn`), `data.css` (`vc-stat` as the key figure).
+- **Task 7: The prototypes' components** (C09–C16). Tests: their checks (K11, `check-live-fit`, `check-report-print`), plus a print render: `vc-mark`, `vc-bars` and `is-point` keep their colours in print (`print-color-adjust: exact`). Files: `framework.css`, `ring.css`, `horizon.css`, `live.css`, `report.css`, the guide's rules in `navigation.css` or `overlays.css`.
+- **Task 8: Icons.** Test: the sprite holds 86 icons, `square`, `grid` and `globe` replace `hexagon`, `honeycomb` and `globe-hex`, and every icon is a 24 px grid with a 1.6 stroke. Files: `src/icons/*.svg`, `iconsCss()`, `iconSprite()`.
+- **Task 9: Behaviour.** Tests: render tests for `Vici.figure(el, text)` (sets the text, adds the mark, animates for `--vc-highlight-duration`, no animation under `prefers-reduced-motion`), and a page with script off and storage blocked that still shows figures, marks and the guide's content. Files: `src/js/vici.js`, `src/js/vici-theme.js`.
+- **Task 10: Integrations.** Test: `check-integrations` with the new values. Files: `streamlit()`, `powerbi()`, `pythonModule()`, `tailwindTheme()` in `scripts/build.mjs`.
+- **Task 11: Specimens on the system, the finish review, DESIGN.md.** Rebuild `rework/specimens/exhibit/*` on `dist/vici.css` (`system: true` in the manifest; G45). Impeccable's finish reviewer on the four specimens (two rounds at most, open items listed). The documenter writes `DESIGN.md` and `.impeccable/design.json`; test first: `node scripts/build.mjs --check` fails when DESIGN.md's colours drift (G28, G29).
+
+**Phase 5: the docs and the starters**
+
+- **Task 12: The docs shell.** Tests: new `scripts/check-trunk.mjs` (site, page, sections, local navigation, you are here, search, on one page of each type at 1280 and 375 px), `check-docs` (required topics), G52 (every 1.x address resolves). Files: `src/docs/layout.html`, `docs.css`, `docs.js` (search over `search-index.json`), `scripts/lib/docs.mjs`, `scripts/lib/search.mjs`, `src/docs/redirects.json`.
+- **Task 13: Home and changelog.** Files: `src/docs/pages/index.html`, new `changelog.html`.
+- **Task 14: Start.** Getting started becomes copy, open, replace; the prototype brief is rewritten with writing-for-agents; `llms.txt` is generated from the same sources (G37). Files: `src/docs/pages/start/*`, `src/docs/prototype-brief.md`, `scripts/lib/llms.mjs`.
+- **Task 15: Guidelines**, with the new `form.html` and the redirect pages.
+- **Task 16: Components**, code first, with `exhibits.html` and the generated `classes.html`.
+- **Task 17: Brand.**
+- **Task 18: Diagrams.** diagram-design onboarded from the built tokens (Folder method, Font source: system), profile saved as `vici` and committed as `integrations/diagram-design/vici.md` (G35); each diagram checked in a screenshot.
+- **Task 19: Starters.** Tests: `check-guide`, `check-guide-render`, `check-byline`, `check-policy`, G50 (the app starter behaves), and a fit test for every starter at 1280 × 720 and 1024 × 768 in English and German: band without overflow, decision bar and byline in view. Then `/hallmark audit starters/landing.html`, unslop on the starters and the home page, and the ux-heuristics trunk test on every page type.
+
+**Phase 6: travel**
+
+- **Task 20: DESIGN.md refreshed; the vici plugin.** `.claude-plugin/marketplace.json` listing `./integrations/claude`, the plugin there (`.claude-plugin/plugin.json` named vici, `skills/vici/SKILL.md`) with one skill written with skill-creator and writing-for-agents, references generated (G32), no `bin/`; `claude plugin validate` if it exists (G31); the skill test in `/tmp` with a fresh subagent (G33).
+- **Task 21: The Design System artifact and the slides test** (G34, G36).
+- **Task 22: Release.** `start/migration.html` from section 3's map (G40), the 2.0.0 entry in CHANGELOG.md (G39), version 2.0.0 everywhere (G38); egm-review-loop on DESIGN.md, the migration guide and the skill (G30).
+
+**Phase 7: Task 23**, as the brief orders it: records to `history/`, the final runs, the verdicts again, the finish review, every gate re-run, the pull request ready for review (Stop 3).
+
+### 7. Decisions for Victor
+
+| Id | Decision | My recommendation |
+|---|---|---|
+| D2 | Class and token names | Keep `vc-` and every name whose role survives; renaming would touch all thirteen prototypes for no gain to their readers |
+| D3 | The drops: the hexagon primitives, `vc-tint-*`, `vc-progress-hex`, `vc-shadow-sm` and `-md`, the seven pastel families and their pastel series, the cell and hexagon tokens, the bounce easing, and the fonts Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask | Approve; the migration guide gives each a replacement |
+| D4 | What may be round | Only the radio dot, the switch thumb and the spinner, the standard controls whose shape carries their meaning; everything else square |
+| D5 | The highlighter is a hard-edged band drawn with a background gradient | Approve it as the one exception to the gradient ban (recorded under Overrides); no soft gradients anywhere |
+| D6 | Charts | Grey with one point by default; six colour-blind-safe series when a chart compares categories; beyond six, a table or small multiples |
+| D7 | The caption word in German | "Abbildung" (English "Exhibit"), translatable like every built-in word |
+| D8 | Component docs | Family pages, code first, plus a generated A–Z class index; not one page per component |
+| D9 | The app starter's sidebar | It goes; the run's steps live in the band's tracker and the byline in the footer strip |
+| D10 | The vendored layout | Stays `vici/dist/` plus `vici/assets/fonts/`, so upgrading a prototype is copying two folders |
+
+What I would cut: one docs page per component (D8); any motion besides the highlighter and state changes (no page-load or scroll animation); the Abfahrt specimens beyond their record in `rework/specimens/`; a dark Power BI theme only if Victor never uses one (today the build makes both, so it stays unless he says so).
+
+### 8. Gates added for the plan
+
+Added to `rework/GATES.md`; their oracle modes are written in Task 0.
+
+| Gate | Outcome |
+|---|---|
+| G47 | `npm run check` fails when a box outside the allowlist gets rounded corners, and `check-shape` replaced `check-hex` in the chain |
+| G48 | Every exhibit on the docs and starters has a numbered caption, a source line and at most one point, and `check-exhibit` fails on a planted exhibit without its source |
+| G49 | No visible text under 13 px on any docs page or starter, in light and dark, at 375 and 1280 px |
+| G50 | In the app starter a decision moves a key figure and draws the highlighter, chips filter the table, Review opens the case, Approve can be undone, and under reduced motion the mark appears without animation |
+| G51 | The website address appears in no source but `src/brand/profile.json` |
+| G52 | Every 1.x docs address resolves: the page is kept, or a redirect page leads to its successor |
 
 ## Reviews
 

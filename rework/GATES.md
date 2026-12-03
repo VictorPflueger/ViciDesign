@@ -1,6 +1,6 @@
 # Gates: Vici 2.0, rebuilt from the ground up
 
-OWNS: src/**, scripts/**, dist/**, integrations/**, assets/fonts/**, assets/docs/**, assets/icons/**, index.html, 404.html, start/**, guidelines/**, components/**, brand/**, starters/**, llms.txt, README.md, CHANGELOG.md, MIGRATION.md, PRODUCT.md, DESIGN.md, .impeccable/**, .claude-plugin/**, package.json, .github/**, V2_PLAN.md, REWORK.md, rework/**, history/**
+OWNS: src/**, scripts/**, dist/**, integrations/**, assets/fonts/**, assets/docs/**, assets/icons/**, index.html, 404.html, changelog.html, search-index.json, start/**, guidelines/**, components/**, brand/**, starters/**, llms.txt, README.md, CHANGELOG.md, MIGRATION.md, PRODUCT.md, DESIGN.md, .impeccable/**, .claude-plugin/**, package.json, .github/**, V2_PLAN.md, REWORK.md, rework/**, history/**
 
 Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world Victor chose, the system, docs and starters rebuilt by its rules, Vici made to travel, and Victor's marks, byline and guide kept.
 
@@ -223,4 +223,34 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EVIDENCE: pending
 
 - [ ] G46: nothing that Fixed keeps changed without Victor's approval: the marks, the byline's required parts and the guide's content and behaviour
+  EVIDENCE: pending
+
+- [ ] G47: npm run check fails when a box outside the allowlist (radio dot, switch thumb, spinner) gets rounded corners, and check-shape replaced check-hex in the chain
+  CHECK: node rework/gates/negative.mjs shape
+  EXPECT: SHAPE NEGATIVE CONTROLS OK
+  EVIDENCE: pending
+
+- [ ] G48: every exhibit on the docs pages and starters has a numbered caption, a source line and at most one point, and check-exhibit fails on a planted exhibit without its source
+  CHECK: node rework/gates/negative.mjs exhibit
+  EXPECT: EXHIBIT NEGATIVE CONTROLS OK
+  EVIDENCE: pending
+
+- [ ] G49: no visible text under 13 px on any docs page or starter, in light and dark, at 375 and 1280 px
+  CHECK: node rework/gates/render.mjs text-floor
+  EXPECT: TEXT FLOOR OK
+  EVIDENCE: pending
+
+- [ ] G50: in the app starter a decision moves a key figure and draws the highlighter, chips filter the table, Review opens the case, Approve can be undone, and under reduced motion the mark appears without animation
+  CHECK: node rework/gates/render.mjs app
+  EXPECT: APP STARTER BEHAVES
+  EVIDENCE: pending
+
+- [ ] G51: the website address appears in no source file but src/brand/profile.json
+  CHECK: node rework/gates/assets.mjs profile
+  EXPECT: ADDRESS ONLY IN PROFILE
+  EVIDENCE: pending
+
+- [ ] G52: every 1.x docs address resolves: the page is kept, or a redirect page leads to its successor
+  CHECK: node rework/gates/artefacts.mjs addresses
+  EXPECT: EVERY 1.X ADDRESS RESOLVES
   EVIDENCE: pending
