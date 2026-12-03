@@ -10,18 +10,19 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 | 1. Diagnose and brief | Done, 3 December 2026 |
 | 2. Direction (Stop 1) | Done, 3 December 2026: Victor chose Exhibit |
 | 3. Plan (Stop 2) | Done, 3 December 2026: Victor approved the plan with all recommendations |
-| 4. Build the system | In progress: Task 0 complete; next Task 1 |
+| 4. Build the system | In progress: Tasks 0–1 complete; next Task 2 |
 | 5. Docs and starters | Not started |
 | 6. Make Vici travel | Not started |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Phase 4, Task 1 (fonts). Victor approved the plan and D2–D10 at Stop 2 on 3 December 2026.
+Now: Phase 4, Task 2 (palette and tokens). Victor approved the plan and D2–D10 at Stop 2 on 3 December 2026.
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
 Task lines from superpowers' executing-plans are copied here as they complete (from Phase 4).
 
 - Task 0: complete (3 December 2026). Oracles for G47–G52 written: `negative.mjs shape` and `exhibit`, `render.mjs text-floor` and `app`, `profile.mjs`, `artefacts.mjs addresses`. Each fails today for the reason it exists (no check-shape or check-exhibit in the chain; text under 13 px on all 35 pages and starters; the app starter's decision, chips, Review and Undo; the address in `PRODUCT.md` and the report page), except G52, which passes: all 35 addresses of 1.x resolve.
+- Task 1: complete (3 December 2026). Source Serif 4 (weight and optical size), Source Sans 3 (with italic) and Source Code Pro, variable WOFF2 from @fontsource-variable 5.3.1, latin and latin-ext, with OFL licences that carry each font's own copyright line; Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask removed (Bricolage stays in `scripts/brand/fonts/` only as the Fixed wordmarks' source). `npm run check` and `check:render` pass; G11, G12 and G4 still met.
 
 ## Running the gates
 
@@ -69,6 +70,9 @@ Measured on 3 December 2026 on `main` at `4398d82` (pull request #57), Node 22.2
 | Check | Change | Reason |
 |---|---|---|
 | `scripts/lib/files.mjs` | The file walker skips `rework/`, `history/`, `.impeccable/` and `.hallmark/` at the repository root; a walk that starts inside one still lists it | Those folders hold this rebuild's records and specimens and the design tools' state, not site pages. A specimen in another direction's shape language, or without a byline, must not count as a page of the site. No site page lives there, so no check loses a page (Phase 0, as the brief asks) |
+| `scripts/check-fonts.mjs` | Requires Source Serif 4, Source Sans 3 (with italic) and Source Code Pro instead of Bricolage Grotesque, Inter and JetBrains Mono; each family needs a latin and a latin-ext face, and a licence that is the SIL OFL and names it; the token stacks must lead with them. The rule for Vici Mask goes with the font | Task 1: the type of the Exhibit world (D3 approved the drops). Stricter than before: the subsets and the licence's naming are new requirements |
+| `scripts/check-render.mjs` | Its font test asks the browser for Source Serif 4 and Source Sans 3 instead of Bricolage Grotesque and Inter | Task 1: same test, new families |
+| `scripts/check-integrations.mjs` | The Tailwind theme's display font is read from the tokens instead of being spelled "Bricolage Grotesque" | Task 1: follows the token, so a later change of face can't slip past it |
 
 ## Decisions
 

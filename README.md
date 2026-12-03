@@ -45,15 +45,15 @@ The documentation site, with live demos and copyable code for every component, i
 - **Brand:** the Vertex logo with lockups, app icon and favicon, the wordmark, five monogram options to choose from, and a guideline for profile links: a "Built by" byline with a hexagon portrait, profile links in footers and contact sections, and how to treat other brands' logos.
 - **Starters:** an app prototype, a data dashboard, a personal landing page and a blank page in `starters/`.
 - **Integrations:** Streamlit theme and byline helper, Power BI theme, Python palette for matplotlib/plotly, Tailwind CSS v4 theme, all generated from the same tokens.
-- **Icons:** 64 original line icons on a 24 px grid. Every round form in them is drawn as a hexagon, and arrowheads and chevrons open at the hexagon's 120° angle. Even password masks are hexagons.
+- **Icons:** 64 original line icons on a 24 px grid. Every round form in them is drawn as a hexagon, and arrowheads and chevrons open at the hexagon's 120° angle.
 
 ## Typography
 
 | Role | Typeface | Licence |
 |---|---|---|
-| Display: headlines, KPIs, wordmark | Bricolage Grotesque (variable: weight + optical size) | SIL OFL 1.1 |
-| Text and UI | Inter (variable: weight + optical size, italic) | SIL OFL 1.1 |
-| Code and data | JetBrains Mono (variable: weight) | SIL OFL 1.1 |
+| Claims, headings and key figures | Source Serif 4 (variable: weight + optical size) | SIL OFL 1.1 |
+| Text, interface and exhibits | Source Sans 3 (variable: weight, italic) | SIL OFL 1.1 |
+| Code and ids | Source Code Pro (variable: weight) | SIL OFL 1.1 |
 
 All fonts are self-hosted in `assets/fonts/`, so no font is requested from a third-party server.
 
@@ -61,7 +61,7 @@ All fonts are self-hosted in `assets/fonts/`, so no font is requested from a thi
 
 ```
 dist/                 vici.css · vici.min.css · vici-tokens.css · vici.js · vici-icons.svg · tokens.json   (generated)
-assets/fonts/         WOFF2 files + OFL licences, vici-mask.woff2 (hexagon password mask)
+assets/fonts/         WOFF2 files + OFL licences
 assets/logo/          Vertex logo, wordmarks, monogram options, archived concepts as SVG                 (generated)
 assets/marks/         other brands' logos for profile links (GitHub's Invertocat, LinkedIn's [in] logo), unchanged
 assets/brand/         Victor Pflüger's portrait (original and a 96 px copy)
@@ -72,7 +72,7 @@ src/icons/            one SVG per icon
 src/docs/             documentation page sources, layout, docs styles
 src/starters/         starter page sources
 src/brand/            outlined wordmark paths
-scripts/              build.mjs, palette.mjs, checks, brand/wordmark.py, brand/mask-font.py
+scripts/              build.mjs, palette.mjs, checks, brand/wordmark.py
 integrations/         Streamlit, Power BI, Python, Tailwind                                            (generated)
 index.html, start/, guidelines/, components/, brand/, starters/   documentation site                   (generated)
 ```
@@ -87,7 +87,6 @@ npm run check               # contrast, hexagon rule, fonts, links, logos, expor
 npm run palette             # after editing scripts/palette.mjs: regenerate the colour ramps and rebuild
 npm run check:render        # optional: render every page in Chromium (needs Playwright)
 python3 scripts/brand/wordmark.py   # after changing the wordmarks (needs fonttools, uharfbuzz, skia-pathops, shapely)
-python3 scripts/brand/mask-font.py  # regenerates the hexagon password-mask font (needs fonttools, brotli)
 python3 scripts/brand/portrait.py   # after replacing assets/brand/portrait.jpg: makes the 96 px copy (needs Pillow)
 ```
 
@@ -102,7 +101,7 @@ generated file is stale.
   options and the wordmarks (`assets/logo/`, `src/brand/`, and `scripts/lib/logos.mjs`, which draws them) are all rights
   reserved. If you build on Vici, put your own name, photo and logo in their place, and replace or remove
   `scripts/lib/logos.mjs`.
-- **Fonts:** Bricolage Grotesque, Inter and JetBrains Mono are under the SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
+- **Fonts:** Source Serif 4, Source Sans 3 and Source Code Pro are under the SIL Open Font License 1.1 (`assets/fonts/OFL-*.txt`).
 - **Other brands:** GitHub's Invertocat and LinkedIn's [in] logo in `assets/marks/` belong to GitHub and LinkedIn and are
   used unchanged, only to link to profiles, as their brand guidelines allow.
 

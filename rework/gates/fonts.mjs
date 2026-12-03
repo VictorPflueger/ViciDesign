@@ -18,7 +18,7 @@ if (!faces.length) fail('dist/vici.css declares no @font-face');
 const problems = [];
 const fontsDir = 'assets/fonts';
 const licences = readdirSync(join(ROOT, fontsDir)).filter((f) => /\.(txt|md)$/i.test(f)).map((f) => ({ f, text: readFileSync(join(ROOT, fontsDir, f), 'utf8') }));
-const brandScripts = exists('scripts/brand') ? readdirSync(join(ROOT, 'scripts/brand')).map((f) => read(`scripts/brand/${f}`)).join('\n') : '';
+const brandScripts = exists('scripts/brand') ? readdirSync(join(ROOT, 'scripts/brand'), { withFileTypes: true }).filter((d) => d.isFile()).map((d) => read(`scripts/brand/${d.name}`)).join('\n') : '';
 const families = new Map();
 for (const face of faces) {
   if (!face.family) { problems.push('an @font-face without a family'); continue; }

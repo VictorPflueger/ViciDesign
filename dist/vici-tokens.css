@@ -116,14 +116,14 @@
     --vc-night-warning: #3b2502;
     --vc-night-danger: #471b18;
     --vc-night-feature: #35213f;
-    --vc-font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    --vc-font-text: Inter, ui-sans-serif, system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    --vc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --vc-font-display: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
+    --vc-font-text: 'Source Sans 3', ui-sans-serif, system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --vc-font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --vc-weight-regular: 400;
     --vc-weight-medium: 500;
     --vc-weight-semibold: 600;
     --vc-weight-bold: 700;
-    --vc-weight-display: 650;
+    --vc-weight-display: 600;
     --vc-font-size-2xs: 0.6875rem;
     --vc-font-size-xs: 0.75rem;
     --vc-font-size-sm: 0.875rem;

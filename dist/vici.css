@@ -5,83 +5,86 @@
  */
 @layer vici.tokens, vici.base, vici.layout, vici.components, vici.utilities;
 
-/* Self-hosted, OFL-1.1 licensed variable fonts (see assets/fonts/OFL-*.txt).
-   Nothing is requested from third-party servers. Paths are relative to dist/. */
+/* Vici's three faces, self-hosted (SIL Open Font License 1.1; licences in assets/fonts/OFL-*.txt).
+   Variable WOFF2 files from @fontsource-variable 5.3.1, in two subsets each: latin, and latin-ext for names
+   and words beyond Latin-1. A browser fetches a subset only when the page uses one of its characters. */
+
+/* Source Serif 4: claims, headings and key figures; weight 200–900 and optical size 8–60 (the browser picks the optical size from the font size) */
 
 @font-face {
-  font-family: 'Bricolage Grotesque';
+  font-family: 'Source Serif 4';
   font-style: normal;
+  font-weight: 200 900;
   font-display: swap;
-  font-weight: 200 800;
-  src: url('../assets/fonts/bricolage-grotesque-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Bricolage Grotesque';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url('../assets/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url('../assets/fonts/source-serif-4-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Source Serif 4';
   font-style: normal;
+  font-weight: 200 900;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('../assets/fonts/source-serif-4-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
+
+/* Source Sans 3: interface, exhibits, tables and body text; weight 200–900; its default figures are tabular */
+
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Source Sans 3';
   font-style: normal;
+  font-weight: 200 900;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('../assets/fonts/inter-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url('../assets/fonts/source-sans-3-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../assets/fonts/source-sans-3-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
   font-style: italic;
+  font-weight: 200 900;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('../assets/fonts/inter-italic-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('../assets/fonts/source-sans-3-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Source Sans 3';
   font-style: italic;
+  font-weight: 200 900;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('../assets/fonts/inter-italic-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url('../assets/fonts/source-sans-3-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* Source Code Pro: code, ids and keyboard keys; weight 200–900 */
+
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('../assets/fonts/source-code-pro-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'Source Code Pro';
   font-style: normal;
+  font-weight: 200 900;
   font-display: swap;
-  font-weight: 100 800;
-  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 800;
-  src: url('../assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-/* Vici Mask: a single hexagon bullet for password fields (generated by scripts/brand/mask-font.py) */
-@font-face {
-  font-family: 'Vici Mask';
-  font-style: normal;
-  font-display: block;
-  src: url('../assets/fonts/vici-mask.woff2') format('woff2');
-  unicode-range: U+2022, U+2219, U+25CF;
+  src: url('../assets/fonts/source-code-pro-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
 
 /* Vici tokens v1.0.0 — generated from src/tokens/tokens.json. Do not edit by hand. */
@@ -202,14 +205,14 @@
     --vc-night-warning: #3b2502;
     --vc-night-danger: #471b18;
     --vc-night-feature: #35213f;
-    --vc-font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    --vc-font-text: Inter, ui-sans-serif, system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-    --vc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --vc-font-display: 'Source Serif 4', Georgia, Cambria, 'Times New Roman', serif;
+    --vc-font-text: 'Source Sans 3', ui-sans-serif, system-ui, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    --vc-font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --vc-weight-regular: 400;
     --vc-weight-medium: 500;
     --vc-weight-semibold: 600;
     --vc-weight-bold: 700;
-    --vc-weight-display: 650;
+    --vc-weight-display: 600;
     --vc-font-size-2xs: 0.6875rem;
     --vc-font-size-xs: 0.75rem;
     --vc-font-size-sm: 0.875rem;
@@ -1474,10 +1477,6 @@
   :where(meter)::-moz-meter-bar { background: var(--vc-success-solid); }
   :where(meter:-moz-meter-sub-optimum)::-moz-meter-bar { background: var(--vc-warning-text); }
   :where(meter:-moz-meter-sub-sub-optimum)::-moz-meter-bar { background: var(--vc-danger-solid); }
-
-  /* Password masks: browsers draw them with the font's bullet (•), which CSS can't reshape.
-     'Vici Mask' is a one-glyph font whose bullet is a hexagon (assets/fonts/vici-mask.woff2). */
-  :where(input[type='password']) { font-family: 'Vici Mask', var(--vc-font-text); }
 
   /* ---------- Focus & selection ---------- */
   :where(:focus-visible) {

@@ -140,8 +140,8 @@ for (const run of runs) {
       }
       // 6. fonts
       out.fonts = {
-        display: document.fonts.check('650 32px "Bricolage Grotesque"'),
-        text: document.fonts.check('400 16px "Inter"'),
+        display: document.fonts.check('600 32px "Source Serif 4"'),
+        text: document.fonts.check('400 16px "Source Sans 3"'),
       };
       return out;
     }, [HEX_PARTS, closed]);

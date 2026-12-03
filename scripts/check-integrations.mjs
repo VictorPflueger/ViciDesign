@@ -91,7 +91,8 @@ try {
 const tw = read('integrations/tailwind/vici-theme.css');
 if (!/^@theme \{$/m.test(tw)) failures.push('tailwind theme: no @theme block');
 if (!tw.includes('--color-merlot-950: #250010;')) failures.push('tailwind theme: merlot-950 missing');
-if (!/--font-display: 'Bricolage Grotesque'/.test(tw)) failures.push('tailwind theme: display font missing');
+const displayFace = tokens.font.family.display.$value[0];
+if (!tw.includes(`--font-display: '${displayFace}'`)) failures.push(`tailwind theme: display font ${displayFace} missing`);
 if ((tw.match(/\{/g) || []).length !== (tw.match(/\}/g) || []).length) failures.push('tailwind theme: unbalanced braces');
 
 if (failures.length) {

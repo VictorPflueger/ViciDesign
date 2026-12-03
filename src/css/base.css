@@ -413,10 +413,6 @@
   :where(meter:-moz-meter-sub-optimum)::-moz-meter-bar { background: var(--vc-warning-text); }
   :where(meter:-moz-meter-sub-sub-optimum)::-moz-meter-bar { background: var(--vc-danger-solid); }
 
-  /* Password masks: browsers draw them with the font's bullet (•), which CSS can't reshape.
-     'Vici Mask' is a one-glyph font whose bullet is a hexagon (assets/fonts/vici-mask.woff2). */
-  :where(input[type='password']) { font-family: 'Vici Mask', var(--vc-font-text); }
-
   /* ---------- Focus & selection ---------- */
   :where(:focus-visible) {
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
