@@ -45,6 +45,7 @@ Each starter is a whole page. From a clone of the repository beside your page, t
 
 ## Components
 
+- [Exhibits](https://victorpflueger.github.io/ViciDesign/components/exhibits.html): The parts of a Vici screen: the claim with its figure under the highlighter, key figures, numbered exhibits, bars and the decision bar.
 - [Actions](https://victorpflueger.github.io/ViciDesign/components/actions.html): Buttons, hexagon icon buttons, toggle buttons, button groups, links and the segmented control.
 - [Forms](https://victorpflueger.github.io/ViciDesign/components/forms.html): Field anatomy, text inputs, textarea, select, combobox, date and file inputs, a drop zone, checkbox, hexagon radio, hex-capsule switch, slider, chips and hexagon rating.
 - [Content](https://victorpflueger.github.io/ViciDesign/components/content.html): Cards, accordion, lists with hexagon bullets, list groups, dividers, hex-capsule tags, hexagon badges, avatars, timelines, honeycomb tiles and code blocks.
