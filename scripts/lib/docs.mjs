@@ -9,6 +9,7 @@ import { resolve, cssVarName } from './tokens.mjs';
 import { cssClasses, classPlaces, searchIndex, searchIndexScript, tokenId } from './search.mjs';
 import { markdownHtml } from './markdown.mjs';
 import { renderLlms } from './llms.mjs';
+import { pluginFiles } from './skill.mjs';
 import { contrast, hexToOklch, deltaOk, simulate } from './color.mjs';
 import { logoMarkSvg, viciWordmarkSvg } from './logos.mjs';
 import { SEPARATION, DANGER_SUCCESS_LIGHTNESS_GAP } from './separation.mjs';
@@ -738,6 +739,13 @@ function renderDemos(body, counter, codeFirst = false) {
   });
 }
 
+/** A demo as its code alone, as the docs show it, for the Vici skill's references; a demo without code gives nothing. */
+function demoSource(block) {
+  const m = block.match(/<!--\s*demo([^>]*?)-->([\s\S]*?)<!--\s*\/demo\s*-->/);
+  if (!m || m[1].trim().split(/\s+/).includes('nocode')) return '';
+  return `<pre data-demo><code>${esc(dedent(m[2]))}</code></pre>`;
+}
+
 // ------------------------------------------------------------------- render
 const NOT_FOUND = `<header class="doc-hero">
   <h1>Page not found</h1>
@@ -789,8 +797,10 @@ function renderBody(page, widgets, counter) {
     if (level === '2' && !/data-toc="false"/.test(attrs)) toc.push({ id, text: label });
     return `<h${level}${attrs}>${inner}</h${level}>`;
   });
-  // 4. live demos with copyable code
-  body = body.replace(/@@DEMO_(\d+)@@/g, (all, i) => renderDemos(expand(demos[Number(i)]), counter, page.meta.section === 'Components'));
+  // 4. live demos with copyable code; the Vici skill's references read the same body with each demo as its code
+  const expanded = demos.map(expand);
+  page.plain = body.replace(/@@DEMO_(\d+)@@/g, (all, i) => demoSource(expanded[Number(i)]));
+  body = body.replace(/@@DEMO_(\d+)@@/g, (all, i) => renderDemos(expanded[Number(i)], counter, page.meta.section === 'Components'));
   page.html = body.replace(/\{\{root\}\}/g, rootRel);
   page.toc = toc;
   page.outline = outline;
@@ -995,6 +1005,8 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
   // llms.txt: what an agent reads first, from the same pages and starters (scripts/lib/llms.mjs).
   const repo = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).repository?.url?.replace(/\.git$/, '') || '';
   out.push(['llms.txt', renderLlms({ docsUrl, version, repo, sections: SECTIONS, pages: [...ordered.filter((p) => p !== notFound), changelog], starters, icons: icons.length, vendorDir: VENDOR_DIR })]);
+  // The vici plugin for Claude: its skill, and the docs, the brief and the starters as its references (scripts/lib/skill.mjs).
+  out.push(...pluginFiles({ root, version, docsUrl, repo, profile, pages: ordered, starterCopies: copies, briefSource: readFileSync(join(SRC, 'prototype-brief.md'), 'utf8') }));
   out.push(['assets/docs/docs.css', readFileSync(join(SRC, 'docs.css'), 'utf8')]);
   out.push(['assets/docs/docs.js', readFileSync(join(SRC, 'docs.js'), 'utf8')]);
   return out;

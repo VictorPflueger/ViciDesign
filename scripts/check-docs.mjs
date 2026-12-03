@@ -10,9 +10,11 @@
 // example and passes a clean one.
 import { existsSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
-import { ROOT, read, sitePages, redirectPages } from './lib/files.mjs';
+import { ROOT, read, sitePages, redirectPages, listFiles } from './lib/files.mjs';
 import { writingProblems, BANNED } from './lib/writing.mjs';
 import { classPlaces } from './lib/search.mjs';
+import { markdownHtml } from './lib/markdown.mjs';
+import { PLUGIN_DIR, SKILL_DIR, VERBATIM, pluginProblems, markdownLinkProblems, markdownIds } from './lib/skill.mjs';
 
 // ------------------------------------------------------------- writing rules
 // Prototypes import the rule from scripts/lib/writing.mjs; this export stays for older imports.
@@ -394,7 +396,8 @@ function agentTextProblems(f, text, { ids = idsOf, exists = (rel) => existsSync(
     process.exit(1);
   }
 }
-const agentFiles = ['llms.txt', 'start/prototype-brief.md'];
+// The Vici skill (integrations/claude/skills/vici/SKILL.md) is held to the same rule as llms.txt and the brief.
+const agentFiles = ['llms.txt', 'start/prototype-brief.md', `${SKILL_DIR}/SKILL.md`];
 let agentLinks = 0;
 for (const f of agentFiles) {
   if (!existsSync(join(ROOT, f))) { failures.push(`${f} is missing`); continue; }
@@ -408,6 +411,34 @@ if (existsSync(join(ROOT, 'llms.txt'))) {
   const listed = new Set([...llms.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].filter((m) => m[1].startsWith(DOCS)).map((m) => m[1].slice(DOCS.length).split('#')[0] || 'index.html'));
   const unlisted = pages.filter((p) => p !== 'index.html' && p !== '404.html' && (p.startsWith('starters/') || read(p).includes('<meta name="generator" content="vici-build">')) && !listed.has(p));
   if (unlisted.length) failures.push(`llms.txt does not list ${unlisted.length} page(s), such as ${unlisted.slice(0, 5).join(', ')}`);
+}
+
+// The vici plugin (scripts/lib/skill.mjs): the marketplace lists it from ./integrations/claude, plugin.json names it
+// with the package's version, it holds one skill and no bin/ folder. Every relative link in its Markdown (the skill,
+// its README and its references) leads to a file of the plugin and to a section there. The skill and the README
+// keep the Writing guideline's checkable rules, as the pages do. A self-test first plants a dead link and a dead
+// section and passes a clean pair.
+{
+  const planted = new Map([
+    ['s/a.md', '# A\n\nSee [b](b.md#two), [the starter](c.html), [here](#a), [nothing](d.md) and [no section](b.md#three).\n\n```md\n[in code](e.md)\n```'],
+    ['s/b.md', '# B\n\n## Two\n\n<a id="kept"></a>\nText.'],
+  ]);
+  const found = markdownLinkProblems(planted, (rel) => rel === 's/c.html').problems;
+  const want = ['s/a.md: d.md leads to no file', 's/a.md: b.md#three leads to no section #three'];
+  if (found.join('|') !== want.join('|') || !markdownIds(planted.get('s/b.md')).has('kept')) {
+    console.error(`self-test failed: the plugin's link rule found ${found.length ? found.join('; ') : 'nothing'}, expected ${want.join('; ')}`);
+    process.exit(1);
+  }
+}
+const pluginVersion = JSON.parse(read('package.json')).version;
+failures.push(...pluginProblems(ROOT, pluginVersion));
+// The verbatim copies (DESIGN.md, the diagram-design profile) keep the links of the place they came from.
+const pluginMarkdown = new Map(existsSync(join(ROOT, PLUGIN_DIR)) ? listFiles(PLUGIN_DIR, (r) => r.endsWith('.md') && !VERBATIM.some((v) => r === `${SKILL_DIR}/references/${v}`)).map((r) => [r, read(r)]) : []);
+const pluginLinks = markdownLinkProblems(pluginMarkdown, (rel) => existsSync(join(ROOT, rel)));
+failures.push(...pluginLinks.problems);
+for (const f of [`${SKILL_DIR}/SKILL.md`, `${PLUGIN_DIR}/README.md`].filter((x) => pluginMarkdown.has(x))) {
+  const prose = pluginMarkdown.get(f).replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^(```|~~~~)[\s\S]*?^\1/gm, '');
+  for (const p of writingProblems(markdownHtml(prose))) failures.push(`${f}: ${p}`);
 }
 
 // Links and anchors.
@@ -444,6 +475,7 @@ console.log(`${rebuilt} pages and starters rebuilt for 2.0 use only classes and 
 console.log(`${redirects.length} moved addresses keep a redirect page to their successor (3 planted mistakes caught first), and no page links to one.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
-console.log(`llms.txt and the prototype brief: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
+console.log(`llms.txt, the prototype brief and the Vici skill: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
+console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); the skill and its README keep the writing rules.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');

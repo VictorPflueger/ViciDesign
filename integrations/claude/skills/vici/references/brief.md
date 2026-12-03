@@ -1,0 +1,90 @@
+<!-- Written by scripts/build.mjs from src/docs/prototype-brief.md; edit that, not this file. Published at https://victorpflueger.github.io/ViciDesign/start/prototype-brief.md -->
+
+# Brief: build a prototype with Vici
+
+You are building a prototype, demo, challenge or showcase for Victor Pflüger with Vici, his design system: https://victorpflueger.github.io/ViciDesign/
+
+A partner shows it to a customer who has never seen it, often on a projector and often without Victor in the room. This brief is the short form of start-prototypes.md. Where the two differ, the page is right.
+
+## The reader
+
+Build for the dumbest user possible: someone with no knowledge of the subject, no interest in it and no time. At every step they can say what the prototype is doing, what it is worth and which key figure just moved. Make it lean: cut whatever the story doesn't need, and keep the case and its evidence whole.
+
+## The three things it keeps
+
+However lean it gets, every prototype keeps these:
+
+1. The byline: "Built by", Victor's portrait and name linking to LinkedIn, and a globe linking to his website, both links with rel="author". It ends the page, or sits in the strip under the band of a single-screen app. Markup: brand-profile-links.md#byline-anywhere
+2. The talk track: a How it works guide, a dialog with data-vc-guide and data-vc-guide-auto, that opens when the prototype starts and again from the How it works button in the band. Its chapters say what it does, then how it works, then how to present it. The How it works chapter gives every key figure a table row: its name as on the screen, what it measures and its value. The last chapter is the presenter's script, three to seven timed steps. Rules: components-guide.md
+3. The key figures: two to four vc-stat figures in a vc-figures row at the top right, each marked data-vc-kpi="<name>". Before anything runs they show what the case puts at stake, such as "€10,293 at stake a year". A figure that counts what the run does starts from a value that reads, such as "0 of 23". Rules: components-guide.md#key-figures
+
+## Build it
+
+Work in the prototype's folder, with ViciDesign cloned beside it. Each step ends with the state that shows it is done.
+
+1. Put Vici in the folder:
+
+       git clone --depth 1 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
+       mkdir vici && cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
+
+   The prototype loads Vici from vici/ and nothing from another host, apart from the AI service a live run calls. Done when vici/dist/vici.css and vici/assets/fonts/ are there.
+2. Start from a starter, its links pointing into vici/:
+
+       sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html > index.html
+
+   The app starter fits a screen where an agent works and a person decides; the blank starter fits anything else. The blank starter runs under a strict content security policy, so your styles and scripts go in files of their own. Done when index.html opens from disk with its guide and its byline.
+3. Lay the screen out as an exhibit, top to bottom, as start-prototypes.md#page-structure shows:
+   - The band (vc-header): the name with its icon, SIMULATION or LIVE in a vc-tag, the run's steps in a vc-stepper with the current one marked aria-current="step", How it works and the theme toggle.
+   - The claim (h1 with vc-claim): one sentence that says what the screen shows, its figure in a mark. Under it, one sentence on what the prototype does and whether its data is real. The key figures sit beside it.
+   - The exhibits (figure with vc-exhibit): a caption that starts with its number in vc-exhibit__no, "Exhibit 4.1" or in German "Abbildung 4.1"; one point marked is-point and everything else grey; a vc-exhibit__source line under it. Bars are a vc-bars.
+   - The decision bar (vc-turn, role="region", aria-label="Your turn"), wherever the story waits for a person: it says in words what to decide and what that changes, and holds the one primary action. Every option, doing nothing included, shows in full above it.
+   - The byline, at the end of the page or in the strip under the band.
+
+   Done when the first view at 1280 × 720 shows the band, the claim with its figure, the key figures, the first exhibit and the decision bar.
+4. Let the decisions move the figures. A decision changes a key figure through Vici.figure(el, text), which draws the highlighter across the figure it changed, and the presenter's script points at the figure as it moves. Done when every decision moves a key figure and the guide explains every figure.
+5. Keep the rules Victor's reviews taught Vici:
+   - A person approves everything the agent prepares, such as a payment or a message, before it leaves the page, and the prototype logs who approved what.
+   - Where a live run with a model can start, "You are interacting with an AI system" stands beside the control in a vc-tag--feature tag while the run lasts, and the control carries data-vc-live. A replay that calls no model needs no notice: guidelines-principles.md#ai
+   - What the AI generated, suggested or summarised carries the AI's mark: the info colour and the sparkle icon, as vc-callout--ai draws them.
+   - A count that stands for a set on the screen, such as 745 duties, is a button that opens that set by click and by keyboard, and a price opens where it comes from: components-data.md#count
+   - Records appear by name, place and words. One module turns the ids in the data, such as vendor 10003, into words, for the agent's text and its drafts too: guidelines-writing.md#names-not-ids
+   - Every short form the room can't expand, such as BStatG, and every name it has never heard gets its words on the element itself. Hover only adds, since projectors and touch screens show none. Every number carries its unit: guidelines-writing.md#short-forms
+   - Two scales on one screen, such as levels 0 to 4 beside scores 0 to 100, meet once, in a line of words that says how one becomes the other: guidelines-data-viz.md#two-scales
+   - A figure computed from part of the data says so in its value, such as "77 on 5 of 6 layers". A figure that covers part of the data on purpose names that part in data-vc-part and says under its value, in a vc-stat__also line, what lies outside it.
+   - A run that ends in a document ends in a report. It prints alone as a deck on A4 landscape through Vici.report.print, every page with its footer, and leaves as an HTML file of its own through Vici.report.html: components-report.md
+   - The data is open source or synthetic, and the screen says what is synthetic or simulated.
+   - A prototype that can run live asks at the start: simulation or live. Where the simulation starts by itself when the guide closes, the live button says so, such as "Run it live", and stands after the steps.
+   - The API key, everything a person enters or uploads and everything the agents make stay in the page's memory and leave only as a download the person starts. Three keys may persist: vc-theme, <prefix>.lang and Vici's vc-guide: note. start-prototypes.md#nothing-kept
+
+   Done when every rule that applies holds on every screen.
+6. Write British English or German throughout, as guidelines-writing.md sets out. Give the prototype the icon its card has on Victor's website. Its README says what is real and what is simulated, and it runs on GitHub Pages with links to its sources, never to its own repository.
+7. Test it at 1920 × 1080 and 1280 × 720, in both themes, with text at Vici's sizes, 13 px at least: the room reads it from a distance.
+
+## Check it
+
+From the prototype's folder, each of these returns an empty list for every page. A page passes when all of them do.
+
+- guideProblems(html) from ../ViciDesign/scripts/lib/guide.mjs: the guide follows the standard and explains every key figure.
+- bylineProblems(html) from ../ViciDesign/scripts/lib/byline.mjs: the byline is complete.
+- writingProblems(html) from ../ViciDesign/scripts/lib/writing.mjs: the text keeps the writing rules.
+- aiNoticeProblems(html) from ../ViciDesign/scripts/lib/ai.mjs: a page that can run a model says so.
+- exhibitProblems(html) from ../ViciDesign/scripts/lib/exhibit.mjs: every exhibit has its number, its source and one point at most.
+- countProblems(html) from ../ViciDesign/scripts/lib/counts.mjs: every count opens what it counts.
+- policyProblems(html) from ../ViciDesign/scripts/lib/policy.mjs, for a page under a strict security policy.
+- storageProblems(sources, { allow }) and storedKeyProblems(keys, { prefix }) from ../ViciDesign/scripts/lib/storage.mjs, for the scripts and for what a full run leaves in a fresh browser.
+- recordIdProblems(text, ids) from ../ViciDesign/scripts/lib/ids.mjs, for each screen's text, given the ids in the prototype's data.
+- For the parts a screen shows: riskMatrixProblems(html) from ../ViciDesign/scripts/lib/risk.mjs, horizonProblems(html) from ../ViciDesign/scripts/lib/horizon.mjs, frameworkProblems(html) from ../ViciDesign/scripts/lib/framework.mjs, ringProblems(html) from ../ViciDesign/scripts/lib/ring.mjs, liveDialogProblems(html) from ../ViciDesign/scripts/lib/live.mjs, dropzoneProblems(html) from ../ViciDesign/scripts/lib/dropzone.mjs and reportProblems(html) from ../ViciDesign/scripts/lib/report.mjs.
+- node ../ViciDesign/scripts/check-guide-render.mjs . index.html tests the guide in a browser; a prototype served over http passes its address instead.
+
+## Review it as a partner would
+
+Before you call it done, review it cold at 1280 × 720, as the partner who presents it tomorrow:
+
+1. Write the One Thing: one sentence on what it shows the customer, with the key figure that proves it.
+2. Walk every step as the dumbest user possible. Where they can't say what it is doing, what it is worth or which key figure moved, fix the step or cut it. Where the page waits and they could miss what to press, fix the bar.
+3. Count the steps until a key figure first moves, and cut every step that doesn't move the story.
+4. Check that the case survived the cuts: every figure comes from the prototype's own data, and its evidence is one click away.
+5. Look at the screens nobody demos: loading, empty, a failed live run, the other theme.
+6. Present it once along the guide's script, with a timer.
+
+Report a verdict (ready or not ready), the One Thing, whether it keeps its promise, a cut list, a ranked fix list and a keep list. The byline, the talk track and the key figures are always on the keep list, and a prototype with anything on its fix list is not ready. The full review: start-prototypes.md#partner-review

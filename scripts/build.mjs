@@ -6,9 +6,10 @@
 //   node scripts/build.mjs --outputs  build in memory and list every file the build writes, one per line
 //
 // Sources:  src/tokens/tokens.json · src/css/** · src/js/vici.js · src/js/vici-theme.js · src/icons/*.svg
-//           src/docs/** (page partials + layout) · src/brand/** (logo geometry)
+//           src/docs/** (page partials + layout) · src/brand/** (logo geometry) · src/skill/** (the Vici skill)
 // Outputs:  dist/** · index.html + start/ guidelines/ components/ brand/ (docs site)
-//           integrations/** (Streamlit, Power BI, Python, Tailwind) · assets/logo/**
+//           integrations/** (Streamlit, Power BI, Python, Tailwind, the vici plugin for Claude) · assets/logo/**
+//           .claude-plugin/marketplace.json (the plugin's marketplace)
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync, rmSync, rmdirSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
@@ -583,14 +584,17 @@ function generatedHtmlOnDisk() {
   return found;
 }
 
-// Everything in assets/logo/ is generated, so a file there without a source is left over.
-function logoFilesOnDisk(dir = 'assets/logo') {
+// Everything in these folders is generated (the logo files, and the vici plugin with its marketplace), so a file
+// there without a source is left over.
+const GENERATED_DIRS = ['assets/logo', 'integrations/claude', '.claude-plugin'];
+function filesOnDisk(dir) {
   if (!existsSync(join(ROOT, dir))) return [];
   return readdirSync(join(ROOT, dir)).flatMap((entry) => {
     const rel = `${dir}/${entry}`;
-    return statSync(join(ROOT, rel)).isDirectory() ? logoFilesOnDisk(rel) : [rel];
+    return statSync(join(ROOT, rel)).isDirectory() ? filesOnDisk(rel) : [rel];
   });
 }
+const generatedDirFiles = () => GENERATED_DIRS.flatMap((dir) => filesOnDisk(dir));
 
 if (CHECK) {
   const stale = [];
@@ -602,7 +606,7 @@ if (CHECK) {
     if (!disk.equals(fresh)) stale.push(`changed  ${path}`);
   }
   for (const path of generatedHtmlOnDisk()) if (!outputs.has(path)) stale.push(`orphan   ${path}`);
-  for (const path of logoFilesOnDisk()) if (!outputs.has(path)) stale.push(`orphan   ${path}`);
+  for (const path of generatedDirFiles()) if (!outputs.has(path)) stale.push(`orphan   ${path}`);
   // DESIGN.md is written by Impeccable's documenter, not by this build; its colours must still be the tokens'.
   const designPath = join(ROOT, 'DESIGN.md');
   const drift = designMdProblems(existsSync(designPath) ? readFileSync(designPath, 'utf8') : null, theme('light'));
@@ -615,18 +619,18 @@ if (CHECK) {
   console.log(`${outputs.size} generated files match their sources; DESIGN.md's colours match the tokens.`);
   console.log('BUILD UP TO DATE');
 } else {
-  // remove logo files whose source is gone, then any folders that left empty
-  for (const path of logoFilesOnDisk()) {
+  // remove generated files whose source is gone, then any folders that left empty
+  for (const path of generatedDirFiles()) {
     if (outputs.has(path)) continue;
     rmSync(join(ROOT, path));
-    console.log(`Removed ${path}: no source draws it any more.`);
+    console.log(`Removed ${path}: no source writes it any more.`);
   }
-  const pruneEmpty = (dir) => {
+  const pruneEmpty = (dir, top) => {
     const abs = join(ROOT, dir);
-    for (const entry of readdirSync(abs)) if (statSync(join(abs, entry)).isDirectory()) pruneEmpty(`${dir}/${entry}`);
-    if (dir !== 'assets/logo' && readdirSync(abs).length === 0) rmdirSync(abs);
+    for (const entry of readdirSync(abs)) if (statSync(join(abs, entry)).isDirectory()) pruneEmpty(`${dir}/${entry}`, top);
+    if (dir !== top && readdirSync(abs).length === 0) rmdirSync(abs);
   };
-  if (existsSync(join(ROOT, 'assets/logo'))) pruneEmpty('assets/logo');
+  for (const dir of GENERATED_DIRS) if (existsSync(join(ROOT, dir))) pruneEmpty(dir, dir);
   for (const [path, content] of outputs) {
     const abs = join(ROOT, path);
     mkdirSync(dirname(abs), { recursive: true });

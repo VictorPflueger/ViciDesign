@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="vici-build">
   <title>Integrations · Vici Design System</title>
-  <meta name="description" content="Vici's palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, generated from the same tokens: grey with one point, six series where categories need them.">
+  <meta name="description" content="Vici's palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, generated from the same tokens, grey with one point; and the vici plugin, which teaches Claude to build with Vici.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#250010">
   <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
@@ -101,6 +101,12 @@ fig.update_layout(template=plotly_template("dark"))</code></pre>
 /* bg-paper text-ink font-serif border-rule bg-highlight text-point … */</code></pre>
 <p>The fonts come with <code>vici/dist/vici.css</code>; link it beside the theme, and you have the components too.</p>
 
+<h2 id="claude">Claude</h2>
+<p>The repository is also a plugin marketplace for Claude. Its one plugin, <code>vici</code>, gives every session the Vici skill: how to put a release in a page's <code>vici/</code> folder, the four starters, the agent brief, every page of these docs as a reference, the byline, the How it works guide, and a script that runs the checks on a page. In Claude Code:</p>
+<pre><code>/plugin marketplace add VictorPflueger/ViciDesign
+/plugin install vici@vicidesign</code></pre>
+<p>In Claude's apps, add the repository <code>VictorPflueger/ViciDesign</code> as a plugin marketplace and install <code>vici</code> from it. The build writes the plugin into <code>integrations/claude/</code> from <code>src/skill/</code> and these pages, so it always describes the release it ships with.</p>
+
 <h2 id="figma-and-other-design-tools">Figma and other design tools</h2>
 <p><code>src/tokens/tokens.json</code> follows the format of the Design Tokens Community Group (<code>$value</code>, <code>$type</code>, <code>{references}</code>), which token plugins such as Tokens Studio can import. The themes are sets under <code>theme.light</code> and <code>theme.dark</code>, and the component values sit under <code>component</code>. For scripts that only need the values, <code>dist/tokens.json</code> has every token resolved.</p>
 
@@ -113,7 +119,7 @@ tokens.color.merlot['950']</code></pre>
 
 <nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../start/theming.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Theming</span></a><a class="doc-pager__link doc-pager__link--next" href="../start/tokens.html" rel="next"><span class="doc-pager__dir">Next</span><span>Token reference</span></a></nav>
       </article>
-<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#streamlit">Streamlit</a></li><li><a href="#power-bi">Power BI</a></li><li><a href="#python-matplotlib-and-plotly">Python: matplotlib and plotly</a></li><li><a href="#tailwind-css-v4">Tailwind CSS v4</a></li><li><a href="#figma-and-other-design-tools">Figma and other design tools</a></li><li><a href="#plain-json">Plain JSON</a></li></ul></nav>
+<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#streamlit">Streamlit</a></li><li><a href="#power-bi">Power BI</a></li><li><a href="#python-matplotlib-and-plotly">Python: matplotlib and plotly</a></li><li><a href="#tailwind-css-v4">Tailwind CSS v4</a></li><li><a href="#claude">Claude</a></li><li><a href="#figma-and-other-design-tools">Figma and other design tools</a></li><li><a href="#plain-json">Plain JSON</a></li></ul></nav>
     </main>
   </div>
 

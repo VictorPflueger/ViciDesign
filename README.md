@@ -53,7 +53,7 @@ the brief for a prototype, `start/prototype-brief.md`.
 - **Starters:** an app prototype, a demo of figures, a blank prototype and a personal landing page in `starters/`.
 - **Integrations:** Streamlit theme and byline helper, Power BI theme, Python palette for matplotlib and plotly, Tailwind CSS v4 theme, all generated from the same tokens.
 - **Icons:** 86 line icons drawn for Vici on a 24 px grid: one 1.6 stroke, straight segments, square ends.
-- **For agents:** `llms.txt`, the prototype brief, and the check functions in `scripts/lib/` that a prototype runs over its own pages.
+- **For agents:** `llms.txt`, the prototype brief, the check functions in `scripts/lib/` that a prototype runs over its own pages, and the `vici` plugin for Claude (`integrations/claude/`, listed by `.claude-plugin/marketplace.json`), whose skill teaches a new session to build with Vici.
 
 ## Typography
 
@@ -79,9 +79,11 @@ src/js/vici.js        optional behaviours
 src/icons/            one SVG per icon
 src/docs/             documentation page sources, layout, docs styles
 src/starters/         starter page sources
+src/skill/            the Vici skill's SKILL.md, the plugin's README and the skill's scripts
 src/brand/            outlined wordmark paths
 scripts/              build.mjs, palette.mjs, checks, brand/wordmark.py
-integrations/         Streamlit, Power BI, Python, Tailwind                                            (generated)
+integrations/         Streamlit, Power BI, Python, Tailwind, the vici plugin for Claude              (generated)
+.claude-plugin/       marketplace.json: this repository as a Claude plugin marketplace                  (generated)
 index.html, start/, guidelines/, components/, brand/, starters/, llms.txt   documentation site       (generated)
 ```
 
@@ -90,7 +92,7 @@ index.html, start/, guidelines/, components/, brand/, starters/, llms.txt   docu
 Requires Node 18+. There are no dependencies to install.
 
 ```sh
-node scripts/build.mjs      # regenerate dist/, docs pages, logos and integrations
+node scripts/build.mjs      # regenerate dist/, docs pages, logos, integrations and the vici plugin
 npm run check               # contrast, form, icons, fonts, docs, byline, guide, exhibits, logos, exports, build freshness
 npm run palette             # after editing scripts/palette.mjs: regenerate the colour ramps and rebuild
 npm run check:render        # optional: render every page in Chromium (needs Playwright)

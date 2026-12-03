@@ -3,7 +3,7 @@ title: Integrations
 section: Start
 order: 5
 icon: layers
-description: Vici's palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, generated from the same tokens: grey with one point, six series where categories need them.
+description: Vici's palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, generated from the same tokens, grey with one point; and the vici plugin, which teaches Claude to build with Vici.
 -->
 <header class="doc-hero">
   <h1>Integrations</h1>
@@ -38,6 +38,12 @@ fig.update_layout(template=plotly_template("dark"))</code></pre>
 
 /* bg-paper text-ink font-serif border-rule bg-highlight text-point … */</code></pre>
 <p>The fonts come with <code>vici/dist/vici.css</code>; link it beside the theme, and you have the components too.</p>
+
+<h2 id="claude">Claude</h2>
+<p>The repository is also a plugin marketplace for Claude. Its one plugin, <code>vici</code>, gives every session the Vici skill: how to put a release in a page's <code>vici/</code> folder, the four starters, the agent brief, every page of these docs as a reference, the byline, the How it works guide, and a script that runs the checks on a page. In Claude Code:</p>
+<pre><code>/plugin marketplace add VictorPflueger/ViciDesign
+/plugin install vici@vicidesign</code></pre>
+<p>In Claude's apps, add the repository <code>VictorPflueger/ViciDesign</code> as a plugin marketplace and install <code>vici</code> from it. The build writes the plugin into <code>integrations/claude/</code> from <code>src/skill/</code> and these pages, so it always describes the release it ships with.</p>
 
 <h2 id="figma-and-other-design-tools">Figma and other design tools</h2>
 <p><code>src/tokens/tokens.json</code> follows the format of the Design Tokens Community Group (<code>$value</code>, <code>$type</code>, <code>{references}</code>), which token plugins such as Tokens Studio can import. The themes are sets under <code>theme.light</code> and <code>theme.dark</code>, and the component values sit under <code>component</code>. For scripts that only need the values, <code>dist/tokens.json</code> has every token resolved.</p>

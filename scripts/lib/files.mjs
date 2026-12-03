@@ -28,7 +28,9 @@ export function listFiles(dir = '', filter = () => true) {
 
 export const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
-const builtHtml = () => listFiles('', (r) => r.endsWith('.html') && !r.startsWith('src/') && !r.startsWith('dist/') && !r.startsWith('assets/'));
+// integrations/ holds exports for other tools; the vici plugin's references there keep copies of the starters for a
+// page to copy, which link into a vici/ folder of their own, so they are not pages of this site.
+const builtHtml = () => listFiles('', (r) => r.endsWith('.html') && !r.startsWith('src/') && !r.startsWith('dist/') && !r.startsWith('assets/') && !r.startsWith('integrations/'));
 /** A redirect page: the build writes one at the address of a page that moved, and it refreshes at once. */
 const isRedirect = (rel) => /<meta http-equiv="refresh"/i.test(read(rel));
 
