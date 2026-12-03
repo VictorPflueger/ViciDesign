@@ -128,15 +128,15 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: FINISH REVIEW ACCOUNTED FOR
   EVIDENCE: pending
 
-- [ ] G26: every unslop checklist item on the four starters and the home page passes or is answered with an approved choice
+- [x] G26: every unslop checklist item on the four starters and the home page passes or is answered with an approved choice
   CHECK: node rework/gates/records.mjs unslop
   EXPECT: UNSLOP ACCOUNTED FOR
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=25618ee1bd5247ad735eae32c8f1570258bb37d9489ff642d0285bf23f8923e3; exit=0; EXPECT=matched; output-sha256=39b25813792d62c332e0f4663016ec4922fc5fd6a298e22b62164a9ccc3fb6da; output-bytes=110; shell=/bin/sh; cwd=/home/claude/vicidesign; path=8b49c9ec3b6a/17 entries
 
-- [ ] G27: every finding of Hallmark's audit of the landing starter is fixed or answered with an approved choice
+- [x] G27: every finding of Hallmark's audit of the landing starter is fixed or answered with an approved choice
   CHECK: node rework/gates/records.mjs hallmark
   EXPECT: HALLMARK ACCOUNTED FOR
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e83194f7bbe62f9c653f1f760b6b20502a14c6584f07e46f3f01f6c905b28654; exit=0; EXPECT=matched; output-sha256=99358f3074ad6b1c4b711d2684e09ca14595689453937a10e5b006ed0673f655; output-bytes=93; shell=/bin/sh; cwd=/home/claude/vicidesign; path=8b49c9ec3b6a/17 entries
 
 - [x] G28: DESIGN.md and .impeccable/design.json are committed, and every frontmatter colour is a light-theme semantic token with its value
   CHECK: node rework/gates/artefacts.mjs design-md
@@ -240,10 +240,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: TEXT FLOOR OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=a4b65a53d1c7662cbf8e498c40abef38f20cd2320043de7281c6073ba770719b; exit=0; EXPECT=matched; output-sha256=2d6cb06782fcd2b15e000196773edd2a59daf16bb7fdd11cdfe67f5dde134ff8; output-bytes=116; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
 
-- [ ] G50: in the app starter a decision moves a key figure and draws the highlighter, chips filter the table, Review opens the case, Approve can be undone, and under reduced motion the mark appears without animation
+- [x] G50: in the app starter a decision moves a key figure and draws the highlighter, chips filter the table, Review opens the case, Approve can be undone, and under reduced motion the mark appears without animation
   CHECK: node rework/gates/render.mjs app
   EXPECT: APP STARTER BEHAVES
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=67e5bfdbb1a05d1c3f3dc1312082a4ea1f53af5c27b32132697efa5744d084af; exit=0; EXPECT=matched; output-sha256=fc586b5088d631c9deee477bc40a4c6ce7276a9a527c8ae28a6ba82e47220f12; output-bytes=233; shell=/bin/sh; cwd=/home/claude/vicidesign; path=8b49c9ec3b6a/17 entries
 
 - [x] G51: the website address appears in no source file but src/brand/profile.json
   CHECK: node rework/gates/profile.mjs
