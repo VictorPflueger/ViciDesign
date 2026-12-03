@@ -21,7 +21,7 @@
   .stepline { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none; }
   .stepline > li { display: contents; }
   .stepline .sq { margin-top: 2px; }
-  .stepline h3 { font: 700 1.375rem/1.2 var(--board); }
+  .stepline h2 { font: 700 1.375rem/1.2 var(--board); margin: 0; }
   .stepline .body { padding-bottom: 28px; }
   .stepline .body > p { color: var(--ink-2); margin-top: 4px; }
   .starters { margin-top: 14px; }
@@ -70,7 +70,7 @@
 
     <ol class="stepline">
       <li><span class="sq">1</span><div class="body">
-        <h3 id="pick">Copy a starter</h3>
+        <h2 id="pick">Copy a starter</h2>
         <p>Each one is a complete page with Vici in a <code>vici/</code> folder beside it.</p>
         <table class="board starters">
           <caption class="visually-hidden">The four starters</caption>
@@ -84,11 +84,11 @@
         </table>
       </div></li>
       <li><span class="sq">2</span><div class="body">
-        <h3 id="open">Open it</h3>
+        <h2 id="open">Open it</h2>
         <p>Double-click <code>index.html</code>. It loads nothing from another server, so it works offline and under a strict content security policy.</p>
       </div></li>
       <li><span class="sq">3</span><div class="body">
-        <h3 id="replace">Replace the content</h3>
+        <h2 id="replace">Replace the content</h2>
         <p>Keep the byline. Write the guide's chapters: what it does first, how it works second, how to present it last.</p>
       </div></li>
     </ol>
