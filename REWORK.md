@@ -787,8 +787,46 @@ Added to `rework/GATES.md`; their oracle modes are written in Task 0.
 
 ### Unslop
 
+Unslop in polish mode on the home page and the four starters, Task 19, 4 December 2026, its direction stop skipped as the brief asks: the five pages rendered at 1440 × 900 (the app also dark at 1280 × 720, the landing dark) and at 390 px, its signs walked, the fixes made, the pages rendered again. The audit found light slop: one accent spent ten times on the app's rows, a chart that left a third of its column empty, a dead band under the blank's empty exhibit, a phone table scrolling sideways, three bordered buttons in the landing's close, bold badges and a sparkle. The direction, from the direction contract:
+
+- Product: Vici, Victor Pflüger's design system, and the four starters his agentic-AI prototypes, demos and website begin from, shown to partners and clients in meetings, on a projector or a laptop.
+- Character: exact, sober, a little warm.
+- World: the consulting exhibit: white paper, merlot ink and band, a source line under every exhibit.
+- Moments: the claim's figure under the highlighter and the one exhibit that proves it, its point in merlot and the rest grey; on the landing, Exhibit 1 of the real work beside the merlot cover.
+- Signature: the rose highlighter on the point, and nowhere else.
+
 | Page | Item | Result | Answer |
 |---|---|---|---|
+| home, app, dashboard, blank, landing | The direction written, every pass following it | pass | The five lines above, from the direction contract; polish mode, so the palette, type, layout and visuals stay |
+| home, app, dashboard, blank, landing | Spacing on the 4 px scale, equal things equal | pass | Every fixed length is a token on the scale (the range nudges derived from their sizes in the Hallmark step); the gutter and the landing's section spaces are fluid clamps whose ends sit on it |
+| home, app, dashboard, blank, landing | Icons, labels and numbers each in one aligned column | pass | Numbers right-aligned in number cells and bars; Exhibit 1's names on the landing's phone view start on one line (fixed in the Hallmark step) |
+| app | One accent, used rarely | fixed | Every flag's Approve was a filled ink button, ten on show beside the decision bar's: Approve is now outlined and Review quieter still, so the decision bar keeps the screen's one filled action, as the contract's first viewport has it |
+| landing | One primary and at most one secondary action | fixed | The close showed three bordered buttons; Write an email stays filled, LinkedIn and GitHub are quiet buttons with their marks |
+| home, dashboard, blank, landing | One tinted neutral ramp, three text roles, one accent with enough contrast | pass | Warm greys tinted toward merlot; text, muted and subtle; merlot for the one filled action and rose for the point; `check-tokens` holds 178 pairs at AA in both themes |
+| home, app, dashboard, blank, landing | No hue gradients, gradient text, glows, coloured shadows or blobs | pass | `check-shape` fails a blend, a blur or a glow |
+| home, app, dashboard, blank, landing | No emoji | pass | None in the five pages |
+| home, app, dashboard, blank, landing | One icon set at one size and stroke | pass | Vici's 86 icons, one 1.6 stroke on the 24 px grid (`check-icons`), each sized with its text |
+| landing | Icons in their text's role, none for decoration | fixed | The topics' icons take the muted role; Prototyping's sparkle, the mark of anything AI, became the layout icon |
+| home, app, dashboard, blank, landing | Type for the character, weights 400 to 600, no italic, no negative tracking on small text | fixed | Badges, the tabs' counts among them, were bold 700 and are semibold 600 like every other label; the faces are the contract's; no italic; tracking tightens display and heading sizes only |
+| app, dashboard, blank | No uppercase tracked labels | none | approved: SIMULATION on the band is a status word written in capitals, untracked; the direction contract's first viewport names it, and the Typography guideline keeps capitals for a word read from across a room. The divider's tracked capitals went in the Hallmark step |
+| home, app, dashboard, blank, landing | Right-to-left screens | pass | None: the pages are en-GB (the starters also measured in German), with `lang` set |
+| home, app, dashboard, blank, landing | No exclamation marks, no greeting headline, no unverified claims | pass | The figures are the Freight audit sample, labelled synthetic, the thirteen real prototypes and Vici's own counts |
+| home, app, dashboard, blank, landing | No trailing periods on short strings | pass | Captions, labels, buttons, key figures' notes and the screens' foot lines carry none. approved: a claim is one sentence ending in a full stop, and so is a source line, as in the Stop 1 specimens Victor chose and the Writing guideline's claim |
+| home, app, dashboard, blank, landing | Numbers in one format with tabular figures | pass | Euros with thousands commas, a space before % and a unit; tabular figures in number cells (`check-figures`) and key figures |
+| home, app, dashboard, blank, landing | Nested radii add up; buttons share the control radius | pass | approved: square corners everywhere (decision D4), so no radius nests and every control has the same corner |
+| home, app, dashboard, landing | Table row states read apart | pass | The head over an ink rule in the muted small face, the point row under the highlighter, a hovered row a surface step, a selected row a deeper one, keyboard focus the ring on a row's buttons and links |
+| landing | A hero with a real visual | pass | Exhibit 1, the thirteen real prototypes, beside the cover |
+| app, dashboard | The screen's moment | pass | The claim's figure under the highlighter and the exhibit that proves it, its point in merlot |
+| home | A hero with a real visual | none | approved: Plan section 4 sets the docs in Read mode and the home page as what Vici is, the four starters with Copy and the way into components; the starters follow the hero as Exhibit 1 |
+| blank | A hero with a real visual | none | approved: Plan section 5 makes the blank the band, one claim and an empty exhibit for the prototype's own; its empty state says what goes there |
+| dashboard | The first screen composed as a whole | fixed | Exhibit 1's line chart, drawn at 520 px, left a third of its column empty; it is drawn at 676 px now, the column's width at 1280 × 720, the contract's first viewport (a chart keeps the size it is drawn at, so its labels never scale) |
+| blank | The first screen composed as a whole | fixed | The empty exhibit sat at the top of the body over a band of nothing; an exhibit still to be made now fills the body, its empty state in the middle (`layout.css`) |
+| home, app, landing | The first screen composed as a whole | pass | No dead band at 1440 × 900 or 1280 × 720 |
+| app | A dense view simpler on a phone | fixed | On a phone Exhibit 3.2 scrolled sideways with the decisions off screen; a flag now keeps its invoice, what the agent suggests and the decision, one button above the other, and what it compared and how sure it is open with Review |
+| home, app, dashboard, blank, landing | No looping or bouncy motion, no animated layout | pass | `check-craft` holds transitions to paint and transform; the one loop is the indeterminate progress bar, a live state; the bounce token is the standard curve |
+| home, app, dashboard, blank, landing | One easing curve | none | approved: the brief has ux-design:microinteractions define each component's motion; Vici's three curves are one per role, a change of state, an entrance and an exit, all tokens |
+| home, app, dashboard, landing | Template check | pass | The Freight audit's own nouns (fuel surcharges, lanes, carrier contracts), Victor's prototypes, Vici's parts: no other product fits these screens |
+| blank | Template check | none | approved: Plan section 5, the blank is the skeleton a prototype fills; its words say "Replace this" |
 
 ### Hallmark
 
@@ -827,6 +865,19 @@ Added to `rework/GATES.md`; their oracle modes are written in Task 0.
 | 25 (WARN), the screen's account at 84ch | fixed | 75ch; `check-craft` |
 | 40 (WARN), a disabled field's text at 3.31 : 1 | none: dismissed | WCAG 1.4.3 sets no contrast for text in an inactive control; the field also says disabled by its ground, its cursor and its attribute |
 | 41 (WARN) ×2, `.vc-card__media` and `.vc-card--flat` on a dark surface without a text colour | none: dismissed | The surface is `--vc-bg-subtle`, dark only in the dark theme, and the text inherits `--vc-text`, a pair `check-tokens` holds at 7 : 1 in both themes |
+
+### Trunk test
+
+ux-design:ux-heuristics' trunk test, Task 19, 4 December 2026, judged from the rendered pages at 1280 × 720 and 375 px (the phone also with its menu open), one page of each type: on any page, can a visitor dropped there tell the site, the page, the major sections, their options here, where they are, and how to search? `check-trunk` (G23) checks the same structure by script; this is the look. No issue of severity 3 or 4.
+
+| Page type | 1280 px | 375 px | What answers the six questions |
+|---|---|---|---|
+| Home (`index.html`) | pass | pass | Vertex and Vici on the band; the claim as the page's title; Start, Guidelines, Components and Brand on the band, behind the menu button on a phone; the four starters and the families of parts as the options; no section marked, as the home page is in none; search on the band (`/`), a Search button on a phone |
+| A docs page in each section (`start/getting-started.html`, `guidelines/layout.html`, `components/exhibits.html`, `brand/logo.html`) | pass | pass | As the home, with the page's name as its title; the section's pages on the left and On this page on the right; the section marked in rose on the band and the page under the highlighter on the left; on a phone the section and page under the band and both marked in the menu |
+| The A–Z index (`components/classes.html`) | pass | pass | As a Components page, its letters as a strip and in On this page |
+| The changelog and the 404 page | pass | pass | Vici, then the page's name under the band, as they belong to no section; the 404 page offers search and the four sections |
+| A prototype screen (`starters/app.html`; the dashboard and blank starters share its band) | pass | pass | The product's name with SIMULATION; the claim as the screen's title; the run's steps as its sections, the current one underlined in rose; the decision bar, Review and Approve as the options; no search, as one screen has nothing to search. Cosmetic (severity 1), open: on a phone the scrolled steps can show a cut word at the band's edge |
+| A website (`starters/landing.html`) | pass | pass | Vertex and Victor's name; the claim as the page's title; Work, Topics, Experience and Contact, behind the menu button on a phone; See the work and Get in touch as the options; one page, so its sections are places on it; no search, as one page needs none |
 
 ### EGM
 

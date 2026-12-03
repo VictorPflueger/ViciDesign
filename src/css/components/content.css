@@ -352,7 +352,7 @@
     background: var(--_bg);
     color: var(--_fg);
     font-size: var(--vc-font-size-xs);
-    font-weight: var(--vc-weight-bold);
+    font-weight: var(--vc-weight-semibold);
     font-variant-numeric: tabular-nums;
     line-height: 1;
     white-space: nowrap;

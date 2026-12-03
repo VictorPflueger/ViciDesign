@@ -37,6 +37,8 @@
     .cover__in,
     .close { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--vc-space-6); }
     .cover__in { grid-column: 2; align-self: start; position: sticky; top: var(--vc-band-height); box-sizing: border-box; min-height: calc(100dvh - var(--vc-band-height)); gap: var(--vc-space-8); padding: var(--vc-space-12) var(--_g) var(--vc-space-12) 0; }
+    /* The cover is a deck's title slide: its claim grows past the type ramp's top step to fill the merlot field
+       (up to 96 px), and keeps to 11 characters a line so that it stays a block beside the exhibit. */
     .cover .vc-claim { margin: 0; max-width: 11ch; font-size: clamp(2.25rem, 0.25rem + 6vw, 6rem); line-height: 1.04; hyphens: auto; }
     .cover p,
     .close p { max-width: 36ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
@@ -52,13 +54,14 @@
     .part__head { padding-inline-end: var(--_g); }
     .part__body { padding-inline-start: var(--_g); }
     .part h2,
-    .close h2 { margin: 0; font-size: clamp(2rem, 1.25rem + 2vw, 3.25rem); line-height: 1.08; }
+    .close h2 { margin: 0; font-size: var(--vc-font-size-5xl); line-height: 1.08; }
     .part__head p { max-width: 36ch; margin: var(--vc-space-4) 0 0; color: var(--vc-text-muted); }
     .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); margin: 0; padding: 0; list-style: none; border-top: var(--vc-stroke-thin) solid var(--vc-text); }
     .topics > li { display: flex; align-items: center; gap: var(--vc-space-3); margin: 0; padding: var(--vc-space-4) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); font-size: var(--vc-font-size-lg); font-weight: var(--vc-weight-semibold); }
+    .topics .vc-icon { color: var(--vc-text-muted); }
     .part .vc-timeline { margin: 0; }
     .close { padding: clamp(4rem, 1.5rem + 5vw, 8rem) var(--_edge); }
-    .close h2 { color: var(--vc-on-band); font-size: clamp(2.25rem, 1.25rem + 3vw, 4rem); }
+    .close h2 { color: var(--vc-on-band); font-size: var(--vc-font-size-6xl); }
     .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--vc-space-6); padding-inline: var(--_edge); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
     .foot > * { margin: 0; }
     @media (min-width: 1200px) {
@@ -156,7 +159,7 @@
       <div class="part__body">
         <ul class="topics">
           <li><span class="vc-icon vc-icon--flag" aria-hidden="true"></span>Strategy</li>
-          <li><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Prototyping</li>
+          <li><span class="vc-icon vc-icon--layout" aria-hidden="true"></span>Prototyping</li>
           <li><span class="vc-icon vc-icon--search" aria-hidden="true"></span>Research</li>
           <li><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Analytics</li>
           <li><span class="vc-icon vc-icon--users" aria-hidden="true"></span>Workshops</li>
@@ -185,8 +188,8 @@
       <div class="vc-cluster">
         <!-- Replace the address with your own -->
         <a class="vc-button vc-button--lg" href="mailto:hello@example.com"><span class="vc-icon vc-icon--mail" aria-hidden="true"></span>Write an email</a>
-        <a class="vc-button vc-button--secondary vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me"><!-- @platform-mark linkedin -->LinkedIn</a>
-        <a class="vc-button vc-button--secondary vc-button--lg" href="https://github.com/VictorPflueger" rel="me"><!-- @platform-mark github -->GitHub</a>
+        <a class="vc-button vc-button--ghost vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me"><!-- @platform-mark linkedin -->LinkedIn</a>
+        <a class="vc-button vc-button--ghost vc-button--lg" href="https://github.com/VictorPflueger" rel="me"><!-- @platform-mark github -->GitHub</a>
       </div>
     </section>
   </main>

@@ -156,6 +156,10 @@
     padding: var(--vc-space-4) var(--vc-gutter, clamp(1rem, 4vw, 2.5rem));
   }
   .vc-screen__body > :only-child { grid-column: 1 / -1; }
+  /* An exhibit still to be made fills the body, its empty state in the middle, so a new screen shows the room
+     its exhibit will take instead of a band of nothing under it. */
+  .vc-screen__body > .vc-exhibit:only-child:has(> .vc-empty) { display: flex; flex-direction: column; align-self: stretch; }
+  .vc-screen__body > .vc-exhibit:only-child > .vc-empty { flex: 1; justify-content: center; }
   @media (min-width: 1200px) {
     .vc-screen__body { grid-template-columns: var(--vc-screen-split, minmax(0, 7fr) minmax(0, 5fr)); }
   }
