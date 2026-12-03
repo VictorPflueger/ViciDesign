@@ -184,8 +184,9 @@ if (undeclared.length) failures.push(`start/tokens.html names ${undeclared.lengt
 // Pages rebuilt for 2.0 speak 2.0 only: every vc- class in their markup and their code samples is one
 // dist/vici.css defines, and every custom property they read with var() is declared there and is no 1.x name
 // (src/tokens/renamed.json lists them; their aliases go before 2.0.0). The sections still to be rebuilt are
-// listed with the task that rebuilds them; the list only shrinks, and is empty before 2.0.0.
-const REBUILD_PENDING = { 'starters/': 'Task 19' };
+// listed with the task that rebuilds them; the list only shrinks, and is empty before 2.0.0. Task 19 rebuilt the
+// last of them, the starters, so every page and starter is held to 2.0's names.
+const REBUILD_PENDING = {};
 // Hooks that dist/vici.css doesn't style: the inline Vertex and wordmark the build writes into every page
 // (scripts/lib/logos.mjs; the docs' own stylesheet sizes them), the byline's "Built by" (it reads as its line), and
 // the live-run dialog's parts that check-live finds by class (scripts/lib/live.mjs), shown on the Overlays page.
@@ -438,7 +439,8 @@ if (failures.length) {
 }
 console.log(`${pages.length} pages checked: metadata, unique ids, one h1 each, ${Object.keys(REQUIRED).length} required topics present.`);
 console.log(`${componentDemos} demos on the component pages lead with their code, unfolded, under the classes they use (4 planted mistakes caught first).`);
-console.log(`${rebuilt} pages rebuilt for 2.0 use only classes and custom properties 2.0 ships (3 planted names caught first); still to rebuild: ${Object.entries(REBUILD_PENDING).map(([dir, task]) => `${dir} (${task})`).join(', ')}.`);
+const pending = Object.entries(REBUILD_PENDING).map(([dir, task]) => `${dir} (${task})`);
+console.log(`${rebuilt} pages and starters rebuilt for 2.0 use only classes and custom properties 2.0 ships (3 planted names caught first); ${pending.length ? `still to rebuild: ${pending.join(', ')}` : 'none is left to rebuild'}.`);
 console.log(`${redirects.length} moved addresses keep a redirect page to their successor (3 planted mistakes caught first), and no page links to one.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);

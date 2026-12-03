@@ -215,17 +215,24 @@ let bandRuns = 0;
 // The run's steps on the band, on a phone (Task 11's finish review): the steps scroll sideways inside the
 // band with the step on show in view, also once the run moves on, and nothing makes the page wider than the
 // window. On a desk every step shows, unscrolled. vici.js keeps the step on show in view, so the fixture loads it.
+// In German at 1024 px (Task 19, review focus 3) the five steps, the language switch and So funktioniert's don't
+// fit beside each other: the band keeps its one row of 60 px with its actions on it, and the steps scroll inside
+// it as on a phone, where 1.x's band wrapped its actions onto a second row.
 let trackerRuns = 0;
 {
   const dir = mkdtempSync(join(tmpdir(), 'vici-tracker-'));
   const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
   const js = pathToFileURL(join(ROOT, 'dist/vici.js')).href;
-  const steps = ['The target', 'It reads', 'Asked twice', 'It prices', 'You decide']
-    .map((name, i) => `<li class="vc-step${i === 3 ? ' vc-step--current' : ''}" id="step-${i + 1}"${i === 3 ? ' aria-current="step"' : ''}><span class="vc-step__marker">${i + 1}</span><span class="vc-step__label">${name}</span></li>`)
-    .join('');
-  writeFileSync(join(dir, 'tracker.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracker</title><link rel="stylesheet" href="${css}"><script src="${js}" defer></script></head><body>
-<header class="vc-header"><div class="vc-header__inner"><span class="vc-header__brand">Duty Radar</span><span class="vc-tag vc-tag--lg">SIMULATION</span><ol class="vc-stepper" aria-label="The run" id="run">${steps}</ol>
-<div class="vc-header__actions"><button type="button" class="vc-button vc-button--secondary vc-button--sm">How it works</button></div></div></header><main class="vc-container"><p>The step on show.</p></main></body></html>`);
+  const STEPS = { en: ['The target', 'It reads', 'Asked twice', 'It prices', 'You decide'], de: ['Das Ziel', 'Er liest', 'Doppelt gefragt', 'Er bepreist', 'Du entscheidest'] };
+  const GUIDE = { en: 'How it works', de: "So funktioniert's" };
+  for (const lang of ['en', 'de']) {
+    const steps = STEPS[lang]
+      .map((name, i) => `<li class="vc-step${i === 3 ? ' vc-step--current' : ''}" id="step-${i + 1}"${i === 3 ? ' aria-current="step"' : ''}><span class="vc-step__marker">${i + 1}</span><span class="vc-step__label">${name}</span></li>`)
+      .join('');
+    writeFileSync(join(dir, `tracker-${lang}.html`), `<!DOCTYPE html><html lang="${lang === 'de' ? 'de' : 'en-GB'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tracker</title><link rel="stylesheet" href="${css}"><script src="${js}" defer></script></head><body>
+<header class="vc-header" id="band"><div class="vc-header__inner"><span class="vc-header__brand">Duty Radar</span><span class="vc-tag vc-tag--lg">SIMULATION</span><ol class="vc-stepper" aria-label="The run" id="run">${steps}</ol>
+<div class="vc-header__actions" id="actions"><div class="vc-button-group" role="group" aria-label="Language"><button type="button" class="vc-button vc-button--secondary vc-button--sm" aria-pressed="${lang === 'en'}">EN</button><button type="button" class="vc-button vc-button--secondary vc-button--sm" aria-pressed="${lang === 'de'}" lang="de">DE</button></div><button type="button" class="vc-button vc-button--secondary vc-button--sm">${GUIDE[lang]}</button><button type="button" class="vc-icon-button" aria-label="Theme"><span class="vc-icon vc-icon--moon" aria-hidden="true"></span></button></div></div></header><main class="vc-container"><p>The step on show.</p></main></body></html>`);
+  }
   const settle = (page) => page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
   const inView = (id) => {
     const run = document.getElementById('run').getBoundingClientRect();
@@ -234,18 +241,27 @@ let trackerRuns = 0;
     return step.left >= run.left - 1 && step.right <= run.right + 1 && step.left >= -1 && step.right <= vw + 1 ? '' : `${id} runs from ${Math.round(step.left)} to ${Math.round(step.right)} px, outside the steps' ${Math.round(run.left)} to ${Math.round(run.right)} px in a ${vw} px window`;
   };
   try {
-    for (const width of [1280, 390, 320]) {
+    for (const [width, lang] of [[1280, 'en'], [390, 'en'], [320, 'en'], [1024, 'de']]) {
       const context = await browser.newContext({ viewport: { width, height: 600 } });
       const page = await context.newPage();
-      await page.goto(pathToFileURL(join(dir, 'tracker.html')).href, { waitUntil: 'load' });
+      await page.goto(pathToFileURL(join(dir, `tracker-${lang}.html`)).href, { waitUntil: 'load' });
       await settle(page);
-      const problems = await page.evaluate(() => {
+      const problems = await page.evaluate((lang) => {
         const out = [];
         const vw = document.documentElement.clientWidth;
+        const run = document.getElementById('run');
         if (document.documentElement.scrollWidth > vw + 1) out.push(`the page is ${document.documentElement.scrollWidth} px wide in a ${vw} px window`);
-        if (vw >= 1000 && document.getElementById('run').scrollLeft !== 0) out.push('on a desk the steps are scrolled');
+        if (lang === 'en' && vw >= 1000 && run.scrollLeft !== 0) out.push('on a desk the steps are scrolled');
+        if (lang === 'de') {
+          // The fixture must not fit, or the one row proves nothing.
+          if (run.scrollWidth <= run.clientWidth + 1) out.push('self-test: the German steps fit at 1024 px, so the band was never short of room');
+          const band = document.getElementById('band').getBoundingClientRect();
+          const actions = document.getElementById('actions').getBoundingClientRect();
+          if (band.height > 60.5) out.push(`the band wraps: it is ${Math.round(band.height)} px high, not one row of 60 px`);
+          if (actions.top < band.top - 0.5 || actions.bottom > band.top + 60.5) out.push(`the actions run from ${Math.round(actions.top)} to ${Math.round(actions.bottom)} px, off the band's row`);
+        }
         return out;
-      });
+      }, lang);
       const first = await page.evaluate(inView, 'step-4');
       if (first) problems.push(`the step on show: ${first}`);
       // The run moves on: the next step becomes the one on show and comes into view
@@ -287,6 +303,7 @@ let exhibitRuns = 0;
 <div class="vc-bars__axis" id="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span></div></div>
 <p class="vc-exhibit__source" id="source">Source: the federal compliance-cost method, February 2026.</p></figure>
 <figure class="vc-exhibit"><figcaption><span class="vc-exhibit__no">Exhibit 4.2</span>Two reports</figcaption><table class="vc-table"><tbody><tr><td>Who files</td><td>Businesses</td></tr><tr class="is-point" id="row-point"><td>Asked in both</td><td>Turnover</td></tr></tbody></table><p class="vc-exhibit__source">Source: the laws as published.</p></figure>
+<figure class="vc-exhibit"><figcaption><span class="vc-exhibit__no">Exhibit 4.3</span>From law to decision, and where the time goes</figcaption><ol class="vc-timeline"><li id="seq-rest"><span class="vc-timeline__date" id="seq-rest-time">2&nbsp;s</span><p class="vc-timeline__title">The agent reads the sentence</p></li><li class="is-point" id="seq-point"><span class="vc-timeline__date" id="seq-point-time">5&nbsp;min</span><p class="vc-timeline__title" id="seq-point-title">A person decides</p></li></ol><p class="vc-exhibit__source">Source: a replayed run.</p></figure>
 </main><div class="vc-turn" role="region" aria-label="Your turn" id="turn"><p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Choose what goes into the dossier.</p><button type="button" class="vc-button" id="chosen" aria-pressed="true"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Approve merge</button><button type="button" class="vc-button vc-button--secondary" id="not-chosen" aria-pressed="false"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Keep both</button></div></body></html>`);
   try {
     for (const run of [{ width: 1280, scheme: 'light' }, { width: 1280, scheme: 'dark' }, { width: 320, scheme: 'light' }]) {
@@ -328,10 +345,27 @@ let exhibitRuns = 0;
         const hl = (() => { const s = document.createElement('span'); s.style.backgroundColor = 'var(--vc-highlight)'; document.body.append(s); const c = getComputedStyle(s).backgroundColor; s.remove(); return c; })();
         if (cell !== hl) problems.push(`the table's point row is painted ${cell}, not the highlighter ${hl}`);
         if (getComputedStyle($('turn')).borderTopStyle === 'none') problems.push('the decision bar has no rule above it');
-        // key figures after the first, a button among them, are kept apart by a hairline
-        const sep = getComputedStyle($('figure-button'));
-        if (sep.borderInlineStartStyle === 'none' || parseFloat(sep.borderInlineStartWidth) < 1) problems.push('the second key figure (a button) has no hairline before it');
-        if (getComputedStyle($('figures').firstElementChild).borderInlineStartStyle !== 'none') problems.push('the first key figure has a hairline before it');
+        // Key figures in a row, a button among them, are kept apart by hairlines. A figure that starts a row (the
+        // first, or one that wraps on a phone) has no hairline before it and no inset: its words line up with the row's.
+        const figs = [...$('figures').children];
+        const rowLeft = Math.min(...figs.map((f) => f.getBoundingClientRect().left));
+        const contentLeft = (f) => { const range = document.createRange(); range.selectNodeContents(f.querySelector('.vc-stat__label')); return range.getBoundingClientRect().left; };
+        figs.forEach((f, i) => {
+          const st = getComputedStyle(f);
+          const rule = st.borderInlineStartStyle !== 'none' && parseFloat(st.borderInlineStartWidth) >= 1;
+          const startsRow = Math.abs(f.getBoundingClientRect().left - rowLeft) <= 1;
+          if (startsRow && rule) problems.push(`key figure ${i + 1} starts a row with a hairline before it`);
+          if (startsRow && contentLeft(f) - rowLeft > 1) problems.push(`key figure ${i + 1} starts a row ${Math.round(contentLeft(f) - rowLeft)} px in from the row's edge`);
+          if (!startsRow && !rule) problems.push(`key figure ${i + 1} has no hairline before it`);
+        });
+        if (figs.length < 2) problems.push('self-test: the fixture needs two key figures');
+        // A sequence's point: the step that proves the claim has its square in the point colour and its time in the
+        // point's words; the other steps keep the timeline's outline (the control).
+        const mark = (id) => getComputedStyle($(id), '::after').backgroundColor;
+        if (mark('seq-point') !== point) problems.push(`the sequence's point step has its square in ${mark('seq-point')}, not the point colour ${point}`);
+        if (mark('seq-rest') === point) problems.push('control: a step that is not the point has its square in the point colour');
+        if (getComputedStyle($('seq-point-time')).color !== probe('--vc-point')) problems.push("the sequence's point step has its time out of the point colour");
+        if (getComputedStyle($('seq-rest-time')).color === probe('--vc-point')) problems.push('control: a step that is not the point has its time in the point colour');
         // Read across a lit room (Task 11's finish review): a bar's note, a key figure's note and the axis
         // numbers at 14 px or more, notes with lines at least 1.35 apart; the caption and a bar's label at least 1.3.
         const leading = (el) => parseFloat(getComputedStyle(el).lineHeight) / parseFloat(getComputedStyle(el).fontSize);
@@ -390,6 +424,92 @@ let exhibitRuns = 0;
       await context.close();
       exhibitRuns++;
       for (const p of r) failures.push(`the exhibit components [${run.scheme} ${run.width}px]: ${p}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// The screen (Task 19): a prototype's single screen as vc-screen lays it out. At 1280 × 720 and 1024 × 768 the band,
+// the claim with its key figures, the decision bar and the foot with the byline stay in view while the exhibits
+// scroll inside the screen's body, which vici.js makes reachable by keyboard without taking main's role; two
+// exhibits stand side by side at 7:5, a lone one takes the body's width. Narrower than 1000 px or lower than 600 px
+// the screen flows as a page: the document scrolls, the body doesn't, and the foot comes last.
+let screenRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-screen-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  const js = pathToFileURL(join(ROOT, 'dist/vici.js')).href;
+  const stat = (label, value, note) => `<div class="vc-stat" data-vc-kpi="${label}"><p class="vc-stat__label">${label}</p><p class="vc-stat__value">${value}</p><p class="vc-stat__note">${note}</p></div>`;
+  writeFileSync(join(dir, 'screen.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Screen</title><link rel="stylesheet" href="${css}"><script src="${js}" defer></script></head><body class="vc-screen" id="screen">
+<a class="vc-skip-link" href="#main">Skip to content</a>
+<header class="vc-header" id="band"><div class="vc-header__inner"><span class="vc-header__brand">Freight audit</span><span class="vc-tag vc-tag--lg">SIMULATION</span><div class="vc-header__actions"><button type="button" class="vc-button vc-button--secondary vc-button--sm">How it works</button></div></div></header>
+<main class="vc-screen__main" id="main">
+<section class="vc-screen__head" id="head" aria-label="This step"><div><h1 class="vc-claim">Fuel surcharges make up <mark>€21,300</mark> of the overcharges.</h1><p>An AI agent checked 312 synthetic carrier invoices against their contracts.</p></div>
+<div class="vc-figures" id="figures">${stat('Money recovered', '€12,400', 'of €48,200 flagged')}${stat('Left to decide', '10', 'of 14 flags')}${stat('Detection to decision', '6&nbsp;min', '3 days by hand')}</div></section>
+<div class="vc-screen__body" id="body"><figure class="vc-exhibit" id="ex1"><figcaption><span class="vc-exhibit__no">Exhibit 3.1</span>Overcharges flagged by kind of charge</figcaption><div style="height: 300px"></div><p class="vc-exhibit__source">Source: a sample.</p></figure>
+<figure class="vc-exhibit" id="ex2"><figcaption><span class="vc-exhibit__no">Exhibit 3.2</span>The agent's flags</figcaption><div style="height: 900px"></div><p class="vc-exhibit__source">Source: a sample.</p></figure></div>
+<div class="vc-turn" role="region" aria-label="Your turn" id="turn"><p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Dispute the fuel surcharges?</p><button type="button" class="vc-button">Dispute €21,300</button></div>
+</main>
+<footer class="vc-screen__foot" id="foot"><p>Built by Victor Pflüger</p><span>Sample data</span></footer>
+</body></html>`);
+  const runs = [
+    { width: 1280, height: 720, fits: true }, { width: 1024, height: 768, fits: true },
+    { width: 390, height: 844, fits: false }, { width: 1280, height: 560, fits: false },
+  ];
+  try {
+    for (const run of runs) {
+      const context = await browser.newContext({ viewport: { width: run.width, height: run.height } });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(join(dir, 'screen.html')).href, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
+      const problems = await page.evaluate((run) => {
+        const out = [];
+        const $ = (id) => document.getElementById(id);
+        const box = (id) => $(id).getBoundingClientRect();
+        const doc = document.documentElement;
+        const vh = window.innerHeight;
+        const vw = doc.clientWidth;
+        if (doc.scrollWidth > vw + 1) out.push(`the page is ${doc.scrollWidth} px wide in a ${vw} px window`);
+        const body = $('body');
+        if (run.fits) {
+          if (doc.scrollHeight > vh + 1) out.push(`the page scrolls: it is ${doc.scrollHeight} px high in a ${vh} px window`);
+          for (const id of ['band', 'head', 'turn', 'foot']) {
+            const b = box(id);
+            if (b.top < -0.5 || b.bottom > vh + 0.5) out.push(`#${id} runs from ${Math.round(b.top)} to ${Math.round(b.bottom)} px, out of the ${vh} px window`);
+          }
+          if (Math.abs(box('foot').bottom - vh) > 1) out.push(`the foot ends at ${Math.round(box('foot').bottom)} px, not at the window's foot (${vh} px)`);
+          if (box('turn').bottom > box('foot').top + 0.5) out.push('the decision bar overlaps the foot');
+          if (!(body.scrollHeight > body.clientHeight + 1)) out.push('self-test: the exhibits are short enough to fit, so the body never had to scroll');
+          else if (getComputedStyle(body).overflowY === 'visible') out.push('the exhibits overflow the screen\'s body instead of scrolling inside it');
+          if (body.getAttribute('tabindex') !== '0') out.push('the scrolling body is not reachable by keyboard (no tabindex="0")');
+          if ($('main').hasAttribute('role')) out.push(`main took the role "${$('main').getAttribute('role')}"`);
+          const [a, b] = [box('ex1'), box('ex2')];
+          if (Math.abs(a.top - b.top) > 1) out.push('the two exhibits don\'t stand side by side');
+          else if (Math.abs(a.width / b.width - 1.4) > 0.08) out.push(`the exhibits stand at ${(a.width / b.width).toFixed(2)} : 1, not 7 : 5`);
+          const left = box('figures').left;
+          if (left < box('head').left + box('head').width / 2) out.push('the key figures don\'t stand on the right of the claim');
+        } else {
+          if (!(doc.scrollHeight > vh + 1)) out.push('self-test: the screen fits, so the flowing layout is never tested');
+          if (body.scrollHeight > body.clientHeight + 1 && getComputedStyle(body).overflowY !== 'visible') out.push('the body scrolls inside the page where the screen should flow');
+          if (box('foot').top < box('turn').bottom - 0.5) out.push('the foot does not come after the decision bar');
+        }
+        return out;
+      }, run);
+      // A lone exhibit takes the body's width
+      if (run.fits && run.width === 1280) {
+        const lone = await page.evaluate(() => {
+          document.getElementById('ex2').remove();
+          const body = document.getElementById('body');
+          const s = getComputedStyle(body);
+          const inner = body.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+          return Math.abs(document.getElementById('ex1').getBoundingClientRect().width - inner) <= 1 ? '' : `a lone exhibit is ${Math.round(document.getElementById('ex1').getBoundingClientRect().width)} px wide in a body of ${Math.round(inner)} px`;
+        });
+        if (lone) problems.push(lone);
+      }
+      await context.close();
+      screenRuns++;
+      for (const p of problems) failures.push(`the screen [${run.width} × ${run.height}]: ${p}`);
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -836,10 +956,11 @@ console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round 
 console.log(`Under forced colours ${forcedMarks} highlighted words keep their mark; a plain highlight loses it.`);
 console.log(`Search fields: the clear button is the set's close icon (${searchClear} render), not the browser's blue cross, which a plain search field keeps.`);
 console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its words, focus ring and selection readable on it; the current section and step marked in rose along its bottom edge, the others not; a band painted white is caught. Under forced colours the marks and the side navigation's current page take the Highlight colour.`);
-console.log(`The run's steps on the band in ${trackerRuns} widths (1280, 390 and 320 px): on a phone they scroll inside the band with the step on show in view, also after the run moves on, and the page stays as wide as the window; on a desk none is scrolled.`);
+console.log(`The run's steps on the band in ${trackerRuns} renders (1280, 390 and 320 px, and German at 1024 px): on a phone they scroll inside the band with the step on show in view, also after the run moves on, and the page stays as wide as the window; on a desk none is scrolled; where German steps don't fit at 1024 px the band keeps one row with its actions and the steps scroll inside it.`);
+console.log(`The screen in ${screenRuns} renders: at 1280 × 720 and 1024 × 768 the band, the claim with its key figures, the decision bar and the foot stay in view while the exhibits scroll inside the body, which is reachable by keyboard and leaves main its role; two exhibits at 7 : 5, a lone one the body's width; at 390 × 844 and 1280 × 560 the screen flows as a page.`);
 console.log(`The guide in ${guideRuns} renders (light, dark, toggled dark, a phone, forced colours): its header the merlot band with its title and focus ring readable on it, chapter rows of 40 px with the one on show under the highlighter, 40 px squares on a phone, Highlight under forced colours.`);
 console.log(`Behaviour in ${behaviourRuns} runs: Vici.figure() sets a key figure and draws its highlighter left to right for --vc-highlight-duration, keeps its unit, and places the mark at once under reduced motion; with the script off the figures, marks and the guide's chapters show and the theme follows the system, while a scripted page keeps the closed guide out; with storage blocked the guide opens and the theme toggle works.`);
 console.log(`Printed without background graphics, the exhibit keeps ${printParts} of its parts that are backgrounds (the claim's highlighter, the point's and the rest's bars, the point row); with economy forced, the control loses them.`);
-console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, no overflow, nothing under 13 px; notes and axis numbers at 14 px or more, notes 1.35 apart, captions and bar labels 1.3; every axis number centred on its tick and the track painting all of its ticks, the last at its end; a pressed button's check shown and one not pressed hidden.`);
+console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, a sequence's point step with its square and its time in the point colour, key figures in a row kept apart by hairlines while one that starts a row has none and no inset, no overflow, nothing under 13 px; notes and axis numbers at 14 px or more, notes 1.35 apart, captions and bar labels 1.3; every axis number centred on its tick and the track painting all of its ticks, the last at its end; a pressed button's check shown and one not pressed hidden.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log('RENDER OK');
