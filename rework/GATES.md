@@ -78,7 +78,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G15: every generated file matches its sources
   CHECK: node scripts/build.mjs --check
   EXPECT: BUILD UP TO DATE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=40d58e0dd4bdc595b57a373768a461f57203917838c94dcb4e7fc22fc68fd809; exit=0; EXPECT=matched; output-sha256=70a7c2718504f9c9b29e287c4d4a3fc6a4a599e57e6ff54ad905b2f6071d2215; output-bytes=57; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=40d58e0dd4bdc595b57a373768a461f57203917838c94dcb4e7fc22fc68fd809; exit=0; EXPECT=matched; output-sha256=0dc1a9fc07cb68bf96c0ec78523dacd4ef1f04b0a7e9b1036bd85a55c70fbd21; output-bytes=95; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
 - [x] G16: npm run check passes, every step of its chain
   CHECK: node rework/gates/chain.mjs check
@@ -93,12 +93,12 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=9cdd233a9823faa42e96da2da76d405216c3eb465e110fed578b1b8235cc5a94; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=05b062a8c494fcfa46b52bd216b366cbc77fe97652daa4761e865d16bffc4102; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=2297858f17e08e67ff0c65f30fa02fb899bcd24b2691bccaa1c6bb79dcc46e34; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=ce1be3ab244be66a7d1f7bf86d87934bca7ff0eb5011e09c798299030208bf4d; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
@@ -138,15 +138,15 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: HALLMARK ACCOUNTED FOR
   EVIDENCE: pending
 
-- [ ] G28: DESIGN.md and .impeccable/design.json are committed, and every frontmatter colour is a light-theme semantic token with its value
+- [x] G28: DESIGN.md and .impeccable/design.json are committed, and every frontmatter colour is a light-theme semantic token with its value
   CHECK: node rework/gates/artefacts.mjs design-md
   EXPECT: DESIGN.md MATCHES TOKENS
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=73d13cdf6bd9291e03e5c82d983692bc5b945eba3fbc60c26af0452de2f7e78e; exit=0; EXPECT=matched; output-sha256=ca296b8af66c3625a82f10bcd4eeed209398044943a72e59d940e7d66b7e1656; output-bytes=151; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
-- [ ] G29: node scripts/build.mjs --check fails when DESIGN.md's token block drifts from the tokens
+- [x] G29: node scripts/build.mjs --check fails when DESIGN.md's token block drifts from the tokens
   CHECK: node rework/gates/negative.mjs design
   EXPECT: DESIGN.md DRIFT CAUGHT
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=0e068d255a48ff0286fd70858907b01e811202c2ec7fd2f574ee09bbbeccaf55; exit=0; EXPECT=matched; output-sha256=2df45464bce14f7b5d6136335cfb094bc7a3390ad38d66d2ca082068732b1db8; output-bytes=145; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
 - [ ] G30: egm-review-loop leaves no blocker or major finding open on DESIGN.md, the migration guide and the Vici skill
   CHECK: node rework/gates/records.mjs egm
@@ -217,10 +217,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: DOCS LINKS RELATIVE
   EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=057a939673369dc7372f90a8eceea94f2377e4566c1e99e9d3c1f8a3e5fcc4e3; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
-- [ ] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
+- [x] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
   CHECK: node rework/gates/artefacts.mjs specimens
   EXPECT: SPECIMENS PRESENT
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=22bb8698b2fcb7c10f6e0d9710e9d068fd34bb3dae30d4d3c8768180fc560ef0; exit=0; EXPECT=matched; output-sha256=d72b620e2c0ae14de46c3dae42b1c263c7cbd2ca920d10a0045a0afa96ce6e2e; output-bytes=125; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
 - [ ] G46: nothing that Fixed keeps changed without Victor's approval: the marks, the byline's required parts and the guide's content and behaviour
   EVIDENCE: pending
