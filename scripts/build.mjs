@@ -16,6 +16,7 @@ import { gzipSync } from 'node:zlib';
 import { loadTokens, flatten, resolve } from './lib/tokens.mjs';
 import { renderDocs } from './lib/docs.mjs';
 import { buildLogos } from './lib/logos.mjs';
+import { ICON, ICON_ATTR_STRING } from './lib/icons.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CHECK = process.argv.includes('--check');
@@ -75,7 +76,8 @@ const svgDataUri = (svg) =>
 
 function themeAssets(theme) {
   const muted = val(`theme.${theme}.text-muted`);
-  const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${muted}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.25 L12 14 L18.5 10.25"/></svg>`;
+  // The select's chevron is the set's chevron-down, in the theme's muted text colour.
+  const chevron = read('src/icons/chevron-down.svg').replace(/currentColor/g, muted);
   // Other brands' logos as images (LinkedIn's [in] PNG) come in black; the dark theme shows
   // them white, the only other colour their owners allow (see .vc-platform-mark).
   const markFilter = theme === 'dark' ? 'brightness(0) invert(1)' : 'none';
@@ -169,7 +171,7 @@ const icons = readdirSync(ICON_DIR)
 function iconsCss() {
   const vars = icons.map(({ name, svg }) => `    --vc-svg-${name}: ${svgDataUri(svg.replace(/currentColor/g, 'black'))};`);
   const classes = icons.map(({ name }) => `  .vc-icon--${name} { --_icon: var(--vc-svg-${name}); }`);
-  return `/* Icons — ${icons.length} glyphs from src/icons, drawn on a 24px grid with 1.75px strokes.
+  return `/* Icons — ${icons.length} glyphs from src/icons, ruled on a ${ICON.size} px grid: one ${ICON.stroke} stroke, flat ends, mitred corners.
    Usage: <span class="vc-icon vc-icon--search" aria-hidden="true"></span>  (colour = currentColor) */
 @layer vici.components {
   :root {
@@ -197,7 +199,7 @@ ${classes.join('\n')}
 function iconSprite() {
   const symbols = icons.map(({ name, svg }) => {
     const inner = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').trim();
-    return `  <symbol id="vc-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${inner.replace(/\s*\n\s*/g, '')}</symbol>`;
+    return `  <symbol id="vc-${name}" ${ICON_ATTR_STRING}>${inner.replace(/\s*\n\s*/g, '')}</symbol>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${symbols.join('\n')}\n</svg>\n`;
 }
@@ -236,8 +238,8 @@ function minifyCss(css) {
 function bundleCss() {
   const banner = `/*!
  * Vici Design System v${VERSION} — https://github.com/VictorPflueger/ViciDesign
- * Hexagons instead of circles · ink and band in merlot #250010, the goal node's rose as the marker · light and dark themes.
- * Fonts: Bricolage Grotesque, Inter, JetBrains Mono (SIL OFL 1.1, self-hosted in assets/fonts).
+ * The Exhibit world: white paper, merlot #250010 as ink and band, the goal node's rose as the one highlighter, square corners and hairline rules · light and dark themes.
+ * Fonts: Source Serif 4, Source Sans 3, Source Code Pro (SIL OFL 1.1, self-hosted in assets/fonts).
  */
 @layer vici.tokens, vici.base, vici.layout, vici.components, vici.utilities;
 `;
@@ -273,7 +275,7 @@ font = "sans serif"
 
 // Vici's globe icon as a self-contained data URI in one colour, for places without Vici's CSS.
 function globeDataUri(color) {
-  const svg = read('src/icons/globe-hex.svg').replace(/currentColor/g, color).replace(/\s+/g, ' ').trim();
+  const svg = read('src/icons/globe.svg').replace(/currentColor/g, color).replace(/\s+/g, ' ').trim();
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 

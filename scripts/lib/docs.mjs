@@ -609,7 +609,7 @@ ${rows}
     <span class="vc-visually-hidden"> on LinkedIn</span>
   </a>
   <span class="vc-tooltip-anchor">
-    <a class="vc-byline__icon" href="${esc(p.website)}" rel="author" aria-label="${esc(p.name)}'s website"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
+    <a class="vc-byline__icon" href="${esc(p.website)}" rel="author" aria-label="${esc(p.name)}'s website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
     <span class="vc-tooltip" aria-hidden="true">Website</span>
   </span>
 </p>`;
@@ -686,7 +686,7 @@ ${rows}
     'nav-cards': (section) => {
       const list = pages.filter((p) => p.meta.section === section).sort((a, b) => a.order - b.order);
       return `<div class="vc-grid doc-nav-cards" style="--vc-grid-min:15rem">${list
-        .map((p) => `<article class="vc-card vc-card--interactive"><div class="vc-card__body"><span class="vc-cell vc-cell--lg" aria-hidden="true"><span class="vc-icon vc-icon--${p.meta.icon || 'hexagon'}"></span></span><h3 class="vc-card__title"><a class="vc-card__link" href="{{root}}${p.path}">${esc(p.meta.title)}</a></h3><p class="vc-card__meta">${esc(p.meta.description || '')}</p></div></article>`)
+        .map((p) => `<article class="vc-card vc-card--interactive"><div class="vc-card__body"><span class="vc-cell vc-cell--lg" aria-hidden="true"><span class="vc-icon vc-icon--${p.meta.icon || 'square'}"></span></span><h3 class="vc-card__title"><a class="vc-card__link" href="{{root}}${p.path}">${esc(p.meta.title)}</a></h3><p class="vc-card__meta">${esc(p.meta.description || '')}</p></div></article>`)
         .join('')}</div>`;
     },
   };
@@ -779,7 +779,7 @@ export function renderDocs({ root, version, tokens, flat, icons, stats }) {
         const items = ordered.filter((p) => p.meta.section === s);
         if (!items.length) return '';
         return `<div><p class="vc-sidenav__title">${s}</p><ul>${items
-          .map((p) => `<li><a href="${rootRel}${p.path}"${p === page ? ' aria-current="page"' : ''}><span class="vc-icon vc-icon--${p.meta.icon || 'hexagon'}" aria-hidden="true"></span>${esc(p.meta.nav || p.meta.title)}</a></li>`)
+          .map((p) => `<li><a href="${rootRel}${p.path}"${p === page ? ' aria-current="page"' : ''}><span class="vc-icon vc-icon--${p.meta.icon || 'square'}" aria-hidden="true"></span>${esc(p.meta.nav || p.meta.title)}</a></li>`)
           .join('')}</ul></div>`;
       }),
     ].join('\n');
