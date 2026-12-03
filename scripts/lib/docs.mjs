@@ -196,8 +196,8 @@ const readable = (hex) => {
 
 
 // ---------------------------------------------------------------- charts
-// Small, dependency-free SVG charts used by the docs and the starters. Colours come from the
-// theme tokens through CSS variables, so every chart follows light and dark mode.
+// Small, dependency-free SVG charts for the docs, drawn from a real series. Colours come from the theme tokens
+// through CSS variables, so every chart follows light and dark mode. The starters draw their own exhibits.
 const n1 = (x) => Math.round(x * 10) / 10;
 // The rebuild's own record, a real series for the charts: gates met after each task's evidence run, Tasks 4 to 15
 // (the commits "Gates: evidence on the Task N commits" in git, from rework/GATES.md).
@@ -236,135 +236,6 @@ export const CHARTS = {
     const area = `${line} L${n1(x(vals.length - 1))} ${H} L${n1(x(0))} ${H} Z`;
     const lx = x(vals.length - 1), ly = y(vals.at(-1));
     return `<svg class="vc-sparkline" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="vc-sparkline__area" d="${area}"/><path class="vc-sparkline__line" d="${line}"/><rect class="vc-sparkline__marker" x="${n1(lx - 3.5)}" y="${n1(ly - 3.5)}" width="7" height="7"/></svg>`;
-  },
-};
-
-const hexPts = (cx, cy, r, pointy = false) =>
-  [0, 60, 120, 180, 240, 300].map((a) => {
-    const t = ((a + (pointy ? 30 : 0)) * Math.PI) / 180;
-    return `${n1(cx + r * Math.cos(t))},${n1(cy + r * Math.sin(t))}`;
-  }).join(' ');
-
-// 1.x's charts: hexagon markers, pastel series and sample figures. Only the app and dashboard starters still draw
-// them, until Task 19 rebuilds the starters; the chart widget refuses them on a docs page.
-const CHARTS_1X = {
-  // Charts with text are drawn at the width they are shown at (an argument, default 600),
-  // so their 11 px labels are never scaled; .vc-chart__plot scrolls when the column is narrower.
-  bars(arg) {
-    const cats = ['Q1', 'Q2', 'Q3', 'Q4'];
-    const series = [
-      { name: 'Hardware', values: [42, 48, 45, 58] },
-      { name: 'Services', values: [30, 36, 44, 52] },
-      { name: 'Software', values: [18, 24, 31, 40] },
-    ];
-    const W = Number(arg) || 600, H = 260, L = 40, B = 30, T = 12, R = 8;
-    const max = 60;
-    const ih = H - T - B;
-    const y = (v) => T + ih - (v / max) * ih;
-    const gw = (W - L - R) / cats.length;
-    const bw = 22, gap = 4;
-    let out = '';
-    for (let v = 0; v <= max; v += 15) out += `<line class="vc-chart__grid" x1="${L}" x2="${W - R}" y1="${n1(y(v))}" y2="${n1(y(v))}"/><text class="vc-chart__axis" x="${L - 8}" y="${n1(y(v) + 4)}" text-anchor="end">${v}</text>`;
-    cats.forEach((c, i) => {
-      const gx = L + gw * i + (gw - (bw * 3 + gap * 2)) / 2;
-      series.forEach((s, j) => {
-        const v = s.values[i];
-        out += `<rect x="${n1(gx + j * (bw + gap))}" y="${n1(y(v))}" width="${bw}" height="${n1(y(0) - y(v))}" rx="2" style="fill:var(--vc-data-${j + 1})"><title>${s.name} ${c}: ${v}</title></rect>`;
-      });
-      out += `<text class="vc-chart__axis" x="${n1(L + gw * i + gw / 2)}" y="${H - 8}" text-anchor="middle">${c}</text>`;
-    });
-    return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">Revenue by business line</p><p class="vc-chart__subtitle">€ million per quarter</p></figcaption><div class="vc-chart__plot"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Grouped bar chart: revenue per quarter for hardware, services and software. All three grow; hardware leads with 58 million in Q4.">${out}</svg></div><ul class="vc-legend">${series.map((s) => `<li>${s.name}</li>`).join('')}</ul><p class="vc-chart__source">Sample data</p></figure>`;
-  },
-
-  lines(arg) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    const series = [
-      { name: 'Agent', values: [12, 18, 21, 30, 34, 41, 47, 52, 58, 66, 71, 79] },
-      { name: 'Assistant', values: [20, 22, 25, 27, 30, 31, 33, 36, 38, 39, 41, 44] },
-      { name: 'Manual', values: [64, 60, 58, 55, 50, 47, 44, 40, 37, 33, 30, 26] },
-    ];
-    const W = Number(arg) || 600, H = 260, L = 40, B = 30, T = 14, R = 92;
-    const max = 80;
-    const ih = H - T - B;
-    const x = (i) => L + (i * (W - L - R)) / (months.length - 1);
-    const y = (v) => T + ih - (v / max) * ih;
-    let out = '';
-    for (let v = 0; v <= max; v += 20) out += `<line class="vc-chart__grid" x1="${L}" x2="${W - R}" y1="${n1(y(v))}" y2="${n1(y(v))}"/><text class="vc-chart__axis" x="${L - 8}" y="${n1(y(v) + 4)}" text-anchor="end">${v}</text>`;
-    months.forEach((m, i) => { if (i % 2 === 0) out += `<text class="vc-chart__axis" x="${n1(x(i))}" y="${H - 8}" text-anchor="middle">${m}</text>`; });
-    series.forEach((s, j) => {
-      const d = s.values.map((v, i) => `${i ? 'L' : 'M'}${n1(x(i))} ${n1(y(v))}`).join(' ');
-      out += `<path d="${d}" fill="none" style="stroke:var(--vc-data-${j + 1})" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>`;
-      s.values.forEach((v, i) => { out += `<polygon points="${hexPts(x(i), y(v), i === s.values.length - 1 ? 5 : 3.2)}" style="fill:var(--vc-data-${j + 1});stroke:var(--vc-surface)" stroke-width="1.5"/>`; });
-      const last = s.values.at(-1);
-      out += `<text class="vc-chart__axis" x="${n1(x(months.length - 1) + 12)}" y="${n1(y(last) + 4)}" style="fill:var(--vc-text);font-weight:600">${s.name} ${last}%</text>`;
-    });
-    return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">Share of tickets resolved, by channel</p><p class="vc-chart__subtitle">Percent of monthly volume, labelled directly at the line ends</p></figcaption><div class="vc-chart__plot"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Line chart over twelve months: tickets resolved by the agent rise from 12 to 79 percent, the assistant from 20 to 44 percent, manual handling falls from 64 to 26 percent.">${out}</svg></div><p class="vc-chart__source">Sample data · hexagon markers, the last point enlarged</p></figure>`;
-  },
-
-  waffle() {
-    const parts = [
-      { name: 'Automated', pct: 64, token: 'data-1' },
-      { name: 'Assisted', pct: 22, token: 'data-2' },
-      { name: 'Manual', pct: 14, token: 'data-rest' },
-    ];
-    const cols = 10, rows = 5; // 50 cells × 2 %
-    const r = 13; // flat-top circumradius
-    const w = 2 * r, h = Math.sqrt(3) * r;
-    const fill = [];
-    parts.forEach((p) => { for (let k = 0; k < p.pct / 2; k++) fill.push(p.token); });
-    let out = '';
-    let k = 0;
-    for (let c = 0; c < cols; c++) {
-      for (let rr = 0; rr < rows; rr++) {
-        const cx = r + 2 + c * (0.75 * w + 2);
-        const cy = h / 2 + 2 + rr * (h + 2) + (c % 2 ? (h + 2) / 2 : 0);
-        out += `<polygon points="${hexPts(cx, cy, r)}" style="fill:var(--vc-${fill[k++]})"/>`;
-      }
-    }
-    const W = n1(r + 2 + (cols - 1) * (0.75 * w + 2) + r + 2);
-    const H = n1(h / 2 + 2 + (rows - 1) * (h + 2) + (h + 2) / 2 + h / 2 + 2);
-    return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">How invoices are processed</p><p class="vc-chart__subtitle">Each cell is 2 % of 12,400 invoices</p></figcaption><svg viewBox="0 0 ${W} ${H}" style="max-width:24rem" role="img" aria-label="Hexagon waffle chart: 64 percent automated, 22 percent assisted, 14 percent manual.">${out}</svg><ul class="vc-legend">${parts.map((p) => `<li style="--vc-series:var(--vc-${p.token})">${p.name} · ${p.pct} %</li>`).join('')}</ul></figure>`;
-  },
-
-  diverging(arg) {
-    const rows = [
-      { name: 'North', v: 14 }, { name: 'East', v: 8 }, { name: 'Central', v: 3 },
-      { name: 'South', v: -4 }, { name: 'West', v: -9 }, { name: 'Islands', v: -15 },
-    ];
-    const W = Number(arg) || 600, rowH = 30, T = 8, L = 90, R = 60;
-    const H = T + rows.length * rowH + 22;
-    const max = 20;
-    const zero = L + (W - L - R) / 2;
-    const sx = (v) => ((W - L - R) / 2) * (v / max);
-    let out = `<line x1="${zero}" x2="${zero}" y1="${T - 4}" y2="${T + rows.length * rowH}" style="stroke:var(--vc-chart-axis)" stroke-width="1"/>`;
-    rows.forEach((r, i) => {
-      const yy = T + i * rowH + 6;
-      const x0 = r.v >= 0 ? zero : zero + sx(r.v);
-      out += `<text class="vc-chart__axis" x="${L - 10}" y="${yy + 13}" text-anchor="end" style="fill:var(--vc-text)">${r.name}</text>`;
-      out += `<rect x="${n1(x0)}" y="${yy}" width="${n1(Math.abs(sx(r.v)))}" height="18" rx="2" style="fill:var(--vc-div-${r.v >= 0 ? 7 : 1})"/>`;
-      out += `<text class="vc-chart__axis" x="${n1(r.v >= 0 ? zero + sx(r.v) + 6 : zero + sx(r.v) - 6)}" y="${yy + 13}" text-anchor="${r.v >= 0 ? 'start' : 'end'}">${r.v > 0 ? '+' : r.v < 0 ? '−' : ''}${Math.abs(r.v)} %</text>`;
-    });
-    out += `<text class="vc-chart__axis" x="${zero}" y="${H - 4}" text-anchor="middle">plan</text>`;
-    return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">Variance against plan, by region</p><p class="vc-chart__subtitle">Diverging: fjord above plan, coral below</p></figcaption><div class="vc-chart__plot"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Diverging bar chart: North +14, East +8, Central +3, South −4, West −9, Islands −15 percent against plan.">${out}</svg></div></figure>`;
-  },
-
-  sparkline(arg) {
-    const sets = {
-      up: [8, 9, 8.5, 10, 11, 10.6, 12, 13.1, 12.8, 14, 15.2, 16],
-      down: [16, 15.5, 15.8, 14, 13.5, 13.9, 12.2, 11.8, 11, 10.2, 10.5, 9.4],
-      flat: [10, 11, 10.4, 10.9, 10.2, 11.1, 10.6, 10.8, 10.1, 10.9, 10.5, 10.7],
-      wave: [6, 9, 12, 10, 7, 9, 13, 15, 12, 10, 13, 16],
-    };
-    const [setName = 'up', series = '1'] = arg.split(/\s+/);
-    const vals = sets[setName] || sets.up;
-    const W = 200, H = 44, pad = 4;
-    const min = Math.min(...vals), max = Math.max(...vals);
-    const x = (i) => pad + (i * (W - 2 * pad)) / (vals.length - 1);
-    const y = (v) => pad + (H - 2 * pad) * (1 - (v - min) / (max - min || 1));
-    const line = vals.map((v, i) => `${i ? 'L' : 'M'}${n1(x(i))} ${n1(y(v))}`).join(' ');
-    const area = `${line} L${n1(x(vals.length - 1))} ${H} L${n1(x(0))} ${H} Z`;
-    const lx = x(vals.length - 1), ly = y(vals.at(-1));
-    return `<svg class="vc-sparkline" viewBox="0 0 ${W} ${H}" aria-hidden="true" style="--vc-series:var(--vc-data-${series})"><path class="vc-sparkline__area" d="${area}"/><path class="vc-sparkline__line" d="${line}"/><polygon class="vc-sparkline__marker" points="${hexPts(lx, ly, 3.6)}"/></svg>`;
   },
 };
 
@@ -697,11 +568,10 @@ ${rows}
       return `<img src="{{root}}assets/brand/${file}" alt="" width="${px}" height="${px}">`;
     },
 
-    chart: (name, starter = false) => {
+    chart: (name) => {
       const [kind, ...rest] = name.split(/\s+/);
-      const draw = CHARTS[kind] || (starter && CHARTS_1X[kind]);
-      if (!draw) throw new Error(CHARTS_1X[kind] ? `@chart: ${kind} is a 1.x chart, left for the starters until Task 19` : `@chart: unknown chart ${kind}`);
-      return draw(rest.join(' '));
+      if (!CHARTS[kind]) throw new Error(`@chart: unknown chart ${kind}`);
+      return CHARTS[kind](rest.join(' '));
     },
 
     // <!-- @token container.prose --> → the resolved value of any token

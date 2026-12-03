@@ -432,9 +432,10 @@ let exhibitRuns = 0;
 
 // The screen (Task 19): a prototype's single screen as vc-screen lays it out. At 1280 × 720 and 1024 × 768 the band,
 // the claim with its key figures, the decision bar and the foot with the byline stay in view while the exhibits
-// scroll inside the screen's body, which vici.js makes reachable by keyboard without taking main's role; two
-// exhibits stand side by side at 7:5, a lone one takes the body's width. Narrower than 1000 px or lower than 600 px
-// the screen flows as a page: the document scrolls, the body doesn't, and the foot comes last.
+// scroll inside the screen's body, which vici.js makes reachable by keyboard without taking main's role; from
+// 1200 px two exhibits stand side by side at 7:5 (one above the other below that), a lone one the body's width. Narrower than 1000 px or lower than 600 px
+// the screen flows as a page: the document scrolls, the body doesn't, and the foot comes last. Words hidden for screen
+// readers far down the exhibits are positioned boxes; they stay inside the body rather than lengthening the page.
 let screenRuns = 0;
 {
   const dir = mkdtempSync(join(tmpdir(), 'vici-screen-'));
@@ -448,7 +449,7 @@ let screenRuns = 0;
 <section class="vc-screen__head" id="head" aria-label="This step"><div><h1 class="vc-claim">Fuel surcharges make up <mark>€21,300</mark> of the overcharges.</h1><p>An AI agent checked 312 synthetic carrier invoices against their contracts.</p></div>
 <div class="vc-figures" id="figures">${stat('Money recovered', '€12,400', 'of €48,200 flagged')}${stat('Left to decide', '10', 'of 14 flags')}${stat('Detection to decision', '6&nbsp;min', '3 days by hand')}</div></section>
 <div class="vc-screen__body" id="body"><figure class="vc-exhibit" id="ex1"><figcaption><span class="vc-exhibit__no">Exhibit 3.1</span>Overcharges flagged by kind of charge</figcaption><div style="height: 300px"></div><p class="vc-exhibit__source">Source: a sample.</p></figure>
-<figure class="vc-exhibit" id="ex2"><figcaption><span class="vc-exhibit__no">Exhibit 3.2</span>The agent's flags</figcaption><div style="height: 900px"></div><p class="vc-exhibit__source">Source: a sample.</p></figure></div>
+<figure class="vc-exhibit" id="ex2"><figcaption><span class="vc-exhibit__no">Exhibit 3.2</span>The agent's flags</figcaption><div style="height: 900px"></div><p class="vc-exhibit__source">Source: a sample.<button type="button" class="vc-button vc-button--sm">Approve<span class="vc-visually-hidden"> the dispute far down the list</span></button></p></figure></div>
 <div class="vc-turn" role="region" aria-label="Your turn" id="turn"><p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Dispute the fuel surcharges?</p><button type="button" class="vc-button">Dispute €21,300</button></div>
 </main>
 <footer class="vc-screen__foot" id="foot"><p>Built by Victor Pflüger</p><span>Sample data</span></footer>
@@ -485,8 +486,10 @@ let screenRuns = 0;
           if (body.getAttribute('tabindex') !== '0') out.push('the scrolling body is not reachable by keyboard (no tabindex="0")');
           if ($('main').hasAttribute('role')) out.push(`main took the role "${$('main').getAttribute('role')}"`);
           const [a, b] = [box('ex1'), box('ex2')];
-          if (Math.abs(a.top - b.top) > 1) out.push('the two exhibits don\'t stand side by side');
-          else if (Math.abs(a.width / b.width - 1.4) > 0.08) out.push(`the exhibits stand at ${(a.width / b.width).toFixed(2)} : 1, not 7 : 5`);
+          if (run.width >= 1200) {
+            if (Math.abs(a.top - b.top) > 1) out.push('the two exhibits don\'t stand side by side');
+            else if (Math.abs(a.width / b.width - 1.4) > 0.08) out.push(`the exhibits stand at ${(a.width / b.width).toFixed(2)} : 1, not 7 : 5`);
+          } else if (!(b.top >= a.bottom - 1 && Math.abs(a.width - b.width) <= 1)) out.push('below 1200 px the two exhibits don\'t stand one above the other at the body\'s width');
           const left = box('figures').left;
           if (left < box('head').left + box('head').width / 2) out.push('the key figures don\'t stand on the right of the claim');
         } else {
@@ -957,7 +960,7 @@ console.log(`Under forced colours ${forcedMarks} highlighted words keep their ma
 console.log(`Search fields: the clear button is the set's close icon (${searchClear} render), not the browser's blue cross, which a plain search field keeps.`);
 console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its words, focus ring and selection readable on it; the current section and step marked in rose along its bottom edge, the others not; a band painted white is caught. Under forced colours the marks and the side navigation's current page take the Highlight colour.`);
 console.log(`The run's steps on the band in ${trackerRuns} renders (1280, 390 and 320 px, and German at 1024 px): on a phone they scroll inside the band with the step on show in view, also after the run moves on, and the page stays as wide as the window; on a desk none is scrolled; where German steps don't fit at 1024 px the band keeps one row with its actions and the steps scroll inside it.`);
-console.log(`The screen in ${screenRuns} renders: at 1280 × 720 and 1024 × 768 the band, the claim with its key figures, the decision bar and the foot stay in view while the exhibits scroll inside the body, which is reachable by keyboard and leaves main its role; two exhibits at 7 : 5, a lone one the body's width; at 390 × 844 and 1280 × 560 the screen flows as a page.`);
+console.log(`The screen in ${screenRuns} renders: at 1280 × 720 and 1024 × 768 the band, the claim with its key figures, the decision bar and the foot stay in view while the exhibits scroll inside the body, which is reachable by keyboard and leaves main its role; two exhibits at 7 : 5 from 1200 px and one above the other at 1024 px, a lone one the body's width; at 390 × 844 and 1280 × 560 the screen flows as a page.`);
 console.log(`The guide in ${guideRuns} renders (light, dark, toggled dark, a phone, forced colours): its header the merlot band with its title and focus ring readable on it, chapter rows of 40 px with the one on show under the highlighter, 40 px squares on a phone, Highlight under forced colours.`);
 console.log(`Behaviour in ${behaviourRuns} runs: Vici.figure() sets a key figure and draws its highlighter left to right for --vc-highlight-duration, keeps its unit, and places the mark at once under reduced motion; with the script off the figures, marks and the guide's chapters show and the theme follows the system, while a scripted page keeps the closed guide out; with storage blocked the guide opens and the theme toggle works.`);
 console.log(`Printed without background graphics, the exhibit keeps ${printParts} of its parts that are backgrounds (the claim's highlighter, the point's and the rest's bars, the point row); with economy forced, the control loses them.`);

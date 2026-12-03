@@ -1713,7 +1713,8 @@
   /* A prototype's single screen (Layout & spacing, A screen, top to bottom): the band, then main with the claim and
      its key figures (__head), the exhibits (__body) and the decision bar, then the foot with the byline. On a desk
      the screen is as high as the window: the band, the head, the decision bar and the foot stay in view while the
-     exhibits scroll inside the body, two side by side at 7:5 (--vc-screen-split) or a lone one across it. Narrower
+     exhibits scroll inside the body. From 1200 px two exhibits stand side by side at 7:5 (--vc-screen-split) and a
+     lone one across the body; narrower, where bars would have no room, they stand one above the other. Narrower
      than 1000 px or lower than 600 px the screen flows as a page and the foot comes last. */
   .vc-screen {
     display: grid;
@@ -1741,9 +1742,12 @@
     margin: 0;
     color: var(--vc-text-muted);
   }
+  /* Positioned, so the words a row hides for screen readers stay inside the scrolling body instead of
+     lengthening the page */
   .vc-screen__body {
+    position: relative;
     display: grid;
-    grid-template-columns: var(--vc-screen-split, minmax(0, 7fr) minmax(0, 5fr));
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     gap: var(--vc-space-6) var(--vc-space-10);
     min-height: 0;
@@ -1752,6 +1756,9 @@
     padding: var(--vc-space-4) var(--vc-gutter, clamp(1rem, 4vw, 2.5rem));
   }
   .vc-screen__body > :only-child { grid-column: 1 / -1; }
+  @media (min-width: 1200px) {
+    .vc-screen__body { grid-template-columns: var(--vc-screen-split, minmax(0, 7fr) minmax(0, 5fr)); }
+  }
   .vc-screen__foot {
     display: flex;
     flex-wrap: wrap;
@@ -1767,8 +1774,7 @@
   @media (max-width: 999.98px), (max-height: 599.98px) {
     .vc-screen,
     .vc-screen__main { display: block; height: auto; }
-    .vc-screen__head,
-    .vc-screen__body { grid-template-columns: minmax(0, 1fr); }
+    .vc-screen__head { grid-template-columns: minmax(0, 1fr); }
     .vc-screen__body { overflow: visible; }
   }
 }
@@ -4817,7 +4823,10 @@
 
 @layer vici.components {
   /* ---------- Table ---------- */
+  /* Positioned, so a cell's words hidden for screen readers (positioned boxes) scroll with the table
+     instead of widening the page on a phone */
   .vc-table-wrap {
+    position: relative;
     max-width: 100%;
     overflow: auto;
   }
@@ -5490,6 +5499,8 @@
   /* ---------- Sequence: a timeline in an exhibit ----------
      The steps of a run in their order, each with its time where the timeline has its date; the step that is the
      point has its square and its time in the point colour, as the point's bar has. */
+  .vc-exhibit .vc-timeline > li { padding-bottom: var(--vc-space-5); }
+  .vc-exhibit .vc-timeline > li:last-child { padding-bottom: 0; }
   .vc-exhibit .vc-timeline > li.is-point::after {
     border-color: var(--vc-data-point);
     background: var(--vc-data-point);

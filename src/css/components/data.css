@@ -6,7 +6,10 @@
 
 @layer vici.components {
   /* ---------- Table ---------- */
+  /* Positioned, so a cell's words hidden for screen readers (positioned boxes) scroll with the table
+     instead of widening the page on a phone */
   .vc-table-wrap {
+    position: relative;
     max-width: 100%;
     overflow: auto;
   }

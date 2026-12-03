@@ -46,10 +46,10 @@ const GERMAN = {
     ['.vc-header .vc-step__label', ['Er liest', 'Er vergleicht', 'Du entscheidest']],
     ...BAND,
     ['h1.vc-claim', ['Treibstoffzuschläge machen <mark>21.300&nbsp;€</mark> der Mehrkosten aus.'], 'html'],
-    ['h1.vc-claim + p', ['Ein KI-Agent hat 312 synthetische Frachtrechnungen mit ihren Verträgen abgeglichen und 48.200&nbsp;€ markiert, die kein Vertrag deckt. Ein Mensch entscheidet, was beanstandet wird.'], 'html'],
-    ['.vc-stat__label', ['Zurückgeholt', 'Noch offen', 'Vom Fund zur Entscheidung']],
-    ['.vc-stat__value', ['12.400&nbsp;€', '10', '6'], ],
-    ['.vc-stat__unit', ['von 14 Markierungen', 'min']],
+    ['h1.vc-claim + p', ['Ein KI-Agent hat 312 synthetische Frachtrechnungen mit ihren Verträgen abgeglichen. Ein Mensch entscheidet, was beanstandet wird.'], 'html'],
+    ['.vc-stat__label', ['Zurückgeholt', 'Noch offen', 'Bis zur Entscheidung']],
+    ['.vc-stat__value', ['12.400&nbsp;€', '10', '6']],
+    ['.vc-stat__unit', ['von 14 Funden', 'min']],
     ['.vc-stat__note', ['von 48.200 € markiert', '35.800 € stehen aus', '3 Tage von Hand']],
     ['.vc-exhibit__no', ['Abbildung 3.1', 'Abbildung 3.2']],
     ['.vc-exhibit > figcaption', ['Markierte Mehrkosten nach Art der Gebühr, in Euro', 'Die 14 Markierungen des Agenten: was er verglichen hat, was er vorschlägt und wie sicher er ist']],
@@ -57,7 +57,7 @@ const GERMAN = {
     ['.vc-bars__label small', ['Über den 8&nbsp;%, die die Verträge erlauben', 'Über die freien Stunden hinaus berechnet', 'Nicht im Vertrag vereinbart', 'Pro Kilometer oder pro Palette'], 'html'],
     ['.vc-bars__value', ['21.300 €', '14.900 €', '8.400 €', '3.600 €']],
     ['.vc-bars__axis > span', ['0', '10.000', '20.000', '30.000']],
-    ['.vc-exhibit__source', ['Quelle: die 312 synthetischen Rechnungen des Beispiels und die vier Frachtverträge, mit denen sie abgeglichen werden; die Markierungen des Agenten stammen aus einem aufgezeichneten Lauf.', 'Quelle: wie Abbildung 3.1; Begründungen und Sicherheit des Agenten stammen aus dem aufgezeichneten Lauf.']],
+    ['.vc-exhibit__source', ['Quelle: die 312 synthetischen Rechnungen des Beispiels, abgeglichen mit vier Frachtverträgen.', 'Quelle: wie Abbildung 3.1; Begründungen und Sicherheit des Agenten stammen aus dem aufgezeichneten Lauf.']],
     ['.vc-tabs__list [role="tab"]', ['Offen', 'Beanstandet']],
     ['main [role="group"] .vc-chip', ['Treibstoffzuschlag', 'Wartezeit', 'Zusatzleistungen', 'Tarif über dem Vertrag']],
     ['.vc-turn__title', ['Du bist dran']],
@@ -69,19 +69,19 @@ const GERMAN = {
   dashboard: [
     ['.vc-header__brand', ['Frachtprüfung']],
     ...BAND,
-    ['h1.vc-claim', ['Spediteure haben diese Woche <mark>48.200&nbsp;€</mark> zu viel berechnet, mehr als in jeder der elf Wochen davor.'], 'html'],
+    ['h1.vc-claim', ['Spediteure haben diese Woche <mark>48.200&nbsp;€</mark> zu viel berechnet, der höchste Wert in zwölf Wochen.'], 'html'],
     ['h1.vc-claim + p', ['Eine Demo des Beispiels Frachtprüfung: zwölf Wochen synthetischer Frachtrechnungen, jede von einem KI-Agenten mit ihrem Vertrag abgeglichen.'], 'html'],
-    ['.vc-stat__label', ['Geprüfte Rechnungen', 'Markierte Mehrkosten', 'Zurückgeholt', 'Vom Fund zur Entscheidung']],
-    ['.vc-stat__value', ['312', '48.200&nbsp;€', '12.400&nbsp;€', '6'], ],
+    ['.vc-stat__label', ['Geprüfte Rechnungen', 'Zurückgeholt', 'Bis zur Entscheidung']],
+    ['.vc-stat__value', ['312', '12.400&nbsp;€', '6']],
     ['.vc-stat__unit', ['min']],
-    ['.vc-stat__note', ['diese Woche', 'auf 14 Rechnungen', 'bisher beanstandet', '3 Tage von Hand']],
+    ['.vc-stat__note', ['diese Woche', 'bisher beanstandet', '3 Tage von Hand']],
     ['.vc-exhibit__no', ['Abbildung 1', 'Abbildung 2', 'Abbildung 3', 'Abbildung 4']],
     ['.vc-exhibit > figcaption', ['Markierte Mehrkosten pro Woche, in Euro', 'Mehrkosten dieser Woche nach Art der Gebühr, in Euro', 'Rechnungen dieser Woche nach Frachtvertrag', 'Von der Rechnung zur Entscheidung, und wo die Zeit hingeht']],
     ['.vc-exhibit__source', [
       'Quelle: die synthetischen Rechnungen des Beispiels, Kalenderwochen 37 bis 48; die Markierungen des Agenten stammen aus aufgezeichneten Läufen.',
-      'Quelle: die 312 synthetischen Rechnungen dieser Woche und die vier Frachtverträge, mit denen sie abgeglichen werden.',
+      'Quelle: die 312 synthetischen Rechnungen dieser Woche, abgeglichen mit vier Frachtverträgen.',
       'Quelle: wie Abbildung 2.',
-      'Quelle: die Zeiten des aufgezeichneten Laufs, Median je markierter Rechnung; von Hand dauert dieselbe Prüfung 3 Tage.',
+      'Quelle: die Zeiten des wiederholten Laufs, der Median für eine markierte Rechnung.',
     ]],
     ...BYLINE,
     ['.vc-screen__foot > span', ['Beispieldaten: synthetische Rechnungen und wiederholte Läufe, kein Modell wird aufgerufen']],
@@ -205,6 +205,8 @@ async function render(starter, [width, height], lang, plant) {
   if (plant) await page.evaluate(plant);
   await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
   problems.push(...await page.evaluate(measure, SCREENS.includes(starter) ? 'screen' : 'website'));
+  // STARTER_FIT_SHOTS=<folder> keeps a screenshot of each render, to see what doesn't fit.
+  if (process.env.STARTER_FIT_SHOTS && !plant) await page.screenshot({ path: join(process.env.STARTER_FIT_SHOTS, `${starter}-${width}x${height}-${lang}.png`) });
   problems.push(...errors.map((e) => `page error: ${e}`));
   await context.close();
   return problems;

@@ -150,6 +150,8 @@
   /* ---------- Sequence: a timeline in an exhibit ----------
      The steps of a run in their order, each with its time where the timeline has its date; the step that is the
      point has its square and its time in the point colour, as the point's bar has. */
+  .vc-exhibit .vc-timeline > li { padding-bottom: var(--vc-space-5); }
+  .vc-exhibit .vc-timeline > li:last-child { padding-bottom: 0; }
   .vc-exhibit .vc-timeline > li.is-point::after {
     border-color: var(--vc-data-point);
     background: var(--vc-data-point);
