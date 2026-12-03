@@ -58,7 +58,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G11: no page or starter requests anything but local files, and a vendored copy of dist/ and assets/ renders offline with every font family loaded
   CHECK: node rework/gates/render.mjs third-party
   EXPECT: NO THIRD-PARTY REQUESTS
-  EVIDENCE: automatic-evidence=v1; definition-sha256=4c5b0ebf85d88cb0f9aa67588704157b0b1eeecea76673f57f15f0e55ab731f9; exit=0; EXPECT=matched; output-sha256=28ec46791468867cc333a908dba2a40b09192941f18ae08fe49e639d25dd0f3e; output-bytes=233; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=4c5b0ebf85d88cb0f9aa67588704157b0b1eeecea76673f57f15f0e55ab731f9; exit=0; EXPECT=matched; output-sha256=0636aac4de2dad7ec1fa357c535ed36c9c2416e69f17ea79acdd9223216e26d9; output-bytes=233; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [x] G12: every font is a local WOFF2 under assets/fonts/ with a licence beside it that names the family and allows redistribution
   CHECK: node rework/gates/fonts.mjs
@@ -78,7 +78,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G15: every generated file matches its sources
   CHECK: node scripts/build.mjs --check
   EXPECT: BUILD UP TO DATE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=40d58e0dd4bdc595b57a373768a461f57203917838c94dcb4e7fc22fc68fd809; exit=0; EXPECT=matched; output-sha256=1bd77889b213db0734a03a1d02a2cad9a00a4cc2d256b54b68a9d882b7358ec5; output-bytes=95; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=40d58e0dd4bdc595b57a373768a461f57203917838c94dcb4e7fc22fc68fd809; exit=0; EXPECT=matched; output-sha256=69c5a4c1088f3d82b46696103eb156b1457061619496ddc39b0c37b96fc03e5b; output-bytes=95; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [x] G16: npm run check passes, every step of its chain
   CHECK: node rework/gates/chain.mjs check
@@ -88,17 +88,17 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G17: npm run check:render passes, every step of its chain
   CHECK: node rework/gates/chain.mjs render
   EXPECT: NPM RUN CHECK:RENDER PASSED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=161221664651e11b8d9eecdfbb923acdaa94b1f87efd6f080a25282e1a73d41e; exit=0; EXPECT=matched; output-sha256=622b31088417c3c522f5d563963f2c28b17008e610d248bb3705028be706ae50; output-bytes=71; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=161221664651e11b8d9eecdfbb923acdaa94b1f87efd6f080a25282e1a73d41e; exit=0; EXPECT=matched; output-sha256=8aae20a53dabf090f536360d06190518c47f9eaee79701633501d2cc66e3fcc7; output-bytes=71; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=ae08d5926fd151d9d87c772fdc85d146779656a40299171d1c0bb25f18629aba; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=eda4f66e5390fcbfee339bf225d18c8dd3b96738f67ef33aeab782c7d1baffcd; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=f6d4dc75f6723d7ae220595a4cef33f9dfc793a9df79f71b93c7052c09a08694; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=2a8cce1ef18bb9d9959da683cbefef3bc7f6ac7b97b2c6821aa7968806aa0d13; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
@@ -118,7 +118,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G23: the structural trunk test passes on one page of each type at 1280 and 375 px
   CHECK: node rework/gates/render.mjs trunk
   EXPECT: TRUNK OK ON EVERY PAGE TYPE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=45ba32f3eef9a05c57a040bf11226c6de8881533f1cb192a78af77f65e6c7ce8; exit=0; EXPECT=matched; output-sha256=2f7c48e7e7d5d84d31a1494b8707f8d4de01c20c5817804583c0e0fc8f3d6c19; output-bytes=600; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=45ba32f3eef9a05c57a040bf11226c6de8881533f1cb192a78af77f65e6c7ce8; exit=0; EXPECT=matched; output-sha256=9785d4721f41a5082fbd0ecadf1f6ec11fc51dff095f6d71db969d3ef1ccb6d1; output-bytes=598; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [ ] G24: every final score and verdict in REWORK.md came from running the named skill on the rendered pages during the final verification, as its summary there shows
   EVIDENCE: pending
@@ -179,10 +179,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [ ] G36: the frontend-slides test deck of three slides was built from DESIGN.md, and REWORK.md reports what carried over
   EVIDENCE: pending
 
-- [ ] G37: llms.txt is generated by the build, so a hand edit fails build --check
+- [x] G37: llms.txt is generated by the build, so a hand edit fails build --check
   CHECK: node rework/gates/negative.mjs llms
   EXPECT: LLMS.TXT GENERATED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=25e23bb8b9043c0cf82d7eacbeff88c74583ed0788896d964bc7b5d9ba21b9c6; exit=0; EXPECT=matched; output-sha256=8cdbb2c35a6a4b0b965dbddfcefae6cdf9a18af1b27a2076dea4dc5bb086dadd; output-bytes=85; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [ ] G38: the version reads 2.0.0 in package.json, dist, the plugin and every pinned address, and no page names Vici 1.x
   CHECK: node rework/gates/release.mjs version
@@ -215,7 +215,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G44: no built page links to the published docs or to a root-absolute path, so the site works from disk and on GitHub Pages
   CHECK: node rework/gates/artefacts.mjs relative-links
   EXPECT: DOCS LINKS RELATIVE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=45a4fca20146edc29f6a05f3ce27512f85df1500f922d968dc616c791e40e43e; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=043aec65a7822ef57054f7f37913b788a5eb2b29062ed3b4b7ac78b4e58d6a05; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [x] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
   CHECK: node rework/gates/artefacts.mjs specimens
@@ -248,7 +248,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G51: the website address appears in no source file but src/brand/profile.json
   CHECK: node rework/gates/profile.mjs
   EXPECT: ADDRESS ONLY IN PROFILE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=07f70f36c573ee654fbef7b2cb31d32f387bbd9091960168eea1a658a3b86586; exit=0; EXPECT=matched; output-sha256=351d94d6a1612d55b85582779821b6132811c57ec85e11e25aa4ab3bd7b74c6b; output-bytes=116; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=07f70f36c573ee654fbef7b2cb31d32f387bbd9091960168eea1a658a3b86586; exit=0; EXPECT=matched; output-sha256=96d414fd056ae9c432373c5866da84c66e95ad741bd698440ebfeffb294986cf; output-bytes=116; shell=/bin/sh; cwd=/home/claude/vicidesign; path=148514993538/17 entries
 
 - [x] G52: every 1.x docs address resolves: the page is kept, or a redirect page leads to its successor
   CHECK: node rework/gates/artefacts.mjs addresses
