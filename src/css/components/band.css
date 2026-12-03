@@ -36,13 +36,16 @@
   /* ---------- The tracker: a stepper on the band ----------
      The run's steps in a row as high as the band, each its number and its name; no rails, no cells.
      The current step takes the band's words and the rose mark; the others stay muted. Where the
-     steps don't fit (a phone), they scroll sideways inside the band, and vici.js keeps the current
-     one in view. */
+     steps don't fit (a phone, or long German names at 1024 px), they scroll sideways inside the band,
+     and vici.js keeps the current one in view: the steps take the room the band has left (a basis of
+     0), so they never push its actions onto a second row, and keep at least 10 rem, the width of a step,
+     so where less is left (a phone) they move to a row of their own instead. */
   :is(.vc-band, .vc-header) .vc-stepper {
+    flex: 1 1 0%;
     align-self: stretch;
     flex-direction: row;
     gap: 0;
-    min-width: 0;
+    min-width: min(100%, 10rem);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;

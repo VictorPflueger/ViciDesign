@@ -64,6 +64,12 @@
       border-color: Highlight;
       background-color: Highlight;
     }
+    /* A sequence's point keeps its square filled, in the Mark colour the highlighter takes */
+    .vc-exhibit .vc-timeline > li.is-point::after {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: Mark;
+    }
     .vc-presence {
       forced-color-adjust: none;
       border-color: CanvasText;

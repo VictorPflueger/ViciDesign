@@ -35,6 +35,19 @@
   }
   .vc-figures > :first-child { padding-inline-start: 0; }
   .vc-figures > * + * { border-inline-start: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+  /* On a phone the figures stand two to a row, so a figure that starts a row has no hairline before it and
+     lines up with the claim above it. */
+  @media (max-width: 47.99em) {
+    .vc-figures {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .vc-figures > * { min-width: 0; }
+    .vc-figures > :nth-child(odd) {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
 
   /* ---------- Exhibit: a numbered caption over an ink rule, the figure, its source ----------
      An exhibit prints as it looks: its bars, its point row and its highlighter are backgrounds, which a
@@ -133,6 +146,18 @@
   }
   .vc-bars__row.is-point .vc-bars__bar { background: var(--vc-data-point); }
   .vc-bars__row.is-point .vc-bars__value { color: var(--vc-point); }
+
+  /* ---------- Sequence: a timeline in an exhibit ----------
+     The steps of a run in their order, each with its time where the timeline has its date; the step that is the
+     point has its square and its time in the point colour, as the point's bar has. */
+  .vc-exhibit .vc-timeline > li.is-point::after {
+    border-color: var(--vc-data-point);
+    background: var(--vc-data-point);
+  }
+  .vc-exhibit .vc-timeline > li.is-point .vc-timeline__date {
+    color: var(--vc-point);
+    font-weight: var(--vc-weight-semibold);
+  }
   /* The ticks' numbers under the track, each centred on its hairline: one column per interval and a last one
      of no width at the track's end; each number starts on its tick's line and moves back half its width */
   .vc-bars__axis {

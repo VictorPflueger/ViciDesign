@@ -402,7 +402,7 @@
   window.addEventListener('scroll', placeOpenTips, true);
 
   /* ------------------------------------------------------- scroll regions */
-  // Tables, charts, code and the band's steps that scroll must be reachable by keyboard (WCAG 2.1.1):
+  // Tables, charts, code, a screen's exhibits and the band's steps that scroll must be reachable by keyboard (WCAG 2.1.1):
   // while a wrapper actually overflows it becomes focusable. When it has a caption or chart title it is
   // also a named region (names are kept unique); otherwise it stays an unnamed, focusable box.
   var regionNames = {};
@@ -419,7 +419,8 @@
     if (scrolls && !el.hasAttribute('tabindex')) {
       el.setAttribute('tabindex', '0');
       el.__vcRegion = true;
-      if (el.tagName !== 'PRE' && !el.hasAttribute('role') && !el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) {
+      // A screen's body holds every exhibit, so the first caption inside it would misname it: it is only made focusable.
+      if (el.tagName !== 'PRE' && !el.classList.contains('vc-screen__body') && !el.hasAttribute('role') && !el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) {
         if (el.__vcLabel === undefined) el.__vcLabel = regionLabel(el);
         if (el.__vcLabel) {
           el.setAttribute('role', 'region');
@@ -470,7 +471,7 @@
   }
 
   function initScrollRegions(scope) {
-    $all('.vc-table-wrap, .vc-chart__plot, pre, ' + BAND_STEPS, scope).forEach(function (el) {
+    $all('.vc-table-wrap, .vc-chart__plot, pre, .vc-screen__body, ' + BAND_STEPS, scope).forEach(function (el) {
       if (el.__vcScroll) return;
       el.__vcScroll = true;
       syncScrollRegion(el);
