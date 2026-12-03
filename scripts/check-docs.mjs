@@ -12,7 +12,6 @@ import { existsSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
 import { ROOT, read, sitePages, redirectPages } from './lib/files.mjs';
 import { writingProblems, BANNED } from './lib/writing.mjs';
-import { bylineProblems, profile } from './lib/byline.mjs';
 
 // ------------------------------------------------------------- writing rules
 // Prototypes import the rule from scripts/lib/writing.mjs; this export stays for older imports.
@@ -197,22 +196,22 @@ const MOVED = { 'guidelines/hexagon.html': 'guidelines/form.html', 'guidelines/e
 const REDIRECTS = 'src/docs/redirects.json';
 const moves = existsSync(join(ROOT, REDIRECTS)) ? Object.fromEntries(Object.entries(JSON.parse(read(REDIRECTS))).filter(([k]) => !k.startsWith('$'))) : {};
 for (const [from, to] of Object.entries(MOVED)) if ((moves[from]?.to || '').split('#')[0] !== to) failures.push(`${REDIRECTS} does not move ${from} to ${to}`);
-/** What a redirect page lacks: a refresh after 0 seconds to url, a link there, noindex, the page's basics, the
- *  Writing guideline's words and the byline. */
+/** What a redirect page lacks: a refresh after 0 seconds to url, a link there, noindex, the page's basics and the
+ *  Writing guideline's words. Its byline is check-byline's to judge, as on every other page. */
 function redirectProblems(html, url) {
   const out = [];
   if (!html.includes(`<meta http-equiv="refresh" content="0; url=${url}">`)) out.push(`no refresh after 0 seconds to ${url}`);
   if (!html.includes(`href="${url}"`)) out.push(`no link to ${url} for a browser that doesn't follow the refresh`);
   if (!html.includes('<meta name="robots" content="noindex">')) out.push('no <meta name="robots" content="noindex">, which keeps search engines out');
   if (!/<html lang="en-GB"/.test(html) || !/<title>[^<]+<\/title>/.test(html) || (html.match(/<h1[\s>]/g) || []).length !== 1) out.push('a redirect page needs lang="en-GB", a title and one h1');
-  return [...out, ...writingProblems(html), ...bylineProblems(html)];
+  return [...out, ...writingProblems(html)];
 }
-// The rule's own test: a redirect page without its link, one that waits before it refreshes and an unsigned one are caught.
+// The rule's own test: a redirect page without its link, one that waits before it refreshes and one that search
+// engines may index are caught.
 {
   const url = 'form.html#corners';
-  const byline = `<footer><p class="vc-byline"><span class="vc-byline__label">Built by</span><a href="${profile.linkedin}" rel="author">${profile.name}</a><a href="${profile.website}" rel="author" aria-label="${profile.name}'s website"></a></p></footer>`;
-  const good = `<html lang="en-GB"><head><meta http-equiv="refresh" content="0; url=${url}"><meta name="robots" content="noindex"><title>Moved</title></head><body><h1>Moved</h1><a href="${url}">Go to Form</a>${byline}</body></html>`;
-  const planted = { 'no link': good.replace(`<a href="${url}">Go to Form</a>`, ''), 'a refresh that waits': good.replace('content="0; url', 'content="5; url'), 'no byline': good.replace(byline, '') };
+  const good = `<html lang="en-GB"><head><meta http-equiv="refresh" content="0; url=${url}"><meta name="robots" content="noindex"><title>Moved</title></head><body><h1>Moved</h1><a href="${url}">Go to Form</a></body></html>`;
+  const planted = { 'no link': good.replace(`<a href="${url}">Go to Form</a>`, ''), 'a refresh that waits': good.replace('content="0; url', 'content="5; url'), 'no noindex': good.replace('<meta name="robots" content="noindex">', '') };
   const missed = Object.entries(planted).filter(([, h]) => !redirectProblems(h, url).length).map(([k]) => k);
   const clean = redirectProblems(good, url);
   if (missed.length || clean.length) {
