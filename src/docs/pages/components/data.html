@@ -89,28 +89,28 @@ description: Tables with sorting, sticky headers and tabular numbers; KPI stat c
     <p class="vc-stat__value">€ 2.41<span class="vc-stat__unit">M</span></p>
     <p class="vc-stat__delta vc-stat__delta--up"><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>+18.2&nbsp;%</p>
     <p class="vc-stat__note">vs. previous quarter</p>
-    <!-- @chart sparkline up 1 -->
+    <!-- @chart gates-sparkline -->
   </article>
   <article class="vc-stat">
     <p class="vc-stat__label"><span class="vc-icon vc-icon--clock" aria-hidden="true"></span>Median cycle time</p>
     <p class="vc-stat__value">3.6<span class="vc-stat__unit">days</span></p>
     <p class="vc-stat__delta vc-stat__delta--up"><span class="vc-icon vc-icon--arrow-down" aria-hidden="true"></span>−1.2 days</p>
     <p class="vc-stat__note">shorter is better</p>
-    <!-- @chart sparkline down 2 -->
+    <!-- @chart gates-sparkline -->
   </article>
   <article class="vc-stat">
     <p class="vc-stat__label"><span class="vc-icon vc-icon--warning" aria-hidden="true"></span>Open exceptions</p>
     <p class="vc-stat__value">128</p>
     <p class="vc-stat__delta vc-stat__delta--down"><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>+23</p>
     <p class="vc-stat__note">since Monday</p>
-    <!-- @chart sparkline wave 3 -->
+    <!-- @chart gates-sparkline -->
   </article>
   <article class="vc-stat">
     <p class="vc-stat__label"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Agent accuracy</p>
     <p class="vc-stat__value">94.1<span class="vc-stat__unit">%</span></p>
     <p class="vc-stat__delta"><span class="vc-icon vc-icon--minus" aria-hidden="true"></span>±0.0</p>
     <p class="vc-stat__note">stable for 6 weeks</p>
-    <!-- @chart sparkline flat 4 -->
+    <!-- @chart gates-sparkline -->
   </article>
 </div>
 <!-- /demo -->
@@ -201,7 +201,7 @@ description: Tables with sorting, sticky headers and tabular numbers; KPI stat c
 
 <h2>Chart frame</h2>
 <p><code>.vc-chart</code> is a <code>&lt;figure&gt;</code> with a title, a subtitle, the chart, a legend and a source line. Vici doesn't include a charting library. Draw with SVG, D3, Observable Plot or Vega-Lite and use the <code>--vc-data-*</code> tokens for colour. Recommended chart types and the palettes are on <a href="{{root}}guidelines/data-viz.html">Data visualisation</a>.</p>
-<!-- @chart bars -->
+<!-- @chart gates -->
 
 <h3>Anatomy</h3>
 <p>The frame around a chart you draw yourself. Give the SVG a <code>width</code> and <code>height</code> (the size you drew it at) and wrap it in <code>.vc-chart__plot</code>: the chart keeps that size, so its 11&nbsp;px labels stay 11&nbsp;px, and in narrower columns the plot scrolls sideways (with <code>vici.js</code>, it then also becomes focusable, so keyboards can scroll it). Label bars directly where you can, and add a <code>.vc-legend</code> only when there are several series.</p>

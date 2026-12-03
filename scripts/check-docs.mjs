@@ -147,7 +147,9 @@ if (idsOf.has('components/classes.html')) {
   if (missing.length) failures.push(`components/classes.html: no row for ${missing.length} of the ${cssClasses.length} classes in dist/vici.css, such as ${missing.slice(0, 5).join(', ')}`);
   // Every class is shown on a page (D8): a row no page fills is a class nobody can look up, or one the stylesheet
   // no longer needs.
-  const unshown = [...read('components/classes.html').matchAll(/<tr id="class-([a-z0-9_-]+)">(?:(?!<\/tr>)[\s\S])*?No page shows it yet/g)].map((m) => m[1]);
+  const rows = [...read('components/classes.html').matchAll(/<tr id="class-([a-z0-9_-]+)"[^>]*>([\s\S]*?)<\/tr>/g)];
+  if (rows.length !== cssClasses.length) failures.push(`components/classes.html: ${rows.length} rows read for ${cssClasses.length} classes, so check-docs no longer reads the A–Z's markup`);
+  const unshown = rows.filter((m) => m[2].includes('No page shows it yet')).map((m) => m[1]);
   if (unshown.length) failures.push(`components/classes.html: no page shows ${unshown.length} of the classes in dist/vici.css: ${unshown.slice(0, 8).join(', ')}${unshown.length > 8 ? ' …' : ''}`);
 }
 const tokenRows = idsOf.has('start/tokens.html') ? [...new Set([...read('start/tokens.html').matchAll(/<th scope="row"><code>(--vc-[a-z0-9-]+)<\/code><\/th>/g)].map((m) => m[1]))] : [];

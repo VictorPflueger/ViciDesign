@@ -199,13 +199,55 @@ const readable = (hex) => {
 // Small, dependency-free SVG charts used by the docs and the starters. Colours come from the
 // theme tokens through CSS variables, so every chart follows light and dark mode.
 const n1 = (x) => Math.round(x * 10) / 10;
+// The rebuild's own record, a real series for the charts: gates met after each task's evidence run, Tasks 4 to 15
+// (the commits "Gates: evidence on the Task N commits" in git, from rework/GATES.md).
+const GATES_MET = { total: 53, tasks: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], met: [24, 24, 25, 25, 25, 25, 25, 28, 30, 30, 31, 31] };
+
+export const CHARTS = {
+  // A line chart drawn at the width it is shown at (an argument, default 600), so its labels are never scaled;
+  // .vc-chart__plot scrolls when the column is narrower. Grey with one point: the line in the rest's grey and the
+  // latest reading a square in the point colour, labelled.
+  gates(arg) {
+    const { tasks, met, total } = GATES_MET;
+    const W = Number(arg) || 600, H = 240, L = 36, B = 30, T = 14, R = 84;
+    const max = 55;
+    const ih = H - T - B;
+    const x = (i) => L + (i * (W - L - R)) / (tasks.length - 1);
+    const y = (v) => T + ih - (v / max) * ih;
+    let out = '';
+    for (let v = 0; v <= 50; v += 10) out += `<line class="vc-chart__grid" x1="${L}" x2="${W - R}" y1="${n1(y(v))}" y2="${n1(y(v))}"/><text class="vc-chart__axis" x="${L - 8}" y="${n1(y(v) + 4)}" text-anchor="end">${v}</text>`;
+    tasks.forEach((t, i) => { out += `<text class="vc-chart__axis" x="${n1(x(i))}" y="${H - 8}" text-anchor="middle">${t}</text>`; });
+    out += `<path d="${met.map((v, i) => `${i ? 'L' : 'M'}${n1(x(i))} ${n1(y(v))}`).join(' ')}" fill="none" style="stroke:var(--vc-data-rest)" stroke-width="2"/>`;
+    const lx = x(tasks.length - 1), ly = y(met.at(-1));
+    out += `<rect x="${n1(lx - 4)}" y="${n1(ly - 4)}" width="8" height="8" style="fill:var(--vc-data-point)"/>`;
+    out += `<text class="vc-chart__axis" x="${n1(lx + 12)}" y="${n1(ly + 4)}" style="fill:var(--vc-data-point);font-weight:600">${met.at(-1)} of ${total}</text>`;
+    return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">Gates met while Vici 2.0 was rebuilt</p><p class="vc-chart__subtitle">Of ${total}, after the evidence run of each task, Tasks ${tasks[0]} to ${tasks.at(-1)}</p></figcaption><div class="vc-chart__plot"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Line chart: gates met rise from ${met[0]} after Task ${tasks[0]} to ${met.at(-1)} after Task ${tasks.at(-1)}, of ${total}.">${out}</svg></div><p class="vc-chart__source">Source: the evidence runs in <code>rework/GATES.md</code>, 3 December 2026.</p></figure>`;
+  },
+
+  // The same series as a sparkline: the line and its faint ground in grey, the latest reading a square in the
+  // point colour (data.css).
+  'gates-sparkline'() {
+    const vals = GATES_MET.met;
+    const W = 200, H = 44, pad = 4;
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const x = (i) => pad + (i * (W - 2 * pad)) / (vals.length - 1);
+    const y = (v) => pad + (H - 2 * pad) * (1 - (v - min) / (max - min || 1));
+    const line = vals.map((v, i) => `${i ? 'L' : 'M'}${n1(x(i))} ${n1(y(v))}`).join(' ');
+    const area = `${line} L${n1(x(vals.length - 1))} ${H} L${n1(x(0))} ${H} Z`;
+    const lx = x(vals.length - 1), ly = y(vals.at(-1));
+    return `<svg class="vc-sparkline" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path class="vc-sparkline__area" d="${area}"/><path class="vc-sparkline__line" d="${line}"/><rect class="vc-sparkline__marker" x="${n1(lx - 3.5)}" y="${n1(ly - 3.5)}" width="7" height="7"/></svg>`;
+  },
+};
+
 const hexPts = (cx, cy, r, pointy = false) =>
   [0, 60, 120, 180, 240, 300].map((a) => {
     const t = ((a + (pointy ? 30 : 0)) * Math.PI) / 180;
     return `${n1(cx + r * Math.cos(t))},${n1(cy + r * Math.sin(t))}`;
   }).join(' ');
 
-export const CHARTS = {
+// 1.x's charts: hexagon markers, pastel series and sample figures. Only the app and dashboard starters still draw
+// them, until Task 19 rebuilds the starters; the chart widget refuses them on a docs page.
+const CHARTS_1X = {
   // Charts with text are drawn at the width they are shown at (an argument, default 600),
   // so their 11 px labels are never scaled; .vc-chart__plot scrolls when the column is narrower.
   bars(arg) {
@@ -649,10 +691,11 @@ ${rows}
       return `<img src="{{root}}assets/brand/${file}" alt="" width="${px}" height="${px}">`;
     },
 
-    chart: (name) => {
+    chart: (name, starter = false) => {
       const [kind, ...rest] = name.split(/\s+/);
-      if (!CHARTS[kind]) throw new Error(`@chart: unknown chart ${kind}`);
-      return CHARTS[kind](rest.join(' '));
+      const draw = CHARTS[kind] || (starter && CHARTS_1X[kind]);
+      if (!draw) throw new Error(CHARTS_1X[kind] ? `@chart: ${kind} is a 1.x chart, left for the starters until Task 19` : `@chart: unknown chart ${kind}`);
+      return draw(rest.join(' '));
     },
 
     // <!-- @token container.prose --> → the resolved value of any token
@@ -779,30 +822,42 @@ ${rows}
 </figure>
 <script src="{{root}}assets/docs/starters.js" defer></script>`;
     },
-
-    'nav-cards': (section) => {
-      const list = pages.filter((p) => p.meta.section === section).sort((a, b) => a.order - b.order);
-      return `<div class="vc-grid doc-nav-cards" style="--vc-grid-min:15rem">${list
-        .map((p) => `<article class="vc-card vc-card--interactive"><div class="vc-card__body"><span class="vc-cell vc-cell--lg" aria-hidden="true"><span class="vc-icon vc-icon--${p.meta.icon || 'square'}"></span></span><h3 class="vc-card__title"><a class="vc-card__link" href="{{root}}${p.path}">${esc(p.meta.title)}</a></h3><p class="vc-card__meta">${esc(p.meta.description || '')}</p></div></article>`)
-        .join('')}</div>`;
-    },
   };
   return table;
 }
 
 // ------------------------------------------------------------------ demos
-function renderDemos(body, counter) {
+/** The class string of a demo's markup: its blocks and modifiers in the order they first appear, without icons;
+ *  parts (`__`) only when the demo shows nothing else, as the code shows them. */
+function classString(html) {
+  const seen = [];
+  for (const m of html.matchAll(/(?<![\w-])class="([^"]*)"/g)) {
+    for (const c of m[1].split(/\s+/)) if (c.startsWith('vc-') && !/^vc-icon(--|$)/.test(c) && !seen.includes(c)) seen.push(c);
+  }
+  const blocks = seen.filter((c) => !c.includes('__'));
+  return blocks.length ? blocks : seen;
+}
+
+/** Live demos with copyable code. On the component pages (D8) the code comes first, unfolded, under the classes it
+ *  uses, and what it renders follows; elsewhere the demo leads and its code is folded under it. */
+function renderDemos(body, counter, codeFirst = false) {
   return body.replace(/<!--\s*demo([^>]*?)-->([\s\S]*?)<!--\s*\/demo\s*-->/g, (all, opts, html) => {
     const options = opts.trim().split(/\s+/).filter(Boolean);
     const id = `demo-code-${++counter.n}`;
-    const classes = ['doc-demo', ...options.filter((o) => !['nocode', 'dark', 'split'].includes(o)).map((o) => `doc-demo--${o}`)];
+    const classes = ['doc-demo', ...options.filter((o) => !['nocode', 'dark', 'split'].includes(o)).map((o) => `doc-demo--${o}`), ...(codeFirst ? ['doc-demo--code-first'] : [])];
     const code = dedent(html);
     const preview = options.includes('split')
       ? `<div class="doc-demo__split"><div class="doc-demo__preview" data-theme="light">${html}</div><div class="doc-demo__preview" data-theme="dark">${html.replace(/\sid="([^"]+)"/g, ' id="$1-dark"').replace(/\sfor="([^"]+)"/g, ' for="$1-dark"').replace(/\saria-(controls|labelledby|describedby)="([^"]+)"/g, ' aria-$1="$2-dark"').replace(/\sname="([^"]+)"/g, ' name="$1-dark"')}</div></div>`
       : `<div class="doc-demo__preview"${options.includes('dark') ? ' data-theme="dark"' : ''}>${html}</div>`;
+    const copy = `<button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#${id}" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button>`;
+    if (codeFirst && !options.includes('nocode')) {
+      const names = classString(html);
+      const bar = `<div class="doc-demo__bar"><p class="doc-demo__classes"><span class="doc-demo__label">Classes</span> ${names.map((c) => `<code>${c}</code>`).join(' ')}</p>${copy}</div>`;
+      return `<div class="${classes.join(' ')}"><div class="doc-demo__code">${bar}<pre><code id="${id}">${highlight(code)}</code></pre></div>${preview}</div>`;
+    }
     const codeBlock = options.includes('nocode')
       ? ''
-      : `<div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="${id}">${highlight(code)}</code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#${id}" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div>`;
+      : `<div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="${id}">${highlight(code)}</code></pre></details>${copy}</div>`;
     return `<div class="${classes.join(' ')}">${preview}${codeBlock}</div>`;
   });
 }
@@ -859,7 +914,7 @@ function renderBody(page, widgets, counter) {
     return `<h${level}${attrs}>${inner}</h${level}>`;
   });
   // 4. live demos with copyable code
-  body = body.replace(/@@DEMO_(\d+)@@/g, (all, i) => renderDemos(expand(demos[Number(i)]), counter));
+  body = body.replace(/@@DEMO_(\d+)@@/g, (all, i) => renderDemos(expand(demos[Number(i)]), counter, page.meta.section === 'Components'));
   page.html = body.replace(/\{\{root\}\}/g, rootRel);
   page.toc = toc;
   page.outline = outline;
@@ -881,14 +936,21 @@ function classIndexBody(classes, places, pages) {
     const section = place.hash ? page.outline.find((h) => h.id === place.hash) : null;
     return `<a href="{{root}}${page.path}${place.hash ? `#${place.hash}` : ''}">${esc(page.meta.title)}${section ? `, ${esc(section.text)}` : ''}</a>`;
   };
+  // A block's own row leads; its modifiers and parts follow with the block's name greyed, so the eye runs down
+  // what tells them apart.
+  const name = (c) => {
+    const at = c.search(/--|__/);
+    return at < 0 ? `<code>${c}</code>` : `<code><span class="doc-classes__root">${c.slice(0, at)}</span>${c.slice(at)}</code>`;
+  };
   return `<header class="doc-hero">
   <h1>Classes A–Z</h1>
   <p class="vc-lead">Every class in <code>dist/vici.css</code>, ${classes.length} in all, with the page and section that show it. ${shown === classes.length ? 'Each one is shown somewhere.' : `${classes.length - shown} are not shown on a page yet.`} Search finds each by its name.</p>
+  <nav class="doc-letters" aria-label="Letters">${[...letters.keys()].map((l) => `<a href="#letter-${l.toLowerCase()}">${l}</a>`).join('')}</nav>
 </header>
 ${[...letters].map(([letter, list]) => `<h2 id="letter-${letter.toLowerCase()}">${letter}</h2>
 <div class="vc-table-wrap"><table class="vc-table vc-table--compact doc-classes">
 <thead><tr><th scope="col">Class</th><th scope="col">Shown on</th></tr></thead>
-<tbody>${list.map((c) => `<tr id="class-${c}"><th scope="row"><code>${c}</code></th><td>${where(c)}</td></tr>`).join('')}</tbody></table></div>`).join('\n')}`;
+<tbody>${list.map((c) => `<tr id="class-${c}"${/--|__/.test(c) ? '' : ' class="doc-classes__block"'}><th scope="row">${name(c)}</th><td>${where(c)}</td></tr>`).join('')}</tbody></table></div>`).join('\n')}`;
 }
 
 export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats, css, dist = [], generated = () => undefined }) {
@@ -1045,7 +1107,7 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
     const html = s.raw
       .replace(/<!--\s*@([a-z-]+)\s*([^>]*?)\s*-->/g, (all, name, arg) => {
         if (!widgets[name]) throw new Error(`Unknown widget @${name} in starter ${s.file}`);
-        return widgets[name](arg);
+        return widgets[name](arg, true);
       })
       .replace(/\{\{version\}\}/g, version);
     out.push([`starters/${s.file}`, html.replace(/\{\{root\}\}/g, '../')]);

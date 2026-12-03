@@ -343,6 +343,31 @@
 .doc-demo__copy[data-vc-copied='true'],
 .doc-copy[data-vc-copied='true'] { color: var(--vc-success-text); }
 
+/* Component pages lead with their code (D8): the classes it uses and Copy in a bar, the code unfolded under it, and
+   what it renders below, so a reader who searched for a class lands on the markup to copy. */
+.doc-demo--code-first .doc-demo__code { border-top: 0; border-bottom: 1px solid var(--vc-border-subtle); }
+.doc-demo__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vc-space-3);
+  min-height: 2.75rem;
+  padding: var(--vc-space-1) var(--vc-space-2) var(--vc-space-1) var(--vc-space-4);
+  border-bottom: 1px solid var(--vc-border-subtle);
+}
+.doc-demo__classes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--vc-space-1) var(--vc-space-3);
+  margin: 0;
+  font-size: var(--vc-font-size-xs);
+}
+.doc-demo__label { color: var(--vc-text-muted); font-weight: var(--vc-weight-semibold); }
+.doc-demo__classes code { padding: 0; border: 0; background: none; color: var(--vc-text); font-size: var(--vc-font-size-xs); }
+.doc-demo--code-first .doc-demo__copy { position: static; flex: none; }
+.doc-demo--code-first .doc-demo__code pre { max-height: 20rem; padding-top: var(--vc-space-4); }
+
 /* The starters' exhibit (home, Getting started): Copy closes each row; without a script it can't copy, so it goes.
    On a phone each row is a block: the name and Copy on one line, then what it is for, then the guide it opens with. */
 .doc-starters .doc-starters__copy { width: 1%; text-align: end; white-space: nowrap; }
@@ -867,13 +892,31 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 .doc-home-cover .vc-lead { max-width: 44rem; margin: 0; }
 .doc-home-actions { display: flex; flex-wrap: wrap; gap: var(--vc-space-3); margin: var(--vc-space-8) 0 0; }
 .doc-article > .vc-exhibit { margin-block: var(--vc-space-6) var(--vc-space-4); }
+/* Classes A–Z: a letter strip of 40 px targets under the lead; names as text, not chips, a block's own row in ink
+   and its modifiers and parts set in under it, the block's name greyed. */
+.doc-letters { display: flex; flex-wrap: wrap; gap: var(--vc-space-1); margin-top: var(--vc-space-5); }
+.doc-letters a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--vc-border-subtle);
+  color: var(--vc-text);
+  font-weight: var(--vc-weight-semibold);
+  text-decoration: none;
+}
+.doc-letters a:hover { background: var(--vc-surface-hover); }
+.doc-classes th code { padding: 0; border: 0; background: none; color: var(--vc-text); }
+.doc-classes tr:not(.doc-classes__block) th code { padding-inline-start: var(--vc-space-4); }
+.doc-classes__block th code { font-weight: var(--vc-weight-semibold); }
+.doc-classes__root { color: var(--vc-text-muted); }
+
 /* class names in a table cell read as a list of names, without a chip around each */
 .doc-parts td code { display: inline; padding: 0; border: 0; background: none; }
 
 /* ---------------------------------------------------------------- changelog */
 /* Its entries are paragraphs in a list: a little air between them. */
 .doc--plain .doc-article > ul > li + li { margin-top: var(--vc-space-3); }
-.doc-nav-cards .vc-card__body { gap: var(--vc-space-3); }
 
 /* ---------------------------------------------------------------- brand */
 .doc-logo-grid {
