@@ -26,7 +26,7 @@ const STARTERS = ['starters/app.html', 'starters/dashboard.html', 'starters/blan
 const good = read('starters/app.html');
 // The app starter in two languages: a German guide beside the English one, each with its button, and the
 // key figures named in German in the German guide's How it works rows.
-const KPI_DE = { 'Open exceptions': 'Offene Ausnahmen', 'Auto-resolved': 'Automatisch geklärt', 'Value at risk': 'Wert im Risiko' };
+const KPI_DE = { 'Money recovered': 'Zurückgeholt', 'Left to decide': 'Noch offen', 'Detection to decision': 'Bis zur Entscheidung' };
 let dialogDe = good.match(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/)[0]
   .replace('id="guide"', 'id="guide-de" lang="de"')
   .replace('aria-labelledby="guide-title"', 'aria-labelledby="guide-de-title"')
@@ -46,7 +46,7 @@ const planted = {
   'two leads in a chapter': good.replace('<p class="vc-guide__lead">', '<p class="vc-guide__lead">One more.</p><p class="vc-guide__lead">'),
   'step without a time': good.replace(/<span class="vc-guide__time">1 min<\/span>/, ''),
   'step without a sentence to say': good.replace(/(<ol class="vc-guide__path">\s*<li><strong>[^<]*<\/strong>) “[^”]*”/, '$1'),
-  'list of six items': good.replace(/<div class="vc-table-wrap"><table class="vc-table vc-table--compact">\s*<caption>This morning's run<\/caption>[\s\S]*?<\/table><\/div>/, `<ul>${'<li>An item</li>'.repeat(6)}</ul>`),
+  'list of six items': good.replace(/<div class="vc-table-wrap"><table class="vc-table vc-table--compact">\s*<caption>This week's run<\/caption>[\s\S]*?<\/table><\/div>/, `<ul>${'<li>An item</li>'.repeat(6)}</ul>`),
   'does not open by itself': good.replace(' data-vc-guide-auto', ''),
   'guide after the byline': good.replace(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/, '').replace('</body>', `${good.match(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/)[0]}\n</body>`),
   'eyebrow inside': good.replace('<h3>', '<p class="vc-eyebrow">Chapter 1 of 3</p><h3>'),
@@ -54,16 +54,16 @@ const planted = {
   'key figure explained outside How it works': good
     .replace('<main', '<p class="vc-stat" data-vc-kpi="Pallets per hour">48</p><main')
     .replace('<p class="vc-guide__lead">Four steps', '<p class="vc-guide__lead">Pallets per hour counts the work. Four steps'),
-  'key figure row without its value': good.replace(/(<th scope="row">Open exceptions<\/th><td>[^<]*<\/td>)<td[^>]*>[^<]*<\/td>/, '$1'),
+  'key figure row without its value': good.replace(/(<th scope="row">Money recovered<\/th><td>[^<]*<\/td>)<td[^>]*>[^<]*<\/td>/, '$1'),
   'heading too long': good.replace(/<h3>[^<]*<\/h3>/, `<h3>${'A heading that runs far beyond the sixty characters a guide allows'}</h3>`),
   'two guides, one without lang': twoLanguages.replace('id="guide-de" lang="de"', 'id="guide-de"'),
   'two guides in one language': twoLanguages.replace('id="guide-de" lang="de"', 'id="guide-de" lang="en-GB"'),
   'a German guide with an English title': twoLanguages.replace('id="guide-de-title">So funktioniert der Prototyp<', 'id="guide-de-title">How the prototype works<'),
-  'a key figure the German guide has no row for': twoLanguages.replace('data-vc-kpi-de="Wert im Risiko"', 'data-vc-kpi-de="Gefährdeter Wert"'),
+  'a key figure the German guide has no row for': twoLanguages.replace('data-vc-kpi-de="Bis zur Entscheidung"', 'data-vc-kpi-de="Fund bis Entscheidung"'),
   'a second guide without its own button': twoLanguages.replace(/<button\b[^>]*data-vc-guide-open="guide-de"[^>]*>[\s\S]*?<\/button>/, ''),
-  'a key figure for part of the data that says nothing of the rest': good.replace('data-vc-kpi="Open exceptions"', 'data-vc-kpi="Open exceptions" data-vc-part="exceptions over €1,000"'),
+  'a key figure for part of the data that says nothing of the rest': good.replace('data-vc-kpi="Detection to decision"', 'data-vc-kpi="Detection to decision" data-vc-part="flags over €1,000"'),
   'a session cost that reads as money spent': good.replace('<main', '<article class="vc-stat" data-vc-kpi="Session cost"><p class="vc-stat__label">Session cost</p><p class="vc-stat__value">€0.38</p><p class="vc-stat__note">Estimated, simulated run</p></article><main')
-    .replace('<tr><th scope="row">Open exceptions</th>', '<tr><th scope="row">Session cost</th><td>What a live run would cost</td><td class="vc-num">€0.38</td></tr><tr><th scope="row">Open exceptions</th>'),
+    .replace('<tr><th scope="row">Money recovered</th>', '<tr><th scope="row">Session cost</th><td>What a live run would cost</td><td class="vc-num">€0.38</td></tr><tr><th scope="row">Money recovered</th>'),
 };
 const selfFailures = [];
 const goodProblems = guideProblems(good);
@@ -73,13 +73,13 @@ for (const [name, html] of Object.entries(planted)) {
   else if (!guideProblems(html).length) selfFailures.push(`missed: ${name}`);
 }
 // The control: the same key figure passes once the How it works chapter gives it a row.
-const named = planted['key figure the guide never names'].replace('<tr><th scope="row">Open exceptions</th>', '<tr><th scope="row">Pallets per hour</th><td>Pallets the cell builds in an hour</td><td class="vc-num">48</td></tr><tr><th scope="row">Open exceptions</th>');
+const named = planted['key figure the guide never names'].replace('<tr><th scope="row">Money recovered</th>', '<tr><th scope="row">Pallets per hour</th><td>Pallets the cell builds in an hour</td><td class="vc-num">48</td></tr><tr><th scope="row">Money recovered</th>');
 const namedProblems = guideProblems(named);
 if (named === planted['key figure the guide never names']) selfFailures.push('the control changed nothing');
 else if (namedProblems.length) selfFailures.push(`a key figure with its row in How it works was rejected: ${namedProblems.join('; ')}`);
 // A key figure for part of the data passes once a vc-stat__also line says what lies outside it.
 const partPage = planted['a key figure for part of the data that says nothing of the rest'];
-const withAlso = partPage.replace(/(data-vc-part="exceptions over €1,000"[^>]*>[\s\S]*?)(<\/article>)/, '$1<p class="vc-stat__also">3 more under €1,000</p>$2');
+const withAlso = partPage.replace(/(data-vc-part="flags over €1,000"[^>]*>[\s\S]*?)(<\/div>)/, '$1<span class="vc-stat__also">3 flags under €1,000 wait longer</span>$2');
 const alsoProblems = guideProblems(withAlso);
 if (withAlso === partPage) selfFailures.push('the also-line control changed nothing');
 else if (alsoProblems.length) selfFailures.push(`a key figure for part of the data with its also line was rejected: ${alsoProblems.join('; ')}`);
