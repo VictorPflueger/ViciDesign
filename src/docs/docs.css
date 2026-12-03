@@ -309,8 +309,6 @@
   color: var(--vc-text-muted);
   font-size: var(--vc-font-size-xs);
   font-weight: var(--vc-weight-semibold);
-  letter-spacing: var(--vc-tracking-caps);
-  text-transform: uppercase;
   list-style: none;
   cursor: pointer;
 }
@@ -851,8 +849,8 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 }
 @media (max-width: 599px) {
   .doc-search {
-    width: 100vw;
-    max-width: 100vw;
+    width: 100%;
+    max-width: 100%;
     height: 100dvh;
     max-height: 100dvh;
     margin: 0;

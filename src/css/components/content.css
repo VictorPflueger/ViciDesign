@@ -258,8 +258,6 @@
     color: var(--vc-text-subtle);
     font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-semibold);
-    letter-spacing: var(--vc-tracking-caps);
-    text-transform: uppercase;
   }
   .vc-divider::before,
   .vc-divider::after {

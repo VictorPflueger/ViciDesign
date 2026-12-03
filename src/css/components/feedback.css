@@ -115,7 +115,7 @@
     display: flex;
     flex-direction: column-reverse;
     gap: var(--vc-space-2);
-    width: min(24rem, calc(100vw - 2rem));
+    width: min(24rem, calc(100% - 2rem));   /* fixed: 100 % is the viewport without its scrollbar */
     pointer-events: none;
   }
   .vc-toast {
@@ -192,8 +192,11 @@
     opacity: 1;
     visibility: visible;
     translate: -50% 0;
-    transition-delay: 120ms, 120ms, 0s;
+    transition-delay: 0s;
   }
+  /* The pointer waits a moment, so passing over a row of buttons doesn't flash their labels; the keyboard
+     shows the label at once. */
+  .vc-tooltip-anchor:hover:not(:focus-within) > .vc-tooltip { transition-delay: 120ms, 120ms, 0s; }
   .vc-tooltip-anchor[data-dismissed] > .vc-tooltip {
     opacity: 0;
     visibility: hidden;
@@ -231,13 +234,18 @@
     overflow: hidden;
     background: var(--vc-track);
   }
+  /* The fill is the whole track scaled to the value from the start edge, so a change moves the compositor's
+     transform rather than the layout's width. */
   .vc-progress__bar {
     display: block;
-    width: calc(clamp(0, var(--value, 0), 100) * 1%);
+    width: 100%;
     height: 100%;
     background: var(--_fill);
-    transition: width var(--vc-duration-slow) var(--vc-ease-standard);
+    transform: scaleX(calc(clamp(0, var(--value, 0), 100) / 100));
+    transform-origin: left center;
+    transition: transform var(--vc-duration-slow) var(--vc-ease-standard);
   }
+  .vc-progress__bar:dir(rtl) { transform-origin: right center; }
   .vc-progress[style*='--value: 0;'] .vc-progress__bar,
   .vc-progress[style*='--value:0;'] .vc-progress__bar { visibility: hidden; }
   .vc-progress--sm { --_h: 0.375rem; }
@@ -247,6 +255,7 @@
   .vc-progress--danger { --_fill: var(--vc-danger-solid); }
   .vc-progress--indeterminate .vc-progress__bar {
     width: 35%;
+    transform: none;
     animation: vc-indeterminate 1.4s var(--vc-ease-standard) infinite;
   }
   /* Reduced motion: no moving bar (it would freeze at a position that reads like a value),

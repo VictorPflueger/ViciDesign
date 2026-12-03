@@ -23,35 +23,62 @@
   </script>
   <style>
     /* The page's layout only; every part is a Vici component. A cover on the merlot field beside Exhibit 1 of the
-       work, like a deck's title slide: its words stay in view while the exhibit scrolls past. Then the topics,
-       the experience and a close on the merlot field again. The gutter is Vici's, clamp(1rem, 4vw, 2.5rem). */
+       work, like a deck's title slide: its words stay in view while the exhibit scrolls past. Then the topics and
+       the experience, each with its head on the cover's column and its body on the exhibit's, and a close on the
+       merlot field again. Everything keeps to the band's measure: on a wide screen the words start where the band's
+       start and the fields run on to the window's edges. The gutter is Vici's, clamp(1rem, 4vw, 2.5rem). */
+    .hero, .part, .close, .foot {
+      --_g: clamp(1rem, 4vw, 2.5rem);
+      --_edge: max(var(--_g), calc((100% - var(--vc-container-wide)) / 2));
+    }
     .vc-header__brand > svg { height: 1.75rem; }
-    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-    .cover { display: block; padding: 0; }
+    .hero { display: grid; grid-template-columns: var(--_edge) minmax(0, 5fr) minmax(0, 7fr) var(--_edge); }
+    .cover { grid-column: 1 / 3; display: grid; grid-template-columns: subgrid; gap: 0; padding: 0; }   /* the band's own gap would shift the subgrid's lines */
     .cover__in,
-    .close { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--vc-space-6); padding: var(--vc-space-12) clamp(1rem, 4vw, 2.5rem); }
-    .cover__in { position: sticky; top: var(--vc-band-height); min-height: calc(100dvh - var(--vc-band-height)); box-sizing: border-box; }
-    .cover .vc-claim { margin: 0; max-width: 11ch; font-size: clamp(2.25rem, 1.25rem + 3vw, 4rem); line-height: 1.06; hyphens: auto; }
+    .close { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--vc-space-6); }
+    .cover__in { grid-column: 2; align-self: start; position: sticky; top: var(--vc-band-height); box-sizing: border-box; min-height: calc(100dvh - var(--vc-band-height)); gap: var(--vc-space-8); padding: var(--vc-space-12) var(--_g) var(--vc-space-12) 0; }
+    .cover .vc-claim { margin: 0; max-width: 11ch; font-size: clamp(2.25rem, 0.25rem + 6vw, 6rem); line-height: 1.04; hyphens: auto; }
     .cover p,
     .close p { max-width: 36ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
-    .work { padding: var(--vc-space-10) clamp(1rem, 4vw, 2.5rem); }
+    .work { grid-column: 3 / 5; display: grid; grid-template-columns: subgrid; align-content: start; padding-block: var(--vc-space-8); }
+    .work > .vc-exhibit { grid-column: 1; margin-inline-start: var(--_g); }
     .work tbody th { width: 9rem; vertical-align: top; color: var(--vc-text-muted); font-weight: var(--vc-weight-semibold); }
     .work td { vertical-align: top; }
-    .work .name { font-weight: var(--vc-weight-semibold); }
-    .work .kind { color: var(--vc-text-muted); text-align: end; white-space: nowrap; }
+    /* a prototype's name and what it is: side by side on a wide screen, the name above it where room is short */
+    .proto { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vc-space-1) var(--vc-space-6); }
+    .proto > a { font-weight: var(--vc-weight-semibold); }
     .work tr.group > * { border-top: var(--vc-stroke-thin) solid var(--vc-border); }
-    .part { padding-block: var(--vc-space-16); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
-    .part h2 { margin: 0 0 var(--vc-space-6); }
-    .part__lead { max-width: 60ch; margin: 0 0 var(--vc-space-8); color: var(--vc-text-muted); }
-    .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); margin: 0; padding: 0; list-style: none; border-top: var(--vc-stroke-thin) solid var(--vc-text); }
+    .part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; padding: clamp(5rem, 2.5rem + 6vw, 9rem) var(--_edge) clamp(3rem, 1.5rem + 3vw, 5rem); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .part__head { padding-inline-end: var(--_g); }
+    .part__body { padding-inline-start: var(--_g); }
+    .part h2,
+    .close h2 { margin: 0; font-size: clamp(2rem, 1.25rem + 2vw, 3.25rem); line-height: 1.08; }
+    .part__head p { max-width: 36ch; margin: var(--vc-space-4) 0 0; color: var(--vc-text-muted); }
+    .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); margin: 0; padding: 0; list-style: none; border-top: var(--vc-stroke-thin) solid var(--vc-text); }
     .topics > li { display: flex; align-items: center; gap: var(--vc-space-3); margin: 0; padding: var(--vc-space-4) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); font-size: var(--vc-font-size-lg); font-weight: var(--vc-weight-semibold); }
-    .close h2 { margin: 0; color: var(--vc-on-band); }
-    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--vc-space-6); padding-inline: clamp(1rem, 4vw, 2.5rem); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    .part .vc-timeline { margin: 0; }
+    .close { padding: clamp(4rem, 1.5rem + 5vw, 8rem) var(--_edge); }
+    .close h2 { color: var(--vc-on-band); font-size: clamp(2.25rem, 1.25rem + 3vw, 4rem); }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--vc-space-6); padding-inline: var(--_edge); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
     .foot > * { margin: 0; }
+    @media (min-width: 1200px) {
+      .proto { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+    }
     @media (max-width: 999.98px) {
-      .hero { grid-template-columns: minmax(0, 1fr); }
-      .cover__in { position: static; min-height: 0; }
+      .hero { grid-template-columns: var(--_edge) minmax(0, 1fr) var(--_edge); }
+      .cover,
+      .work { grid-column: 1 / -1; }
+      .cover__in { position: static; min-height: 0; padding-inline-end: 0; }
+      .work > .vc-exhibit { grid-column: 2; margin-inline-start: 0; }
       .work tbody th { width: auto; }
+      .part { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-8); }
+      .part__head,
+      .part__body { padding-inline: 0; }
+    }
+    @media (max-width: 39.99em) {
+      .work :is(th, td) { padding-inline: var(--vc-space-2); }
+      .work :is(thead th:first-child, tbody th) { padding-inline-start: 0; }
+      .work :is(thead th:last-child, td) { padding-inline-end: 0; }
     }
   </style>
 </head>
@@ -85,7 +112,7 @@
       <section class="cover vc-band" aria-labelledby="claim">
         <div class="cover__in">
           <h1 class="vc-claim" id="claim">Agentic-AI prototypes, <mark>built to be shown</mark>.</h1>
-          <p>I'm Victor Pflüger, a consultant for data science and AI. I build prototypes, demos and challenges that partners and clients see in meetings, or open from a link.</p>
+          <p>I’m Victor Pflüger, a consultant for data science and AI.</p>
           <div class="vc-cluster">
             <a class="vc-button vc-button--lg" href="#work">See the work</a>
             <a class="vc-button vc-button--secondary vc-button--lg" href="#contact">Get in touch</a>
@@ -97,34 +124,36 @@
           <figcaption><span class="vc-exhibit__no">Exhibit 1</span>Twelve prototypes and one showcase, by topic</figcaption>
           <div class="vc-table-wrap">
             <table class="vc-table">
-              <thead><tr><th scope="col">Topic</th><th scope="col">Name</th><th scope="col">What it is</th><th scope="col" class="kind">Kind</th></tr></thead>
+              <thead><tr><th scope="col">Topic</th><th scope="col">Prototype</th></tr></thead>
               <tbody>
-                <tr class="group"><th scope="rowgroup" rowspan="3">Procurement</th><td class="name"><a href="https://victorpflueger.github.io/PROC-Rebate-Hunter/">Rebate Hunter</a></td><td>Procurement Rebate Hunter</td><td class="kind">Prototype</td></tr>
-                <tr><td class="name"><a href="https://victorpflueger.github.io/PROC-price-variance/">Price Variance Agent</a></td><td>Procurement price variance</td><td class="kind">Prototype</td></tr>
-                <tr><td class="name"><a href="https://victorpflueger.github.io/PROC-data-quality/">Data Quality Agent</a></td><td>Procurement data quality</td><td class="kind">Prototype</td></tr>
-                <tr class="group"><th scope="rowgroup" rowspan="3">Strategy</th><td class="name"><a href="https://victorpflueger.github.io/BMC-challenger/">Business Model Canvas Challenger</a></td><td>Find where a business model breaks, and rebuild it</td><td class="kind">Prototype</td></tr>
-                <tr><td class="name"><a href="https://victorpflueger.github.io/SWOT-challenger/">SWOT Challenger</a></td><td>Strengths, weaknesses, opportunities and threats, put to the test</td><td class="kind">Prototype</td></tr>
-                <tr><td class="name"><a href="https://victorpflueger.github.io/PESTEL-challenger/">PESTEL Challenger</a></td><td>Outside forces, put to the test</td><td class="kind">Prototype</td></tr>
-                <tr class="group"><th scope="rowgroup" rowspan="2">Public sector</th><td class="name"><a href="https://victorpflueger.github.io/dutyradar/">Duty Radar</a></td><td>Find, cluster and price duties</td><td class="kind">Prototype</td></tr>
-                <tr><td class="name"><a href="https://victorpflueger.github.io/sovereigntyassessment/">Sovereignty Assessment</a></td><td>Digital sovereignty of German public services</td><td class="kind">Prototype</td></tr>
-                <tr class="group"><th scope="rowgroup" rowspan="2">Rail</th><td class="name"><a href="https://victorpflueger.github.io/physicalAI-scheduler/">Timetable Translator</a></td><td>Two timetables, one truth</td><td class="kind">Prototype</td></tr>
-                <tr><td class="name"><a href="https://victorpflueger.github.io/mobilitychallenge/">Dispatch Lab</a></td><td>T-Brain Mobility Challenge</td><td class="kind">Prototype</td></tr>
-                <tr class="group"><th scope="row">Supply chain</th><td class="name"><a href="https://victorpflueger.github.io/supply-chain-navigator/">Navigator</a></td><td>Supply Chain Disruption Navigator</td><td class="kind">Prototype</td></tr>
-                <tr class="group is-point"><th scope="row">Logistics</th><td class="name"><a href="https://victorpflueger.github.io/physicalAI-repacking/">Repack Pilot</a></td><td>Physical AI repacking showcase</td><td class="kind">Showcase</td></tr>
-                <tr class="group"><th scope="row">Innovation</th><td class="name"><a href="https://victorpflueger.github.io/PrototypeIdeator/">Prototype Ideator</a></td><td>From documents to agentic-AI prototypes worth building</td><td class="kind">Prototype</td></tr>
+                <tr class="group"><th scope="rowgroup" rowspan="3">Procurement</th><td><div class="proto"><a href="https://victorpflueger.github.io/PROC-Rebate-Hunter/">Rebate Hunter</a><span>Procurement Rebate Hunter</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/PROC-price-variance/">Price Variance Agent</a><span>Procurement price variance</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/PROC-data-quality/">Data Quality Agent</a><span>Procurement data quality</span></div></td></tr>
+                <tr class="group"><th scope="rowgroup" rowspan="3">Strategy</th><td><div class="proto"><a href="https://victorpflueger.github.io/BMC-challenger/">Business Model Canvas Challenger</a><span>Find where a business model breaks, and rebuild it</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/SWOT-challenger/">SWOT Challenger</a><span>Strengths, weaknesses, opportunities and threats, put to the test</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/PESTEL-challenger/">PESTEL Challenger</a><span>Outside forces, put to the test</span></div></td></tr>
+                <tr class="group"><th scope="rowgroup" rowspan="2">Public sector</th><td><div class="proto"><a href="https://victorpflueger.github.io/dutyradar/">Duty Radar</a><span>Find, cluster and price duties</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/sovereigntyassessment/">Sovereignty Assessment</a><span>Digital sovereignty of German public services</span></div></td></tr>
+                <tr class="group"><th scope="rowgroup" rowspan="2">Rail</th><td><div class="proto"><a href="https://victorpflueger.github.io/physicalAI-scheduler/">Timetable Translator</a><span>Two timetables, one truth</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/mobilitychallenge/">Dispatch Lab</a><span>T-Brain Mobility Challenge</span></div></td></tr>
+                <tr class="group"><th scope="row">Supply chain</th><td><div class="proto"><a href="https://victorpflueger.github.io/supply-chain-navigator/">Navigator</a><span>Supply Chain Disruption Navigator</span></div></td></tr>
+                <tr class="group is-point"><th scope="row">Logistics</th><td><div class="proto"><a href="https://victorpflueger.github.io/physicalAI-repacking/">Repack Pilot</a><span>Physical AI repacking showcase</span></div></td></tr>
+                <tr class="group"><th scope="row">Innovation</th><td><div class="proto"><a href="https://victorpflueger.github.io/PrototypeIdeator/">Prototype Ideator</a><span>From documents to agentic-AI prototypes worth building</span></div></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="vc-exhibit__source">Source: the prototypes on <a href="https://victorpflueger.github.io/VIP/index.html">Victor's website</a>, 3 December 2026.</p>
+          <p class="vc-exhibit__source">Source: the prototypes on <a href="https://victorpflueger.github.io/VIP/index.html">Victor’s website</a>, 3 December 2026.</p>
         </figure>
       </section>
     </div>
 
     <!-- Example text: put the subjects you want to be found for here -->
     <section class="part" id="topics" aria-labelledby="topics-title">
-      <div class="vc-container">
+      <div class="part__head">
         <h2 id="topics-title">Topics</h2>
-        <p class="part__lead">The subjects to be found for, one to a line. Replace the six examples with your own.</p>
+        <p>The subjects to be found for, one to a line. Replace the six examples with your own.</p>
+      </div>
+      <div class="part__body">
         <ul class="topics">
           <li><span class="vc-icon vc-icon--flag" aria-hidden="true"></span>Strategy</li>
           <li><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Prototyping</li>
@@ -138,8 +167,10 @@
 
     <!-- Example text: your roles and studies, the latest first -->
     <section class="part" id="experience" aria-labelledby="experience-title">
-      <div class="vc-container vc-container--narrow">
+      <div class="part__head">
         <h2 id="experience-title">Experience</h2>
+      </div>
+      <div class="part__body">
         <ol class="vc-timeline">
           <li class="vc-timeline__item--current"><span class="vc-timeline__date">Year to today</span><p class="vc-timeline__title">Current role, organisation</p><p class="vc-timeline__text">One line on the focus of this role.</p></li>
           <li class="vc-timeline__item--done"><span class="vc-timeline__date">Year to year</span><p class="vc-timeline__title">Previous role, organisation</p><p class="vc-timeline__text">One line on what you did and achieved.</p></li>
@@ -149,7 +180,7 @@
     </section>
 
     <section class="close vc-band" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Let's talk</h2>
+      <h2 id="contact-title">Let’s talk</h2>
       <p>One sentence on what people should get in touch about, and how quickly you reply.</p>
       <div class="vc-cluster">
         <!-- Replace the address with your own -->

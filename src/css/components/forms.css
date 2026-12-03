@@ -413,40 +413,44 @@
   .vc-slider {
     --_fill: var(--vc-accent);
     --_track: var(--vc-track);
+    --_track-h: 6px;
+    --_thumb-h: 24px;
+    --_target: 40px;
+    --_row: 28px;
     appearance: none;
     display: block;
     width: 100%;
-    height: 40px;
-    margin: -6px 0;
+    height: var(--_target);
+    margin: calc((var(--_row) - var(--_target)) / 2) 0;
     background: transparent;
     cursor: pointer;
   }
   .vc-slider:focus-visible { outline: none; }
   .vc-slider::-webkit-slider-runnable-track {
-    height: 6px;
+    height: var(--_track-h);
     /* the fill ends under the centre of the thumb (14 px wide), wherever the value is */
     --_stop: calc(7px + (100% - 14px) * var(--vc-slider-value, 0));
     background: linear-gradient(to right, var(--_fill) var(--_stop), var(--_track) var(--_stop));
   }
   .vc-slider::-moz-range-track {
-    height: 6px;
+    height: var(--_track-h);
     background: var(--_track);
   }
   .vc-slider::-moz-range-progress {
-    height: 6px;
+    height: var(--_track-h);
     background: var(--_fill);
   }
   .vc-slider::-webkit-slider-thumb {
     appearance: none;
     width: 14px;
-    height: 24px;
-    margin-top: -9px;
+    height: var(--_thumb-h);
+    margin-top: calc((var(--_track-h) - var(--_thumb-h)) / 2);   /* WebKit sets the thumb on the track's top edge */
     border: 0;
     background: var(--_fill);
   }
   .vc-slider::-moz-range-thumb {
     width: 14px;
-    height: 24px;
+    height: var(--_thumb-h);
     border: 0;
     border-radius: 0;
     background: var(--_fill);
@@ -495,7 +499,8 @@
   }
   .vc-chip:hover { background: var(--vc-surface-hover); }
   /* A checkbox inside a label chip becomes the tick itself: invisible (zero width)
-     until checked, still focusable and announced as a checkbox. */
+     until checked, still focusable and announced as a checkbox. The chip makes room for the tick at once;
+     the tick itself fades and grows in, so no frame of the change lays the row out again. */
   .vc-chip > input {
     appearance: none;
     flex: none;
@@ -504,11 +509,15 @@
     margin: 0 -0.4em 0 0;
     background: currentColor;
     mask: var(--vc-svg-check) center / contain no-repeat;
-    transition: width var(--vc-duration-base) var(--vc-ease-enter), margin var(--vc-duration-base) var(--vc-ease-enter);
+    opacity: 0;
+    scale: 0.5;
+    transition: opacity var(--vc-duration-base) var(--vc-ease-enter), scale var(--vc-duration-base) var(--vc-ease-enter);
   }
   .vc-chip > input:checked {
     width: 1.05em;
     margin-right: 0;
+    opacity: 1;
+    scale: 1;
   }
   .vc-chip > input:focus-visible { outline: none; }
   /* Toggle-button chips: add <span class="vc-icon vc-icon--check vc-chip__check"> — shown only when pressed */
@@ -552,7 +561,7 @@
   .vc-rating {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: var(--vc-space-1);
     margin: 0;
     padding: 0;
     border: 0;

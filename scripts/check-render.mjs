@@ -519,6 +519,66 @@ let screenRuns = 0;
   }
 }
 
+// Sticky heads and tooltips (Task 19, from Hallmark's audit of the landing starter, gates 56 and 17). A table's
+// head sticks under the band, not beneath it, where the page scrolls under a sticky band; inside a scrolling wrapper
+// it sticks to the wrapper's top. A tooltip shown by the keyboard opens at once, while one shown by the pointer
+// waits a moment, so a pointer passing over a row of buttons doesn't flash their labels.
+let stickyRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-sticky-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  const js = pathToFileURL(join(ROOT, 'dist/vici.js')).href;
+  const rows = Array.from({ length: 60 }, (_, i) => `<tr><td>Lane ${i + 1}</td><td>€${(i + 1) * 100}</td></tr>`).join('');
+  const table = (id) => `<table class="vc-table"><thead><tr><th scope="col" id="${id}">Lane</th><th scope="col">Amount</th></tr></thead><tbody>${rows}</tbody></table>`;
+  writeFileSync(join(dir, 'sticky.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sticky</title><link rel="stylesheet" href="${css}"><script src="${js}" defer></script></head><body>
+<header class="vc-header" id="band"><div class="vc-header__inner"><a class="vc-header__brand" href="#">Band</a><div class="vc-header__actions"><span class="vc-tooltip-anchor"><button type="button" class="vc-icon-button" id="tip-button" aria-labelledby="tip"><span class="vc-icon vc-icon--moon" aria-hidden="true"></span></button><span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip">Dark theme</span></span></div></div></header>
+<main class="vc-container"><h1>Tables</h1><div id="bare">${table('bare-head')}</div><h2>In a wrapper</h2><div class="vc-table-wrap" id="wrap" style="max-height: 12rem">${table('wrap-head')}</div></main></body></html>`);
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const page = await context.newPage();
+    await page.goto(pathToFileURL(join(dir, 'sticky.html')).href);
+    await page.waitForFunction(() => document.getElementById('tip').hasAttribute('popover'));
+    const problems = [];
+    const heads = await page.evaluate(() => {
+      const out = [];
+      const band = document.getElementById('band');
+      const bare = document.getElementById('bare');
+      window.scrollTo(0, bare.getBoundingClientRect().top + window.scrollY + 900);
+      const head = document.getElementById('bare-head').getBoundingClientRect();
+      const bandBottom = band.getBoundingClientRect().bottom;
+      if (Math.abs(head.top - bandBottom) > 1) out.push(`a table's head sticks at ${Math.round(head.top)} px, the band ends at ${Math.round(bandBottom)} px`);
+      window.scrollTo(0, 0);
+      const wrap = document.getElementById('wrap');
+      wrap.scrollTop = 200;
+      const wrapHead = document.getElementById('wrap-head').getBoundingClientRect();
+      if (Math.abs(wrapHead.top - wrap.getBoundingClientRect().top) > 1) out.push(`in a scrolling wrapper the head sticks ${Math.round(wrapHead.top - wrap.getBoundingClientRect().top)} px below the wrapper's top`);
+      return out;
+    });
+    problems.push(...heads);
+    // the keyboard: the brand, then the button
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const focused = await page.evaluate(() => document.activeElement?.id);
+    if (focused !== 'tip-button') problems.push(`the fixture's second Tab reached ${focused || 'nothing'}, not the button`);
+    await page.waitForTimeout(30);
+    if (!(await page.evaluate(() => document.getElementById('tip').matches(':popover-open')))) problems.push('a tooltip shown by the keyboard is still closed after 30 ms');
+    await page.evaluate(() => document.activeElement.blur());
+    await page.mouse.move(5, 700);
+    await page.waitForTimeout(50);
+    const box = await page.locator('#tip-button').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForTimeout(30);
+    if (await page.evaluate(() => document.getElementById('tip').matches(':popover-open'))) problems.push('a tooltip shown by the pointer opens within 30 ms, so passing over a row of buttons flashes them');
+    await page.waitForTimeout(300);
+    if (!(await page.evaluate(() => document.getElementById('tip').matches(':popover-open')))) problems.push('a tooltip shown by the pointer never opens');
+    await context.close();
+    stickyRuns++;
+    for (const p of problems) failures.push(`sticky heads and tooltips: ${p}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // The How it works guide's look (Task 7): its header is the merlot band in every theme, its title and its close
 // button's focus ring readable on it; the rail lists the chapters as rows of at least 40 px, and the chapter on
 // show carries the highlighter across its row while the others don't; on a phone the rail is a strip of numbered
@@ -966,4 +1026,5 @@ console.log(`Behaviour in ${behaviourRuns} runs: Vici.figure() sets a key figure
 console.log(`Printed without background graphics, the exhibit keeps ${printParts} of its parts that are backgrounds (the claim's highlighter, the point's and the rest's bars, the point row); with economy forced, the control loses them.`);
 console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, a sequence's point step with its square and its time in the point colour, key figures in a row kept apart by hairlines while one that starts a row has none and no inset, no overflow, nothing under 13 px; notes and axis numbers at 14 px or more, notes 1.35 apart, captions and bar labels 1.3; every axis number centred on its tick and the track painting all of its ticks, the last at its end; a pressed button's check shown and one not pressed hidden.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
+console.log(`Sticky heads and tooltips in ${stickyRuns} render: under a sticky band a table's head sticks at the band's foot, inside a scrolling wrapper at the wrapper's top; a tooltip opens at once for the keyboard and after a moment for the pointer.`);
 console.log('RENDER OK');

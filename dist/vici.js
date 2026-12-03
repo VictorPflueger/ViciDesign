@@ -363,16 +363,20 @@
       tip.setAttribute('popover', 'manual');
       var hideTimer = 0;
       var showTimer = 0;
-      function show() {
+      // The pointer waits a moment, so passing over a row of buttons doesn't flash their labels; the
+      // keyboard shows the label at once.
+      function open() {
+        if (anchor.hasAttribute('data-dismissed') || !anchor.isConnected || tip.matches(':popover-open')) return;
+        tip.showPopover();
+        placeTooltip(tip, anchor);
+        openTips.push([tip, anchor]);
+      }
+      function show(delay) {
         window.clearTimeout(hideTimer);
         if (anchor.hasAttribute('data-dismissed') || tip.matches(':popover-open')) return;
         window.clearTimeout(showTimer);
-        showTimer = window.setTimeout(function () {
-          if (anchor.hasAttribute('data-dismissed') || !anchor.isConnected) return;
-          tip.showPopover();
-          placeTooltip(tip, anchor);
-          openTips.push([tip, anchor]);
-        }, 100);
+        if (delay) showTimer = window.setTimeout(open, delay);
+        else open();
       }
       function hide(delay) {
         window.clearTimeout(showTimer);
@@ -383,9 +387,9 @@
         }, delay);
       }
       tip.__vcHide = function () { hide(0); };
-      anchor.addEventListener('mouseenter', show);
+      anchor.addEventListener('mouseenter', function () { show(100); });
       anchor.addEventListener('mouseleave', function () { if (!anchor.contains(document.activeElement)) hide(150); });
-      anchor.addEventListener('focusin', show);
+      anchor.addEventListener('focusin', function () { show(0); });
       anchor.addEventListener('focusout', function (e) { if (!anchor.contains(e.relatedTarget) && !anchor.matches(':hover')) hide(0); });
       // Using the control answers the tooltip: it closes until the pointer or focus leaves. A tap
       // on a phone never shows it, and a menu that the button opens isn't covered by it.

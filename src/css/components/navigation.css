@@ -13,6 +13,8 @@
     top: 0;
     z-index: var(--vc-z-header);
   }
+  /* what sticks below the band (a table's head) starts at its foot */
+  :root:has(.vc-header) { --vc-sticky-top: var(--vc-band-height); }
   .vc-header__inner {
     display: flex;
     flex-wrap: wrap;   /* at large text sizes the actions move to a second row instead of off-screen */
@@ -599,12 +601,12 @@
     width: 1.5rem;
     height: 2px;
     background: var(--vc-border-strong);
-    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), height var(--vc-duration-quick) var(--vc-ease-standard), top var(--vc-duration-quick) var(--vc-ease-standard);
+    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), scale var(--vc-duration-quick) var(--vc-ease-standard);
   }
   .vc-carousel__dots > button:hover::before { background: var(--vc-text-muted); }
+  /* the current slide's dash is twice as thick, about its own middle */
   .vc-carousel__dots > button[aria-current='true']::before {
-    top: calc(50% - 2px);
-    height: 4px;
+    scale: 1 2;
     background: var(--vc-text);
   }
   .vc-carousel__dots > button:focus-visible { outline-offset: -8px; }

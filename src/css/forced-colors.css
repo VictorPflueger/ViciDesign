@@ -248,7 +248,7 @@
       forced-color-adjust: none;
       filter: none;
       padding: 2px;
-      background-color: #fff;
+      background-color: var(--vc-neutral-0);
     }
 
     /* The highlighter is a background, which forced colours remove: a marked word takes the system's

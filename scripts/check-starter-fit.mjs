@@ -9,7 +9,10 @@
 // figures, the decision bar and the byline stay in view, and where a decision waits, the exhibit it asks about
 // shows in full above the decision bar (Build a prototype: every option shows in full above it at 1280 × 720).
 // The landing starter is a website, so its byline stays at the end of the page as Fixed asks; its cover's claim
-// and both of its actions are in view.
+// and both of its actions are in view. It is also measured on a wide screen (1920 × 1080) and a small phone (320 ×
+// 640): the cover's words start where the band's words start and Exhibit 1 ends where they end, so on a wide
+// screen the page holds the band's measure instead of running to the window's edges; and no name in Exhibit 1
+// runs past two lines (Task 19, from Hallmark's audit: gates 44d and 49b).
 //
 // German is put into each starter before it is measured, by selector, as a German prototype writes it: the
 // band's steps and So funktioniert's, the claim, the key figures, "Abbildung" captions and "Quelle" lines, the
@@ -35,6 +38,7 @@ function loadPlaywright() {
 const SIZES = [[1280, 720], [1024, 768]];
 const SCREENS = ['app', 'dashboard', 'blank'];
 const WEBSITES = ['landing'];
+const WEBSITE_SIZES = [[1920, 1080], [320, 640]];
 
 // [selector, German, 'html' to set the markup] — otherwise the element's own words are set and its child elements
 // (icons, units, notes) stay.
@@ -100,7 +104,7 @@ const GERMAN = {
   landing: [
     ['.vc-header__nav a', ['Arbeiten', 'Themen', 'Werdegang', 'Kontakt']],
     ['h1.vc-claim', ['Agentic-AI-Prototypen, <mark>gebaut, um gezeigt zu werden</mark>.'], 'html'],
-    ['h1.vc-claim + p', ['Ich bin Victor Pflüger, Berater für Data Science und KI. Ich baue Prototypen, Demos und Challenges, die Partner und Kunden in Meetings sehen oder über einen Link öffnen.'], 'html'],
+    ['h1.vc-claim + p', ['Ich bin Victor Pflüger, Berater für Data Science und KI.'], 'html'],
     ['h1.vc-claim ~ .vc-cluster .vc-button', ['Zu den Arbeiten', 'Kontakt aufnehmen']],
     ['.vc-exhibit__no', ['Abbildung 1']],
     ['.vc-exhibit > figcaption', ['Zwölf Prototypen und ein Showcase, nach Thema']],
@@ -177,6 +181,22 @@ function measure(kind) {
       }
     }
   } else {
+    const inner = document.querySelector('.vc-header__inner');
+    if (inner && claim) {
+      const r = inner.getBoundingClientRect();
+      const s = getComputedStyle(inner);
+      const left = r.left + parseFloat(s.paddingLeft);
+      const right = r.right - parseFloat(s.paddingRight);
+      const c = claim.getBoundingClientRect();
+      if (Math.abs(c.left - left) > 1) out.push(`the claim starts at ${Math.round(c.left)} px, the band's words at ${Math.round(left)} px`);
+      const exhibit = document.querySelector('main figure.vc-exhibit');
+      const e = exhibit?.getBoundingClientRect();
+      if (e && Math.abs(e.right - right) > 1) out.push(`Exhibit 1 ends at ${Math.round(e.right)} px, the band's words at ${Math.round(right)} px`);
+    }
+    for (const a of document.querySelectorAll('main figure.vc-exhibit td a')) {
+      const lines = a.getClientRects().length;
+      if (lines > 2) out.push(`"${a.textContent.trim()}" in Exhibit 1 runs to ${lines} lines`);
+    }
     const cover = claim && (claim.closest('section, header, main') || claim.parentElement);
     const actions = cover ? [...cover.querySelectorAll('a.vc-button, button.vc-button')] : [];
     if (actions.length < 2) out.push(`the cover holds ${actions.length} action(s), not two`);
@@ -231,7 +251,7 @@ try {
     if (!found.some((p) => expect.test(p))) failures.push(`self-test: ${what} was not caught (found: ${found.join('; ') || 'nothing'})`);
   }
   for (const starter of [...SCREENS, ...WEBSITES]) {
-    for (const size of SIZES) {
+    for (const size of WEBSITES.includes(starter) ? [...SIZES, ...WEBSITE_SIZES] : SIZES) {
       for (const lang of ['en', 'de']) {
         const problems = await render(starter, size, lang);
         renders++;
@@ -249,5 +269,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`Two planted mistakes caught first: a brand too long for the band, and a head that pushes the decision bar and the byline out of view.`);
-console.log(`${renders} renders of the four starters at 1280 × 720 and 1024 × 768 in English and German: the band one row of 60 px with every step showing and nothing sticking out; the app, dashboard and blank starters fit their screen with the claim, the key figures, the decision bar and the byline in view and the exhibit the decision asks about in full above the bar; the landing's claim and both actions in view; nothing scrolls sideways.`);
+console.log(`${renders} renders of the four starters at 1280 × 720 and 1024 × 768 in English and German, and of the landing at two more sizes: the band one row of 60 px with every step showing and nothing sticking out; the app, dashboard and blank starters fit their screen with the claim, the key figures, the decision bar and the byline in view and the exhibit the decision asks about in full above the bar; the landing's claim and both actions in view, also at 1920 × 1080 and 320 × 640, its cover's words and Exhibit 1 within the band's measure and no name in Exhibit 1 past two lines; nothing scrolls sideways.`);
 console.log('STARTER FIT OK');

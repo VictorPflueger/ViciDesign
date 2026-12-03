@@ -300,5 +300,5 @@
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
     outline-offset: 1px;
   }
-  .vc-segmented input:disabled + span { opacity: 0.45; }
+  .vc-segmented input:disabled + span { opacity: 0.45; cursor: not-allowed; }
 }

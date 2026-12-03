@@ -7,8 +7,9 @@
 @layer vici.components {
   /* ---------- Table ---------- */
   /* Positioned, so a cell's words hidden for screen readers (positioned boxes) scroll with the table
-     instead of widening the page on a phone */
+     instead of widening the page on a phone. A wrapper that scrolls is where its table's head sticks. */
   .vc-table-wrap {
+    --vc-sticky-top: 0px;
     position: relative;
     max-width: 100%;
     overflow: auto;
@@ -43,10 +44,12 @@
     text-align: start;
     vertical-align: middle;
   }
-  /* the header over an ink rule, in sentence case; on the page's paper, so a sticky header covers the rows */
+  /* the header over an ink rule, in sentence case; on the page's paper, so a sticky header covers the rows.
+     It sticks under the band where the page scrolls beneath a sticky band (--vc-sticky-top, set where the
+     band is), and at the top of a wrapper that scrolls. */
   .vc-table thead th {
     position: sticky;
-    top: 0;
+    top: var(--vc-sticky-top, 0px);
     z-index: 1;
     padding-block: var(--vc-space-2);
     border-bottom-color: var(--vc-text);

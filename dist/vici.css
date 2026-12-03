@@ -1502,30 +1502,32 @@
   :where(input[type='radio']):disabled { opacity: 0.45; cursor: not-allowed; }
 
   :where(input[type='range']:not(.vc-slider)) {
+    --_track-h: 4px;
+    --_thumb-h: 24px;
     appearance: none;
     height: 28px;
     background: transparent;
     cursor: pointer;
   }
   :where(input[type='range']:not(.vc-slider))::-webkit-slider-runnable-track {
-    height: 4px;
+    height: var(--_track-h);
     background: var(--vc-track);
   }
   :where(input[type='range']:not(.vc-slider))::-moz-range-track {
-    height: 4px;
+    height: var(--_track-h);
     background: var(--vc-track);
   }
   :where(input[type='range']:not(.vc-slider))::-webkit-slider-thumb {
     appearance: none;
     width: 12px;
-    height: 24px;
-    margin-top: -10px;
+    height: var(--_thumb-h);
+    margin-top: calc((var(--_track-h) - var(--_thumb-h)) / 2);   /* WebKit sets the thumb on the track's top edge */
     border: 0;
     background: var(--vc-accent);
   }
   :where(input[type='range']:not(.vc-slider))::-moz-range-thumb {
     width: 12px;
-    height: 24px;
+    height: var(--_thumb-h);
     border: 0;
     border-radius: 0;
     background: var(--vc-accent);
@@ -1738,13 +1740,14 @@
   }
   .vc-screen__head .vc-claim { margin-bottom: var(--vc-space-3); }
   .vc-screen__head .vc-claim + p {
-    max-width: 84ch;
+    max-width: 75ch;
     margin: 0;
     color: var(--vc-text-muted);
   }
   /* Positioned, so the words a row hides for screen readers stay inside the scrolling body instead of
      lengthening the page */
   .vc-screen__body {
+    --vc-sticky-top: 0px;   /* the body scrolls: a table's head sticks at its top */
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1775,7 +1778,7 @@
     .vc-screen,
     .vc-screen__main { display: block; height: auto; }
     .vc-screen__head { grid-template-columns: minmax(0, 1fr); }
-    .vc-screen__body { overflow: visible; }
+    .vc-screen__body { overflow: visible; --vc-sticky-top: inherit; }
   }
 }
 
@@ -2081,7 +2084,7 @@
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
     outline-offset: 1px;
   }
-  .vc-segmented input:disabled + span { opacity: 0.45; }
+  .vc-segmented input:disabled + span { opacity: 0.45; cursor: not-allowed; }
 }
 
 /* ==========================================================================
@@ -2499,40 +2502,44 @@
   .vc-slider {
     --_fill: var(--vc-accent);
     --_track: var(--vc-track);
+    --_track-h: 6px;
+    --_thumb-h: 24px;
+    --_target: 40px;
+    --_row: 28px;
     appearance: none;
     display: block;
     width: 100%;
-    height: 40px;
-    margin: -6px 0;
+    height: var(--_target);
+    margin: calc((var(--_row) - var(--_target)) / 2) 0;
     background: transparent;
     cursor: pointer;
   }
   .vc-slider:focus-visible { outline: none; }
   .vc-slider::-webkit-slider-runnable-track {
-    height: 6px;
+    height: var(--_track-h);
     /* the fill ends under the centre of the thumb (14 px wide), wherever the value is */
     --_stop: calc(7px + (100% - 14px) * var(--vc-slider-value, 0));
     background: linear-gradient(to right, var(--_fill) var(--_stop), var(--_track) var(--_stop));
   }
   .vc-slider::-moz-range-track {
-    height: 6px;
+    height: var(--_track-h);
     background: var(--_track);
   }
   .vc-slider::-moz-range-progress {
-    height: 6px;
+    height: var(--_track-h);
     background: var(--_fill);
   }
   .vc-slider::-webkit-slider-thumb {
     appearance: none;
     width: 14px;
-    height: 24px;
-    margin-top: -9px;
+    height: var(--_thumb-h);
+    margin-top: calc((var(--_track-h) - var(--_thumb-h)) / 2);   /* WebKit sets the thumb on the track's top edge */
     border: 0;
     background: var(--_fill);
   }
   .vc-slider::-moz-range-thumb {
     width: 14px;
-    height: 24px;
+    height: var(--_thumb-h);
     border: 0;
     border-radius: 0;
     background: var(--_fill);
@@ -2581,7 +2588,8 @@
   }
   .vc-chip:hover { background: var(--vc-surface-hover); }
   /* A checkbox inside a label chip becomes the tick itself: invisible (zero width)
-     until checked, still focusable and announced as a checkbox. */
+     until checked, still focusable and announced as a checkbox. The chip makes room for the tick at once;
+     the tick itself fades and grows in, so no frame of the change lays the row out again. */
   .vc-chip > input {
     appearance: none;
     flex: none;
@@ -2590,11 +2598,15 @@
     margin: 0 -0.4em 0 0;
     background: currentColor;
     mask: var(--vc-svg-check) center / contain no-repeat;
-    transition: width var(--vc-duration-base) var(--vc-ease-enter), margin var(--vc-duration-base) var(--vc-ease-enter);
+    opacity: 0;
+    scale: 0.5;
+    transition: opacity var(--vc-duration-base) var(--vc-ease-enter), scale var(--vc-duration-base) var(--vc-ease-enter);
   }
   .vc-chip > input:checked {
     width: 1.05em;
     margin-right: 0;
+    opacity: 1;
+    scale: 1;
   }
   .vc-chip > input:focus-visible { outline: none; }
   /* Toggle-button chips: add <span class="vc-icon vc-icon--check vc-chip__check"> — shown only when pressed */
@@ -2638,7 +2650,7 @@
   .vc-rating {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: var(--vc-space-1);
     margin: 0;
     padding: 0;
     border: 0;
@@ -2946,8 +2958,6 @@
     color: var(--vc-text-subtle);
     font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-semibold);
-    letter-spacing: var(--vc-tracking-caps);
-    text-transform: uppercase;
   }
   .vc-divider::before,
   .vc-divider::after {
@@ -3330,6 +3340,8 @@
     top: 0;
     z-index: var(--vc-z-header);
   }
+  /* what sticks below the band (a table's head) starts at its foot */
+  :root:has(.vc-header) { --vc-sticky-top: var(--vc-band-height); }
   .vc-header__inner {
     display: flex;
     flex-wrap: wrap;   /* at large text sizes the actions move to a second row instead of off-screen */
@@ -3916,12 +3928,12 @@
     width: 1.5rem;
     height: 2px;
     background: var(--vc-border-strong);
-    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), height var(--vc-duration-quick) var(--vc-ease-standard), top var(--vc-duration-quick) var(--vc-ease-standard);
+    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), scale var(--vc-duration-quick) var(--vc-ease-standard);
   }
   .vc-carousel__dots > button:hover::before { background: var(--vc-text-muted); }
+  /* the current slide's dash is twice as thick, about its own middle */
   .vc-carousel__dots > button[aria-current='true']::before {
-    top: calc(50% - 2px);
-    height: 4px;
+    scale: 1 2;
     background: var(--vc-text);
   }
   .vc-carousel__dots > button:focus-visible { outline-offset: -8px; }
@@ -4139,7 +4151,7 @@
     display: flex;
     flex-direction: column-reverse;
     gap: var(--vc-space-2);
-    width: min(24rem, calc(100vw - 2rem));
+    width: min(24rem, calc(100% - 2rem));   /* fixed: 100 % is the viewport without its scrollbar */
     pointer-events: none;
   }
   .vc-toast {
@@ -4216,8 +4228,11 @@
     opacity: 1;
     visibility: visible;
     translate: -50% 0;
-    transition-delay: 120ms, 120ms, 0s;
+    transition-delay: 0s;
   }
+  /* The pointer waits a moment, so passing over a row of buttons doesn't flash their labels; the keyboard
+     shows the label at once. */
+  .vc-tooltip-anchor:hover:not(:focus-within) > .vc-tooltip { transition-delay: 120ms, 120ms, 0s; }
   .vc-tooltip-anchor[data-dismissed] > .vc-tooltip {
     opacity: 0;
     visibility: hidden;
@@ -4255,13 +4270,18 @@
     overflow: hidden;
     background: var(--vc-track);
   }
+  /* The fill is the whole track scaled to the value from the start edge, so a change moves the compositor's
+     transform rather than the layout's width. */
   .vc-progress__bar {
     display: block;
-    width: calc(clamp(0, var(--value, 0), 100) * 1%);
+    width: 100%;
     height: 100%;
     background: var(--_fill);
-    transition: width var(--vc-duration-slow) var(--vc-ease-standard);
+    transform: scaleX(calc(clamp(0, var(--value, 0), 100) / 100));
+    transform-origin: left center;
+    transition: transform var(--vc-duration-slow) var(--vc-ease-standard);
   }
+  .vc-progress__bar:dir(rtl) { transform-origin: right center; }
   .vc-progress[style*='--value: 0;'] .vc-progress__bar,
   .vc-progress[style*='--value:0;'] .vc-progress__bar { visibility: hidden; }
   .vc-progress--sm { --_h: 0.375rem; }
@@ -4271,6 +4291,7 @@
   .vc-progress--danger { --_fill: var(--vc-danger-solid); }
   .vc-progress--indeterminate .vc-progress__bar {
     width: 35%;
+    transform: none;
     animation: vc-indeterminate 1.4s var(--vc-ease-standard) infinite;
   }
   /* Reduced motion: no moving bar (it would freeze at a position that reads like a value),
@@ -4395,7 +4416,7 @@
 @layer vici.components {
   /* ---------- Dialog ---------- */
   .vc-dialog {
-    width: min(var(--vc-dialog-width, 34rem), calc(100vw - 2rem));
+    width: min(var(--vc-dialog-width, 34rem), calc(100% - 2rem));   /* in the top layer 100 % is the viewport without its scrollbar */
     max-height: min(85vh, 52rem);
     margin: auto;
     padding: 0;
@@ -4456,7 +4477,7 @@
 
   /* Drawer: a dialog that slides in from the inline end */
   .vc-dialog--drawer {
-    width: min(var(--vc-drawer-width, 26rem), 100vw);
+    width: min(var(--vc-drawer-width, 26rem), 100%);
     height: 100dvh;
     max-height: 100dvh;
     margin: 0 0 0 auto;
@@ -4478,7 +4499,7 @@
   .vc-popover {
     padding: var(--vc-space-1);
     min-width: 12rem;
-    max-width: min(22rem, calc(100vw - 1rem));
+    max-width: min(22rem, calc(100% - 1rem));   /* fixed or a popover: 100 % is the viewport */
     border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-surface-raised);
     color: var(--vc-text);
@@ -4804,8 +4825,8 @@
   /* At 600 px and below the guide fills the screen. */
   @media (max-width: 600px) {
     .vc-guide {
-      width: 100vw;
-      max-width: 100vw;
+      width: 100%;
+      max-width: 100%;
       height: 100dvh;
       max-height: 100dvh;
       border: 0;
@@ -4824,8 +4845,9 @@
 @layer vici.components {
   /* ---------- Table ---------- */
   /* Positioned, so a cell's words hidden for screen readers (positioned boxes) scroll with the table
-     instead of widening the page on a phone */
+     instead of widening the page on a phone. A wrapper that scrolls is where its table's head sticks. */
   .vc-table-wrap {
+    --vc-sticky-top: 0px;
     position: relative;
     max-width: 100%;
     overflow: auto;
@@ -4860,10 +4882,12 @@
     text-align: start;
     vertical-align: middle;
   }
-  /* the header over an ink rule, in sentence case; on the page's paper, so a sticky header covers the rows */
+  /* the header over an ink rule, in sentence case; on the page's paper, so a sticky header covers the rows.
+     It sticks under the band where the page scrolls beneath a sticky band (--vc-sticky-top, set where the
+     band is), and at the top of a wrapper that scrolls. */
   .vc-table thead th {
     position: sticky;
-    top: 0;
+    top: var(--vc-sticky-top, 0px);
     z-index: 1;
     padding-block: var(--vc-space-2);
     border-bottom-color: var(--vc-text);
@@ -6248,16 +6272,17 @@
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
+    --_arrow: 8px;
     gap: var(--vc-space-hair);
     margin: 0;
-    padding: 0 0 14px;
+    padding: 0 0 calc(var(--_arrow) + var(--vc-space-2));   /* room for the arrow of time under the lanes */
     list-style: none;
   }
   .vc-horizon__lanes::after {
     content: '';
     position: absolute;
     inset: auto 0 0;
-    height: 8px;
+    height: var(--_arrow);
     background: var(--vc-border-strong);
     clip-path: polygon(0 3px, calc(100% - 9px) 3px, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, calc(100% - 9px) 5px, 0 5px);
   }
@@ -6587,8 +6612,8 @@
 }
 
 /* The pages on A4 landscape, with the footer and the optional notice in the margin boxes. The words come
-   from the root's custom properties. Paper is light, so the colours are the light theme's, written out:
-   the notice in merlot 800, the footer in neutral 700. The face is Source Sans 3 where it is loaded, as
+   from the root's custom properties. Paper is light, so the colours are the light theme's primitives, which
+   no theme redefines: the notice in merlot 800, the footer in neutral 700. The face is Source Sans 3 where it is loaded, as
    on a page, and the reader's own sans in a file of its own, which carries no web fonts. */
 @page vc-report {
   size: A4 landscape;
@@ -6596,20 +6621,20 @@
   @top-center {
     content: var(--vc-report-notice, "");
     font: 600 8pt/1.35 'Source Sans 3', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-    color: #5c1230;
+    color: var(--vc-merlot-800);
   }
   @bottom-left {
     content: var(--vc-report-footer-start, "");
     white-space: pre;
     font: 400 8pt/1.35 'Source Sans 3', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-    color: #5b4b4e;
+    color: var(--vc-neutral-700);
     vertical-align: top;
     padding-top: 3mm;
   }
   @bottom-right {
     content: var(--vc-report-footer-end, "") counter(page) var(--vc-report-footer-of, " / ") counter(pages);
     font: 400 8pt/1.35 'Source Sans 3', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-    color: #5b4b4e;
+    color: var(--vc-neutral-700);
     vertical-align: top;
     padding-top: 3mm;
   }
@@ -6622,7 +6647,7 @@
 @media print {
   body:has(> [data-vc-print]) > :not([data-vc-print]) { display: none !important; }
   html:has(.vc-report),
-  html:has(.vc-report) body { background: #ffffff !important; }
+  html:has(.vc-report) body { background: var(--vc-neutral-0) !important; }
   /* Paper is light: the page's margins print in the canvas colour of the root's scheme, so in the dark
      theme every sheet printed with its backgrounds sat in a black frame. */
   html:has(.vc-report) { color-scheme: light !important; }
@@ -6658,9 +6683,9 @@
     justify-content: space-between;
     gap: 6mm;
     padding-top: 2mm;
-    border-top: 0.5pt solid #d6c9c6;
-    background: #ffffff;
-    color: #5b4b4e;
+    border-top: 0.5pt solid var(--vc-neutral-300);
+    background: var(--vc-neutral-0);
+    color: var(--vc-neutral-700);
     font-size: 8pt;
     line-height: 1.35;
   }
@@ -7223,7 +7248,7 @@
       forced-color-adjust: none;
       filter: none;
       padding: 2px;
-      background-color: #fff;
+      background-color: var(--vc-neutral-0);
     }
 
     /* The highlighter is a background, which forced colours remove: a marked word takes the system's

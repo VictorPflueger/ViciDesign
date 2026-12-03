@@ -323,30 +323,32 @@
   :where(input[type='radio']):disabled { opacity: 0.45; cursor: not-allowed; }
 
   :where(input[type='range']:not(.vc-slider)) {
+    --_track-h: 4px;
+    --_thumb-h: 24px;
     appearance: none;
     height: 28px;
     background: transparent;
     cursor: pointer;
   }
   :where(input[type='range']:not(.vc-slider))::-webkit-slider-runnable-track {
-    height: 4px;
+    height: var(--_track-h);
     background: var(--vc-track);
   }
   :where(input[type='range']:not(.vc-slider))::-moz-range-track {
-    height: 4px;
+    height: var(--_track-h);
     background: var(--vc-track);
   }
   :where(input[type='range']:not(.vc-slider))::-webkit-slider-thumb {
     appearance: none;
     width: 12px;
-    height: 24px;
-    margin-top: -10px;
+    height: var(--_thumb-h);
+    margin-top: calc((var(--_track-h) - var(--_thumb-h)) / 2);   /* WebKit sets the thumb on the track's top edge */
     border: 0;
     background: var(--vc-accent);
   }
   :where(input[type='range']:not(.vc-slider))::-moz-range-thumb {
     width: 12px;
-    height: 24px;
+    height: var(--_thumb-h);
     border: 0;
     border-radius: 0;
     background: var(--vc-accent);

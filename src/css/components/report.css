@@ -149,8 +149,8 @@
 }
 
 /* The pages on A4 landscape, with the footer and the optional notice in the margin boxes. The words come
-   from the root's custom properties. Paper is light, so the colours are the light theme's, written out:
-   the notice in merlot 800, the footer in neutral 700. The face is Source Sans 3 where it is loaded, as
+   from the root's custom properties. Paper is light, so the colours are the light theme's primitives, which
+   no theme redefines: the notice in merlot 800, the footer in neutral 700. The face is Source Sans 3 where it is loaded, as
    on a page, and the reader's own sans in a file of its own, which carries no web fonts. */
 @page vc-report {
   size: A4 landscape;
@@ -158,20 +158,20 @@
   @top-center {
     content: var(--vc-report-notice, "");
     font: 600 8pt/1.35 'Source Sans 3', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-    color: #5c1230;
+    color: var(--vc-merlot-800);
   }
   @bottom-left {
     content: var(--vc-report-footer-start, "");
     white-space: pre;
     font: 400 8pt/1.35 'Source Sans 3', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-    color: #5b4b4e;
+    color: var(--vc-neutral-700);
     vertical-align: top;
     padding-top: 3mm;
   }
   @bottom-right {
     content: var(--vc-report-footer-end, "") counter(page) var(--vc-report-footer-of, " / ") counter(pages);
     font: 400 8pt/1.35 'Source Sans 3', ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-    color: #5b4b4e;
+    color: var(--vc-neutral-700);
     vertical-align: top;
     padding-top: 3mm;
   }
@@ -184,7 +184,7 @@
 @media print {
   body:has(> [data-vc-print]) > :not([data-vc-print]) { display: none !important; }
   html:has(.vc-report),
-  html:has(.vc-report) body { background: #ffffff !important; }
+  html:has(.vc-report) body { background: var(--vc-neutral-0) !important; }
   /* Paper is light: the page's margins print in the canvas colour of the root's scheme, so in the dark
      theme every sheet printed with its backgrounds sat in a black frame. */
   html:has(.vc-report) { color-scheme: light !important; }
@@ -220,9 +220,9 @@
     justify-content: space-between;
     gap: 6mm;
     padding-top: 2mm;
-    border-top: 0.5pt solid #d6c9c6;
-    background: #ffffff;
-    color: #5b4b4e;
+    border-top: 0.5pt solid var(--vc-neutral-300);
+    background: var(--vc-neutral-0);
+    color: var(--vc-neutral-700);
     font-size: 8pt;
     line-height: 1.35;
   }

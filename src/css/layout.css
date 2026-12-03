@@ -137,13 +137,14 @@
   }
   .vc-screen__head .vc-claim { margin-bottom: var(--vc-space-3); }
   .vc-screen__head .vc-claim + p {
-    max-width: 84ch;
+    max-width: 75ch;
     margin: 0;
     color: var(--vc-text-muted);
   }
   /* Positioned, so the words a row hides for screen readers stay inside the scrolling body instead of
      lengthening the page */
   .vc-screen__body {
+    --vc-sticky-top: 0px;   /* the body scrolls: a table's head sticks at its top */
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -174,6 +175,6 @@
     .vc-screen,
     .vc-screen__main { display: block; height: auto; }
     .vc-screen__head { grid-template-columns: minmax(0, 1fr); }
-    .vc-screen__body { overflow: visible; }
+    .vc-screen__body { overflow: visible; --vc-sticky-top: inherit; }
   }
 }
