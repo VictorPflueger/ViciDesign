@@ -28,37 +28,37 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G5: Vertex's goal node renders #c77d74 wherever the themed copy appears, in light and dark, and every docs page and the landing starter show Vertex in the header
   CHECK: node rework/gates/render.mjs vertex
   EXPECT: VERTEX GOAL NODE OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=43f664ceaa9c7e5984e88a7cda76fcdb5ce770e6e9424829803d2c6694cef1b8; exit=0; EXPECT=matched; output-sha256=8d31d3ef41081534890ebfd6575b82382113c6b6f32711fa372d27da76c0e3b5; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=43f664ceaa9c7e5984e88a7cda76fcdb5ce770e6e9424829803d2c6694cef1b8; exit=0; EXPECT=matched; output-sha256=9b58c013ae870eb057ef23e96b74113e9d00f84403751db4a5a6bc244a0b8942; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G6: the repository's byline check passes on every docs page, every starter and the Streamlit helper
   CHECK: node scripts/check-byline.mjs
   EXPECT: BYLINE OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=d985f8b2ac86be8c91623310008fa4dbae66855713beea1e79dedd07102e1ac5; exit=0; EXPECT=matched; output-sha256=325f633639c408024c10969a656f02b29928cfe353ba89e47396e94d8668fdc5; output-bytes=130; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=d985f8b2ac86be8c91623310008fa4dbae66855713beea1e79dedd07102e1ac5; exit=0; EXPECT=matched; output-sha256=676d488299da72d0eaef533241db3b7735ebd3af0aa6219378ac87959fcb0549; output-bytes=130; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
-- [x] G7: npm run check fails when the byline loses "Built by" or rel="author", and check-byline catches a Streamlit helper without the website link
+- [ ] G7: npm run check fails when the byline loses "Built by" or rel="author", and check-byline catches a Streamlit helper without the website link
   CHECK: node rework/gates/negative.mjs byline
   EXPECT: BYLINE NEGATIVE CONTROLS OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=85f47947dc506a6dbf4ae5e7535c55e461895f1bd4c99e1ce8df176f79edcd37; exit=0; EXPECT=matched; output-sha256=0fc3cbe456fc725c83cec447da8a3a0ccb716994342941618fada98670bbfd25; output-bytes=274; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: pending
 
 - [x] G8: every docs page and starter shows a complete byline outside any dialog, in the footer, at the end of a sidebar, after the main content or under the header of a page that does not scroll, and the Streamlit helper's HTML has the same parts
   CHECK: node rework/gates/render.mjs byline
   EXPECT: BYLINE PRESENT EVERYWHERE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=6d9221baf583497653bd2d89375f8a945c73280e1f06aae98b4ac880662b601e; exit=0; EXPECT=matched; output-sha256=09ab1b5bd65e879dbcc080a04a63642ea4b1fa8e47c077659f2d0a38894afd50; output-bytes=130; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6d9221baf583497653bd2d89375f8a945c73280e1f06aae98b4ac880662b601e; exit=0; EXPECT=matched; output-sha256=12572be2896b348af5594aa22037a020d75a3c555dc05dccee63a7aa4319b0e5; output-bytes=130; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G9: the app, dashboard and blank starters open with a How it works guide that passes the content check and the browser test
   CHECK: node rework/gates/guide.mjs
   EXPECT: GUIDE STARTERS OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=4f6ecff809d6ec44884c6c36cd24c2e40e0c06b46fc67170fee6679ac3588724; exit=0; EXPECT=matched; output-sha256=1b1fd67c720fe6ce948163e7241aaa787891379f3c81933b12c079b0d359e9b7; output-bytes=283; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
-- [x] G10: npm run check fails when a starter's guide is retitled off the pattern or removed, and the guide's browser test fails when the guide cannot open
+- [ ] G10: npm run check fails when a starter's guide is retitled off the pattern or removed, and the guide's browser test fails when the guide cannot open
   CHECK: node rework/gates/negative.mjs guide
   EXPECT: GUIDE NEGATIVE CONTROLS OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=1edcd500df708b4ac32305dfd2643fd3bd5bc73220df08cebf2fb28c01a9ed10; exit=0; EXPECT=matched; output-sha256=e7042ae21662c6c797805d57701b7b2b941dc73ebcab6546cda38f731400dc43; output-bytes=195; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: pending
 
 - [x] G11: no page or starter requests anything but local files, and a vendored copy of dist/ and assets/ renders offline with every font family loaded
   CHECK: node rework/gates/render.mjs third-party
   EXPECT: NO THIRD-PARTY REQUESTS
-  EVIDENCE: automatic-evidence=v1; definition-sha256=4c5b0ebf85d88cb0f9aa67588704157b0b1eeecea76673f57f15f0e55ab731f9; exit=0; EXPECT=matched; output-sha256=40c780a14529d1d5d0274cd1fbf2c548f7d16cd5c305350d00690d80eae479ae; output-bytes=233; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=4c5b0ebf85d88cb0f9aa67588704157b0b1eeecea76673f57f15f0e55ab731f9; exit=0; EXPECT=matched; output-sha256=80788caff66b2300d9729a4135f6899ee29d5bb5072d164a9debc373cba00255; output-bytes=233; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G12: every font is a local WOFF2 under assets/fonts/ with a licence beside it that names the family and allows redistribution
   CHECK: node rework/gates/fonts.mjs
@@ -78,27 +78,27 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G15: every generated file matches its sources
   CHECK: node scripts/build.mjs --check
   EXPECT: BUILD UP TO DATE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=40d58e0dd4bdc595b57a373768a461f57203917838c94dcb4e7fc22fc68fd809; exit=0; EXPECT=matched; output-sha256=0dc1a9fc07cb68bf96c0ec78523dacd4ef1f04b0a7e9b1036bd85a55c70fbd21; output-bytes=95; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=40d58e0dd4bdc595b57a373768a461f57203917838c94dcb4e7fc22fc68fd809; exit=0; EXPECT=matched; output-sha256=04ea14c1924b8418797996c0e9658733ef8ea123189f63fe8eae834e97ef5086; output-bytes=95; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G16: npm run check passes, every step of its chain
   CHECK: node rework/gates/chain.mjs check
   EXPECT: NPM RUN CHECK PASSED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=1ce8ff576c8b058e0b5fb683573d41d540e215de875c97e5dc875394e26360a8; exit=0; EXPECT=matched; output-sha256=583fbd6f598f9b16c31a7b10390f056926ca53a6f4882b5d4bf65c54f7e8fa27; output-bytes=57; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1ce8ff576c8b058e0b5fb683573d41d540e215de875c97e5dc875394e26360a8; exit=0; EXPECT=matched; output-sha256=40f45707cb16b1667e73e9453d8965780267b493ade6c49e12ba53f9c9347e61; output-bytes=57; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G17: npm run check:render passes, every step of its chain
   CHECK: node rework/gates/chain.mjs render
   EXPECT: NPM RUN CHECK:RENDER PASSED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=161221664651e11b8d9eecdfbb923acdaa94b1f87efd6f080a25282e1a73d41e; exit=0; EXPECT=matched; output-sha256=d44143b6c1791513fb33cb46dff7d3980481d2b6cf3140ad0bbaf0c7ad620eb3; output-bytes=71; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=161221664651e11b8d9eecdfbb923acdaa94b1f87efd6f080a25282e1a73d41e; exit=0; EXPECT=matched; output-sha256=622b31088417c3c522f5d563963f2c28b17008e610d248bb3705028be706ae50; output-bytes=71; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=5f962da35a8b7dc790c50ece6ad375ea29bfe3f3a20405c61cc029555ae9859c; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=5d550bd02b25afde4c155f4c788a8a63b37f2db22848248f34555408d724a5bb; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=ce1be3ab244be66a7d1f7bf86d87934bca7ff0eb5011e09c798299030208bf4d; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=70edc6468515ad445266e7304bebf920960f9270883e8a49a512e800bba39a5f; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
@@ -115,10 +115,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: NO SEVERITY 3 OR 4
   EVIDENCE: pending
 
-- [ ] G23: the structural trunk test passes on one page of each type at 1280 and 375 px
+- [x] G23: the structural trunk test passes on one page of each type at 1280 and 375 px
   CHECK: node rework/gates/render.mjs trunk
   EXPECT: TRUNK OK ON EVERY PAGE TYPE
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=45ba32f3eef9a05c57a040bf11226c6de8881533f1cb192a78af77f65e6c7ce8; exit=0; EXPECT=matched; output-sha256=2f7c48e7e7d5d84d31a1494b8707f8d4de01c20c5817804583c0e0fc8f3d6c19; output-bytes=600; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [ ] G24: every final score and verdict in REWORK.md came from running the named skill on the rendered pages during the final verification, as its summary there shows
   EVIDENCE: pending
@@ -215,7 +215,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G44: no built page links to the published docs or to a root-absolute path, so the site works from disk and on GitHub Pages
   CHECK: node rework/gates/artefacts.mjs relative-links
   EXPECT: DOCS LINKS RELATIVE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=057a939673369dc7372f90a8eceea94f2377e4566c1e99e9d3c1f8a3e5fcc4e3; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=21ea48d8fcd276028b5e242336234b229dd134265062d7d1093218132b949609; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
   CHECK: node rework/gates/artefacts.mjs specimens
@@ -225,30 +225,30 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [ ] G46: nothing that Fixed keeps changed without Victor's approval: the marks, the byline's required parts and the guide's content and behaviour
   EVIDENCE: pending
 
-- [x] G47: npm run check fails when a box outside the allowlist (radio dot, switch thumb, spinner) gets rounded corners, and check-shape replaced check-hex in the chain
+- [ ] G47: npm run check fails when a box outside the allowlist (radio dot, switch thumb, spinner) gets rounded corners, and check-shape replaced check-hex in the chain
   CHECK: node rework/gates/negative.mjs shape
   EXPECT: SHAPE NEGATIVE CONTROLS OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=8349f97690742eb33a0081bd17bd6ce3e4c62b6eeb251d2998389e429b4f78f1; exit=0; EXPECT=matched; output-sha256=a8a9e235aea3bf9b4221a7ca1bff0b81d0b595027c1dbe3f4bc209ffc73524dc; output-bytes=162; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: pending
 
-- [x] G48: every exhibit on the docs pages and starters has a numbered caption, a source line and at most one point, and check-exhibit fails on a planted exhibit without its source
+- [ ] G48: every exhibit on the docs pages and starters has a numbered caption, a source line and at most one point, and check-exhibit fails on a planted exhibit without its source
   CHECK: node rework/gates/negative.mjs exhibit
   EXPECT: EXHIBIT NEGATIVE CONTROLS OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=690b08b104dc4e83cad3f9b45962c00c6b1719731fb5078026b19c4b6c630605; exit=0; EXPECT=matched; output-sha256=6ee456cb57267442577e6cf44a948c37c17fd05d0f3fc771f643b35d9ec16303; output-bytes=167; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: pending
 
 - [x] G49: no visible text under 13 px on any docs page or starter, in light and dark, at 375 and 1280 px
   CHECK: node rework/gates/render.mjs text-floor
   EXPECT: TEXT FLOOR OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=a4b65a53d1c7662cbf8e498c40abef38f20cd2320043de7281c6073ba770719b; exit=0; EXPECT=matched; output-sha256=0b5db9e2b164d88c473cd781fdef66d942b0f7fc4c8f10a138e9e3a599e87ae7; output-bytes=116; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=a4b65a53d1c7662cbf8e498c40abef38f20cd2320043de7281c6073ba770719b; exit=0; EXPECT=matched; output-sha256=513fdfe6a1c52edc4de9d8ead211575b4ed91a66ca44d259a70b2a62623449cd; output-bytes=116; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [ ] G50: in the app starter a decision moves a key figure and draws the highlighter, chips filter the table, Review opens the case, Approve can be undone, and under reduced motion the mark appears without animation
   CHECK: node rework/gates/render.mjs app
   EXPECT: APP STARTER BEHAVES
   EVIDENCE: pending
 
-- [ ] G51: the website address appears in no source file but src/brand/profile.json
+- [x] G51: the website address appears in no source file but src/brand/profile.json
   CHECK: node rework/gates/profile.mjs
   EXPECT: ADDRESS ONLY IN PROFILE
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=07f70f36c573ee654fbef7b2cb31d32f387bbd9091960168eea1a658a3b86586; exit=0; EXPECT=matched; output-sha256=f3c7b7876b58489ecff7ee7b7b448e2a3886ff5bc84607d92b8e9702240371ad; output-bytes=116; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G52: every 1.x docs address resolves: the page is kept, or a redirect page leads to its successor
   CHECK: node rework/gates/artefacts.mjs addresses
