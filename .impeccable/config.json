@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/starters/app.html"
+        ],
+        "createdAt": "2026-12-03T23:22:43.030Z",
+        "reason": "Claude, Task 19 triage: this source template links {{root}}dist/vici.css, which the detector cannot resolve, so it measured the page without Vici's type ramp; the built copy (starters/app.html), same markup with the stylesheet read, has no flat-type-hierarchy finding"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/starters/dashboard.html"
+        ],
+        "createdAt": "2026-12-03T23:22:43.040Z",
+        "reason": "Claude, Task 19 triage: this source template links {{root}}dist/vici.css, which the detector cannot resolve, so it measured the page without Vici's type ramp; the built copy (starters/dashboard.html), same markup with the stylesheet read, has no flat-type-hierarchy finding"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "src/starters/blank.html"
+        ],
+        "createdAt": "2026-12-03T23:22:43.048Z",
+        "reason": "Claude, Task 19 triage: this source template links {{root}}dist/vici.css, which the detector cannot resolve, so it measured the page without Vici's type ramp; the built copy (starters/blank.html), same markup with the stylesheet read, has no flat-type-hierarchy finding"
+      }
+    ]
+  }
+}
