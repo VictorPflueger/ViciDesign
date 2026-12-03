@@ -5,8 +5,8 @@
 // Each copy, saved as index.html beside a vici/ folder that holds dist/ and assets/, opens from disk without an
 // error, a failed request or a request outside its folder, loads Source Sans 3 and Source Serif 4, and passes the
 // byline, writing and AI-notice checks; the app, dashboard and blank starters also pass the guide's content check
-// and its browser test (check-guide-render), and the blank starter keeps its strict policy (policyProblems).
-// Prints STARTER COPY OK.
+// and its browser test (check-guide-render), and the blank starter keeps its strict policy (policyProblems). The sed line
+// that the brief and llms.txt give agents with a clone makes the same copy. Prints STARTER COPY OK.
 import { createRequire } from 'node:module';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
@@ -85,7 +85,10 @@ try {
     const text = first.get(name) ?? second.get(name);
     if (text == null) continue;
     if (first.has(name) && second.has(name) && first.get(name) !== second.get(name)) fails.push(`the home page and Getting started copy different ${name} starters`);
-    const want = expectedCopy(read(`starters/${name}.html`));
+    const published = read(`starters/${name}.html`);
+    const want = expectedCopy(published);
+    // The brief and llms.txt give agents a clone's way to the same copy: sed 's#="\.\./#="vici/#g' starters/<name>.html
+    if (published.split('="../').join('="vici/') !== want) fails.push(`the ${name} starter's copy differs from what the sed line in the brief and llms.txt makes`);
     if (text !== want) {
       const at = [...text].findIndex((ch, i) => ch !== want[i]);
       fails.push(`the ${name} starter's copy is not starters/${name}.html with its links into vici/; first difference at character ${at}: ${JSON.stringify(text.slice(Math.max(0, at - 30), at + 30))}`);

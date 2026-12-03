@@ -22,7 +22,10 @@ import { designMdProblems } from './lib/design-md.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CHECK = process.argv.includes('--check');
-const VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
+const PACKAGE = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const VERSION = PACKAGE.version;
+// The docs' published address (package.json's homepage): llms.txt and the agent brief link to the pages under it.
+const DOCS_URL = PACKAGE.homepage;
 const outputs = new Map();
 const emit = (path, content) => outputs.set(path.split(sep).join('/'), content);
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
@@ -554,7 +557,7 @@ emit('integrations/tailwind/vici-theme.css', tailwindTheme());
 
 for (const [path, content] of buildLogos({ root: ROOT })) emit(path, content);
 const dist = [...outputs.keys()].filter((p) => p.startsWith('dist/'));
-for (const [path, content] of renderDocs({ root: ROOT, version: VERSION, tokens, flat, icons, css, dist, stats: { minCss: Buffer.byteLength(minCss), gzCss: gzipSync(minCss, { level: 9 }).length } })) emit(path, content);
+for (const [path, content] of renderDocs({ root: ROOT, version: VERSION, docsUrl: DOCS_URL, tokens, flat, icons, css, dist, stats: { minCss: Buffer.byteLength(minCss), gzCss: gzipSync(minCss, { level: 9 }).length } })) emit(path, content);
 
 // ------------------------------------------------------------ outputs list
 // Checks that must tell sources from generated files (check-profile) read this list; nothing is written.

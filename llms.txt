@@ -1,0 +1,68 @@
+# Vici
+
+> Vici is Victor Pflüger's design system for the prototypes, demos, challenges and websites he builds: one stylesheet, an optional script, tokens, 86 icons, four starters and themes for Power BI, Streamlit, Python and Tailwind. It is plain HTML and CSS with nothing to install, and every page keeps its own copy of Vici beside it. Version 1.0.0.
+
+Every page built with Vici keeps these:
+
+- Vici in a `vici/` folder beside the page: `dist/` and `assets/` from https://github.com/VictorPflueger/ViciDesign, copied unchanged.
+- Victor's byline at the end of the page: "Built by", his name linking to LinkedIn and a globe linking to his website, both links with `rel="author"`.
+- A prototype, demo, challenge or showcase opens with its How it works guide.
+- Class names start with `vc-`, custom properties with `--vc-`.
+
+To build a prototype, demo, challenge or showcase, read the brief first: https://victorpflueger.github.io/ViciDesign/start/prototype-brief.md
+
+## Starters
+
+Each starter is a whole page. From a clone of the repository beside your page, this copies one with its links into `vici/`: `sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html > index.html`
+
+- [App](https://victorpflueger.github.io/ViciDesign/starters/app.html): A prototype screen: an agent's run, its decisions and the key figures they move. Opens with How the prototype works.
+- [Dashboard](https://victorpflueger.github.io/ViciDesign/starters/dashboard.html): A demo of figures and charts. Opens with How the demo works.
+- [Blank](https://victorpflueger.github.io/ViciDesign/starters/blank.html): A prototype you lay out yourself, under a strict content security policy. Opens with How the prototype works.
+- [Landing](https://victorpflueger.github.io/ViciDesign/starters/landing.html): A personal website. No guide: websites don't get one.
+
+## Start
+
+- [Getting started](https://victorpflueger.github.io/ViciDesign/start/getting-started.html): Copy a starter, put Vici beside it in a vici/ folder, open it and replace its content. Or add Vici to a page you already have.
+- [Build a prototype](https://victorpflueger.github.io/ViciDesign/start/prototypes.html): The brief for an agent that builds a prototype, demo, challenge or showcase for Victor, and the rules behind it: who it is for, the byline, the talk track, key figures, the screen as an exhibit from top to bottom, what is never kept, the partner review and the checks.
+- [Theming](https://victorpflueger.github.io/ViciDesign/start/theming.html): Light and dark themes, theme islands, and how to override tokens without fighting the cascade.
+- [Integrations](https://victorpflueger.github.io/ViciDesign/start/integrations.html): Use the Vici palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, all generated from the same tokens.
+- [Starters](https://victorpflueger.github.io/ViciDesign/start/starters.html): Copy-ready pages for an app prototype, a data dashboard, a personal landing page and a blank prototype.
+- [Token reference](https://victorpflueger.github.io/ViciDesign/start/tokens.html): Every design token as a CSS custom property with its resolved value, generated from src/tokens/tokens.json at build time.
+- [Licence](https://victorpflueger.github.io/ViciDesign/start/licence.html): What you may do with Vici: MIT for the code, tokens, icons and docs; Victor Pflüger's name, portrait, logo and monogram reserved; the fonts under the SIL Open Font License; other brands' logos belong to them.
+
+## Guidelines
+
+- [Concept & principles](https://victorpflueger.github.io/ViciDesign/guidelines/principles.html): The idea behind Vici: why hexagons, why merlot and pastels, and the principles every component and every prototype follows.
+- [Writing](https://victorpflueger.github.io/ViciDesign/guidelines/writing.html): How Vici's pages, prototypes and guides are worded: voice, headings and labels, numbers and units, punctuation, German, and the patterns Vici leaves out.
+- [Colour](https://victorpflueger.github.io/ViciDesign/guidelines/colour.html): The merlot base colour, eight pastel families, colour coding rules, semantic tokens for light and dark, and measured contrast ratios.
+- [Typography](https://victorpflueger.github.io/ViciDesign/guidelines/typography.html): Bricolage Grotesque for headlines, Inter for reading and UI, JetBrains Mono for code. All three are open source, self-hosted and variable.
+- [Hexagon geometry](https://victorpflueger.github.io/ViciDesign/guidelines/hexagon.html): Vici's signature rule: every circle becomes a flat-top hexagon, every pill a hex capsule. Geometry, sizes, recipes and where cells appear.
+- [Layout & spacing](https://victorpflueger.github.io/ViciDesign/guidelines/layout.html): The 4 px grid, spacing scale, containers, breakpoints and the layout primitives: stack, cluster, grid, split and honeycomb.
+- [Elevation & surfaces](https://victorpflueger.github.io/ViciDesign/guidelines/elevation.html): Canvas, surfaces and raised layers, wine-tinted shadows, borders versus shadows, dark-mode elevation and the z-index scale.
+- [Motion](https://victorpflueger.github.io/ViciDesign/guidelines/motion.html): Five durations and four easing curves; motion that explains change, stays quick and respects reduced-motion settings.
+- [Iconography](https://victorpflueger.github.io/ViciDesign/guidelines/icons.html): An original set of line icons ruled on a 24 px grid with one 1.6 px stroke, used as CSS classes, a sprite or inline SVG.
+- [Data visualisation](https://victorpflueger.github.io/ViciDesign/guidelines/data-viz.html): Categorical, sequential and diverging palettes tested against colour-blindness simulations, chart anatomy, hexagon markers and waffles instead of pies.
+- [Accessibility](https://victorpflueger.github.io/ViciDesign/guidelines/accessibility.html): WCAG 2.2 AA as the floor: contrast checked by the build, visible focus on every control, keyboard patterns per component, semantics and motion.
+
+## Components
+
+- [Actions](https://victorpflueger.github.io/ViciDesign/components/actions.html): Buttons, hexagon icon buttons, toggle buttons, button groups, links and the segmented control.
+- [Forms](https://victorpflueger.github.io/ViciDesign/components/forms.html): Field anatomy, text inputs, textarea, select, combobox, date and file inputs, a drop zone, checkbox, hexagon radio, hex-capsule switch, slider, chips and hexagon rating.
+- [Content](https://victorpflueger.github.io/ViciDesign/components/content.html): Cards, accordion, lists with hexagon bullets, list groups, dividers, hex-capsule tags, hexagon badges, avatars, timelines, honeycomb tiles and code blocks.
+- [Navigation](https://victorpflueger.github.io/ViciDesign/components/navigation.html): Header, side navigation, footer, tabs, breadcrumb, hexagon pagination, hexagon stepper and a carousel with hexagon dots.
+- [Feedback](https://victorpflueger.github.io/ViciDesign/components/feedback.html): Alerts and banners, callouts, toasts, hex-capsule progress bars, hexagon progress rings, the hexagon spinner, skeletons and empty states.
+- [Overlays](https://victorpflueger.github.io/ViciDesign/components/overlays.html): Modal dialog and drawer on native <dialog>, menus and popovers on the Popover API, and accessible tooltips.
+- [Data display](https://victorpflueger.github.io/ViciDesign/components/data.html): Tables with sorting, sticky headers and tabular numbers; KPI stat cards with sparklines; counts that open what they count; legends with hexagon swatches; chart frames; a risk matrix of impact and likelihood, and a horizon strip of when its issues arrive.
+- [How it works guide](https://victorpflueger.github.io/ViciDesign/components/guide.html): The standard talk track: the short guide that opens with every prototype, demo, challenge and showcase and says what it does, how it works and how to present it. Title, chapters, copy rules, markup, two languages, behaviour, opening, the presenting chapter, key figures and presenting step by step.
+- [Framework view](https://victorpflueger.github.io/ViciDesign/components/framework.html): The areas of a strategy framework, such as a SWOT's four fields, a PESTEL's six factors or a canvas's nine blocks, and the items in them, each with a mark and a word for its state.
+- [Report](https://victorpflueger.github.io/ViciDesign/components/report.html): The document a run ends in: a cover and pages that read as sheets on screen, print on A4 landscape with the prototype's footer on every page and leave as an HTML file of their own.
+- [Classes A–Z](https://victorpflueger.github.io/ViciDesign/components/classes.html): Every class in dist/vici.css, A to Z, with the page and section that show it.
+
+## Brand
+
+- [Logo](https://victorpflueger.github.io/ViciDesign/brand/logo.html): Vertex is Victor Pflüger's logo. The symbol, lockups, app icon, favicon and wordmark, five monogram options to choose from, and the rules for using them.
+- [Byline and profile links](https://victorpflueger.github.io/ViciDesign/brand/profile-links.html): How every prototype, demo and website made with Vici says that Victor Pflüger built it. The “Built by” byline with his hexagon portrait, LinkedIn and his website, where it goes, profile links in footers and contact sections, a Streamlit helper, other brands' logos, link rules and the portrait.
+
+## Optional
+
+- [Changelog](https://victorpflueger.github.io/ViciDesign/changelog.html): Every change to Vici, newest first: what each release adds, changes and removes.

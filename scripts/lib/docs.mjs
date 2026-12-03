@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { resolve, cssVarName } from './tokens.mjs';
 import { cssClasses, classPlaces, searchIndex, searchIndexScript, tokenId } from './search.mjs';
 import { markdownHtml } from './markdown.mjs';
+import { renderLlms } from './llms.mjs';
 import { contrast, hexToOklch, deltaOk, simulate } from './color.mjs';
 import { logoMarkSvg, viciWordmarkSvg } from './logos.mjs';
 import { SEPARATION, DANGER_SUCCESS_LIGHTNESS_GAP } from './separation.mjs';
@@ -898,7 +899,7 @@ ${[...letters].map(([letter, list]) => `<h2 id="letter-${letter.toLowerCase()}">
 <tbody>${list.map((c) => `<tr id="class-${c}"><th scope="row"><code>${c}</code></th><td>${where(c)}</td></tr>`).join('')}</tbody></table></div>`).join('\n')}`;
 }
 
-export function renderDocs({ root, version, tokens, flat, icons, stats, css, dist = [] }) {
+export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats, css, dist = [] }) {
   const SRC = join(root, 'src/docs');
   const layout = readFileSync(join(SRC, 'layout.html'), 'utf8');
   const files = walk(join(SRC, 'pages'));
@@ -922,8 +923,9 @@ export function renderDocs({ root, version, tokens, flat, icons, stats, css, dis
 
   const profile = JSON.parse(readFileSync(join(root, 'src/brand/profile.json'), 'utf8'));
   const banned = JSON.parse(readFileSync(join(root, 'src/docs/banned-words.json'), 'utf8'));
-  // The agent brief on Build a prototype, also published as plain text next to the page
-  const brief = readFileSync(join(SRC, 'prototype-brief.md'), 'utf8');
+  // The agent brief on Build a prototype, also published as plain text next to the page. It reaches the pages it
+  // names at the docs' published address, written {{docs}} in its source.
+  const brief = readFileSync(join(SRC, 'prototype-brief.md'), 'utf8').replace(/\{\{docs\}\}/g, docsUrl);
   // The starters, read once: the docs' exhibit lists them with the title of the guide each opens with; the build
   // publishes them in starters/ and writes their copies for vici/ into assets/docs/starters.js.
   const starterDir = join(root, 'src/starters');
@@ -1048,6 +1050,9 @@ export function renderDocs({ root, version, tokens, flat, icons, stats, css, dis
   out.push(['assets/docs/starters.js', startersScript(copies)]);
 
   out.push(['start/prototype-brief.md', brief]);
+  // llms.txt: what an agent reads first, from the same pages and starters (scripts/lib/llms.mjs).
+  const repo = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).repository?.url?.replace(/\.git$/, '') || '';
+  out.push(['llms.txt', renderLlms({ docsUrl, version, repo, sections: SECTIONS, pages: [...ordered.filter((p) => p !== notFound), changelog], starters, icons: icons.length, vendorDir: VENDOR_DIR })]);
   out.push(['assets/docs/docs.css', readFileSync(join(SRC, 'docs.css'), 'utf8')]);
   out.push(['assets/docs/docs.js', readFileSync(join(SRC, 'docs.js'), 'utf8')]);
   return out;

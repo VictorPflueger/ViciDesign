@@ -165,6 +165,77 @@ else {
   }
 }
 
+// What agents read first: llms.txt and the prototype brief (start/prototype-brief.md). llms.txt opens with Vici's name
+// and a summary and lists every docs page and starter. In both, every address under the docs' own (package.json's
+// homepage) resolves to a file and, where it names one, a section; every vc- class they name is in dist/vici.css,
+// every --vc- property is declared there, every Vici.* call is one dist/vici.js offers; and every check function the
+// brief names is exported by a file it names on the same line. So neither can send an agent to something that isn't there.
+const DOCS = JSON.parse(read('package.json')).homepage || '';
+if (!/^https:\/\/.+\/$/.test(DOCS)) failures.push(`package.json: homepage must be the docs' address, ending in a slash, not "${DOCS}"`);
+const classSet = new Set(cssClasses);
+const STORAGE_KEYS = new Set(['vc-theme']); // the theme's key in local storage, named in the brief; not a class
+const viciApi = read('dist/vici.js').split('window.Vici = {')[1] || '';
+/** What in an agent's text (llms.txt, the brief) points at nothing: dead addresses under the docs, unknown classes, properties, calls and check functions. */
+function agentTextProblems(f, text, { ids = idsOf, exists = (rel) => existsSync(join(ROOT, rel)), lib = (rel) => read(`scripts/lib/${rel}`) } = {}) {
+  const out = [];
+  let count = 0;
+  for (const m of text.matchAll(/https?:\/\/[^\s)<>"'`]+/g)) {
+    const u = m[0].replace(/[.,;:]+$/, '');
+    if (!DOCS || !u.startsWith(DOCS)) continue;
+    count++;
+    const [path, hash] = u.slice(DOCS.length).split('#');
+    const target = path || 'index.html';
+    if (!exists(target)) out.push(`${f}: ${u} leads to no file`);
+    else if (hash && !(ids.get(target) || new Set()).has(hash)) out.push(`${f}: ${u} leads to no section #${hash}`);
+  }
+  for (const c of new Set([...text.matchAll(/(?<![\w-])vc-[a-z0-9]+(?:(?:--|-|__)[a-z0-9]+)*/g)].map((m) => m[0]))) {
+    if (!classSet.has(c) && !STORAGE_KEYS.has(c)) out.push(`${f} names ${c}, which dist/vici.css doesn't define`);
+  }
+  for (const p of new Set([...text.matchAll(/--vc-[a-z0-9-]+/g)].map((m) => m[0]))) if (!declared.has(p)) out.push(`${f} names ${p}, which dist/vici.css doesn't declare`);
+  for (const call of new Set([...text.matchAll(/\bVici\.([a-z]\w*(?:\.[a-z]\w*)*)/g)].map((m) => m[1]))) {
+    if (call.split('.').some((part) => !new RegExp(`\\b${part}:`).test(viciApi))) out.push(`${f} names Vici.${call}, which dist/vici.js doesn't offer`);
+  }
+  for (const l of text.split('\n')) {
+    const libs = [...l.matchAll(/scripts\/lib\/([\w-]+\.mjs)/g)].map((m) => m[1]).filter((name) => exists(`scripts/lib/${name}`));
+    for (const fn of new Set([...l.matchAll(/\b(\w+Problems)\(/g)].map((m) => m[1]))) {
+      if (!libs.some((name) => new RegExp(`export (?:async )?function ${fn}\\b`).test(lib(name)))) out.push(`${f}: ${fn}() is exported by no file its line names`);
+    }
+  }
+  return { problems: out, count };
+}
+// The rule's own test: one planted mistake of each kind is caught, and a clean line passes.
+{
+  const plant = {
+    'a dead address': `${DOCS}start/no-such-page.html`,
+    'a dead section': `${DOCS}start/getting-started.html#no-such-section`,
+    'an unknown class': 'Wrap it in vc-no-such-box.',
+    'an unknown property': 'Set --vc-no-such-token.',
+    'an unknown call': 'Call Vici.nothing() first.',
+    'a function its file lacks': 'noSuchProblems(html) from ../ViciDesign/scripts/lib/guide.mjs returns an empty list.',
+  };
+  const missed = Object.entries(plant).filter(([, t]) => !agentTextProblems('planted', t).problems.length).map(([k]) => k);
+  const clean = agentTextProblems('clean', `See ${DOCS}start/getting-started.html#get-vici: vc-stat, vc-button--secondary and --vc-highlight; Vici.figure() and Vici.report.print; vc-theme stays; guideProblems(html) from ../ViciDesign/scripts/lib/guide.mjs.`).problems;
+  if (missed.length || clean.length) {
+    console.error(`self-test failed: the agent-text rule ${missed.length ? `missed ${missed.join(', ')}` : ''}${clean.length ? `rejected clean text: ${clean.join('; ')}` : ''}`);
+    process.exit(1);
+  }
+}
+const agentFiles = ['llms.txt', 'start/prototype-brief.md'];
+let agentLinks = 0;
+for (const f of agentFiles) {
+  if (!existsSync(join(ROOT, f))) { failures.push(`${f} is missing`); continue; }
+  const { problems, count } = agentTextProblems(f, read(f));
+  failures.push(...problems);
+  agentLinks += count;
+}
+if (existsSync(join(ROOT, 'llms.txt'))) {
+  const llms = read('llms.txt');
+  if (!/^# Vici\n\n> \S/.test(llms)) failures.push('llms.txt does not open with "# Vici" and a summary in a blockquote');
+  const listed = new Set([...llms.matchAll(/\]\((https?:\/\/[^)]+)\)/g)].filter((m) => m[1].startsWith(DOCS)).map((m) => m[1].slice(DOCS.length).split('#')[0] || 'index.html'));
+  const unlisted = pages.filter((p) => p !== 'index.html' && p !== '404.html' && (p.startsWith('starters/') || read(p).includes('<meta name="generator" content="vici-build">')) && !listed.has(p));
+  if (unlisted.length) failures.push(`llms.txt does not list ${unlisted.length} page(s), such as ${unlisted.slice(0, 5).join(', ')}`);
+}
+
 // Links and anchors.
 let links = 0;
 for (const page of pages) {
@@ -194,5 +265,6 @@ if (failures.length) {
 console.log(`${pages.length} pages checked: metadata, unique ids, one h1 each, ${Object.keys(REQUIRED).length} required topics present.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
+console.log(`llms.txt and the prototype brief: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');
