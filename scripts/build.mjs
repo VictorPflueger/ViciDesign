@@ -131,11 +131,12 @@ ${dark.map((l) => '    ' + l).join('\n')}
   }
 
   /* …or when requested explicitly, on <html> or on any element. The brand footer and the band (the
-     header and the bare strip) are always dark: merlot in either theme. */
+     header, the bare strip and the guide's header) are always dark: merlot in either theme. */
   [data-theme='dark'],
   .vc-footer--brand,
   .vc-band,
-  .vc-header {
+  .vc-header,
+  .vc-guide > .vc-dialog__header {
 ${indent(dark)}
   }
 

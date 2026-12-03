@@ -341,7 +341,6 @@
     --vc-knob: var(--vc-neutral-0);
     --vc-track: var(--vc-neutral-200);
     --vc-platform-mark: #000000;
-    --vc-shadow-sm: 0px 1px 2px 0px rgb(37 0 16 / 0.08), 0px 1px 1px 0px rgb(37 0 16 / 0.04);
     --vc-shadow-lg: 0px 14px 32px -8px rgb(37 0 16 / 0.2), 0px 4px 10px -4px rgb(37 0 16 / 0.08);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
@@ -462,7 +461,6 @@
       --vc-knob: var(--vc-neutral-100);
       --vc-track: var(--vc-night-5);
       --vc-platform-mark: var(--vc-neutral-0);
-      --vc-shadow-sm: 0px 1px 2px 0px rgb(9 1 3 / 0.208), 0px 1px 1px 0px rgb(9 1 3 / 0.104);
       --vc-shadow-lg: 0px 14px 32px -8px rgb(9 1 3 / 0.52), 0px 4px 10px -4px rgb(9 1 3 / 0.208);
       --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
       --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
@@ -494,11 +492,12 @@
   }
 
   /* …or when requested explicitly, on <html> or on any element. The brand footer and the band (the
-     header and the bare strip) are always dark: merlot in either theme. */
+     header, the bare strip and the guide's header) are always dark: merlot in either theme. */
   [data-theme='dark'],
   .vc-footer--brand,
   .vc-band,
-  .vc-header {
+  .vc-header,
+  .vc-guide > .vc-dialog__header {
     color-scheme: dark;
     --vc-bg: var(--vc-night-1);
     --vc-bg-subtle: var(--vc-night-2);
@@ -587,7 +586,6 @@
     --vc-knob: var(--vc-neutral-100);
     --vc-track: var(--vc-night-5);
     --vc-platform-mark: var(--vc-neutral-0);
-    --vc-shadow-sm: 0px 1px 2px 0px rgb(9 1 3 / 0.208), 0px 1px 1px 0px rgb(9 1 3 / 0.104);
     --vc-shadow-lg: 0px 14px 32px -8px rgb(9 1 3 / 0.52), 0px 4px 10px -4px rgb(9 1 3 / 0.208);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
@@ -707,7 +705,6 @@
     --vc-knob: var(--vc-neutral-100);
     --vc-track: var(--vc-night-5);
     --vc-platform-mark: var(--vc-neutral-0);
-    --vc-shadow-sm: 0px 1px 2px 0px rgb(9 1 3 / 0.208), 0px 1px 1px 0px rgb(9 1 3 / 0.104);
     --vc-shadow-lg: 0px 14px 32px -8px rgb(9 1 3 / 0.52), 0px 4px 10px -4px rgb(9 1 3 / 0.208);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
@@ -826,7 +823,6 @@
       --vc-knob: var(--vc-neutral-0);
       --vc-track: var(--vc-neutral-200);
       --vc-platform-mark: #000000;
-      --vc-shadow-sm: 0px 1px 2px 0px rgb(37 0 16 / 0.08), 0px 1px 1px 0px rgb(37 0 16 / 0.04);
       --vc-shadow-lg: 0px 14px 32px -8px rgb(37 0 16 / 0.2), 0px 4px 10px -4px rgb(37 0 16 / 0.08);
       --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
       --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
@@ -945,7 +941,6 @@
     --vc-knob: var(--vc-neutral-0);
     --vc-track: var(--vc-neutral-200);
     --vc-platform-mark: #000000;
-    --vc-shadow-sm: 0px 1px 2px 0px rgb(37 0 16 / 0.08), 0px 1px 1px 0px rgb(37 0 16 / 0.04);
     --vc-shadow-lg: 0px 14px 32px -8px rgb(37 0 16 / 0.2), 0px 4px 10px -4px rgb(37 0 16 / 0.08);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
@@ -1063,7 +1058,6 @@
     --vc-knob: var(--vc-neutral-100);
     --vc-track: var(--vc-night-5);
     --vc-platform-mark: var(--vc-neutral-0);
-    --vc-shadow-sm: 0px 1px 2px 0px rgb(9 1 3 / 0.208), 0px 1px 1px 0px rgb(9 1 3 / 0.104);
     --vc-shadow-lg: 0px 14px 32px -8px rgb(9 1 3 / 0.52), 0px 4px 10px -4px rgb(9 1 3 / 0.208);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");

@@ -1,17 +1,26 @@
 /* ==========================================================================
    Ring: a subject in the centre and the six areas of a framework around it, such as a company and
-   the six dimensions of PESTEL. Every cell is a flat-top hexagon. A cell takes the states of a
-   framework area (under pressure, on watch, addressed) and shows each with a mark and a word,
-   never with colour alone.
+   the six dimensions of PESTEL. A hairline circle, the orbit, holds six stations: small squares on
+   the orbit, each joined by a leader to its words, three down each side, clockwise from the top
+   right. A station takes the states of a framework area (under pressure, on watch, addressed) and
+   shows each with a mark and a word, never with colour alone. Where the figure has no room for the
+   orbit and both columns of words, it becomes a list: the centre, then the six stations in order.
    ========================================================================== */
 
 @layer vici.components {
+  /* The ring measures the room it is given (a container), so it takes the width of its place: in a row
+     of other things, give it a column of its own. */
   .vc-ring {
     display: grid;
-    gap: var(--vc-space-3);
+    gap: var(--vc-space-4);
     justify-items: center;
+    width: 100%;
     min-width: 0;
     margin: 0;
+    container-type: inline-size;
+    /* the stations' fills carry their states: they print */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .vc-ring > figcaption {
     display: grid;
@@ -23,128 +32,222 @@
   }
   .vc-ring > figcaption > * { margin: 0; }
 
-  /* ---------- Cells ----------
-     The centre comes first in the markup, then the six cells clockwise from the top. The grid places
-     them by their order, so a page under a strict security policy needs no style attribute. */
+  /* ---------- The orbit and its stations ----------
+     The centre comes first in the markup, then the six stations clockwise from the top right. Their
+     places come from their order, so a page under a strict security policy needs no style attribute.
+     --vc-ring-size sets the orbit's widest diameter (16 rem); the orbit narrows with the figure down
+     to 10 rem, and below that the ring is a list. */
   .vc-ring__cells {
-    --_h: var(--vc-ring-cell, 8.5rem);
-    --_w: calc(var(--_h) * 1.1547);
-    --_gap: var(--vc-ring-gap, 6px);
-    display: grid;
-    grid-template-columns: repeat(3, calc(var(--_w) * 0.75 + var(--_gap) * 0.866));
-    grid-template-rows: repeat(6, calc((var(--_h) + var(--_gap)) / 2));
-    width: max-content;
+    --_label: 10rem;
+    --_lead: var(--vc-space-3);
+    --_m: 0.875rem;
+    --_side: calc(var(--_label) + var(--_lead) + var(--_m));
+    --_pad: 1.75rem;
+    --_d: clamp(10rem, 100cqi - 2 * var(--_side), var(--vc-ring-size, 16rem));
+    position: relative;
+    width: calc(var(--_d) + 2 * var(--_side));
+    height: calc(var(--_d) + 2 * var(--_pad));
     margin: 0;
-    padding: 0 calc(var(--_w) * 0.25) 0 0;
+    padding: 0;
     list-style: none;
   }
-  .vc-ring__cells > li { width: var(--_w); height: var(--_h); margin: 0; }
-  .vc-ring__cells > li:nth-child(1) { grid-column: 2; grid-row: 3 / span 2; }
-  .vc-ring__cells > li:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
-  .vc-ring__cells > li:nth-child(3) { grid-column: 3; grid-row: 2 / span 2; }
-  .vc-ring__cells > li:nth-child(4) { grid-column: 3; grid-row: 4 / span 2; }
-  .vc-ring__cells > li:nth-child(5) { grid-column: 2; grid-row: 5 / span 2; }
-  .vc-ring__cells > li:nth-child(6) { grid-column: 1; grid-row: 4 / span 2; }
-  .vc-ring__cells > li:nth-child(7) { grid-column: 1; grid-row: 2 / span 2; }
+  /* The orbit: the one drawn circle in Vici, a hairline rather than a box (Plan, C15). */
+  .vc-ring__cells::before {
+    content: '';
+    position: absolute;
+    top: var(--_pad);
+    left: var(--_side);
+    width: var(--_d);
+    height: var(--_d);
+    box-sizing: border-box;
+    border: var(--vc-stroke-thin) solid var(--vc-border-strong);
+    border-radius: var(--vc-radius-round);
+    pointer-events: none;
+  }
+  .vc-ring__cells > li { margin: 0; }
+  .vc-ring__cells > li:first-child {
+    position: absolute;
+    top: calc(var(--_pad) + var(--_d) / 2);
+    left: calc(var(--_side) + var(--_d) / 2);
+    width: calc(var(--_d) * 0.64);
+    translate: -50% -50%;
+  }
+  /* A station's place on the orbit: --_x across and --_y down, as parts of the diameter. */
+  .vc-ring__cells > li:not(:first-child) {
+    position: absolute;
+    top: calc(var(--_pad) + var(--_d) * var(--_y));
+    translate: 0 -50%;
+  }
+  .vc-ring__cells > li:nth-child(2) { --_x: 0.75; --_y: 0.067; }
+  .vc-ring__cells > li:nth-child(3) { --_x: 1; --_y: 0.5; }
+  .vc-ring__cells > li:nth-child(4) { --_x: 0.75; --_y: 0.933; }
+  .vc-ring__cells > li:nth-child(5) { --_x: 0.25; --_y: 0.933; }
+  .vc-ring__cells > li:nth-child(6) { --_x: 0; --_y: 0.5; }
+  .vc-ring__cells > li:nth-child(7) { --_x: 0.25; --_y: 0.067; }
+  /* The right-hand stations reach from their square to the figure's right edge, the left-hand ones from
+     the left edge to their square, so the words of each side stand in one column. */
+  .vc-ring__cells > li:is(:nth-child(2), :nth-child(3), :nth-child(4)) {
+    left: calc(var(--_side) + var(--_d) * var(--_x) - var(--_m) / 2);
+    right: 0;
+  }
+  .vc-ring__cells > li:is(:nth-child(5), :nth-child(6), :nth-child(7)) {
+    left: 0;
+    right: calc(100% - var(--_side) - var(--_d) * var(--_x) - var(--_m) / 2);
+  }
 
-  /* A cell's edge and face are two hexagons behind its words, so the edge can widen for a state, a
-     choice or focus without clipping the text. */
-  .vc-ring__centre,
-  .vc-ring__cell {
-    --_edge: var(--vc-border);
-    --_face: var(--vc-surface);
-    --_edge-w: 1.5px;
-    position: relative;
-    isolation: isolate;
+  /* ---------- The centre ---------- */
+  .vc-ring__centre {
     display: grid;
-    place-content: center;
+    gap: var(--vc-space-1);
     justify-items: center;
-    gap: 2px;
-    width: 100%;
-    height: 100%;
     margin: 0;
-    padding: 0 16%;
+    text-align: center;
+  }
+  .vc-ring__centre .vc-ring__name {
+    font-family: var(--vc-font-display);
+    font-size: var(--vc-font-size-lg);
+    font-weight: var(--vc-weight-semibold);
+    line-height: var(--vc-leading-snug);
+  }
+
+  /* ---------- A station ----------
+     Its square sits on the orbit, a leader runs from it to its words: the name, a note and the state's
+     mark and word. On the left the words stand before the leader, set to the right. */
+  .vc-ring__cell {
+    --_fill: var(--vc-surface);
+    --_edge: var(--vc-text);
+    display: grid;
+    grid-template-columns: var(--_m) minmax(var(--_lead), 1fr) var(--_label);
+    grid-template-rows: repeat(3, auto);
+    align-content: center;
+    width: 100%;
+    min-height: var(--vc-control-md);
+    margin: 0;
+    padding: 0;
     border: 0;
     background: none;
     color: var(--vc-text);
     font: inherit;
-    text-align: center;
+    text-align: start;
   }
-  .vc-ring__centre::before,
+  .vc-ring__cell > * { grid-column: 3; }
   .vc-ring__cell::before,
-  .vc-ring__centre::after,
   .vc-ring__cell::after {
     content: '';
-    position: absolute;
-    clip-path: var(--vc-hex);
-    pointer-events: none;
+    grid-row: 1 / -1;
+    align-self: center;
   }
-  .vc-ring__centre::before,
-  .vc-ring__cell::before { inset: 0; z-index: -2; background: var(--_edge); }
-  .vc-ring__centre::after,
-  .vc-ring__cell::after { inset: var(--_edge-w); z-index: -1; background: var(--_face); }
-  .vc-ring__centre { --_edge: var(--vc-border-strong); --_face: var(--vc-bg-subtle); }
+  .vc-ring__cell::before {
+    grid-column: 1;
+    width: var(--_m);
+    height: var(--_m);
+    box-sizing: border-box;
+    border: var(--vc-stroke-thin) solid var(--_edge);
+    background: var(--_fill);
+  }
+  .vc-ring__cell::after {
+    grid-column: 2;
+    height: var(--vc-stroke-thin);
+    margin-inline: var(--vc-space-1) var(--vc-space-2);
+    background: var(--vc-border-strong);
+  }
+  li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell {
+    grid-template-columns: var(--_label) minmax(var(--_lead), 1fr) var(--_m);
+    text-align: end;
+  }
+  li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell > * { grid-column: 1; }
+  li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell::before { grid-column: 3; }
+  li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell::after { margin-inline: var(--vc-space-2) var(--vc-space-1); }
 
   /* ---------- States ----------
-     data-status as on a framework area: the face and edge only add to the mark and word in
-     .vc-ring__state. */
-  .vc-ring__cell[data-status='pressure'] { --_face: var(--vc-danger-bg); --_edge: var(--vc-danger-solid); --_edge-w: 3px; }
-  .vc-ring__cell[data-status='watch'] { --_face: var(--vc-warning-bg); --_edge: var(--vc-warning-border); }
-  .vc-ring__cell[data-status='addressed'] { --_face: var(--vc-success-bg); --_edge: var(--vc-success-border); }
+     data-status as on a framework area: the square fills with the state's colour, and the mark and word in
+     .vc-ring__state say which state it is. */
+  .vc-ring__cell[data-status='pressure'] { --_fill: var(--vc-danger-solid); --_edge: var(--vc-danger-solid); }
+  .vc-ring__cell[data-status='watch'] { --_fill: var(--vc-warning-text); --_edge: var(--vc-warning-text); }
+  .vc-ring__cell[data-status='addressed'] { --_fill: var(--vc-success-solid); --_edge: var(--vc-success-solid); }
 
-  /* A cell as a button selects the area a list beside the ring shows. The person's choice takes the
-     accent edge; focus draws a ring outside the cell. */
+  /* A station as a button selects the area a list beside the ring shows. The area on show is the current
+     row: its name carries the highlighter. */
   button.vc-ring__cell { cursor: pointer; }
-  button.vc-ring__cell:hover { --_face-hover: color-mix(in oklab, var(--_face) 90%, var(--vc-text)); }
-  button.vc-ring__cell:hover::after { background: var(--_face-hover); }
-  .vc-ring__cell[aria-pressed='true'],
-  .vc-ring__cell[aria-current='true'] { --_edge: var(--vc-accent); --_edge-w: 3px; }
-  button.vc-ring__cell:focus-visible { outline: none; }
-  button.vc-ring__cell:focus-visible::before { inset: -3px; background: var(--vc-focus); }
+  button.vc-ring__cell:hover .vc-ring__name {
+    text-decoration: underline;
+    text-decoration-color: var(--vc-border-strong);
+    text-underline-offset: 0.2em;
+  }
+  button.vc-ring__cell:focus-visible {
+    outline: var(--vc-stroke-focus) solid var(--vc-focus);
+    outline-offset: 2px;
+  }
+  .vc-ring__cell:is([aria-pressed='true'], [aria-current='true']) .vc-ring__name {
+    background-image: linear-gradient(transparent 40%, var(--vc-highlight) 40% 88%, transparent 88%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
 
   /* ---------- Words ---------- */
   .vc-ring__name {
-    font-size: var(--vc-font-size-sm);
+    justify-self: start;
+    font-size: var(--vc-font-size-md);
     font-weight: var(--vc-weight-semibold);
-    line-height: 1.15;
+    line-height: var(--vc-leading-snug);
     overflow-wrap: anywhere;
     hyphens: auto;
   }
-  .vc-ring__centre .vc-ring__name { font-family: var(--vc-font-display); font-size: var(--vc-font-size-md); }
+  li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell .vc-ring__name { justify-self: end; }
   .vc-ring__note {
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-xs);
-    line-height: 1.2;
+    line-height: 1.3;
   }
   .vc-ring__state {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 3px;
+    gap: var(--vc-space-1);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-semibold);
-    line-height: 1.15;
+    line-height: 1.3;
   }
+  li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell .vc-ring__state { justify-content: flex-end; }
   .vc-ring__state > .vc-icon { flex: none; width: 1.05em; height: 1.05em; }
   .vc-ring__cell[data-status='pressure'] .vc-ring__state { color: var(--vc-danger-text); }
   .vc-ring__cell[data-status='watch'] .vc-ring__state { color: var(--vc-warning-text); }
   .vc-ring__cell[data-status='addressed'] .vc-ring__state { color: var(--vc-success-text); }
 
-  /* Phones: the ring takes the width of the screen less its margins, the words get smaller, and a long
-     name breaks with a hyphen. */
-  @media (max-width: 767px) {
-    .vc-ring__cells { --_h: var(--vc-ring-cell-sm, min(7rem, calc((100vw - 5rem) / 3.1))); }
-    .vc-ring__centre,
-    .vc-ring__cell { padding: 0 11%; }
-    .vc-ring__name { font-size: var(--vc-font-size-xs); }
-    .vc-ring__note,
-    .vc-ring__state { font-size: var(--vc-font-size-2xs); }
-    .vc-ring__centre .vc-ring__name { font-size: var(--vc-font-size-sm); }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
+  /* ---------- No room for the orbit: a list ----------
+     The centre names the subject over an ink rule; the stations follow as rows between hairlines, each its
+     square, then its words. */
+  @container (max-width: 33.25rem) {
+    .vc-ring__cells {
+      display: grid;
+      width: 100%;
+      height: auto;
+    }
+    .vc-ring__cells::before { display: none; }
+    .vc-ring__cells > li:first-child,
+    .vc-ring__cells > li:not(:first-child) {
+      position: static;
+      width: auto;
+      translate: none;
+    }
+    .vc-ring__cells > li:first-child { padding-bottom: var(--vc-space-2); border-bottom: var(--vc-stroke-thin) solid var(--vc-text); }
+    .vc-ring__cells > li:not(:first-child) { border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .vc-ring__centre { justify-items: start; text-align: start; }
+    .vc-ring__cell,
+    li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell {
+      grid-template-columns: var(--_m) minmax(0, 1fr);
+      column-gap: var(--vc-space-3);
+      padding-block: var(--vc-space-2);
+      text-align: start;
+    }
+    .vc-ring__cell > *,
+    li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell > * { grid-column: 2; }
+    /* the square stands beside the name, on its line */
     .vc-ring__cell::before,
-    .vc-ring__cell::after { transition: background-color var(--vc-duration-slow) var(--vc-ease-standard); }
+    li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell::before { grid-column: 1; grid-row: 1; }
+    .vc-ring__cell::after { display: none; }
+    li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell .vc-ring__name { justify-self: start; }
+    li:is(:nth-child(5), :nth-child(6), :nth-child(7)) > .vc-ring__cell .vc-ring__state { justify-content: flex-start; }
+    button.vc-ring__cell:focus-visible { outline-offset: calc(-1 * var(--vc-stroke-focus)); }
   }
 }

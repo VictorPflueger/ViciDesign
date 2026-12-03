@@ -51,6 +51,7 @@
     "--vc-cell-xl": "a square box sized with --vc-control-* or --vc-space-*; Vici 2.0 has no hexagon cells",
     "--vc-cell-2xl": "a square box sized with --vc-control-* or --vc-space-*; Vici 2.0 has no hexagon cells",
     "--vc-cell-3xl": "a square box sized with --vc-control-* or --vc-space-*; Vici 2.0 has no hexagon cells",
+    "--vc-shadow-sm": "--vc-border, a ruled edge; overlays take --vc-shadow-lg",
     "--vc-shadow-md": "--vc-border, a ruled edge; overlays take --vc-shadow-lg"
   }
 }

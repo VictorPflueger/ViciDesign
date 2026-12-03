@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The form rule: square corners. Fails on any rounded corner, round clip or mask, polygon or hexagon
-// geometry, or round SVG primitive, outside the radio dot, the switch thumb and the spinner (decision D4),
-// and on a radius token other than 0 (or round, 50 %). Files still waiting for their restyle may keep their
+// geometry, or round SVG primitive, outside the radio dot, the switch thumb and the spinner (decision D4) and
+// the ring's orbit (Plan, C15), and on a radius token other than 0 (or round, 50 %). Files still waiting for their restyle may keep their
 // 1.x hexagon geometry while they are listed in HEXAGON_PENDING (scripts/lib/shape.mjs). Flat grounds (R19):
 // fails on a gradient that blends one colour into another (a hard stop, as the highlighter's band draws it,
 // is allowed: decision D5), on a blur filter and on a glow. A self-test first proves the scanner catches
@@ -29,6 +29,10 @@ const planted = [
   ['.a { clip-path: var(--vc-hex); }', 'src/css/layout.css'],
   ['.a { aspect-ratio: 1.1547; }', 'src/css/utilities.css'],
   ['.vc-radio > input, .vc-button { border-radius: 50%; }', 'src/css/base.css'],
+  // the ring's orbit is named alone: a box riding along with it, or a station's square, stays square
+  ['.vc-ring__cells::before, .vc-ring__cell { border-radius: 50%; }', 'src/css/components/ring.css'],
+  ['.vc-ring__cell::before { border-radius: var(--vc-radius-round); }', 'src/css/components/ring.css'],
+  ['.vc-ring .vc-ring__cells::before { border-radius: 50%; }', 'src/css/components/ring.css'],
   // flat grounds (R19)
   ['.a { background: linear-gradient(90deg, var(--vc-bg-subtle) 0%, var(--vc-surface-hover) 45%, var(--vc-bg-subtle) 75%) 0 0 / 200% 100%; }', 'src/css/base.css'],
   ['.a { background: conic-gradient(from 0deg, transparent 0deg, currentColor 320deg); }', 'src/css/base.css'],
@@ -68,7 +72,8 @@ const clean = [
   ['.vc-radio > input { border-radius: var(--vc-radius-round); }', 'src/css/base.css'],
   [":where(input[type='radio']) { border-radius: 50%; }", 'src/css/base.css'],
   ['.vc-switch::after { border-radius: var(--vc-radius-round); } .vc-spinner { mask-image: radial-gradient(circle, transparent 55%, #000 56%); border-radius: 50%; }', 'src/css/base.css'],
-  ['.a { clip-path: var(--vc-hex); }', 'src/css/components/data.css'],
+  ['.a { clip-path: var(--vc-hex); }', 'src/docs/docs.css'],
+  ['.vc-ring__cells::before { border-radius: var(--vc-radius-round); }', 'src/css/components/ring.css'],
   ['.a { content: "{"; background: url("data:image/svg+xml,%3Csvg%3E%3C/svg%3E"); }', 'src/css/base.css'],
   // hard stops: the highlighter (D5), a slider's fill, a striped track, a conic fill, a rail whose
   // direction is a variable, two stops of one colour, and a mask (it paints nothing)
@@ -122,7 +127,7 @@ if (failures.length) {
 }
 const waiting = Object.keys(HEXAGON_PENDING).length;
 console.log(`Self-test: ${selfTests} planted and clean samples judged right.`);
-console.log(`Scanned ${cssFiles.length} CSS, ${svgFiles.length} SVG and ${pages.length} HTML files: square corners; round only for the radio dot, the switch thumb and the spinner; radius tokens 0.`);
+console.log(`Scanned ${cssFiles.length} CSS, ${svgFiles.length} SVG and ${pages.length} HTML files: square corners; round only for the radio dot, the switch thumb, the spinner and the ring's orbit; radius tokens 0.`);
 console.log('Flat grounds: no gradient blends one colour into another (hard stops only, as the highlighter draws), no blur filter, no glow.');
 console.log(`${waiting} file(s) still carry 1.x hexagon geometry until their restyle (HEXAGON_PENDING).`);
 console.log('SHAPE OK');

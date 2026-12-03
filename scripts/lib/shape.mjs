@@ -1,6 +1,7 @@
 // The form rule of Vici 2.0: square corners. No box is rounded or clipped to a circle, an ellipse, a
 // rounded inset or a polygon. Round is allowed for three parts only, the radio dot, the switch thumb and
-// the spinner (decision D4), whose shape carries their meaning. The 1.x hexagon geometry is allowed only in
+// the spinner (decision D4), whose shape carries their meaning, and for one drawn line, the ring's orbit (Plan,
+// section 2, C15), a hairline circle in a figure rather than a box. The 1.x hexagon geometry is allowed only in
 // the files still waiting for their restyle (HEXAGON_PENDING), each named with the task that removes it.
 //
 // Flat grounds (rule R19): paper and merlot fields are flat. A gradient may change colour only at a hard
@@ -8,11 +9,16 @@
 // blends one colour into another is a soft ground and fails. So does glass (a blur filter) and a glow (a
 // shadow with no offset that blurs). Masks shape a part and paint nothing, so they are left out.
 
-/** Selectors that may be round: every selector of a rule must match one of these. */
+/**
+ * Selectors that may be round: every selector of a rule must match one of these. The three controls of
+ * decision D4, and the ring's orbit: the one drawn circle, a hairline in a figure rather than a box (Plan,
+ * section 2, C15), named by its own pseudo-element so no box can turn round under its name.
+ */
 export const ROUND_ALLOWED = [
   ['radio dot', /\.vc-radio\b|input\[type=['"]?radio['"]?\]/],
   ['switch thumb', /\.vc-switch(?:__thumb\b|\b[^,]*::?after\b)/],
   ['spinner', /\.vc-spinner\b/],
+  ['ring orbit', /^\.vc-ring__cells::before$/],
 ];
 
 /** Glyphs drawn with a polygon clip, not boxes: each may keep its polygon. */
@@ -27,9 +33,6 @@ export const DRAWN_GLYPHS = [
  */
 export const HEXAGON_PENDING = {
   'src/css/shape.css': 'the transitional --vc-hex geometry, until the last component below is restyled',
-  'src/css/components/data.css': 'Task 7 (the risk matrix\'s markers; Task 6 restyled the rest)',
-  'src/css/components/framework.css': 'Task 7',
-  'src/css/components/ring.css': 'Task 7',
   'src/docs/docs.css': 'Task 12',
 };
 
@@ -221,9 +224,9 @@ export function shapeProblems(css, { file = 'stylesheet', radius = {} } = {}) {
       if (gb) problems.push(`${where}: ${gb}; grounds are flat (R19)`);
       if (RADIUS_PROP.test(prop) && !round) {
         const why = roundedValue(value, radius);
-        if (why) problems.push(`${where}: rounded corners (${why}); boxes are square, round only for the radio dot, the switch thumb and the spinner`);
+        if (why) problems.push(`${where}: rounded corners (${why}); boxes are square, round only for the radio dot, the switch thumb, the spinner and the ring's orbit`);
       }
-      if (prop.startsWith('--') && /var\(--vc-radius-round\)/.test(value) && !round) problems.push(`${where}: carries --vc-radius-round outside the radio dot, the switch thumb and the spinner`);
+      if (prop.startsWith('--') && /var\(--vc-radius-round\)/.test(value) && !round) problems.push(`${where}: carries --vc-radius-round outside the radio dot, the switch thumb, the spinner and the ring's orbit`);
       if (/^(clip-path|shape-outside|offset-path|(-webkit-)?mask(-image)?)$/.test(prop) && ROUND_SHAPE.test(value) && !round) problems.push(`${where}: a round shape`);
       if (!pending && !glyph && POLYGON.test(`${prop}: ${value}`)) problems.push(`${where}: polygon or hexagon geometry; boxes are square`);
     }
@@ -257,7 +260,7 @@ export function svgShapeProblems(text, { file = 'svg' } = {}) {
 /** Radius tokens: every one is 0 except round, which is 50 % and exists. */
 export function radiusTokenProblems(radius) {
   const problems = [];
-  if (!radius.round) problems.push('tokens.json: radius.round is missing (the radio dot, the switch thumb and the spinner use it)');
+  if (!radius.round) problems.push("tokens.json: radius.round is missing (the radio dot, the switch thumb, the spinner and the ring's orbit use it)");
   else if (radius.round !== '50%') problems.push(`tokens.json: radius.round is ${radius.round}, not 50%`);
   for (const [k, v] of Object.entries(radius)) if (k !== 'round' && parseFloat(v) !== 0) problems.push(`tokens.json: radius.${k} is ${v}; every radius but round is 0`);
   return problems;

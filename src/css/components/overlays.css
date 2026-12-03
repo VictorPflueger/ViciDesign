@@ -196,27 +196,82 @@
   /* ---------- How it works guide: a dialog with a chapter rail ----------
      Markup: dialog.vc-dialog.vc-guide[data-vc-guide] holding a header, div.vc-guide__chapters with
      one section.vc-guide__chapter per chapter, and a footer with the count, Back and Next.
-     vici.js builds the rail and shows one chapter at a time. */
+     vici.js builds the rail and shows one chapter at a time.
+     The guide opens like a deck: its header is the merlot band (the build makes it a dark island, as it
+     does the band, so the close button reads on the merlot), the rail lists the chapters as rows between
+     hairlines, and the chapter on show carries the highlighter across its row, as the page on show does
+     in a side navigation. */
   .vc-guide {
     --vc-dialog-width: 64rem;
     height: min(85vh, 46rem);
   }
+  .vc-guide > .vc-dialog__header {
+    align-items: center;
+    min-height: var(--vc-band-height);
+    padding: var(--vc-space-2) var(--vc-space-3) var(--vc-space-2) var(--vc-space-6);
+    background: var(--vc-band);
+    color: var(--vc-on-band);
+  }
+  .vc-guide > .vc-dialog__header > .vc-dialog__title {
+    padding-top: 0;
+    color: var(--vc-on-band);
+    font-size: var(--vc-font-size-xl);
+    line-height: var(--vc-leading-snug);
+  }
+  .vc-guide > .vc-dialog__header > .vc-icon-button { --_h: var(--vc-control-md); }
   .vc-guide__body {
     display: grid;
     flex: 1;
     grid-template-columns: 15rem minmax(0, 1fr);
     min-height: 0;
-    border-top: 1px solid var(--vc-border-subtle);
   }
   .vc-guide__rail {
     min-height: 0;
-    padding: var(--vc-space-5) var(--vc-space-4) var(--vc-space-5) var(--vc-space-5);
+    padding-block: var(--vc-space-4);
     overflow-y: auto;
-    border-inline-end: 1px solid var(--vc-border-subtle);
-    background: var(--vc-bg-subtle);
+    border-inline-end: var(--vc-stroke-thin) solid var(--vc-border-subtle);
   }
-  .vc-guide__rail .vc-stepper { --_m: 1.75rem; gap: var(--vc-space-4); }
-  .vc-guide__rail .vc-step:not(:last-child)::after { bottom: calc(-1 * var(--vc-space-4) + var(--vc-space-1)); }
+  /* The chapters as rows: the number, then the name; no markers and no rails between them. */
+  .vc-guide__rail .vc-stepper { gap: 0; }
+  .vc-guide__rail .vc-step::after { content: none; }
+  .vc-guide__rail .vc-step__button {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--vc-space-3);
+    min-height: var(--vc-control-md);
+    margin: 0;
+    padding: var(--vc-space-2) var(--vc-space-5);
+    border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+    text-align: start;
+  }
+  .vc-guide__rail .vc-step__marker {
+    display: inline;
+    width: auto;
+    min-width: 1.25em;
+    height: auto;
+    border: 0;
+    background: none;
+    color: var(--vc-text-subtle);
+  }
+  .vc-guide__rail .vc-step__label {
+    padding-top: 0;
+    color: var(--vc-text-muted);
+    font-size: var(--vc-font-size-md);
+    line-height: var(--vc-leading-snug);
+  }
+  .vc-guide__rail .vc-step__button:hover { background: var(--vc-surface-hover); }
+  .vc-guide__rail .vc-step__button:hover :is(.vc-step__marker, .vc-step__label) { color: var(--vc-text); }
+  .vc-guide__rail .vc-step--current .vc-step__button { background: var(--vc-highlight); }
+  .vc-guide__rail .vc-step--current .vc-step__marker {
+    border: 0;
+    background: none;
+    color: var(--vc-text);
+  }
+  .vc-guide__rail .vc-step--current .vc-step__label { color: var(--vc-text); }
+  .vc-guide__rail .vc-step__button:focus-visible { outline-offset: calc(-1 * var(--vc-stroke-focus)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .vc-guide__rail .vc-step__button { transition: background-color var(--vc-duration-quick) var(--vc-ease-standard); }
+  }
   .vc-guide__chapters {
     min-height: 0;
     padding: var(--vc-space-6) var(--vc-space-8) var(--vc-space-8);
@@ -224,11 +279,14 @@
   }
   .vc-guide__chapter { max-width: 46rem; }
   .vc-guide__chapter[hidden] { display: none; }
+  /* A chapter's heading is its claim: what the chapter shows, in the serif. */
   .vc-guide__chapter > h3 {
     margin: 0 0 var(--vc-space-3);
     font-family: var(--vc-font-display);
-    font-size: var(--vc-font-size-2xl);
+    font-size: var(--vc-font-size-3xl);
+    font-weight: var(--vc-weight-semibold);
     line-height: var(--vc-leading-tight);
+    letter-spacing: var(--vc-tracking-heading);
     text-wrap: balance;
   }
   .vc-guide__chapter > h3:focus { outline: none; }
@@ -300,7 +358,8 @@
     font-size: var(--vc-font-size-sm);
     font-variant-numeric: tabular-nums;
   }
-  /* Below 900 px the rail becomes a strip of numbered squares above the chapter. */
+  /* Below 900 px the rail becomes a strip of numbered squares above the chapter, each a 40 px target:
+     the one on show takes the highlighter inside an ink edge, as the stepper marks its current step. */
   @media (max-width: 899px) {
     .vc-guide__body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
     .vc-guide__rail {
@@ -308,11 +367,34 @@
       overflow-x: auto;
       overflow-y: hidden;
       border-inline-end: 0;
-      border-bottom: 1px solid var(--vc-border-subtle);
+      border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
     }
     .vc-guide__rail .vc-stepper { flex-direction: row; gap: var(--vc-space-2); }
     .vc-guide__rail .vc-step { flex: none; }
-    .vc-guide__rail .vc-step:not(:last-child)::after { display: none; }
+    .vc-guide__rail .vc-step__button,
+    .vc-guide__rail .vc-step--current .vc-step__button {
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+    .vc-guide__rail .vc-step__marker {
+      display: grid;
+      place-items: center;
+      width: var(--vc-control-md);
+      height: var(--vc-control-md);
+      border: var(--vc-stroke-thin) solid var(--vc-border-strong);
+      background: var(--vc-surface);
+      color: var(--vc-text-muted);
+      font-size: var(--vc-font-size-sm);
+    }
+    .vc-guide__rail .vc-step__button:hover .vc-step__marker { border-color: var(--vc-text); }
+    .vc-guide__rail .vc-step--current .vc-step__marker {
+      border-color: var(--vc-text);
+      background: var(--vc-highlight);
+      color: var(--vc-text);
+    }
+    .vc-guide__rail .vc-step__button:focus-visible { outline-offset: 2px; }
     .vc-guide__rail .vc-step__label {
       position: absolute;
       width: 1px;

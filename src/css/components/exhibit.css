@@ -36,7 +36,15 @@
   .vc-figures > :first-child { padding-inline-start: 0; }
   .vc-figures > * + * { border-inline-start: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
 
-  /* ---------- Exhibit: a numbered caption over an ink rule, the figure, its source ---------- */
+  /* ---------- Exhibit: a numbered caption over an ink rule, the figure, its source ----------
+     An exhibit prints as it looks: its bars, its point row and its highlighter are backgrounds, which a
+     browser drops when a page prints without background graphics, so the exhibit keeps them. */
+  .vc-exhibit,
+  .vc-bars,
+  .vc-figures {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .vc-exhibit {
     min-width: 0;
     margin: 0;

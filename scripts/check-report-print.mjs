@@ -8,17 +8,18 @@
 //     as well; removing the copy takes the footer's words off the root again;
 //   - opens the file from Vici.report.html() with scripts off and the network shut, and fails when it asks
 //     for anything, holds a script or a web font, or loses the report's look; then prints it and finds the
-//     footer on every page there too.
-// Self-tests: a report without the footer's words must fail the footer test, and the bare markup without the
-// file's styles must fail the look test. Needs Playwright with Chromium: `npm i -D playwright && npx playwright
-// install chromium`.
+//     footer on every page there too;
+//   - checks that every page of both prints is A4 landscape, as a deck prints.
+// Self-tests: a report without the footer's words must fail the footer test, a portrait page the size test,
+// and the bare markup without the file's styles must fail the look test. Needs Playwright with Chromium:
+// `npm i -D playwright && npx playwright install chromium`.
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 import { ROOT } from './lib/files.mjs';
-import { pdfPageTexts } from './lib/pdf.mjs';
+import { pdfPageSizes, pdfPageTexts } from './lib/pdf.mjs';
 
 function loadPlaywright() {
   const require = createRequire(import.meta.url);
@@ -153,8 +154,22 @@ async function printed(prepare) {
   await page.evaluate(() => window.__undo());
   return pdf;
 }
-const plain = footerOf(await printed(() => { window.__undo = Vici.report.prepare(document.getElementById('demo-report')); }), { fixed });
+const plainPdf = await printed(() => { window.__undo = Vici.report.prepare(document.getElementById('demo-report')); });
+const plain = footerOf(plainPdf, { fixed });
 failures.push(...plain.problems);
+// A report prints as a deck: every page A4 landscape, 297 by 210 mm (842 by 595 points).
+const landscape = (pdf, what) => pdfPageSizes(pdf).forEach(([w, h], i, all) => {
+  if (!(Math.abs(w - 841.9) < 2 && Math.abs(h - 595.3) < 2)) failures.push(`${what}page ${i + 1} of ${all.length} is ${Math.round(w)} × ${Math.round(h)} pt, not A4 landscape (842 × 595)`);
+});
+landscape(plainPdf, '');
+// Self-test: a page in portrait must fail the size test.
+{
+  const before = failures.length;
+  const portrait = await page.pdf({ format: 'A4', printBackground: true });
+  landscape(portrait, 'self-test, ');
+  if (failures.length === before) failures.push('self-test: a portrait A4 page passed the landscape test');
+  else failures.splice(before);
+}
 const noticed = footerOf(await printed(() => {
   const r = document.getElementById('demo-report');
   r.setAttribute('data-vc-notice', 'Stopped at the budget cap: this report is incomplete.');
@@ -218,7 +233,7 @@ const made = await page.evaluate(() => {
     look: {
       title: look(r.querySelector('.vc-report__title')),
       tag: look(r.querySelector('.vc-tag--feature')),
-      cell: look(r.querySelector('.vc-report__brand .vc-cell')),
+      icon: look(r.querySelector('.vc-report__brand .vc-icon')),
       table: look(r.querySelector('.vc-table th')),
       'page heading': look(r.querySelectorAll('.vc-report__page')[1].firstElementChild),
     },
@@ -249,7 +264,7 @@ async function openFile(html) {
     return {
       title: lk(r.querySelector('.vc-report__title')),
       tag: lk(r.querySelector('.vc-tag--feature')),
-      cell: lk(r.querySelector('.vc-report__brand .vc-cell')),
+      icon: lk(r.querySelector('.vc-report__brand .vc-icon')),
       table: lk(r.querySelector('.vc-table th')),
       'page heading': lk(r.querySelectorAll('.vc-report__page')[1].firstElementChild),
       headings: `${document.querySelectorAll('h1').length} ${document.querySelector('h1')?.classList.contains('vc-report__title')} ${[...new Set(firsts)].join(' ')}`,
@@ -270,6 +285,7 @@ const asks = await opened.p.evaluate(() => CSS.supports('at-rule(@bottom-left)')
 const filePdf = await opened.p.pdf({ preferCSSPageSize: true, printBackground: true });
 const boxes = /@bottom-right/.test(file);
 const filePrint = boxes ? footerOf(filePdf, { fixed: asks ? fixed : '' }) : { pages: pdfPageTexts(filePdf).length, problems: [] };
+landscape(filePdf, 'the file, printed: ');
 if (!boxes) pdfPageTexts(filePdf).map(squeeze).forEach((text, i, all) => { if (!text.includes(squeeze(fixed))) filePrint.problems.push(`page ${i + 1} of ${all.length} has no footer: the file holds no margin boxes, and its fixed footer did not print`); });
 failures.push(...filePrint.problems.map((p) => `the file, printed: ${p}`));
 const control = await openFile(`<!DOCTYPE html><html lang="en-GB"><body>${made.bareMarkup}</body></html>`);
@@ -282,5 +298,5 @@ if (failures.length) {
   console.error(failures.join('\n'));
   process.exit(1);
 }
-console.log(`Printed the example on ${plain.pages} pages with the footer and "page i of n" on each, once more with the notice on each${atRule ? ' and once without @supports at-rule()' : ''}, never with the fixed footer beside it, and the file of its own (${kb} KB) on ${filePrint.pages} pages with its footer ${boxes ? 'in the margin boxes' : 'fixed, since this browser writes no margin rules out'}: it asked for nothing, made the title its one h1 and kept the look of the title, a page heading, the AI tag, the brand cell and the table. Light sheets on the dark page in the dark theme, and in print the light scheme, so the margins print white; the print copy stays hidden on screen and leaves no trace.`);
+console.log(`Printed the example on ${plain.pages} pages with the footer and "page i of n" on each, once more with the notice on each${atRule ? ' and once without @supports at-rule()' : ''}, never with the fixed footer beside it, and the file of its own (${kb} KB) on ${filePrint.pages} pages with its footer ${boxes ? 'in the margin boxes' : 'fixed, since this browser writes no margin rules out'}: it asked for nothing, made the title its one h1 and kept the look of the title, a page heading, the AI tag, the brand's icon and the table. Every page printed on A4 landscape, as a deck. Light sheets on the dark page in the dark theme, and in print the light scheme, so the margins print white; the print copy stays hidden on screen and leaves no trace.`);
 console.log('REPORT PRINT OK');

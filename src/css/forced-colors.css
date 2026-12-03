@@ -95,8 +95,10 @@
       forced-color-adjust: none;
       background-color: Highlight;
     }
-    /* The page on show in a side navigation: its highlighter becomes the highlight colours */
-    .vc-sidenav a[aria-current='page'] {
+    /* The page on show in a side navigation and the guide's chapter on show: their highlighter becomes
+       the highlight colours */
+    .vc-sidenav a[aria-current='page'],
+    .vc-guide__rail .vc-step--current .vc-step__button {
       forced-color-adjust: none;
       background-color: Highlight;
       color: HighlightText;
@@ -187,17 +189,23 @@
       outline-offset: -1px;
     }
 
-    /* The ring's cells draw their edge and face as two filled hexagons: the edge in the text colour,
-       the face in the page colour, a chosen or focused cell's edge in the highlight colour. A cell
-       under pressure keeps its wider edge, and every state keeps its mark and word. */
-    .vc-ring__centre::before,
-    .vc-ring__cell::before { forced-color-adjust: none; background-color: CanvasText; }
-    .vc-ring__centre::after,
-    .vc-ring__cell::after,
-    button.vc-ring__cell:hover::after { forced-color-adjust: none; background-color: Canvas; }
-    .vc-ring__cell[aria-pressed='true']::before,
-    .vc-ring__cell[aria-current='true']::before,
-    button.vc-ring__cell:focus-visible::before { background-color: Highlight; }
+    /* The ring's stations: a square in the text colour, hollow with nothing to report and filled with a
+       state (whose mark and word stay), the leader in the text colour, and the name of the station on
+       show in the Mark colours, as the highlighter becomes. The orbit is a border and keeps itself. */
+    .vc-ring__cell::before { forced-color-adjust: none; border-color: CanvasText; background-color: Canvas; }
+    .vc-ring__cell[data-status]::before { background-color: CanvasText; }
+    .vc-ring__cell::after { forced-color-adjust: none; background-color: CanvasText; }
+    .vc-ring__cell:is([aria-pressed='true'], [aria-current='true']) .vc-ring__name {
+      forced-color-adjust: none;
+      background: Mark;
+      color: MarkText;
+    }
+
+    /* A framework item a card points at loses its highlighter fill: a frame in the highlight colour keeps it */
+    .vc-item[aria-current='true'] {
+      outline: var(--vc-stroke-thick) solid Highlight;
+      outline-offset: calc(-1 * var(--vc-stroke-thick));
+    }
 
     /* The drop zone keeps its dashed edge in the text colour and turns it to the highlight colour
        while files are dragged over it or its input has the focus; a refused file keeps its word. */
@@ -206,6 +214,21 @@
     .vc-dropzone__input:focus-visible + .vc-dropzone__target { border-color: Highlight; }
     .vc-dropzone__file[data-state='refused'],
     .vc-dropzone__file[data-state='warning'] { border: 2px solid CanvasText; }
+    /* The risk matrix: its bands lose their tints, so each cell keeps an outline and its score; an issue
+       stays an ink square with its number in the page colour, hollow after an answer, and the issue a
+       card points at takes the highlight colours. */
+    .vc-risk__cell { outline: 1px solid CanvasText; outline-offset: -1px; }
+    .vc-risk__marker {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: CanvasText;
+      color: Canvas;
+    }
+    .vc-risk__marker--residual { background-color: Canvas; color: CanvasText; }
+    .vc-risk__marker[aria-current='true'] { border-color: Highlight; background-color: Highlight; color: HighlightText; }
+    .vc-risk__key > li::before { forced-color-adjust: none; border-color: CanvasText; background-color: Canvas; }
+    .vc-risk__key > [data-size]::before { background-color: CanvasText; }
+
     /* The horizon strip's lanes lose their fill: an outline keeps each lane, and the arrow under them
        takes the text colour. */
     .vc-horizon__lane { outline: 1px solid CanvasText; outline-offset: -1px; }

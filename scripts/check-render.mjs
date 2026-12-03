@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 // Renders every documentation page and starter in Chromium (light and dark at 1280 px, light at
 // 375 px and 320 px) and fails on console errors, failed requests, horizontal overflow on phones, a rounded
-// corner or round clip on any element or pseudo-element outside the radio dot, the switch thumb and the
-// spinner (the form rule, also checked in the sources by check-shape), visible text under 13 px, a risk matrix
-// or horizon strip that grows wider once its numbers are open, or fonts that did not load. Under Windows
-// contrast themes (forced colours) the highlighter keeps its mark: a marked word keeps a Mark background or
-// an underline. A second pass at 1920 and 2560 px fails when the docs content drifts away from the sidebar,
+// corner or round clip on any element or pseudo-element outside the radio dot, the switch thumb, the
+// spinner and the ring's orbit (the form rule, also checked in the sources by check-shape), visible text
+// under 13 px, a risk matrix or horizon strip that grows wider once its numbers are open, or fonts that did
+// not load. Under Windows contrast themes (forced colours) the highlighter keeps its mark: a marked word
+// keeps a Mark background or an underline. A second pass at 1920 and 2560 px fails when the docs content drifts away from the sidebar,
 // On this page runs past the window, the page block is off centre or anything overflows
 // (scripts/lib/layout-probe.mjs). The band (header and tracker) is rendered from a fixture in three themes: merlot,
 // 60 px, readable, its current section and step marked in rose along its bottom edge.
-// The exhibit components (claim, key figures, exhibit, bars, decision bar) are rendered from a fixture too.
+// The exhibit components (claim, key figures, exhibit, bars, decision bar) are rendered from a fixture too, and
+// printed to PDF without background graphics: the highlighter, the bars and the point row must print. The How
+// it works guide is opened from a fixture: its header is the band, the chapter on show under the highlighter.
 // Needs Playwright with Chromium: `npm i -D playwright && npx playwright install chromium`.
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -19,6 +21,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, sitePages } from './lib/files.mjs';
 import { wideLayoutProblems } from './lib/layout-probe.mjs';
+import { pdfColours } from './lib/pdf.mjs';
 
 // Finds Playwright locally, through PLAYWRIGHT_MODULE or in the global npm folder
 // (the same helper as in VictorPflueger/PROC-Rebate-Hunter's test harness).
@@ -238,6 +241,133 @@ let exhibitRuns = 0;
   }
 }
 
+// The How it works guide's look (Task 7): its header is the merlot band in every theme, its title and its close
+// button's focus ring readable on it; the rail lists the chapters as rows of at least 40 px, and the chapter on
+// show carries the highlighter across its row while the others don't; on a phone the rail is a strip of numbered
+// squares, 40 px each way, the one on show filled with the highlighter. Under forced colours the chapter on show
+// takes the Highlight colour. vici.js builds the rail, so the fixture loads it and opens the guide.
+let guideRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-guide-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  const js = pathToFileURL(join(ROOT, 'dist/vici.js')).href;
+  const chapter = (id, nav, h) => `<section class="vc-guide__chapter" data-vc-chapter="${id}" data-vc-nav="${nav}"><h3>${h}</h3><p class="vc-guide__lead">One sentence of lead.</p></section>`;
+  writeFileSync(join(dir, 'guide.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Guide</title><link rel="stylesheet" href="${css}"><script src="${js}" defer></script></head><body><main><h1>Screen</h1></main>
+<dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-count="{n} of {total}">
+<header class="vc-dialog__header"><h2 class="vc-dialog__title" id="guide-title">How the prototype works</h2><button type="button" class="vc-icon-button" id="guide-close" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button></header>
+<div class="vc-guide__chapters">${chapter('what', 'What it does', 'Shows what the agent does')}${chapter('how', 'How it works', 'Three figures show what it is worth')}${chapter('present', 'How to present', 'Show it in five minutes')}</div>
+<footer class="vc-dialog__footer vc-guide__footer"><span class="vc-guide__count"></span><button type="button" class="vc-button vc-button--ghost" data-vc-guide-back>Back</button><button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next</button></footer></dialog>
+<span id="hl" style="forced-color-adjust: none; background-color: Highlight">probe</span></body></html>`);
+  const MERLOT = 'rgb(37, 0, 16)';
+  try {
+    for (const run of [{ label: 'light', scheme: 'light' }, { label: 'dark', scheme: 'dark' }, { label: 'dark (toggle)', scheme: 'light', attr: 'dark' }, { label: 'phone', scheme: 'light', width: 375 }, { label: 'forced colours', scheme: 'light', forced: true }]) {
+      const context = await browser.newContext({ viewport: { width: run.width || 1280, height: 800 }, colorScheme: run.scheme, forcedColors: run.forced ? 'active' : 'none', reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(join(dir, 'guide.html')).href, { waitUntil: 'load' });
+      if (run.attr) await page.evaluate((a) => document.documentElement.setAttribute('data-theme', a), run.attr);
+      await page.evaluate(() => { window.Vici.guide.open('guide', 'how'); });
+      await page.evaluate(() => document.fonts.ready);
+      // Keyboard focus on the close button, as a person's Tab reaches it inside the open guide.
+      for (let i = 0; i < 12 && !(await page.evaluate(() => document.activeElement?.id === 'guide-close')); i++) await page.keyboard.press('Tab');
+      // Under reduced motion every change still runs a transition of 0.01 ms (base.css): let it end.
+      await page.waitForTimeout(100);
+      const r = await page.evaluate(([MERLOT, run]) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const g = canvas.getContext('2d', { willReadFrequently: true });
+        const rgb = (c) => { g.clearRect(0, 0, 1, 1); g.fillStyle = '#000'; g.fillStyle = c; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data]; };
+        const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        const lum = ([r, gr, b]) => 0.2126 * lin(r) + 0.7152 * lin(gr) + 0.0722 * lin(b);
+        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+        const probe = (v) => { const s = document.createElement('span'); s.style.backgroundColor = `var(${v})`; document.querySelector('#guide').append(s); const c = getComputedStyle(s).backgroundColor; s.remove(); return c; };
+        const problems = [];
+        const dlg = document.getElementById('guide');
+        if (!dlg.open) return ['the guide did not open'];
+        const buttons = [...dlg.querySelectorAll('.vc-guide__rail .vc-step__button')];
+        if (buttons.length !== 3) return [`the rail holds ${buttons.length} chapter buttons, not 3`];
+        const current = buttons[1];
+        if (current.getAttribute('aria-current') !== 'step') problems.push('the chapter on show is not the rail\'s current step');
+        const bg = (el) => getComputedStyle(el).backgroundColor;
+        if (run.forced) {
+          const HL = getComputedStyle(document.getElementById('hl')).backgroundColor;
+          if (bg(current) !== HL && bg(current.querySelector('.vc-step__marker')) !== HL) problems.push(`under forced colours the chapter on show is painted ${bg(current)}, not Highlight ${HL}`);
+          return problems;
+        }
+        const head = dlg.querySelector('.vc-dialog__header');
+        if (bg(head) !== MERLOT) problems.push(`the guide's header is painted ${bg(head)}, not merlot ${MERLOT}`);
+        if (head.getBoundingClientRect().height < 59.5) problems.push(`the guide's header is ${Math.round(head.getBoundingClientRect().height)} px high, under the band's 60 px`);
+        const title = ratio(rgb(getComputedStyle(dlg.querySelector('.vc-dialog__title')).color), rgb(MERLOT));
+        if (title < 7) problems.push(`the guide's title is ${title.toFixed(2)}:1 on the merlot, needs 7:1`);
+        const close = document.getElementById('guide-close');
+        if (document.activeElement !== close) problems.push('Tab never reached the guide\'s close button');
+        else {
+          const s = getComputedStyle(close);
+          if (s.outlineStyle === 'none' || parseFloat(s.outlineWidth) < 2) problems.push(`the close button on the band shows no focus ring (${s.outlineStyle} ${s.outlineWidth})`);
+          else if (ratio(rgb(s.outlineColor), rgb(MERLOT)) < 3) problems.push(`the close button's focus ring is ${ratio(rgb(s.outlineColor), rgb(MERLOT)).toFixed(2)}:1 on the merlot, needs 3:1`);
+        }
+        const hl = probe('--vc-highlight');
+        if (run.width) {
+          for (const b of buttons) {
+            const m = b.querySelector('.vc-step__marker').getBoundingClientRect();
+            if (m.width < 39.5 || m.height < 39.5) problems.push(`on a phone a chapter's square is ${Math.round(m.width)} × ${Math.round(m.height)} px, under 40 px`);
+          }
+          if (bg(current.querySelector('.vc-step__marker')) !== hl) problems.push(`on a phone the square of the chapter on show is ${bg(current.querySelector('.vc-step__marker'))}, not the highlighter ${hl}`);
+          if (bg(buttons[0].querySelector('.vc-step__marker')) === hl) problems.push('on a phone a chapter not on show carries the highlighter');
+        } else {
+          for (const b of buttons) if (b.getBoundingClientRect().height < 39.5) problems.push(`a chapter row in the rail is ${Math.round(b.getBoundingClientRect().height)} px high, under 40 px`);
+          if (bg(current) !== hl) problems.push(`the chapter on show is painted ${bg(current)}, not the highlighter ${hl}`);
+          if (bg(buttons[0]) === hl || bg(buttons[2]) === hl) problems.push('a chapter not on show carries the highlighter');
+        }
+        return problems;
+      }, [MERLOT, run]);
+      await context.close();
+      guideRuns++;
+      for (const p of r) failures.push(`the guide [${run.label}]: ${p}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// Print (review focus 2): a browser drops backgrounds when a page prints without its background graphics,
+// and the highlighter, the bars and the table's point row are backgrounds. Printed to PDF with backgrounds
+// off, as a person prints from the dialog's default, the exhibit keeps them: the claim's highlighter, the
+// point's bar, the rest's bars and the point row are found in the PDF, each in a colour the fixture gives it
+// alone. The control prints the same page with every element set back to the browser's economy, and must
+// find none of them, so the test can fail.
+let printParts = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-print-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  const PARTS = { "claim's highlighter": '#112233', "point's bar": '#223344', "rest's bars": '#334455', 'point row': '#445566' };
+  const [hl, point, rest, row] = Object.values(PARTS);
+  writeFileSync(join(dir, 'print.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Print</title><link rel="stylesheet" href="${css}"></head><body><main class="vc-container">
+<h1 class="vc-claim" style="--vc-highlight: ${hl}">Merging the two reports saves <mark>up to €1.51m a year</mark>.</h1>
+<figure class="vc-exhibit" style="--vc-data-point: ${point}; --vc-data-rest: ${rest}"><figcaption><span class="vc-exhibit__no">Exhibit 1</span>Net relief a year by option, in € million</figcaption>
+<div class="vc-bars" role="img" aria-label="Net relief a year by option"><div class="vc-bars__row is-point"><span class="vc-bars__label">Merge</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 100"></span></span><span class="vc-bars__value">€1.51m</span></div><div class="vc-bars__row"><span class="vc-bars__label">Register lookup</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 96.3"></span></span><span class="vc-bars__value">€1.45m</span></div></div>
+<p class="vc-exhibit__source">Source: the federal compliance-cost method, February 2026.</p></figure>
+<figure class="vc-exhibit" style="--vc-highlight: ${row}"><figcaption><span class="vc-exhibit__no">Exhibit 2</span>Two reports</figcaption><table class="vc-table"><tbody><tr><td>Who files</td><td>Businesses</td></tr><tr class="is-point"><td>Asked in both</td><td>Turnover</td></tr></tbody></table><p class="vc-exhibit__source">Source: the laws as published.</p></figure>
+</main></body></html>`);
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(pathToFileURL(join(dir, 'print.html')).href, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const kept = pdfColours(await page.pdf({ printBackground: false }));
+    for (const [part, hex] of Object.entries(PARTS)) {
+      if (kept.has(hex)) printParts++;
+      else failures.push(`printed without background graphics, the ${part} did not print (${hex} is not in the PDF): give it print-color-adjust: exact`);
+    }
+    await page.addStyleTag({ content: '*, *::before, *::after { -webkit-print-color-adjust: economy !important; print-color-adjust: economy !important; }' });
+    const lost = pdfColours(await page.pdf({ printBackground: false }));
+    const still = Object.entries(PARTS).filter(([, hex]) => lost.has(hex)).map(([part]) => part);
+    if (still.length) failures.push(`print self-test: with every element set to economy, the PDF still holds the ${still.join(', ')}, so the test cannot tell a lost background`);
+    await context.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 const runs = [
   { width: 1280, scheme: 'light' },
   { width: 1280, scheme: 'dark' },
@@ -288,10 +418,11 @@ for (const run of runs) {
         if (!out.overflow.length) out.overflow.push(`document scrollWidth ${document.documentElement.scrollWidth} > ${vw}`);
       }
       // 2. the form rule, rendered: no element or pseudo-element has a rounded corner or a round clip, except the
-      //    radio dot, the switch thumb and the spinner (decision D4)
+      //    radio dot, the switch thumb and the spinner (decision D4) and the ring's orbit (Plan, C15)
       const roundAllowed = (el, pseudo) => el.matches('input[type="radio"], .vc-radio > input, .vc-spinner, .vc-switch__thumb')
         || (!!pseudo && el.matches('.vc-radio, .vc-radio > input, .vc-spinner'))
-        || (pseudo === '::after' && el.matches('.vc-switch'));
+        || (pseudo === '::after' && el.matches('.vc-switch'))
+        || (pseudo === '::before' && el.matches('.vc-ring__cells'));
       const CORNERS = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'];
       for (const el of document.querySelectorAll('body *')) {
         if (el instanceof SVGElement) continue;
@@ -367,9 +498,11 @@ if (shapesChecked === 0 || textChecked === 0) {
   process.exit(1);
 }
 console.log(`${renders} renders (${pages.length} pages × light, dark, 375 px, 320 px): no console errors, no failed requests, no phone overflow; opening the numbers widens no risk matrix or horizon strip; fonts loaded.`);
-console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round only for the radio dot, the switch thumb and the spinner; ${textChecked} text elements at 13 px or more.`);
+console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round only for the radio dot, the switch thumb, the spinner and the ring's orbit; ${textChecked} text elements at 13 px or more.`);
 console.log(`Under forced colours ${forcedMarks} highlighted words keep their mark; a plain highlight loses it.`);
 console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its words, focus ring and selection readable on it; the current section and step marked in rose along its bottom edge, the others not; a band painted white is caught. Under forced colours the marks and the side navigation's current page take the Highlight colour.`);
+console.log(`The guide in ${guideRuns} renders (light, dark, toggled dark, a phone, forced colours): its header the merlot band with its title and focus ring readable on it, chapter rows of 40 px with the one on show under the highlighter, 40 px squares on a phone, Highlight under forced colours.`);
+console.log(`Printed without background graphics, the exhibit keeps ${printParts} of its parts that are backgrounds (the claim's highlighter, the point's and the rest's bars, the point row); with economy forced, the control loses them.`);
 console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, no overflow, nothing under 13 px.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log('RENDER OK');
