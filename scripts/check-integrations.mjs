@@ -153,10 +153,40 @@ for (const [name, role] of [['ink', 'text'], ['paper', 'bg'], ['band', 'band'], 
 if (!tw.includes(`--font-serif: '${displayFace}'`)) failures.push(`tailwind theme: --font-serif is not ${displayFace}`);
 for (const m of tw.matchAll(/--radius-([\w-]+): ([^;]+);/g)) if (m[1] !== 'round' && parseFloat(m[2]) !== 0) failures.push(`tailwind theme: --radius-${m[1]} is ${m[2]}, not 0`);
 
+// diagram-design's profile for Vici (Task 18), kept by hand: each role in its Semantic roles table carries the value
+// of the Vici token it names, light and dark, and every colour in the file is a token value. When a token changes,
+// this fails until the profile follows it.
+const PROFILE = 'integrations/diagram-design/vici.md';
+const ROLES = { paper: 'bg', 'paper-2': 'bg-subtle', ink: 'text', 'ink-strong': 'text', muted: 'text-muted', soft: 'text-subtle', rule: 'border-subtle', 'rule-solid': 'border', accent: 'point', 'accent-tint': 'highlight', link: 'text-link' };
+function profileProblems(md) {
+  const out = [];
+  if (!/^<!-- diagram-design-profile\n[\s\S]*?\nslug: vici\n/.test(md)) out.push('no diagram-design profile header with slug vici');
+  if (!/^Font source: `system`$/m.test(md)) out.push('Font source is not system');
+  const rows = new Map([...md.matchAll(/^\| `([a-z0-9-]+)` \| [^|]+ \| `(#[0-9a-f]{6})`[^|]*\| `(#[0-9a-f]{6})`[^|]*\|$/gim)].map((m) => [m[1], [m[2].toLowerCase(), m[3].toLowerCase()]]));
+  for (const [role, token] of Object.entries(ROLES)) {
+    const got = rows.get(role);
+    if (!got) out.push(`the Semantic roles table has no row for ${role}`);
+    else if (got[0] !== L[token] || got[1] !== D[token]) out.push(`${role} is ${got.join(' and ')}, not the ${token} token (${L[token]} and ${D[token]})`);
+  }
+  const values = new Set([...JSON.stringify(dist).matchAll(/#[0-9a-f]{6}\b/gi)].map((m) => m[0].toLowerCase()));
+  const strays = [...new Set([...md.matchAll(/#[0-9a-f]{6}\b/gi)].map((m) => m[0].toLowerCase()))].filter((h) => !values.has(h));
+  if (strays.length) out.push(`colours that are no token value: ${strays.join(', ')}`);
+  return out;
+}
+// The rule's own test: a role off its token and a colour from outside Vici are caught.
+{
+  const md = read(PROFILE);
+  const planted = { 'a role off its token': md.replace(/(\| `accent` \|[^|]+\| `)#[0-9a-f]{6}/i, '$1#bf4520'), 'a stray colour': `${md}\nUse \`#123456\` for borders.\n` };
+  const missed = Object.entries(planted).filter(([, s]) => !profileProblems(s).length).map(([k]) => k);
+  if (missed.length) { console.error(`self-test failed: the diagram profile rule missed ${missed.join(', ')}`); process.exit(1); }
+  for (const p of profileProblems(md)) failures.push(`${PROFILE}: ${p}`);
+}
+
 if (failures.length) {
   console.error(failures.map((f) => '✗ ' + f).join('\n'));
   process.exit(1);
 }
 console.log('Power BI (2), Streamlit (2 themes + byline helper), Python and Tailwind exports parse and match the tokens; dist/tokens.json is consistent.');
+console.log(`diagram-design's Vici profile: ${Object.keys(ROLES).length} roles carry their tokens' values in light and dark, every colour in it is a token value, and its fonts come from the page (2 planted mistakes caught first).`);
 console.log(`The Exhibit world in each: Power BI bars grey with tables in ink; Streamlit square with Source Serif headings and the six series; Python POINT, REST, a grey cycle and square scatter points${matplotlibChecked ? ' (use_matplotlib() run with matplotlib)' : ' (matplotlib not installed: use_matplotlib() not run)'}; Tailwind's semantic colours; the byline helper square, with the set's globe.`);
 console.log('INTEGRATIONS OK');

@@ -1020,3 +1020,15 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
   70% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--vc-accent) 0%, transparent); }
   100% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--vc-accent) 28%, transparent); }
 }
+
+/* ---------------------------------------------------------------- diagrams */
+/* A diagram drawn with diagram-design's Vici profile (integrations/diagram-design/vici.md), its SVG inline so the
+   page's fonts and theme apply. It keeps the width it is drawn at, so its text keeps the 13 px floor, and scrolls
+   inside its frame on a narrow screen. */
+.doc-diagram { margin: var(--vc-space-6) 0 var(--vc-space-8); }
+.doc-diagram__scroll { overflow-x: auto; border: 1px solid var(--vc-border-strong); }
+.doc-diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.doc-diagram svg text { font-family: var(--vc-font-text); }
+.doc-diagram svg .doc-diagram__name { font-weight: var(--vc-weight-semibold); }
+.doc-diagram svg .doc-diagram__code { font-family: var(--vc-font-mono); }
+.doc-diagram figcaption { margin-top: var(--vc-space-2); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }

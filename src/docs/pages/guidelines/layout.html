@@ -20,6 +20,56 @@ description: How a screen reads from top to bottom, the 4 px grid and its spacin
   <li>The decision bar, <code>.vc-turn</code>, wherever the story waits for a person.</li>
   <li>The byline, in a strip at the foot of the screen.</li>
 </ol>
+<figure class="doc-diagram">
+  <div class="doc-diagram__scroll">
+  <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="screen-top-to-bottom-title screen-top-to-bottom-desc">
+    <title id="screen-top-to-bottom-title">A prototype screen, top to bottom</title>
+    <desc id="screen-top-to-bottom-desc">Duty Radar's screen at 1280 by 720 pixels, drawn to scale: the band across the top, the claim on the left with the key figures on the right, two exhibits side by side at seven to five, the decision bar across the screen and the byline in a strip at the foot.</desc>
+    <rect x="0" y="0" width="640" height="360" style="fill: var(--vc-bg)"/>
+    <rect x="0" y="0" width="640" height="32" style="fill: var(--vc-band)"/>
+    <text x="16" y="21" font-size="14" class="doc-diagram__name" style="fill: var(--vc-on-band)">Band</text>
+    <text x="60" y="21" font-size="13" class="doc-diagram__code" style="fill: var(--vc-on-band-muted)">vc-header</text>
+    <text x="624" y="21" font-size="13" text-anchor="end" style="fill: var(--vc-on-band-muted)">name, SIMULATION, steps, How it works, theme</text>
+    <rect x="16" y="40" width="284" height="44" style="fill: var(--vc-highlight); stroke: var(--vc-point)"/>
+    <text x="28" y="58" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Claim</text>
+    <text x="28" y="76" font-size="13" class="doc-diagram__code" style="fill: var(--vc-point)">vc-claim</text>
+    <text x="100" y="76" font-size="13" style="fill: var(--vc-text)">its figure marked</text>
+    <rect x="376" y="68" width="248" height="44" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="388" y="86" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Key figures</text>
+    <text x="388" y="104" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-figures</text>
+    <text x="476" y="104" font-size="13" style="fill: var(--vc-text-muted)">two to four</text>
+    <rect x="16" y="128" width="344" height="164" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="28" y="148" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Exhibit n.1</text>
+    <line x1="28" y1="156" x2="348" y2="156" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="28" y="176" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-exhibit</text>
+    <text x="116" y="176" font-size="13" style="fill: var(--vc-text-muted)">7 of 12</text>
+    <rect x="28" y="188" width="236" height="12" style="fill: var(--vc-data-point)"/>
+    <rect x="28" y="208" width="220" height="12" style="fill: var(--vc-data-rest)"/>
+    <rect x="28" y="228" width="80" height="12" style="fill: var(--vc-data-rest)"/>
+    <line x1="28" y1="264" x2="348" y2="264" style="stroke: var(--vc-border-subtle)"/>
+    <text x="28" y="282" font-size="13" style="fill: var(--vc-text-muted)">Source line</text>
+    <rect x="380" y="128" width="244" height="164" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="392" y="148" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Exhibit n.2</text>
+    <line x1="392" y1="156" x2="612" y2="156" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="392" y="176" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-exhibit</text>
+    <text x="480" y="176" font-size="13" style="fill: var(--vc-text-muted)">5 of 12</text>
+    <line x1="392" y1="196" x2="612" y2="196" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="216" x2="612" y2="216" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="236" x2="612" y2="236" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="264" x2="612" y2="264" style="stroke: var(--vc-border-subtle)"/>
+    <text x="392" y="282" font-size="13" style="fill: var(--vc-text-muted)">Source line</text>
+    <line x1="0" y1="300" x2="640" y2="300" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="16" y="326" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Your turn</text>
+    <text x="96" y="326" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-turn</text>
+    <rect x="536" y="308" width="88" height="24" style="fill: var(--vc-accent)"/>
+    <text x="580" y="325" font-size="13" text-anchor="middle" class="doc-diagram__name" style="fill: var(--vc-on-accent)">Approve</text>
+    <line x1="0" y1="340" x2="640" y2="340" style="stroke: var(--vc-border-subtle)"/>
+    <text x="16" y="355" font-size="13" style="fill: var(--vc-text-muted)">Built by Victor Pflüger</text>
+    <text x="624" y="355" font-size="13" text-anchor="end" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-byline</text>
+  </svg>
+  </div>
+  <figcaption>Duty Radar's screen at step 4, measured at 1280&nbsp;×&nbsp;720 and drawn to scale.</figcaption>
+</figure>
 <p>At 1280&nbsp;×&nbsp;720, a projector's resolution, the claim, the key figures, both exhibits with their source lines, the decision bar and the byline are all in view; on a shorter screen the decision bar and the byline stay in view while the exhibits scroll. <a href="{{root}}start/prototypes.html#page-structure">Build a prototype</a> says what goes into each part.</p>
 <p>A docs page follows the same band. Below it, the section's pages run down the left, the article takes up to 54&nbsp;rem (62&nbsp;rem on a wide page, such as Colour), and from 1200&nbsp;px On this page lists the article's sections on the right.</p>
 
