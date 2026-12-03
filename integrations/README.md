@@ -5,9 +5,9 @@ Edit the tokens, not these files.
 
 | Folder | File | Use |
 |---|---|---|
-| `streamlit/` | `config.toml`, `config-dark.toml`, `vici_byline.py` | Copy a config to `.streamlit/config.toml` in a Streamlit app. `vici_byline()` writes the "Built by" byline with Victor's portrait and LinkedIn's logo. |
-| `powerbi/` | `vici-light.json`, `vici-dark.json` | Power BI Desktop → View → Themes → Browse for themes. |
-| `python/` | `vici_palette.py` | `from vici_palette import CATEGORICAL, use_matplotlib, plotly_template` |
-| `tailwind/` | `vici-theme.css` | `@import "tailwindcss"; @import "./vici-theme.css";` (Tailwind CSS v4) |
+| `streamlit/` | `config.toml`, `config-dark.toml`, `vici_byline.py` | Copy a config to `.streamlit/config.toml` in a Streamlit app: square corners, Source Serif headings, Vici's links, borders and six chart series. `vici_byline()` writes the "Built by" byline with Victor's portrait and LinkedIn's logo. |
+| `powerbi/` | `vici-light.json`, `vici-dark.json` | Power BI Desktop → View → Themes → Browse for themes. Bar and column charts start grey; colour the point's bar with the point colour. |
+| `python/` | `vici_palette.py` | `from vici_palette import POINT, REST, colors, use_matplotlib, plotly_template`: grey with one point by default, `CATEGORICAL` for six series |
+| `tailwind/` | `vici-theme.css` | `@import "tailwindcss"; @import "./vici-theme.css";` (Tailwind CSS v4): the ramps and the roles `ink`, `paper`, `band`, `point`, `rest`, `highlight`, `marker`, `link`, `rule` |
 
 Details and examples: `start/integrations.html` in the documentation site.

@@ -14,7 +14,7 @@
   "background": "#ffffff",
   "backgroundLight": "#faf5f5",
   "backgroundNeutral": "#d6c9c6",
-  "tableAccent": "#8f2f42",
+  "tableAccent": "#250010",
   "good": "#123621",
   "neutral": "#eacb9e",
   "bad": "#954238",
@@ -24,6 +24,60 @@
   "null": "#8e7f80",
   "hyperlink": "#8f2f42",
   "visitedHyperlink": "#5c1230",
+  "visualStyles": {
+    "barChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#8e7f80"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#8e7f80"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "columnChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#8e7f80"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "clusteredColumnChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#8e7f80"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
   "textClasses": {
     "callout": {
       "fontSize": 28,

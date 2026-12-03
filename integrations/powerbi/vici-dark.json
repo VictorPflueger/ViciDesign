@@ -24,6 +24,60 @@
   "null": "#716163",
   "hyperlink": "#f3cfc9",
   "visitedHyperlink": "#f2bdb8",
+  "visualStyles": {
+    "barChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#716163"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#716163"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "columnChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#716163"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "clusteredColumnChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#716163"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
   "textClasses": {
     "callout": {
       "fontSize": 28,
