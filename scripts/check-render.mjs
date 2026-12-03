@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // Renders every documentation page and starter in Chromium (light and dark at 1280 px, light at
-// 375 px and 320 px) and fails on console errors, failed requests, horizontal overflow on phones, elements
-// that render as circles or pills, hexagon components without a polygon clip-path, a risk matrix or
-// horizon strip that grows wider once its numbers are open, a honeycomb whose first column starts indented or
-// whose cells overlap, a honeycomb that prints other columns than a wide screen shows (at A4's page area,
-// 673 px), or fonts that did not load. A second pass
-// at 1920 and 2560 px fails when the docs content drifts away from the sidebar, On this page runs past
-// the window, the page block is off centre or anything overflows (scripts/lib/layout-probe.mjs). Needs Playwright with Chromium: `npm i -D playwright && npx playwright install chromium`.
+// 375 px and 320 px) and fails on console errors, failed requests, horizontal overflow on phones, a rounded
+// corner or round clip on any element or pseudo-element outside the radio dot, the switch thumb and the
+// spinner (the form rule, also checked in the sources by check-shape), visible text under 13 px, a risk matrix
+// or horizon strip that grows wider once its numbers are open, or fonts that did not load. Under Windows
+// contrast themes (forced colours) the highlighter keeps its mark: a marked word keeps a Mark background or
+// an underline. A second pass at 1920 and 2560 px fails when the docs content drifts away from the sidebar,
+// On this page runs past the window, the page block is off centre or anything overflows
+// (scripts/lib/layout-probe.mjs). Needs Playwright with Chromium: `npm i -D playwright && npx playwright install chromium`.
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, sitePages } from './lib/files.mjs';
@@ -31,22 +34,46 @@ function loadPlaywright() {
 
 const { chromium } = loadPlaywright();
 
-// [selector, pseudo-element] pairs that must compute to a polygon clip-path wherever they appear
-const HEX_PARTS = [
-  ['.vc-avatar', null], ['.vc-radio > input', null], ['.vc-switch > input', null], ['.vc-switch', '::after'],
-  ['.vc-badge', '::after'], ['.vc-presence', '::after'], ['.vc-spinner', null], ['.vc-progress-hex', '::before'],
-  ['.vc-progress', null], ['.vc-icon-button', '::before'], ['.vc-pagination__page', '::before'], ['.vc-step__marker', '::before'],
-  ['.vc-carousel__dots > button', '::before'], ['.vc-rating > label', '::before'], ['.vc-timeline > li', '::after'],
-  ['.vc-legend > li', '::before'], ['.vc-chip', '::before'], ['.vc-tag', '::before'], ['.vc-cell', null], ['.vc-tile', null],
-  ['.vc-guide__path > li', '::before'],
-];
-
 const pages = sitePages();
 const failures = [];
-let hexChecked = 0;
+let shapesChecked = 0;
+let textChecked = 0;
 let renders = 0;
 
 const browser = await chromium.launch();
+// Windows contrast themes: the browser drops background colours and gradients, and the highlighter is a background.
+// A marked word must keep its mark, as a Mark background or an underline. The control, a span with a plain
+// highlighter background, shows the test can fail: forced colours take its background away.
+let forcedMarks = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-forced-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  writeFileSync(join(dir, 'marks.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Marks</title><link rel="stylesheet" href="${css}"></head><body><main><h1>Relief of <mark>€1.51m</mark> a year</h1><p>The cap is <span class="vc-mark">22,217</span> cases; <span id="control" style="background-color: #f3cfc9">not marked</span>.</p><span id="probe" style="forced-color-adjust: none; background-color: Mark; color: MarkText">probe</span></main></body></html>`);
+  try {
+    for (const forcedColors of ['none', 'active']) {
+      const context = await browser.newContext({ viewport: { width: 800, height: 400 }, forcedColors });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(join(dir, 'marks.html')).href, { waitUntil: 'load' });
+      const r = await page.evaluate(() => {
+        const look = (el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, image: s.backgroundImage, line: s.textDecorationLine }; };
+        const mark = look(document.getElementById('probe'));
+        const kept = (l) => l.bg === mark.bg || /underline/.test(l.line);
+        return { marks: [...document.querySelectorAll('mark, .vc-mark')].map(look), control: look(document.getElementById('control')), kept: [...document.querySelectorAll('mark, .vc-mark')].map((e) => kept(look(e))), controlKept: kept(look(document.getElementById('control'))) };
+      });
+      await context.close();
+      if (r.marks.length !== 2) failures.push(`forced colours ${forcedColors}: the fixture holds ${r.marks.length} marks, not 2`);
+      if (forcedColors === 'none') {
+        r.marks.forEach((m, i) => { if (!/gradient/.test(m.image)) failures.push(`the highlighter (${i ? '.vc-mark' : 'mark'}) draws no band: background-image ${m.image}`); });
+      } else {
+        r.kept.forEach((k, i) => { if (!k) failures.push(`under forced colours the highlighter (${i ? '.vc-mark' : 'mark'}) loses its mark: ${JSON.stringify(r.marks[i])}`); else forcedMarks++; });
+        if (r.controlKept) failures.push('forced-colours self-test: a plain background kept its colour, so the test cannot tell a lost mark');
+      }
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 const runs = [
   { width: 1280, scheme: 'light' },
   { width: 1280, scheme: 'dark' },
@@ -75,8 +102,8 @@ for (const run of runs) {
     renders++;
     for (const e of errors) failures.push(`${label}: ${e}`);
 
-    const result = await page.evaluate(([HEX, closed]) => {
-      const out = { overflow: [], round: [], hex: 0, notHex: [], fonts: {} };
+    const result = await page.evaluate((closed) => {
+      const out = { overflow: [], round: [], shapes: 0, small: [], text: 0, fonts: {} };
       // 1. horizontal overflow on narrow screens (ignore content inside scroll containers)
       const vw = document.documentElement.clientWidth;
       const scrollsX = (el) => {
@@ -96,25 +123,35 @@ for (const run of runs) {
         }
         if (!out.overflow.length) out.overflow.push(`document scrollWidth ${document.documentElement.scrollWidth} > ${vw}`);
       }
-      // 2. nothing renders as a circle or pill
+      // 2. the form rule, rendered: no element or pseudo-element has a rounded corner or a round clip, except the
+      //    radio dot, the switch thumb and the spinner (decision D4)
+      const roundAllowed = (el, pseudo) => el.matches('input[type="radio"], .vc-radio > input, .vc-spinner, .vc-switch__thumb')
+        || (!!pseudo && el.matches('.vc-radio, .vc-radio > input, .vc-spinner'))
+        || (pseudo === '::after' && el.matches('.vc-switch'));
+      const CORNERS = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'];
       for (const el of document.querySelectorAll('body *')) {
         if (el instanceof SVGElement) continue;
-        const cs = getComputedStyle(el);
-        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
-        const r = el.getBoundingClientRect();
-        const min = Math.min(r.width, r.height);
-        if (min < 6) continue;
-        const radius = Math.max(...['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'].map((k) => parseFloat(cs[k]) || 0));
-        const visible = cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 0 || cs.backgroundImage !== 'none';
-        if (visible && radius >= 0.45 * min) out.round.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} (radius ${radius}px on ${Math.round(r.width)}×${Math.round(r.height)})`);
-      }
-      // 3. hexagon parts compute a polygon
-      for (const [sel, pseudo] of HEX) {
-        for (const el of document.querySelectorAll(sel)) {
-          const cp = getComputedStyle(el, pseudo).clipPath;
-          if (/polygon/.test(cp)) out.hex++;
-          else out.notHex.push(`${sel}${pseudo || ''} → ${cp}`);
+        if (!el.getClientRects().length) continue;
+        for (const pseudo of [null, '::before', '::after']) {
+          const cs = getComputedStyle(el, pseudo);
+          if (pseudo && (cs.content === 'none' || cs.display === 'none')) continue;
+          out.shapes++;
+          const radius = Math.max(...CORNERS.map((k) => parseFloat(cs[k]) || 0));
+          const roundClip = /circle|ellipse|round/.test(cs.clipPath);
+          if ((radius > 0 || roundClip) && !roundAllowed(el, pseudo)) {
+            out.round.push(`${el.tagName.toLowerCase()}${[...el.classList].map((c) => '.' + c).join('')}${pseudo || ''} (${radius > 0 ? `radius ${cs.borderTopLeftRadius}` : `clip ${cs.clipPath.slice(0, 40)}`})`);
+          }
         }
+      }
+      // 3. the text floor: no visible text under 13 px
+      for (const el of document.querySelectorAll('body *')) {
+        if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width <= 1 || r.height <= 1) continue; // visually hidden text is not seen
+        out.text++;
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        if (size < 13) out.small.push(`${el.tagName.toLowerCase()}${[...el.classList].map((c) => '.' + c).join('')} at ${size}px ("${el.textContent.trim().slice(0, 24)}")`);
       }
       // 4. opening a risk matrix's or a horizon strip's numbers leaves the figure as wide as it was:
       //    the table scrolls in its wrap and the grid above it stays where it was
@@ -122,64 +159,24 @@ for (const run of runs) {
         .map((f, i) => [f, closed[i]])
         .filter(([f, before]) => f.getClientRects().length && f.scrollWidth > before + 1)
         .map(([f, before]) => `${f.tagName.toLowerCase()}.${[...f.classList].join('.')} lays out ${f.scrollWidth}px, ${before}px closed`);
-      // 5. a honeycomb's first column starts at its edge, and no two of its cells overlap: in a honeycomb two
-      //    cells' centres lie at least a cell's height apart (a list's indent or an odd column count with a
-      //    second row breaks that)
-      out.comb = [];
-      for (const comb of document.querySelectorAll('.vc-honeycomb')) {
-        const cells = [...comb.children].filter((c) => c.getClientRects().length).map((c) => c.getBoundingClientRect());
-        if (!cells.length) continue;
-        const box = comb.getBoundingClientRect();
-        const indent = Math.min(...cells.map((c) => c.left)) - box.left;
-        if (indent > 1) out.comb.push(`its first column starts ${Math.round(indent)}px in`);
-        for (let i = 0; i < cells.length; i++) for (let j = i + 1; j < cells.length; j++) {
-          const a = cells[i]; const b = cells[j];
-          const d = Math.hypot(a.left + a.width / 2 - b.left - b.width / 2, a.top + a.height / 2 - b.top - b.height / 2);
-          if (d < a.height * 0.99) out.comb.push(`cells ${i + 1} and ${j + 1} overlap (centres ${Math.round(d)}px apart, cells ${Math.round(a.height)}px high)`);
-        }
-      }
-      // 6. fonts
+      // 5. fonts
       out.fonts = {
         display: document.fonts.check('600 32px "Source Serif 4"'),
         text: document.fonts.check('400 16px "Source Sans 3"'),
       };
       return out;
-    }, [HEX_PARTS, closed]);
+    }, closed);
 
     if (run.width <= 375) for (const o of result.overflow) failures.push(`${label}: horizontal overflow ${o}`);
     for (const r of result.round.slice(0, 3)) failures.push(`${label}: renders round: ${r}`);
-    for (const n of result.notHex.slice(0, 3)) failures.push(`${label}: not a hexagon: ${n}`);
+    if (result.small.length) failures.push(`${label}: ${result.small.length} text element(s) under 13 px, such as ${result.small.slice(0, 3).join('; ')}`);
     for (const w of result.wide.slice(0, 3)) failures.push(`${label}: its numbers widen the figure: ${w}`);
-    for (const c of result.comb.slice(0, 3)) failures.push(`${label}: honeycomb: ${c}`);
     if (!result.fonts.display || !result.fonts.text) failures.push(`${label}: fonts not loaded ${JSON.stringify(result.fonts)}`);
-    hexChecked += result.hex;
+    shapesChecked += result.shapes;
+    textChecked += result.text;
   }
   await context.close();
 }
-
-// Print: a page is no phone. A print dialog reports A4's page area to the media queries, 178 mm or 673 px
-// between a report's margins, which is below the phone breakpoint; a honeycomb keeps the columns it lays out
-// on a wide screen.
-let printRenders = 0;
-{
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  const page = await context.newPage();
-  const columns = () => [...document.querySelectorAll('.vc-honeycomb')].map((c) => getComputedStyle(c).gridTemplateColumns.split(' ').filter(Boolean).length);
-  for (const p of pages) {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.emulateMedia({ media: 'screen' });
-    await page.goto(pathToFileURL(join(ROOT, p)).href, { waitUntil: 'load' });
-    const wide = await page.evaluate(columns);
-    if (!wide.length) continue;
-    await page.setViewportSize({ width: 673, height: 1123 });
-    await page.emulateMedia({ media: 'print' });
-    const printed = await page.evaluate(columns);
-    printRenders++;
-    wide.forEach((n, i) => { if (printed[i] !== n) failures.push(`${p} [print, 673px]: honeycomb ${i + 1} prints ${printed[i]} columns, ${n} on a wide screen`); });
-  }
-  await context.close();
-}
-if (printRenders === 0) failures.push('no page with a honeycomb was printed: the print pass could not run');
 
 // Wide screens: the docs content stays beside the sidebar inside a centred page block.
 let wideRenders = 0;
@@ -201,12 +198,12 @@ if (failures.length) {
   console.error(`\n${failures.length} rendering problem(s)`);
   process.exit(1);
 }
-if (hexChecked === 0) {
-  console.error('No hexagon components found on any page — the check could not run.');
+if (shapesChecked === 0 || textChecked === 0) {
+  console.error('No elements were measured: the shape and text tests could not run.');
   process.exit(1);
 }
-console.log(`${renders} renders (${pages.length} pages × light, dark, 375 px, 320 px): no console errors, no failed requests, no phone overflow; opening the numbers widens no risk matrix or horizon strip; every honeycomb starts at its edge with no cell over another.`);
-console.log(`${hexChecked} rendered hexagon parts compute a polygon clip-path; nothing renders as a circle or pill; fonts loaded.`);
-console.log(`${printRenders} pages with a honeycomb printed at 673 px: every comb keeps the columns it has on a wide screen.`);
+console.log(`${renders} renders (${pages.length} pages × light, dark, 375 px, 320 px): no console errors, no failed requests, no phone overflow; opening the numbers widens no risk matrix or horizon strip; fonts loaded.`);
+console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round only for the radio dot, the switch thumb and the spinner; ${textChecked} text elements at 13 px or more.`);
+console.log(`Under forced colours ${forcedMarks} highlighted words keep their mark; a plain highlight loses it.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log('RENDER OK');

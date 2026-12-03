@@ -1,106 +1,20 @@
 /* ==========================================================================
-   Shape — the hexagon system.
-   Vici's rule: anything that would be a circle becomes a flat-top hexagon,
-   anything that would be a pill becomes a hex capsule (pointed ends).
+   Form — square corners, hairline rules, one shadow for overlays.
 
-   Geometry (flat-top, regular):  width = height × 1.1547 (2/√3), all angles 120°.
-   Capsule point inset:           p = height × 0.28868 (½ · tan 30°).
-   Offsetting a hex edge inward by t moves its corner by 0.57735·t along x and
-   its side point by 1.1547·t — those constants appear in every ring below.
+   Every box in Vici is square: the radius tokens are 0, and --vc-radius-round
+   is for the three parts whose shape carries their meaning, the radio dot, the
+   switch thumb and the spinner. Rules are hairlines in the border tokens; depth
+   comes from rules and paper, and only overlays (dialogs, menus, popovers,
+   toasts) cast a shadow. scripts/check-shape.mjs checks the sources and
+   scripts/check-render.mjs the rendered pages.
    ========================================================================== */
 
 @layer vici.layout {
+  /* Transitional: the 1.x hexagon geometry that components not yet restyled still
+     clip to. check-shape lists each file that reads it (HEXAGON_PENDING) and fails
+     once one no longer does; this block goes with the last of them, before 2.0.0. */
   :root {
     --vc-hex-ratio: 1.1547;
     --vc-hex: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-    /* Pointy-top variant, for illustrations and honeycomb rows only. */
-    --vc-hex-pointy: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  }
-
-  /* Any element → regular flat-top hexagon (set a width OR a height). */
-  .vc-hex {
-    aspect-ratio: 1.1547;
-    clip-path: var(--vc-hex);
-  }
-  .vc-hex--pointy {
-    aspect-ratio: 0.866;
-    clip-path: var(--vc-hex-pointy);
-  }
-
-  /* Hexagon outline. Thickness via --vc-ring (default 2px). */
-  .vc-hex-ring {
-    --_t: var(--vc-ring, 2px);
-    aspect-ratio: 1.1547;
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 0.57735 * var(--_t)) var(--_t),
-      calc(1.1547 * var(--_t)) 50%,
-      calc(25% + 0.57735 * var(--_t)) calc(100% - var(--_t)),
-      calc(75% - 0.57735 * var(--_t)) calc(100% - var(--_t)),
-      calc(100% - 1.1547 * var(--_t)) 50%,
-      calc(75% - 0.57735 * var(--_t)) var(--_t),
-      calc(25% + 0.57735 * var(--_t)) var(--_t));
-  }
-
-  /* Hex capsule for any element with a known height (--vc-capsule-height). */
-  .vc-capsule {
-    --_h: var(--vc-capsule-height, 2rem);
-    --_p: calc(var(--_h) * 0.28868);
-    min-height: var(--_h);
-    padding-inline: calc(var(--_p) + 0.5em);
-    clip-path: polygon(var(--_p) 0%, calc(100% - var(--_p)) 0%, 100% 50%, calc(100% - var(--_p)) 100%, var(--_p) 100%, 0% 50%);
-  }
-
-  /* Sized hexagon cells, e.g. for icons in feature lists. */
-  .vc-cell {
-    --_s: var(--vc-cell-md);
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    width: calc(var(--_s) * 1.1547);
-    height: var(--_s);
-    clip-path: var(--vc-hex);
-    background: var(--vc-accent-soft);
-    color: var(--vc-on-accent-soft);
-  }
-  .vc-cell--xs { --_s: var(--vc-cell-xs); }
-  .vc-cell--sm { --_s: var(--vc-cell-sm); }
-  .vc-cell--lg { --_s: var(--vc-cell-lg); }
-  .vc-cell--xl { --_s: var(--vc-cell-xl); }
-  .vc-cell--2xl { --_s: var(--vc-cell-2xl); }
-  .vc-cell--solid { background: var(--vc-accent); color: var(--vc-on-accent); }
-  .vc-cell--info { background: var(--vc-info-bg); color: var(--vc-info-text); }
-  .vc-cell--success { background: var(--vc-success-bg); color: var(--vc-success-text); }
-  .vc-cell--warning { background: var(--vc-warning-bg); color: var(--vc-warning-text); }
-  .vc-cell--danger { background: var(--vc-danger-bg); color: var(--vc-danger-text); }
-  .vc-cell--feature { background: var(--vc-feature-bg); color: var(--vc-feature-text); }
-  /* pastel families for categories, as on tags and tiles: they stay light in both themes */
-  .vc-cell--merlot { background: var(--vc-merlot-100); color: var(--vc-merlot-900); }
-  .vc-cell--coral { background: var(--vc-coral-100); color: var(--vc-coral-900); }
-  .vc-cell--apricot { background: var(--vc-apricot-100); color: var(--vc-apricot-900); }
-  .vc-cell--honey { background: var(--vc-honey-100); color: var(--vc-honey-900); }
-  .vc-cell--sage { background: var(--vc-sage-100); color: var(--vc-sage-900); }
-  .vc-cell--teal { background: var(--vc-teal-100); color: var(--vc-teal-900); }
-  .vc-cell--fjord { background: var(--vc-fjord-100); color: var(--vc-fjord-900); }
-  .vc-cell--lilac { background: var(--vc-lilac-100); color: var(--vc-lilac-900); }
-  .vc-cell > .vc-icon { width: 46%; height: auto; aspect-ratio: 1; }
-
-  /* Inline elements need a box to show a shape: give spans and friends one by default
-     (zero specificity, so any display you set wins). Size them with a height or a width. */
-  :where(.vc-hex, .vc-hex--pointy, .vc-hex-ring):where(span, i, b, em, strong, small, a, label) {
-    display: inline-block;
-    vertical-align: middle;
-  }
-  :where(.vc-capsule):where(span, i, b, em, strong, small, a, label) {
-    display: inline-flex;
-    align-items: center;
-    vertical-align: middle;
-  }
-
-  /* Hexagonal image crop. */
-  .vc-hex-img {
-    aspect-ratio: 1.1547;
-    object-fit: cover;
-    clip-path: var(--vc-hex);
   }
 }

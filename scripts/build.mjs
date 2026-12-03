@@ -75,22 +75,13 @@ const svgDataUri = (svg) =>
 
 function themeAssets(theme) {
   const muted = val(`theme.${theme}.text-muted`);
-  const line = val(`theme.${theme}.border-subtle`);
   const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${muted}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.25 L12 14 L18.5 10.25"/></svg>`;
-  // Honeycomb lattice tile: flat-top hexagons, side 14px → tile 42 × 24.249px.
-  const s = 14;
-  const h = +(s * Math.sqrt(3)).toFixed(3);
-  const w = 3 * s;
-  const hx = (cx, cy) => [0, 60, 120, 180, 240, 300].map((a) => `${+(cx + s * Math.cos((a * Math.PI) / 180)).toFixed(2)},${+(cy + s * Math.sin((a * Math.PI) / 180)).toFixed(2)}`).join(' ');
-  const pattern = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g fill="none" stroke="${line}" stroke-width="1"><polygon points="${hx(0, h / 2)}"/><polygon points="${hx(w, h / 2)}"/><polygon points="${hx(s * 1.5, 0)}"/><polygon points="${hx(s * 1.5, h)}"/></g></svg>`;
   // Other brands' logos as images (LinkedIn's [in] PNG) come in black; the dark theme shows
   // them white, the only other colour their owners allow (see .vc-platform-mark).
   const markFilter = theme === 'dark' ? 'brightness(0) invert(1)' : 'none';
   return [
     `  --vc-select-chevron: ${svgDataUri(chevron)};`,
-    `  --vc-honeycomb-pattern: ${svgDataUri(pattern)};`,
     `  --vc-platform-mark-filter: ${markFilter};`,
-    `  --vc-honeycomb-pattern-size: ${w}px ${h}px;`,
   ];
 }
 
@@ -126,10 +117,9 @@ function tokensCss() {
 ${indent(prim)}
   }
 
-  /* Light theme (default), also inside pastel .vc-tint-* sections, which stay light in both themes */
+  /* Light theme (default) */
   :root,
-  [data-theme='light'],
-  [class*='vc-tint-'] {
+  [data-theme='light'] {
 ${indent(light)}
   }
 

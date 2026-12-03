@@ -168,7 +168,7 @@
   .vc-stat__unit {
     margin-inline-start: 0.15em;
     color: var(--vc-text-muted);
-    font-size: 0.55em;
+    font-size: max(0.55em, var(--vc-font-size-xs));
     font-weight: var(--vc-weight-medium);
     letter-spacing: 0;
   }
@@ -176,7 +176,7 @@
   .vc-stat__was {
     margin-inline-end: 0.3em;
     color: var(--vc-text-muted);
-    font-size: 0.55em;
+    font-size: max(0.55em, var(--vc-font-size-xs));
     font-weight: var(--vc-weight-medium);
     letter-spacing: 0;
     text-decoration-thickness: 1px;
@@ -369,7 +369,7 @@
   }
   .vc-chart__plot > svg { max-width: none; }
   .vc-chart__grid { stroke: var(--vc-chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
-  .vc-chart__axis { fill: var(--vc-chart-axis); font-size: 11px; }
+  .vc-chart__axis { fill: var(--vc-chart-axis); font-size: var(--vc-font-size-xs); }
   .vc-chart__source {
     margin: 0;
     color: var(--vc-text-subtle);

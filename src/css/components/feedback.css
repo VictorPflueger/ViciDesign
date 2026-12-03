@@ -357,7 +357,7 @@
     width: calc(var(--_h) * 1.1547);
     height: var(--_h);
     font-family: var(--vc-font-display);
-    font-size: calc(var(--_h) * 0.24);
+    font-size: max(calc(var(--_h) * 0.24), var(--vc-font-size-xs));
     font-weight: var(--vc-weight-semibold);
     font-variant-numeric: tabular-nums;
   }

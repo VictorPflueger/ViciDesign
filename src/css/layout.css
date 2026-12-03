@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Layout primitives — containers, stacks, clusters, grids, honeycomb.
+   Layout primitives — containers, stacks, clusters, grids.
    ========================================================================== */
 
 @layer vici.layout {
@@ -107,46 +107,5 @@
   .vc-center {
     display: grid;
     place-items: center;
-  }
-
-  /* Honeycomb: tessellated flat-top hexagon tiles.
-     Columns overlap by ¼ width; every second column drops by ½ height. The cells fill row by row and every
-     second cell drops, which is every second column in a single row or in rows of an even length. A list's
-     indent is dropped too, so the first column starts at the comb's edge. */
-  .vc-honeycomb {
-    --_h: var(--vc-honeycomb-cell, 9rem);
-    --_w: calc(var(--_h) * 1.1547);
-    --_gap: var(--vc-honeycomb-gap, 6px);
-    --_cols: var(--vc-honeycomb-cols, 4);
-    display: grid;
-    grid-template-columns: repeat(var(--_cols), calc(var(--_w) * 0.75 + var(--_gap) * 0.866));
-    grid-auto-rows: calc(var(--_h) + var(--_gap));
-    padding-bottom: calc(var(--_h) / 2 + var(--_gap) / 2);
-    padding-right: calc(var(--_w) * 0.25);
-    padding-left: 0;
-    margin: 0;
-    list-style: none;
-  }
-  .vc-honeycomb > * {
-    width: var(--_w);
-    height: var(--_h);
-    margin: 0;
-  }
-  .vc-honeycomb > :nth-child(2n) {
-    translate: 0 calc(50% + var(--_gap) / 2);
-  }
-  /* linked tiles inside list items fill their cell */
-  .vc-honeycomb > li > .vc-tile {
-    width: 100%;
-    height: 100%;
-  }
-  /* Phones: two columns of slightly smaller cells by default. Small labels can keep four
-     columns with --vc-honeycomb-cols-sm: 4 and a cell of about 5rem. Screens only: a print dialog reports
-     A4's page area, 673 px between a report's margins, and a printed comb keeps its columns. */
-  @media screen and (max-width: 767px) {
-    .vc-honeycomb {
-      --_cols: var(--vc-honeycomb-cols-sm, 2);
-      --_h: var(--vc-honeycomb-cell-sm, 7.5rem);
-    }
   }
 }

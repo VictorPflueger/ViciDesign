@@ -1,8 +1,8 @@
 /* ==========================================================================
    Forced colours: Windows contrast themes and similar modes.
    The browser then paints text, borders and backgrounds with a few system colours and drops
-   background colours. Vici draws its hexagons, icons, check marks and focus rings with
-   background colours, so this layer repaints them in system colours:
+   background colours and gradients. Vici draws its icons, check marks, focus rings, bullets and the
+   highlighter with backgrounds, so this layer repaints them in system colours:
      CanvasText  shapes and outlines        Highlight / HighlightText  selected, current, focus
      GrayText    disabled                   Canvas                     knob and gaps
    ========================================================================== */
@@ -49,7 +49,7 @@
         calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
     }
 
-    /* Outlined hexagon parts */
+    /* Parts drawn with a fill alone */
     :where(ul:not([class]):not(nav ul, header ul, footer ul, menu ul), .vc-prose ul) > li::before,
     .vc-list > li::before,
     .vc-divider--hex > span,
@@ -57,7 +57,6 @@
     .vc-presence::after,
     .vc-badge--dot::after,
     .vc-radio > input,
-    :where(input[type='radio']),
     .vc-rating > label::before,
     .vc-rating > .vc-rating__cell::before,
     .vc-step__marker::before,
@@ -69,7 +68,6 @@
 
     /* Selected, checked and current parts */
     .vc-radio > input:checked,
-    :where(input[type='radio']):checked,
     .vc-rating:not(:has(label:hover)) > label:has(~ input:checked)::before,
     .vc-rating:not(:has(label:hover)) > input:checked + label::before,
     .vc-rating > .vc-rating__cell--on::before,
@@ -102,13 +100,11 @@
     .vc-chip::after,
     .vc-rating > label::after,
     .vc-carousel__dots > button::after,
-    .vc-tile::after,
     .vc-tabs--capsule .vc-tabs__list > [role='tab']::after,
     .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::after {
       forced-color-adjust: none;
       background-color: Highlight;
     }
-    :where(input[type='radio']):focus-visible { background-color: Highlight; }
 
     /* Switch: track in CanvasText (Highlight when on), knob in Canvas */
     .vc-switch > input {
@@ -185,11 +181,8 @@
     }
     .vc-chip:focus-visible { outline: 2px solid Highlight; }
 
-    /* Cells, honeycomb tiles and avatars are hexagons made of a fill alone, and clip-path cuts
-       off any outline: a 1.5 px hexagon ring inside the shape keeps the honeycomb visible */
-    .vc-cell { position: relative; }
-    .vc-cell::before,
-    .vc-tile::before,
+    /* Avatars are hexagons made of a fill alone, and clip-path cuts off any outline: a 1.5 px
+       hexagon ring inside the shape keeps them visible */
     .vc-avatar::before {
       content: '';
       position: absolute;
@@ -238,7 +231,14 @@
       filter: none;
       padding: 2px;
       background-color: #fff;
-      border-radius: 2px;
+    }
+
+    /* The highlighter is a background, which forced colours remove: a marked word takes the system's
+       Mark colours instead, so the point stays marked */
+    :where(mark, .vc-mark) {
+      forced-color-adjust: none;
+      background: Mark;
+      color: MarkText;
     }
   }
 }

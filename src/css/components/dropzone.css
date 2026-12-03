@@ -36,8 +36,6 @@
     border: var(--vc-stroke-thick) dashed var(--vc-border-strong);
     border-radius: var(--vc-radius-lg);
     background-color: var(--vc-bg-subtle);
-    background-image: var(--vc-honeycomb-pattern);
-    background-size: var(--vc-honeycomb-pattern-size);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
     line-height: var(--vc-leading-snug);

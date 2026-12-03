@@ -34,6 +34,14 @@
     "--vc-data-pastel-7": "--vc-bg-subtle",
     "--vc-data-pastel-8": "--vc-bg-subtle",
     "--vc-night-accent": "--vc-night-highlight",
-    "--vc-night-feature": "--vc-night-info"
+    "--vc-night-feature": "--vc-night-info",
+    "--vc-font-size-2xs": "--vc-font-size-xs",
+    "--vc-ease-bounce": "--vc-ease-standard"
+  },
+  "removed": {
+    "$description": "Custom properties 2.0 removes without an alias, because nothing in 2.0 reads them; the migration guide names each with its replacement.",
+    "--vc-hex-pointy": "a square box; Vici 2.0 has no hexagons",
+    "--vc-honeycomb-pattern": "a plain background or vc-surface-subtle",
+    "--vc-honeycomb-pattern-size": "a plain background or vc-surface-subtle"
   }
 }

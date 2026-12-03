@@ -179,8 +179,7 @@
     --vc-weight-semibold: 600;
     --vc-weight-bold: 700;
     --vc-weight-display: 600;
-    --vc-font-size-2xs: 0.6875rem;
-    --vc-font-size-xs: 0.75rem;
+    --vc-font-size-xs: 0.8125rem;
     --vc-font-size-sm: 0.875rem;
     --vc-font-size-md: 1rem;
     --vc-font-size-lg: 1.125rem;
@@ -216,11 +215,12 @@
     --vc-space-32: 128px;
     --vc-space-hair: 2px;
     --vc-radius-none: 0px;
-    --vc-radius-xs: 2px;
-    --vc-radius-sm: 4px;
-    --vc-radius-md: 6px;
-    --vc-radius-lg: 10px;
-    --vc-radius-xl: 16px;
+    --vc-radius-xs: 0px;
+    --vc-radius-sm: 0px;
+    --vc-radius-md: 0px;
+    --vc-radius-lg: 0px;
+    --vc-radius-xl: 0px;
+    --vc-radius-round: 50%;
     --vc-cell-2xs: 0.5rem;
     --vc-cell-xs: 1rem;
     --vc-cell-sm: 1.5rem;
@@ -236,14 +236,13 @@
     --vc-stroke-thick: 2px;
     --vc-stroke-focus: 2px;
     --vc-duration-instant: 70ms;
-    --vc-duration-quick: 130ms;
-    --vc-duration-base: 210ms;
-    --vc-duration-slow: 340ms;
+    --vc-duration-quick: 150ms;
+    --vc-duration-base: 200ms;
+    --vc-duration-slow: 250ms;
     --vc-duration-deliberate: 540ms;
     --vc-ease-standard: cubic-bezier(0.32, 0.08, 0.24, 1);
     --vc-ease-enter: cubic-bezier(0.12, 0.76, 0.32, 1);
     --vc-ease-exit: cubic-bezier(0.52, 0, 0.84, 0.36);
-    --vc-ease-bounce: cubic-bezier(0.3, 1.36, 0.56, 1);
     --vc-z-base: 0;
     --vc-z-raised: 10;
     --vc-z-sticky: 100;
@@ -348,10 +347,9 @@
     --vc-lilac-950: var(--vc-blue-950);
   }
 
-  /* Light theme (default), also inside pastel .vc-tint-* sections, which stay light in both themes */
+  /* Light theme (default) */
   :root,
-  [data-theme='light'],
-  [class*='vc-tint-'] {
+  [data-theme='light'] {
     color-scheme: light;
     --vc-bg: var(--vc-neutral-0);
     --vc-bg-subtle: var(--vc-neutral-50);
@@ -445,9 +443,7 @@
     --vc-shadow-lg: 0px 14px 32px -8px rgb(37 0 16 / 0.2), 0px 4px 10px -4px rgb(37 0 16 / 0.08);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
-    --vc-honeycomb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='24.249' viewBox='0 0 42 24.249'%3E%3Cg fill='none' stroke='%23e7ddda' stroke-width='1'%3E%3Cpolygon points='14,12.12 7,24.25 -7,24.25 -14,12.12 -7,0 7,0'/%3E%3Cpolygon points='56,12.12 49,24.25 35,24.25 28,12.12 35,0 49,0'/%3E%3Cpolygon points='35,0 28,12.12 14,12.12 7,0 14,-12.12 28,-12.12'/%3E%3Cpolygon points='35,24.25 28,36.37 14,36.37 7,24.25 14,12.12 28,12.12'/%3E%3C/g%3E%3C/svg%3E");
     --vc-platform-mark-filter: none;
-    --vc-honeycomb-pattern-size: 42px 24.249px;
     /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
     --vc-feature-bg: var(--vc-info-bg);
     --vc-feature-border: var(--vc-info-border);
@@ -469,6 +465,8 @@
     --vc-data-pastel-8: var(--vc-bg-subtle);
     --vc-night-accent: var(--vc-night-highlight);
     --vc-night-feature: var(--vc-night-info);
+    --vc-font-size-2xs: var(--vc-font-size-xs);
+    --vc-ease-bounce: var(--vc-ease-standard);
   }
 
   /* Dark theme: follows the OS unless a light theme is forced… */
@@ -567,9 +565,7 @@
       --vc-shadow-lg: 0px 14px 32px -8px rgb(9 1 3 / 0.52), 0px 4px 10px -4px rgb(9 1 3 / 0.208);
       --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
       --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
-      --vc-honeycomb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='24.249' viewBox='0 0 42 24.249'%3E%3Cg fill='none' stroke='%233f1927' stroke-width='1'%3E%3Cpolygon points='14,12.12 7,24.25 -7,24.25 -14,12.12 -7,0 7,0'/%3E%3Cpolygon points='56,12.12 49,24.25 35,24.25 28,12.12 35,0 49,0'/%3E%3Cpolygon points='35,0 28,12.12 14,12.12 7,0 14,-12.12 28,-12.12'/%3E%3Cpolygon points='35,24.25 28,36.37 14,36.37 7,24.25 14,12.12 28,12.12'/%3E%3C/g%3E%3C/svg%3E");
       --vc-platform-mark-filter: brightness(0) invert(1);
-      --vc-honeycomb-pattern-size: 42px 24.249px;
       /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
       --vc-feature-bg: var(--vc-info-bg);
       --vc-feature-border: var(--vc-info-border);
@@ -591,6 +587,8 @@
       --vc-data-pastel-8: var(--vc-bg-subtle);
       --vc-night-accent: var(--vc-night-highlight);
       --vc-night-feature: var(--vc-night-info);
+      --vc-font-size-2xs: var(--vc-font-size-xs);
+      --vc-ease-bounce: var(--vc-ease-standard);
     }
   }
 
@@ -690,9 +688,7 @@
     --vc-shadow-lg: 0px 14px 32px -8px rgb(9 1 3 / 0.52), 0px 4px 10px -4px rgb(9 1 3 / 0.208);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
-    --vc-honeycomb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='24.249' viewBox='0 0 42 24.249'%3E%3Cg fill='none' stroke='%233f1927' stroke-width='1'%3E%3Cpolygon points='14,12.12 7,24.25 -7,24.25 -14,12.12 -7,0 7,0'/%3E%3Cpolygon points='56,12.12 49,24.25 35,24.25 28,12.12 35,0 49,0'/%3E%3Cpolygon points='35,0 28,12.12 14,12.12 7,0 14,-12.12 28,-12.12'/%3E%3Cpolygon points='35,24.25 28,36.37 14,36.37 7,24.25 14,12.12 28,12.12'/%3E%3C/g%3E%3C/svg%3E");
     --vc-platform-mark-filter: brightness(0) invert(1);
-    --vc-honeycomb-pattern-size: 42px 24.249px;
     /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
     --vc-feature-bg: var(--vc-info-bg);
     --vc-feature-border: var(--vc-info-border);
@@ -714,6 +710,8 @@
     --vc-data-pastel-8: var(--vc-bg-subtle);
     --vc-night-accent: var(--vc-night-highlight);
     --vc-night-feature: var(--vc-night-info);
+    --vc-font-size-2xs: var(--vc-font-size-xs);
+    --vc-ease-bounce: var(--vc-ease-standard);
   }
 
   /* Inverse surfaces take the opposite theme: dark on a light page, light on a dark one. */
@@ -811,9 +809,7 @@
     --vc-shadow-lg: 0px 14px 32px -8px rgb(9 1 3 / 0.52), 0px 4px 10px -4px rgb(9 1 3 / 0.208);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
-    --vc-honeycomb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='24.249' viewBox='0 0 42 24.249'%3E%3Cg fill='none' stroke='%233f1927' stroke-width='1'%3E%3Cpolygon points='14,12.12 7,24.25 -7,24.25 -14,12.12 -7,0 7,0'/%3E%3Cpolygon points='56,12.12 49,24.25 35,24.25 28,12.12 35,0 49,0'/%3E%3Cpolygon points='35,0 28,12.12 14,12.12 7,0 14,-12.12 28,-12.12'/%3E%3Cpolygon points='35,24.25 28,36.37 14,36.37 7,24.25 14,12.12 28,12.12'/%3E%3C/g%3E%3C/svg%3E");
     --vc-platform-mark-filter: brightness(0) invert(1);
-    --vc-honeycomb-pattern-size: 42px 24.249px;
     /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
     --vc-feature-bg: var(--vc-info-bg);
     --vc-feature-border: var(--vc-info-border);
@@ -835,6 +831,8 @@
     --vc-data-pastel-8: var(--vc-bg-subtle);
     --vc-night-accent: var(--vc-night-highlight);
     --vc-night-feature: var(--vc-night-info);
+    --vc-font-size-2xs: var(--vc-font-size-xs);
+    --vc-ease-bounce: var(--vc-ease-standard);
   }
   @media (prefers-color-scheme: dark) {
     :where(:root:not([data-theme='light'])) .vc-surface-inverse {
@@ -931,9 +929,7 @@
       --vc-shadow-lg: 0px 14px 32px -8px rgb(37 0 16 / 0.2), 0px 4px 10px -4px rgb(37 0 16 / 0.08);
       --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
       --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
-      --vc-honeycomb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='24.249' viewBox='0 0 42 24.249'%3E%3Cg fill='none' stroke='%23e7ddda' stroke-width='1'%3E%3Cpolygon points='14,12.12 7,24.25 -7,24.25 -14,12.12 -7,0 7,0'/%3E%3Cpolygon points='56,12.12 49,24.25 35,24.25 28,12.12 35,0 49,0'/%3E%3Cpolygon points='35,0 28,12.12 14,12.12 7,0 14,-12.12 28,-12.12'/%3E%3Cpolygon points='35,24.25 28,36.37 14,36.37 7,24.25 14,12.12 28,12.12'/%3E%3C/g%3E%3C/svg%3E");
       --vc-platform-mark-filter: none;
-      --vc-honeycomb-pattern-size: 42px 24.249px;
       /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
       --vc-feature-bg: var(--vc-info-bg);
       --vc-feature-border: var(--vc-info-border);
@@ -955,6 +951,8 @@
       --vc-data-pastel-8: var(--vc-bg-subtle);
       --vc-night-accent: var(--vc-night-highlight);
       --vc-night-feature: var(--vc-night-info);
+      --vc-font-size-2xs: var(--vc-font-size-xs);
+      --vc-ease-bounce: var(--vc-ease-standard);
     }
   }
   [data-theme='dark'] .vc-surface-inverse {
@@ -1051,9 +1049,7 @@
     --vc-shadow-lg: 0px 14px 32px -8px rgb(37 0 16 / 0.2), 0px 4px 10px -4px rgb(37 0 16 / 0.08);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
-    --vc-honeycomb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='24.249' viewBox='0 0 42 24.249'%3E%3Cg fill='none' stroke='%23e7ddda' stroke-width='1'%3E%3Cpolygon points='14,12.12 7,24.25 -7,24.25 -14,12.12 -7,0 7,0'/%3E%3Cpolygon points='56,12.12 49,24.25 35,24.25 28,12.12 35,0 49,0'/%3E%3Cpolygon points='35,0 28,12.12 14,12.12 7,0 14,-12.12 28,-12.12'/%3E%3Cpolygon points='35,24.25 28,36.37 14,36.37 7,24.25 14,12.12 28,12.12'/%3E%3C/g%3E%3C/svg%3E");
     --vc-platform-mark-filter: none;
-    --vc-honeycomb-pattern-size: 42px 24.249px;
     /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
     --vc-feature-bg: var(--vc-info-bg);
     --vc-feature-border: var(--vc-info-border);
@@ -1075,6 +1071,8 @@
     --vc-data-pastel-8: var(--vc-bg-subtle);
     --vc-night-accent: var(--vc-night-highlight);
     --vc-night-feature: var(--vc-night-info);
+    --vc-font-size-2xs: var(--vc-font-size-xs);
+    --vc-ease-bounce: var(--vc-ease-standard);
   }
   [data-theme='light'] .vc-surface-inverse {
     color-scheme: dark;
@@ -1170,9 +1168,7 @@
     --vc-shadow-lg: 0px 14px 32px -8px rgb(9 1 3 / 0.52), 0px 4px 10px -4px rgb(9 1 3 / 0.208);
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 10.25 L12 14 L18.5 10.25'/%3E%3C/svg%3E");
-    --vc-honeycomb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='24.249' viewBox='0 0 42 24.249'%3E%3Cg fill='none' stroke='%233f1927' stroke-width='1'%3E%3Cpolygon points='14,12.12 7,24.25 -7,24.25 -14,12.12 -7,0 7,0'/%3E%3Cpolygon points='56,12.12 49,24.25 35,24.25 28,12.12 35,0 49,0'/%3E%3Cpolygon points='35,0 28,12.12 14,12.12 7,0 14,-12.12 28,-12.12'/%3E%3Cpolygon points='35,24.25 28,36.37 14,36.37 7,24.25 14,12.12 28,12.12'/%3E%3C/g%3E%3C/svg%3E");
     --vc-platform-mark-filter: brightness(0) invert(1);
-    --vc-honeycomb-pattern-size: 42px 24.249px;
     /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
     --vc-feature-bg: var(--vc-info-bg);
     --vc-feature-border: var(--vc-info-border);
@@ -1194,6 +1190,8 @@
     --vc-data-pastel-8: var(--vc-bg-subtle);
     --vc-night-accent: var(--vc-night-highlight);
     --vc-night-feature: var(--vc-night-info);
+    --vc-font-size-2xs: var(--vc-font-size-xs);
+    --vc-ease-bounce: var(--vc-ease-standard);
   }
 }
 
@@ -1215,6 +1213,7 @@
     tab-size: 4;
     scroll-padding-top: var(--vc-scroll-offset, 5rem);
     accent-color: var(--vc-accent);
+    scrollbar-color: var(--vc-border-strong) transparent;
   }
 
   body {
@@ -1303,7 +1302,7 @@
     font-weight: var(--vc-weight-semibold);
   }
   :where(sub, sup) {
-    font-size: 0.75em;
+    font-size: max(0.75em, var(--vc-font-size-xs));
     line-height: 0;
     position: relative;
     vertical-align: baseline;
@@ -1326,11 +1325,20 @@
     text-decoration-thickness: 2px;
   }
 
-  :where(mark) {
-    background: var(--vc-honey-200);
-    color: var(--vc-merlot-950);
-    padding: 0 0.15em;
-    border-radius: var(--vc-radius-xs);
+  /* The highlighter: a hard-edged band behind the words that carry the point, drawn with a background
+     gradient, the one gradient in Vici (decision D5). It prints, and under forced colours it becomes a
+     Mark background (forced-colors.css). Vici.figure() draws it by growing its width. */
+  :where(mark, .vc-mark) {
+    padding-inline: 0.08em;
+    background-color: transparent;
+    background-image: linear-gradient(transparent 40%, var(--vc-highlight) 40% 88%, transparent 88%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    color: var(--vc-text);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   :where(abbr[title]) {
@@ -1338,22 +1346,24 @@
     cursor: help;
   }
 
+  /* A quotation sits under a hairline, like an exhibit under its rule, set in the serif of the claims */
   :where(blockquote) {
     margin-inline: 0;
-    padding: var(--vc-space-1) 0 var(--vc-space-1) var(--vc-space-5);
-    border-inline-start: 3px solid var(--vc-accent-soft-hover);
+    padding-block-start: var(--vc-space-3);
+    border-block-start: var(--vc-stroke-thin) solid var(--vc-border-strong);
+    font-family: var(--vc-font-display);
     font-size: var(--vc-font-size-lg);
-    color: var(--vc-text-muted);
+    color: var(--vc-text);
   }
 
   :where(hr) {
     height: 1px;
     margin: var(--vc-space-8) 0;
     border: 0;
-    background: var(--vc-border-subtle);
+    background: var(--vc-border);
   }
 
-  /* ---------- Lists: hexagon bullets (no discs in Vici) ---------- */
+  /* ---------- Lists: square bullets in the text colour ---------- */
   :where(ul, ol) {
     padding-inline-start: 1.4em;
   }
@@ -1370,12 +1380,11 @@
   :where(ul:not([class]):not(nav ul, header ul, footer ul, menu ul), .vc-prose ul) > li::before {
     content: '';
     position: absolute;
-    inset-inline-start: -1.05em;
-    top: calc((1lh - 0.5em) / 2);
-    width: 0.577em;
-    height: 0.5em;
-    background: var(--vc-merlot-500);
-    clip-path: var(--vc-hex);
+    inset-inline-start: -1em;
+    top: calc((1lh - 0.34em) / 2);
+    width: 0.34em;
+    height: 0.34em;
+    background: currentColor;
   }
   :where(ul:not([class]):not(nav ul, header ul, footer ul, menu ul) ul:not([class]), .vc-prose ul ul) > li::before {
     background: var(--vc-border-strong);
@@ -1396,7 +1405,7 @@
   /* ---------- Code ---------- */
   :where(code, kbd, samp, pre) {
     font-family: var(--vc-font-mono);
-    font-size: 0.875em;
+    font-size: max(0.875em, var(--vc-font-size-xs));
     font-variant-ligatures: none;
   }
   :where(:not(pre) > code) {
@@ -1421,6 +1430,9 @@
     line-height: 1.6;
     font-size: var(--vc-font-size-sm);
   }
+  :where(pre) :where(code, kbd, samp) {
+    font-size: inherit;
+  }
   :where(kbd) {
     display: inline-block;
     min-width: 1.6em;
@@ -1430,7 +1442,7 @@
     border-radius: var(--vc-radius-sm);
     background: var(--vc-surface);
     color: var(--vc-text);
-    font-size: 0.8em;
+    font-size: max(0.8em, var(--vc-font-size-xs));
     text-align: center;
     line-height: 1.5;
   }
@@ -1490,52 +1502,10 @@
     resize: vertical;
   }
 
-  /* ---------- Plain controls follow the hexagon rule too ----------
-     Radios, range thumbs, progress bars and meters without Vici classes would otherwise keep
-     the browser's circles and pills. The component classes (.vc-radio, .vc-slider, .vc-progress)
-     add labels, sizes and focus rings on top. */
-  :where(input[type='radio']:not(.vc-radio > input, .vc-rating > input, .vc-segmented input)) {
-    appearance: none;
-    flex: none;
-    width: 1.1547em;
-    height: 1em;
-    margin: 0 0.3em 0 0;
-    vertical-align: -0.15em;
-    background: var(--vc-border-strong);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
-    cursor: pointer;
-  }
-  :where(input[type='radio']:not(.vc-radio > input, .vc-rating > input, .vc-segmented input)):checked {
-    background: var(--vc-accent);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px,
-      38.75% 27.5%, 27.5% 50%, 38.75% 72.5%, 61.25% 72.5%, 72.5% 50%, 61.25% 27.5%, 38.75% 27.5%);
-  }
-  /* a clip-path hides outlines, so focus shows as a thicker ring in the focus colour */
-  :where(input[type='radio']:not(.vc-radio > input, .vc-rating > input, .vc-segmented input)):focus-visible {
-    outline: none;
-    background: var(--vc-focus);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 2.0207px) 3.5px, 4.0415px 50%, calc(25% + 2.0207px) calc(100% - 3.5px),
-      calc(75% - 2.0207px) calc(100% - 3.5px), calc(100% - 4.0415px) 50%,
-      calc(75% - 2.0207px) 3.5px, calc(25% + 2.0207px) 3.5px);
-  }
-  :where(input[type='radio']:not(.vc-radio > input, .vc-rating > input, .vc-segmented input)):checked:focus-visible {
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 2.0207px) 3.5px, 4.0415px 50%, calc(25% + 2.0207px) calc(100% - 3.5px),
-      calc(75% - 2.0207px) calc(100% - 3.5px), calc(100% - 4.0415px) 50%,
-      calc(75% - 2.0207px) 3.5px, calc(25% + 2.0207px) 3.5px,
-      38.75% 27.5%, 27.5% 50%, 38.75% 72.5%, 61.25% 72.5%, 72.5% 50%, 61.25% 27.5%, 38.75% 27.5%);
-  }
+  /* ---------- Plain controls are square too ----------
+     A plain radio keeps the browser's own round dot in the accent colour (decision D4 allows round for the
+     radio dot); range thumbs, progress bars and meters without Vici classes are square bars. The component
+     classes (.vc-radio, .vc-slider, .vc-progress) add labels, sizes and focus rings on top. */
   :where(input[type='radio']):disabled { opacity: 0.45; cursor: not-allowed; }
 
   :where(input[type='range']:not(.vc-slider)) {
@@ -1545,65 +1515,49 @@
     cursor: pointer;
   }
   :where(input[type='range']:not(.vc-slider))::-webkit-slider-runnable-track {
-    height: 6px;
-    border-radius: var(--vc-radius-xs);
+    height: 4px;
     background: var(--vc-track);
   }
   :where(input[type='range']:not(.vc-slider))::-moz-range-track {
-    height: 6px;
-    border-radius: var(--vc-radius-xs);
+    height: 4px;
     background: var(--vc-track);
   }
   :where(input[type='range']:not(.vc-slider))::-webkit-slider-thumb {
     appearance: none;
-    width: 32.33px;
-    height: 28px;
-    margin-top: -11px;
+    width: 12px;
+    height: 24px;
+    margin-top: -10px;
     border: 0;
     background: var(--vc-accent);
-    clip-path: polygon(10.97px 5px, 21.36px 5px, 26.56px 14px, 21.36px 23px, 10.97px 23px, 5.77px 14px);
   }
   :where(input[type='range']:not(.vc-slider))::-moz-range-thumb {
-    width: 32.33px;
-    height: 28px;
+    width: 12px;
+    height: 24px;
     border: 0;
     border-radius: 0;
     background: var(--vc-accent);
-    clip-path: polygon(10.97px 5px, 21.36px 5px, 26.56px 14px, 21.36px 23px, 10.97px 23px, 5.77px 14px);
-  }
-  :where(input[type='range']:not(.vc-slider)):focus-visible { outline: none; }
-  :where(input[type='range']:not(.vc-slider)):focus-visible::-webkit-slider-thumb {
-    clip-path: polygon(evenodd,
-      8.08px 0px, 24.25px 0px, 32.33px 14px, 24.25px 28px, 8.08px 28px, 0px 14px, 8.08px 0px,
-      9.24px 2px, 23.09px 2px, 30.02px 14px, 23.09px 26px, 9.24px 26px, 2.31px 14px, 9.24px 2px,
-      10.97px 5px, 21.36px 5px, 26.56px 14px, 21.36px 23px, 10.97px 23px, 5.77px 14px, 10.97px 5px);
-  }
-  :where(input[type='range']:not(.vc-slider)):focus-visible::-moz-range-thumb {
-    clip-path: polygon(evenodd,
-      8.08px 0px, 24.25px 0px, 32.33px 14px, 24.25px 28px, 8.08px 28px, 0px 14px, 8.08px 0px,
-      9.24px 2px, 23.09px 2px, 30.02px 14px, 23.09px 26px, 9.24px 26px, 2.31px 14px, 9.24px 2px,
-      10.97px 5px, 21.36px 5px, 26.56px 14px, 21.36px 23px, 10.97px 23px, 5.77px 14px, 10.97px 5px);
   }
 
-  /* progress and meter: hex capsules like .vc-progress */
+  /* progress and meter: square bars; an indeterminate progress pulses (it stands still under reduced motion) */
   :where(progress, meter) {
-    --_ph: 0.625rem;
     appearance: none;
     display: inline-block;
     width: min(100%, 16rem);
-    height: var(--_ph);
+    height: 0.5rem;
     border: 0;
     background: var(--vc-track);
     vertical-align: middle;
-    clip-path: polygon(calc(var(--_ph) * 0.28868) 0%, calc(100% - var(--_ph) * 0.28868) 0%, 100% 50%, calc(100% - var(--_ph) * 0.28868) 100%, calc(var(--_ph) * 0.28868) 100%, 0% 50%);
   }
   :where(progress)::-webkit-progress-bar { background: var(--vc-track); }
   :where(progress)::-webkit-progress-value { background: var(--vc-accent); }
   :where(progress)::-moz-progress-bar { background: var(--vc-accent); }
   :where(progress:indeterminate) {
-    background: repeating-linear-gradient(-60deg, var(--vc-accent) 0 6px, var(--vc-track) 6px 12px);
+    background: var(--vc-accent);
+    animation: vc-progress-pulse 1.2s var(--vc-ease-standard) infinite alternate;
   }
   :where(progress:indeterminate)::-webkit-progress-bar { background: transparent; }
+  :where(progress:indeterminate)::-moz-progress-bar { background: transparent; }
+  @keyframes vc-progress-pulse { from { opacity: 0.35; } to { opacity: 1; } }
   :where(meter)::-webkit-meter-bar { height: 100%; border: 0; border-radius: 0; background: var(--vc-track); }
   :where(meter)::-webkit-meter-optimum-value { background: var(--vc-success-solid); }
   :where(meter)::-webkit-meter-suboptimum-value { background: var(--vc-warning-text); }
@@ -1617,9 +1571,10 @@
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
     outline-offset: 2px;
   }
+  /* Selection inverts the ink, so it never reads as the highlighter */
   ::selection {
-    background: var(--vc-accent-soft-hover);
-    color: var(--vc-on-accent-soft);
+    background: var(--vc-text);
+    color: var(--vc-bg);
   }
 
   :where([hidden]:not([hidden='until-found'])) {
@@ -1641,114 +1596,28 @@
 }
 
 /* ==========================================================================
-   Shape — the hexagon system.
-   Vici's rule: anything that would be a circle becomes a flat-top hexagon,
-   anything that would be a pill becomes a hex capsule (pointed ends).
+   Form — square corners, hairline rules, one shadow for overlays.
 
-   Geometry (flat-top, regular):  width = height × 1.1547 (2/√3), all angles 120°.
-   Capsule point inset:           p = height × 0.28868 (½ · tan 30°).
-   Offsetting a hex edge inward by t moves its corner by 0.57735·t along x and
-   its side point by 1.1547·t — those constants appear in every ring below.
+   Every box in Vici is square: the radius tokens are 0, and --vc-radius-round
+   is for the three parts whose shape carries their meaning, the radio dot, the
+   switch thumb and the spinner. Rules are hairlines in the border tokens; depth
+   comes from rules and paper, and only overlays (dialogs, menus, popovers,
+   toasts) cast a shadow. scripts/check-shape.mjs checks the sources and
+   scripts/check-render.mjs the rendered pages.
    ========================================================================== */
 
 @layer vici.layout {
+  /* Transitional: the 1.x hexagon geometry that components not yet restyled still
+     clip to. check-shape lists each file that reads it (HEXAGON_PENDING) and fails
+     once one no longer does; this block goes with the last of them, before 2.0.0. */
   :root {
     --vc-hex-ratio: 1.1547;
     --vc-hex: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-    /* Pointy-top variant, for illustrations and honeycomb rows only. */
-    --vc-hex-pointy: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  }
-
-  /* Any element → regular flat-top hexagon (set a width OR a height). */
-  .vc-hex {
-    aspect-ratio: 1.1547;
-    clip-path: var(--vc-hex);
-  }
-  .vc-hex--pointy {
-    aspect-ratio: 0.866;
-    clip-path: var(--vc-hex-pointy);
-  }
-
-  /* Hexagon outline. Thickness via --vc-ring (default 2px). */
-  .vc-hex-ring {
-    --_t: var(--vc-ring, 2px);
-    aspect-ratio: 1.1547;
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 0.57735 * var(--_t)) var(--_t),
-      calc(1.1547 * var(--_t)) 50%,
-      calc(25% + 0.57735 * var(--_t)) calc(100% - var(--_t)),
-      calc(75% - 0.57735 * var(--_t)) calc(100% - var(--_t)),
-      calc(100% - 1.1547 * var(--_t)) 50%,
-      calc(75% - 0.57735 * var(--_t)) var(--_t),
-      calc(25% + 0.57735 * var(--_t)) var(--_t));
-  }
-
-  /* Hex capsule for any element with a known height (--vc-capsule-height). */
-  .vc-capsule {
-    --_h: var(--vc-capsule-height, 2rem);
-    --_p: calc(var(--_h) * 0.28868);
-    min-height: var(--_h);
-    padding-inline: calc(var(--_p) + 0.5em);
-    clip-path: polygon(var(--_p) 0%, calc(100% - var(--_p)) 0%, 100% 50%, calc(100% - var(--_p)) 100%, var(--_p) 100%, 0% 50%);
-  }
-
-  /* Sized hexagon cells, e.g. for icons in feature lists. */
-  .vc-cell {
-    --_s: var(--vc-cell-md);
-    display: inline-grid;
-    place-items: center;
-    flex: none;
-    width: calc(var(--_s) * 1.1547);
-    height: var(--_s);
-    clip-path: var(--vc-hex);
-    background: var(--vc-accent-soft);
-    color: var(--vc-on-accent-soft);
-  }
-  .vc-cell--xs { --_s: var(--vc-cell-xs); }
-  .vc-cell--sm { --_s: var(--vc-cell-sm); }
-  .vc-cell--lg { --_s: var(--vc-cell-lg); }
-  .vc-cell--xl { --_s: var(--vc-cell-xl); }
-  .vc-cell--2xl { --_s: var(--vc-cell-2xl); }
-  .vc-cell--solid { background: var(--vc-accent); color: var(--vc-on-accent); }
-  .vc-cell--info { background: var(--vc-info-bg); color: var(--vc-info-text); }
-  .vc-cell--success { background: var(--vc-success-bg); color: var(--vc-success-text); }
-  .vc-cell--warning { background: var(--vc-warning-bg); color: var(--vc-warning-text); }
-  .vc-cell--danger { background: var(--vc-danger-bg); color: var(--vc-danger-text); }
-  .vc-cell--feature { background: var(--vc-feature-bg); color: var(--vc-feature-text); }
-  /* pastel families for categories, as on tags and tiles: they stay light in both themes */
-  .vc-cell--merlot { background: var(--vc-merlot-100); color: var(--vc-merlot-900); }
-  .vc-cell--coral { background: var(--vc-coral-100); color: var(--vc-coral-900); }
-  .vc-cell--apricot { background: var(--vc-apricot-100); color: var(--vc-apricot-900); }
-  .vc-cell--honey { background: var(--vc-honey-100); color: var(--vc-honey-900); }
-  .vc-cell--sage { background: var(--vc-sage-100); color: var(--vc-sage-900); }
-  .vc-cell--teal { background: var(--vc-teal-100); color: var(--vc-teal-900); }
-  .vc-cell--fjord { background: var(--vc-fjord-100); color: var(--vc-fjord-900); }
-  .vc-cell--lilac { background: var(--vc-lilac-100); color: var(--vc-lilac-900); }
-  .vc-cell > .vc-icon { width: 46%; height: auto; aspect-ratio: 1; }
-
-  /* Inline elements need a box to show a shape: give spans and friends one by default
-     (zero specificity, so any display you set wins). Size them with a height or a width. */
-  :where(.vc-hex, .vc-hex--pointy, .vc-hex-ring):where(span, i, b, em, strong, small, a, label) {
-    display: inline-block;
-    vertical-align: middle;
-  }
-  :where(.vc-capsule):where(span, i, b, em, strong, small, a, label) {
-    display: inline-flex;
-    align-items: center;
-    vertical-align: middle;
-  }
-
-  /* Hexagonal image crop. */
-  .vc-hex-img {
-    aspect-ratio: 1.1547;
-    object-fit: cover;
-    clip-path: var(--vc-hex);
   }
 }
 
 /* ==========================================================================
-   Layout primitives — containers, stacks, clusters, grids, honeycomb.
+   Layout primitives — containers, stacks, clusters, grids.
    ========================================================================== */
 
 @layer vici.layout {
@@ -1856,47 +1725,6 @@
   .vc-center {
     display: grid;
     place-items: center;
-  }
-
-  /* Honeycomb: tessellated flat-top hexagon tiles.
-     Columns overlap by ¼ width; every second column drops by ½ height. The cells fill row by row and every
-     second cell drops, which is every second column in a single row or in rows of an even length. A list's
-     indent is dropped too, so the first column starts at the comb's edge. */
-  .vc-honeycomb {
-    --_h: var(--vc-honeycomb-cell, 9rem);
-    --_w: calc(var(--_h) * 1.1547);
-    --_gap: var(--vc-honeycomb-gap, 6px);
-    --_cols: var(--vc-honeycomb-cols, 4);
-    display: grid;
-    grid-template-columns: repeat(var(--_cols), calc(var(--_w) * 0.75 + var(--_gap) * 0.866));
-    grid-auto-rows: calc(var(--_h) + var(--_gap));
-    padding-bottom: calc(var(--_h) / 2 + var(--_gap) / 2);
-    padding-right: calc(var(--_w) * 0.25);
-    padding-left: 0;
-    margin: 0;
-    list-style: none;
-  }
-  .vc-honeycomb > * {
-    width: var(--_w);
-    height: var(--_h);
-    margin: 0;
-  }
-  .vc-honeycomb > :nth-child(2n) {
-    translate: 0 calc(50% + var(--_gap) / 2);
-  }
-  /* linked tiles inside list items fill their cell */
-  .vc-honeycomb > li > .vc-tile {
-    width: 100%;
-    height: 100%;
-  }
-  /* Phones: two columns of slightly smaller cells by default. Small labels can keep four
-     columns with --vc-honeycomb-cols-sm: 4 and a cell of about 5rem. Screens only: a print dialog reports
-     A4's page area, 673 px between a report's margins, and a printed comb keeps its columns. */
-  @media screen and (max-width: 767px) {
-    .vc-honeycomb {
-      --_cols: var(--vc-honeycomb-cols-sm, 2);
-      --_h: var(--vc-honeycomb-cell-sm, 7.5rem);
-    }
   }
 }
 
@@ -3319,7 +3147,7 @@
     height: var(--_h);
     padding: 0 var(--_p);
     color: var(--_fg);
-    font-size: 0.6875rem;
+    font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-bold);
     font-variant-numeric: tabular-nums;
     line-height: 1;
@@ -3385,7 +3213,7 @@
     color: var(--_fg);
     clip-path: var(--vc-hex);
     font-family: var(--vc-font-text);
-    font-size: calc(var(--_h) * 0.36);
+    font-size: max(calc(var(--_h) * 0.36), var(--vc-font-size-xs));
     font-weight: var(--vc-weight-semibold);
     letter-spacing: 0.02em;
     line-height: 1;
@@ -4786,7 +4614,7 @@
     width: calc(var(--_h) * 1.1547);
     height: var(--_h);
     font-family: var(--vc-font-display);
-    font-size: calc(var(--_h) * 0.24);
+    font-size: max(calc(var(--_h) * 0.24), var(--vc-font-size-xs));
     font-weight: var(--vc-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
@@ -5437,7 +5265,7 @@
   .vc-stat__unit {
     margin-inline-start: 0.15em;
     color: var(--vc-text-muted);
-    font-size: 0.55em;
+    font-size: max(0.55em, var(--vc-font-size-xs));
     font-weight: var(--vc-weight-medium);
     letter-spacing: 0;
   }
@@ -5445,7 +5273,7 @@
   .vc-stat__was {
     margin-inline-end: 0.3em;
     color: var(--vc-text-muted);
-    font-size: 0.55em;
+    font-size: max(0.55em, var(--vc-font-size-xs));
     font-weight: var(--vc-weight-medium);
     letter-spacing: 0;
     text-decoration-thickness: 1px;
@@ -5638,7 +5466,7 @@
   }
   .vc-chart__plot > svg { max-width: none; }
   .vc-chart__grid { stroke: var(--vc-chart-grid); stroke-width: 1; shape-rendering: crispEdges; }
-  .vc-chart__axis { fill: var(--vc-chart-axis); font-size: 11px; }
+  .vc-chart__axis { fill: var(--vc-chart-axis); font-size: var(--vc-font-size-xs); }
   .vc-chart__source {
     margin: 0;
     color: var(--vc-text-subtle);
@@ -6232,8 +6060,6 @@
     border: var(--vc-stroke-thick) dashed var(--vc-border-strong);
     border-radius: var(--vc-radius-lg);
     background-color: var(--vc-bg-subtle);
-    background-image: var(--vc-honeycomb-pattern);
-    background-size: var(--vc-honeycomb-pattern-size);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
     line-height: var(--vc-leading-snug);
@@ -6954,7 +6780,7 @@
     font-size: var(--vc-font-size-7xl);
     font-weight: var(--vc-weight-display);
     line-height: 1.02;
-    letter-spacing: -0.034em;
+    letter-spacing: var(--vc-tracking-display);
     text-wrap: balance;
   }
   .vc-h1, .vc-h2, .vc-h3 { font-family: var(--vc-font-display); font-weight: var(--vc-weight-display); text-wrap: balance; }
@@ -6999,33 +6825,13 @@
   .vc-prose :where(h2 + *, h3 + *, h4 + *) { margin-top: 0; }
   .vc-prose :where(img, figure, pre, table) { margin-block: 1.5em; }
 
-  /* Surfaces & tints */
+  /* Surfaces: flat paper, separated by rules. The one shadow is for overlays. */
   .vc-surface { background: var(--vc-surface); }
   .vc-surface-subtle { background: var(--vc-bg-subtle); }
   /* An island in the opposite theme (tokens.css swaps the tokens), so everything inside keeps its contrast. */
   .vc-surface-inverse { background: var(--vc-bg); color: var(--vc-text); }
-  .vc-tint-merlot { background: var(--vc-merlot-50); }
-  .vc-tint-coral { background: var(--vc-coral-50); }
-  .vc-tint-apricot { background: var(--vc-apricot-50); }
-  .vc-tint-honey { background: var(--vc-honey-50); }
-  .vc-tint-sage { background: var(--vc-sage-50); }
-  .vc-tint-teal { background: var(--vc-teal-50); }
-  .vc-tint-fjord { background: var(--vc-fjord-50); }
-  .vc-tint-lilac { background: var(--vc-lilac-50); }
-  /* Tinted sections are light islands: tokens.css applies the light theme inside them. */
-  [class*='vc-tint-'] { color: var(--vc-text); }
-
-  .vc-bg-honeycomb {
-    background-color: var(--vc-bg);
-    background-image: var(--vc-honeycomb-pattern);
-    background-size: var(--vc-honeycomb-pattern-size);
-  }
-
-  .vc-rounded { border-radius: var(--vc-radius-lg); }
-  .vc-shadow-sm { box-shadow: var(--vc-shadow-sm); }
-  .vc-shadow-md { box-shadow: var(--vc-shadow-md); }
   .vc-shadow-lg { box-shadow: var(--vc-shadow-lg); }
-  .vc-border { border: 1px solid var(--vc-border); }
+  .vc-border { border: var(--vc-stroke-thin) solid var(--vc-border); }
 
   .vc-hide { display: none !important; }
   @media (max-width: 767px) { .vc-hide-mobile { display: none !important; } }
@@ -7074,8 +6880,8 @@
 /* ==========================================================================
    Forced colours: Windows contrast themes and similar modes.
    The browser then paints text, borders and backgrounds with a few system colours and drops
-   background colours. Vici draws its hexagons, icons, check marks and focus rings with
-   background colours, so this layer repaints them in system colours:
+   background colours and gradients. Vici draws its icons, check marks, focus rings, bullets and the
+   highlighter with backgrounds, so this layer repaints them in system colours:
      CanvasText  shapes and outlines        Highlight / HighlightText  selected, current, focus
      GrayText    disabled                   Canvas                     knob and gaps
    ========================================================================== */
@@ -7122,7 +6928,7 @@
         calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
     }
 
-    /* Outlined hexagon parts */
+    /* Parts drawn with a fill alone */
     :where(ul:not([class]):not(nav ul, header ul, footer ul, menu ul), .vc-prose ul) > li::before,
     .vc-list > li::before,
     .vc-divider--hex > span,
@@ -7130,7 +6936,6 @@
     .vc-presence::after,
     .vc-badge--dot::after,
     .vc-radio > input,
-    :where(input[type='radio']),
     .vc-rating > label::before,
     .vc-rating > .vc-rating__cell::before,
     .vc-step__marker::before,
@@ -7142,7 +6947,6 @@
 
     /* Selected, checked and current parts */
     .vc-radio > input:checked,
-    :where(input[type='radio']):checked,
     .vc-rating:not(:has(label:hover)) > label:has(~ input:checked)::before,
     .vc-rating:not(:has(label:hover)) > input:checked + label::before,
     .vc-rating > .vc-rating__cell--on::before,
@@ -7175,13 +6979,11 @@
     .vc-chip::after,
     .vc-rating > label::after,
     .vc-carousel__dots > button::after,
-    .vc-tile::after,
     .vc-tabs--capsule .vc-tabs__list > [role='tab']::after,
     .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::after {
       forced-color-adjust: none;
       background-color: Highlight;
     }
-    :where(input[type='radio']):focus-visible { background-color: Highlight; }
 
     /* Switch: track in CanvasText (Highlight when on), knob in Canvas */
     .vc-switch > input {
@@ -7258,11 +7060,8 @@
     }
     .vc-chip:focus-visible { outline: 2px solid Highlight; }
 
-    /* Cells, honeycomb tiles and avatars are hexagons made of a fill alone, and clip-path cuts
-       off any outline: a 1.5 px hexagon ring inside the shape keeps the honeycomb visible */
-    .vc-cell { position: relative; }
-    .vc-cell::before,
-    .vc-tile::before,
+    /* Avatars are hexagons made of a fill alone, and clip-path cuts off any outline: a 1.5 px
+       hexagon ring inside the shape keeps them visible */
     .vc-avatar::before {
       content: '';
       position: absolute;
@@ -7311,7 +7110,14 @@
       filter: none;
       padding: 2px;
       background-color: #fff;
-      border-radius: 2px;
+    }
+
+    /* The highlighter is a background, which forced colours remove: a marked word takes the system's
+       Mark colours instead, so the point stays marked */
+    :where(mark, .vc-mark) {
+      forced-color-adjust: none;
+      background: Mark;
+      color: MarkText;
     }
   }
 }

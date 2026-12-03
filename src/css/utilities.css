@@ -9,7 +9,7 @@
     font-size: var(--vc-font-size-7xl);
     font-weight: var(--vc-weight-display);
     line-height: 1.02;
-    letter-spacing: -0.034em;
+    letter-spacing: var(--vc-tracking-display);
     text-wrap: balance;
   }
   .vc-h1, .vc-h2, .vc-h3 { font-family: var(--vc-font-display); font-weight: var(--vc-weight-display); text-wrap: balance; }
@@ -54,33 +54,13 @@
   .vc-prose :where(h2 + *, h3 + *, h4 + *) { margin-top: 0; }
   .vc-prose :where(img, figure, pre, table) { margin-block: 1.5em; }
 
-  /* Surfaces & tints */
+  /* Surfaces: flat paper, separated by rules. The one shadow is for overlays. */
   .vc-surface { background: var(--vc-surface); }
   .vc-surface-subtle { background: var(--vc-bg-subtle); }
   /* An island in the opposite theme (tokens.css swaps the tokens), so everything inside keeps its contrast. */
   .vc-surface-inverse { background: var(--vc-bg); color: var(--vc-text); }
-  .vc-tint-merlot { background: var(--vc-merlot-50); }
-  .vc-tint-coral { background: var(--vc-coral-50); }
-  .vc-tint-apricot { background: var(--vc-apricot-50); }
-  .vc-tint-honey { background: var(--vc-honey-50); }
-  .vc-tint-sage { background: var(--vc-sage-50); }
-  .vc-tint-teal { background: var(--vc-teal-50); }
-  .vc-tint-fjord { background: var(--vc-fjord-50); }
-  .vc-tint-lilac { background: var(--vc-lilac-50); }
-  /* Tinted sections are light islands: tokens.css applies the light theme inside them. */
-  [class*='vc-tint-'] { color: var(--vc-text); }
-
-  .vc-bg-honeycomb {
-    background-color: var(--vc-bg);
-    background-image: var(--vc-honeycomb-pattern);
-    background-size: var(--vc-honeycomb-pattern-size);
-  }
-
-  .vc-rounded { border-radius: var(--vc-radius-lg); }
-  .vc-shadow-sm { box-shadow: var(--vc-shadow-sm); }
-  .vc-shadow-md { box-shadow: var(--vc-shadow-md); }
   .vc-shadow-lg { box-shadow: var(--vc-shadow-lg); }
-  .vc-border { border: 1px solid var(--vc-border); }
+  .vc-border { border: var(--vc-stroke-thin) solid var(--vc-border); }
 
   .vc-hide { display: none !important; }
   @media (max-width: 767px) { .vc-hide-mobile { display: none !important; } }

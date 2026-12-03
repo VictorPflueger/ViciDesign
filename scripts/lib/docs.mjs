@@ -490,7 +490,10 @@ function makeWidgets(ctx) {
     'radius-scale': () =>
       `<div class="doc-radius-grid">${Object.keys(flat)
         .filter((p) => p.startsWith('radius.'))
-        .map((p) => `<div class="doc-radius"><span style="border-radius:${v(p)}"></span><code>--vc-radius-${p.split('.')[1]}</code><small>${v(p)}</small></div>`)
+        // round is drawn by the one part that may use it, a radio dot, never on a plain box
+        .map((p) => (p === 'radius.round'
+          ? `<div class="doc-radius"><input type="radio" checked disabled aria-label="A radio dot"><code>--vc-radius-round</code><small>${v(p)}: the radio dot, the switch thumb and the spinner only</small></div>`
+          : `<div class="doc-radius"><span style="border-radius:${v(p)}"></span><code>--vc-radius-${p.split('.')[1]}</code><small>${v(p)}</small></div>`))
         .join('')}</div>`,
 
     'cell-scale': () =>
