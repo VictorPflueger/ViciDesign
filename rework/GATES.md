@@ -93,12 +93,12 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=8a4a560d055e07c0cac7775e1be56d57381733dad7bfdf783df742cc514e03ae; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=23dda93125aa/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=389c9df3b8ebc15f2f89632399cd47b2844fa85cf719b8c994f6ce236abc34a6; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=23dda93125aa/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=6457194cfd56143b1251074f6e710a0a791a1de7eb81644073164b5f3d751247; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=23dda93125aa/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=cb248f5ae011df0da0b451357bf87c672d19f3075d4d830d8912409d5a07ab81; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=23dda93125aa/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
