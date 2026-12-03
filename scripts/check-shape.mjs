@@ -2,8 +2,10 @@
 // The form rule: square corners. Fails on any rounded corner, round clip or mask, polygon or hexagon
 // geometry, or round SVG primitive, outside the radio dot, the switch thumb and the spinner (decision D4),
 // and on a radius token other than 0 (or round, 50 %). Files still waiting for their restyle may keep their
-// 1.x hexagon geometry while they are listed in HEXAGON_PENDING (scripts/lib/shape.mjs). A self-test first
-// proves the scanner catches planted violations and passes clean rules.
+// 1.x hexagon geometry while they are listed in HEXAGON_PENDING (scripts/lib/shape.mjs). Flat grounds (R19):
+// fails on a gradient that blends one colour into another (a hard stop, as the highlighter's band draws it,
+// is allowed: decision D5), on a blur filter and on a glow. A self-test first proves the scanner catches
+// planted violations and passes clean rules.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, listFiles, read, sitePages } from './lib/files.mjs';
@@ -27,6 +29,17 @@ const planted = [
   ['.a { clip-path: var(--vc-hex); }', 'src/css/layout.css'],
   ['.a { aspect-ratio: 1.1547; }', 'src/css/utilities.css'],
   ['.vc-radio > input, .vc-button { border-radius: 50%; }', 'src/css/base.css'],
+  // flat grounds (R19)
+  ['.a { background: linear-gradient(90deg, var(--vc-bg-subtle) 0%, var(--vc-surface-hover) 45%, var(--vc-bg-subtle) 75%) 0 0 / 200% 100%; }', 'src/css/base.css'],
+  ['.a { background: conic-gradient(from 0deg, transparent 0deg, currentColor 320deg); }', 'src/css/base.css'],
+  ['.a { background-image: radial-gradient(circle at top, #fff, transparent 70%); }', 'src/css/base.css'],
+  ['.a { background: linear-gradient(red, blue); }', 'src/css/base.css'],
+  ['.a { background: linear-gradient(to right, red 10%, 40%, blue 60%); }', 'src/css/base.css'],
+  ['.a { --_ground: linear-gradient(var(--vc-bg), var(--vc-bg-subtle)); }', 'src/css/base.css'],
+  ['.a { backdrop-filter: saturate(1.4) blur(14px); }', 'src/css/base.css'],
+  ['.a { filter: blur(2px); }', 'src/css/base.css'],
+  ['.a { box-shadow: 0 0 24px var(--vc-accent); }', 'src/css/base.css'],
+  ['.a { text-shadow: 0 0 8px #c77d74; }', 'src/css/base.css'],
 ];
 for (const [css, file] of planted) {
   if (!shapeProblems(css, { file, radius: zero }).length) {
@@ -55,8 +68,17 @@ const clean = [
   ['.vc-radio > input { border-radius: var(--vc-radius-round); }', 'src/css/base.css'],
   [":where(input[type='radio']) { border-radius: 50%; }", 'src/css/base.css'],
   ['.vc-switch::after { border-radius: var(--vc-radius-round); } .vc-spinner { mask-image: radial-gradient(circle, transparent 55%, #000 56%); border-radius: 50%; }', 'src/css/base.css'],
-  ['.a { clip-path: var(--vc-hex); }', 'src/css/components/content.css'],
+  ['.a { clip-path: var(--vc-hex); }', 'src/css/components/data.css'],
   ['.a { content: "{"; background: url("data:image/svg+xml,%3Csvg%3E%3C/svg%3E"); }', 'src/css/base.css'],
+  // hard stops: the highlighter (D5), a slider's fill, a striped track, a conic fill, a rail whose
+  // direction is a variable, two stops of one colour, and a mask (it paints nothing)
+  ['mark { background-image: linear-gradient(transparent 40%, var(--vc-highlight) 40% 88%, transparent 88%); }', 'src/css/base.css'],
+  ['.a { background: linear-gradient(to right, var(--_fill) var(--_stop), var(--_track) var(--_stop)); }', 'src/css/base.css'],
+  ['.a { background: repeating-linear-gradient(-60deg, var(--_fill) 0 6px, transparent 6px 12px); }', 'src/css/base.css'],
+  ['.a { background: conic-gradient(var(--_fill) calc(clamp(0, var(--value, 0), 100) * 1%), var(--vc-track) 0); }', 'src/css/base.css'],
+  ['.a { background: linear-gradient(var(--_rail, to right), var(--vc-text) calc(var(--vc-step-fill, 0) * 100%), var(--vc-border) 0); }', 'src/css/base.css'],
+  ['.a { background: linear-gradient(var(--_c), var(--_c)) center / 100% 30% no-repeat; }', 'src/css/base.css'],
+  ['.a { mask-image: linear-gradient(to right, #000 80%, transparent); box-shadow: 0 0 0 2px var(--vc-focus), inset 0 0 0 1px red, 0 14px 32px -8px rgb(0 0 0 / 0.2); }', 'src/css/base.css'],
 ];
 for (const [css, file] of clean) {
   const p = shapeProblems(css, { file, radius: zero });
@@ -101,5 +123,6 @@ if (failures.length) {
 const waiting = Object.keys(HEXAGON_PENDING).length;
 console.log(`Self-test: ${selfTests} planted and clean samples judged right.`);
 console.log(`Scanned ${cssFiles.length} CSS, ${svgFiles.length} SVG and ${pages.length} HTML files: square corners; round only for the radio dot, the switch thumb and the spinner; radius tokens 0.`);
+console.log('Flat grounds: no gradient blends one colour into another (hard stops only, as the highlighter draws), no blur filter, no glow.');
 console.log(`${waiting} file(s) still carry 1.x hexagon geometry until their restyle (HEXAGON_PENDING).`);
 console.log('SHAPE OK');

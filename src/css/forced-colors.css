@@ -14,7 +14,8 @@
     .vc-icon,
     .vc-checkbox::after,
     .vc-chip > input,
-    .vc-step--done .vc-step__marker::after {
+    .vc-menu__item[aria-checked='true']::after,
+    .vc-list--check > li::before {
       /* Firefox doesn't know preserve-parent-color: there the marks are plain text colour */
       forced-color-adjust: none;
       background-color: CanvasText;
@@ -23,30 +24,55 @@
       .vc-icon,
       .vc-checkbox::after,
       .vc-chip > input,
-      .vc-step--done .vc-step__marker::after {
+      .vc-menu__item[aria-checked='true']::after,
+      .vc-list--check > li::before {
         forced-color-adjust: preserve-parent-color;
         background-color: currentColor;
       }
     }
-    /* the step number behind a done check stays hidden */
-    .vc-step--done .vc-step__marker {
-      forced-color-adjust: none;
-      color: transparent;
-    }
-
     /* Parts drawn with a fill alone */
     :where(ul:not([class]):not(nav ul, header ul, footer ul, menu ul), .vc-prose ul) > li::before,
-    .vc-list > li::before,
-    .vc-divider--hex > span,
-    .vc-timeline > li::after,
-    .vc-presence::after,
-    .vc-badge--dot::after,
-    .vc-step__marker::before,
-    .vc-guide__path > li::before,
-    .vc-carousel__dots > button::before {
+    .vc-list:not(.vc-list--ring, .vc-list--check) > li::before,
+    .vc-badge--dot,
+    .vc-carousel__dots > button::before,
+    .vc-timeline > li::before,
+    .vc-timeline > .vc-timeline__item--done::after {
       forced-color-adjust: none;
       background-color: CanvasText;
     }
+
+    /* Steps, the timeline and presence keep their state in their shape: an outline to come, a filled
+       square done, the current one in the highlight colours */
+    .vc-step--done .vc-step__marker {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: transparent;
+    }
+    .vc-step--done .vc-step__marker::after {
+      forced-color-adjust: none;
+      background-color: HighlightText;
+    }
+    .vc-step--current .vc-step__marker {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    .vc-timeline > .vc-timeline__item--current::after {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+    .vc-presence {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: Canvas;
+      box-shadow: 0 0 0 2px Canvas;
+    }
+    .vc-presence--online { background-color: CanvasText; }
+    .vc-presence--away { background: linear-gradient(to right, CanvasText 50%, Canvas 50%); }
+    .vc-presence--busy { background: linear-gradient(CanvasText, CanvasText) center / 100% 2px no-repeat, Canvas; }
 
     /* A checked radio keeps its dot: the ring of page colour inside the border stays */
     .vc-radio > input:checked {
@@ -62,32 +88,18 @@
     .vc-rating > .vc-rating__cell--on::before,
     .vc-rating > label:hover::before,
     .vc-rating > label:has(~ label:hover)::before,
-    .vc-step--current .vc-step__marker::before,
-    .vc-step--done .vc-step__marker::before,
     .vc-carousel__dots > button[aria-current='true']::before,
-    .vc-timeline > .vc-timeline__item--done::after,
-    .vc-timeline > .vc-timeline__item--current::after,
     .vc-header__nav a[aria-current]::after,
-    .vc-sidenav a[aria-current='page']::before,
-    .vc-tabs__list > [role='tab'][aria-selected='true']::after,
-    .vc-menu__item[aria-checked='true']::after {
+    :is(.vc-band, .vc-header) .vc-step--current::before,
+    .vc-tabs__list > [role='tab'][aria-selected='true']::after {
       forced-color-adjust: none;
       background-color: Highlight;
     }
-    .vc-step--done .vc-step__marker::after { background-color: HighlightText; }
-    .vc-step--current .vc-step__marker {
+    /* The page on show in a side navigation: its highlighter becomes the highlight colours */
+    .vc-sidenav a[aria-current='page'] {
       forced-color-adjust: none;
+      background-color: Highlight;
       color: HighlightText;
-    }
-
-    /* Focus rings drawn on pseudo-elements */
-    .vc-pagination__page::after,
-    .vc-pagination__step::after,
-    .vc-carousel__dots > button::after,
-    .vc-tabs--capsule .vc-tabs__list > [role='tab']::after,
-    .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::after {
-      forced-color-adjust: none;
-      background-color: Highlight;
     }
 
     /* Switch: track in CanvasText (Highlight when on), knob in Canvas */
@@ -114,7 +126,6 @@
       --vc-track: CanvasText;
     }
     .vc-progress,
-    .vc-progress-hex,
     :where(progress, meter) {
       forced-color-adjust: none;
       --_fill: Highlight;
@@ -126,6 +137,8 @@
     .vc-spinner,
     .vc-button > .vc-spinner {
       forced-color-adjust: none;
+      border-color: color-mix(in srgb, CanvasText 25%, Canvas);
+      border-top-color: CanvasText;
       color: CanvasText;
     }
 
@@ -138,14 +151,15 @@
       forced-color-adjust: none;
       color: HighlightText;
     }
+    .vc-pagination__page[aria-current='page'],
+    .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true'] {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
     .vc-chip[aria-pressed='true'],
     .vc-chip[aria-selected='true'],
     .vc-chip:has(input:checked) {
       border-color: Highlight;
-      background-color: Highlight;
-    }
-    .vc-pagination__page[aria-current='page']::before,
-    .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::before {
       background-color: Highlight;
     }
     .vc-button[aria-pressed='true'],
@@ -167,21 +181,10 @@
     }
     .vc-chip:focus-visible { outline: 2px solid Highlight; }
 
-    /* Avatars are hexagons made of a fill alone, and clip-path cuts off any outline: a 1.5 px
-       hexagon ring inside the shape keeps them visible */
-    .vc-avatar::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      forced-color-adjust: none;
-      background-color: CanvasText;
-      pointer-events: none;
-      clip-path: polygon(evenodd,
-        25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-        calc(25% + 0.8660px) 1.5px, 1.7321px 50%, calc(25% + 0.8660px) calc(100% - 1.5px),
-        calc(75% - 0.8660px) calc(100% - 1.5px), calc(100% - 1.7321px) 50%,
-        calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
+    /* Avatars are squares of a fill alone: an outline keeps them visible */
+    .vc-avatar {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
     }
 
     /* The ring's cells draw their edge and face as two filled hexagons: the edge in the text colour,

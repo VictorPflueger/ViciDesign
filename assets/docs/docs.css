@@ -1,7 +1,7 @@
 /* Documentation site styles — layered on top of dist/vici.css. Not part of the library. */
 
 :root {
-  --doc-header-h: 4rem;
+  --doc-header-h: var(--vc-band-height); /* the header is the band (Vici 2.0); the shell sits under it */
   --doc-sidebar-w: 16.5rem;
   --doc-toc-w: 13rem;
   --doc-article-max: 54rem;

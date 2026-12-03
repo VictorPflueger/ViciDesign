@@ -2,6 +2,11 @@
 // rounded inset or a polygon. Round is allowed for three parts only, the radio dot, the switch thumb and
 // the spinner (decision D4), whose shape carries their meaning. The 1.x hexagon geometry is allowed only in
 // the files still waiting for their restyle (HEXAGON_PENDING), each named with the task that removes it.
+//
+// Flat grounds (rule R19): paper and merlot fields are flat. A gradient may change colour only at a hard
+// stop, as the highlighter's band (decision D5), a slider's fill or a striped track do; a gradient that
+// blends one colour into another is a soft ground and fails. So does glass (a blur filter) and a glow (a
+// shadow with no offset that blurs). Masks shape a part and paint nothing, so they are left out.
 
 /** Selectors that may be round: every selector of a rule must match one of these. */
 export const ROUND_ALLOWED = [
@@ -22,11 +27,6 @@ export const DRAWN_GLYPHS = [
  */
 export const HEXAGON_PENDING = {
   'src/css/shape.css': 'the transitional --vc-hex geometry, until the last component below is restyled',
-  'src/css/forced-colors.css': 'Tasks 5 and 7 (avatars, ring cells)',
-  'src/css/components/content.css': 'Task 5',
-  'src/css/components/navigation.css': 'Task 5',
-  'src/css/components/feedback.css': 'Task 5',
-  'src/css/components/overlays.css': 'Task 5',
   'src/css/components/data.css': 'Task 6',
   'src/css/components/framework.css': 'Task 7',
   'src/css/components/ring.css': 'Task 7',
@@ -118,6 +118,90 @@ export function roundedValue(value, radius = {}) {
   return null;
 }
 
+/** Splits a value at the top-level occurrences of sep (',' or whitespace), outside parentheses and strings. */
+export function splitTop(value, sep = ',') {
+  const parts = [];
+  let depth = 0;
+  let quote = null;
+  let start = 0;
+  const isSep = (c) => (sep === ' ' ? /\s/.test(c) : c === sep);
+  for (let i = 0; i <= value.length; i++) {
+    const c = value[i];
+    if (quote) { if (c === quote) quote = null; continue; }
+    if (c === '"' || c === "'") { quote = c; continue; }
+    if (c === '(') depth++;
+    if (c === ')') depth--;
+    if (i === value.length || (depth === 0 && isSep(c))) {
+      const part = value.slice(start, i).trim();
+      if (part) parts.push(part);
+      start = i + 1;
+    }
+  }
+  return parts;
+}
+
+const GRADIENT = /\b((?:repeating-)?(?:linear|radial|conic)-gradient)\(/g;
+const ZERO = /^[-+]?0(?:\.0+)?(?:%|px|deg|turn|rad|grad|em|rem)?$/;
+// A first argument that sets the direction, the shape or the centre rather than a colour: `to right`,
+// `90deg`, `from 45deg`, `circle at top`, or a var() whose fallback is one of these.
+const LEAD = /^(?:to\s|from\s|at\s|circle\b|ellipse\b|closest-|farthest-|[-+]?[\d.]+(?:deg|turn|rad|grad)\b)/;
+const leadArg = (a) => LEAD.test(a) || /^var\(\s*--[\w-]+\s*,\s*(?:to\s|from\s|[-+]?[\d.]+(?:deg|turn|rad|grad)\b)/.test(a);
+
+/**
+ * The blends in a gradient's arguments: pairs of neighbouring colour stops of different colours with a run
+ * between them. A hard stop (the next colour starts where the last one ends, or at 0, which the browser
+ * clamps to it) and two stops of the same colour don't blend. A lone position between stops is a colour
+ * hint, which blends.
+ */
+export function gradientBlends(args) {
+  const stops = leadArg(args[0] || '') ? args.slice(1) : args;
+  const parsed = stops.map((s) => {
+    const tokens = splitTop(s, ' ');
+    return /^[-+]?[\d.]/.test(tokens[0]) || /^calc\(/.test(tokens[0]) ? { hint: true, positions: tokens } : { colour: tokens[0].toLowerCase(), positions: tokens.slice(1) };
+  });
+  const blends = [];
+  for (let i = 0; i + 1 < parsed.length; i++) {
+    const a = parsed[i];
+    const b = parsed[i + 1];
+    if (a.hint || b.hint) { blends.push('a colour hint'); continue; }
+    if (a.colour === b.colour) continue;
+    const from = a.positions[a.positions.length - 1];
+    const to = b.positions[0];
+    if (to && (to === from || ZERO.test(to))) continue;
+    blends.push(`${a.colour}${from ? ' ' + from : ''} → ${b.colour}${to ? ' ' + to : ''}`);
+  }
+  return blends;
+}
+
+/** Every gradient in a value, as { name, args }, at any depth (inside var() fallbacks or a layered background). */
+export function gradients(value) {
+  const found = [];
+  for (const m of value.matchAll(GRADIENT)) {
+    let depth = 0;
+    let end = m.index + m[0].length;
+    for (; end < value.length; end++) {
+      if (value[end] === '(') depth++;
+      if (value[end] === ')') { if (depth === 0) break; depth--; }
+    }
+    found.push({ name: m[1], args: splitTop(value.slice(m.index + m[0].length, end)) });
+  }
+  return found;
+}
+
+const PAINTS = /^(background|background-image|border-image|border-image-source|list-style|list-style-image|content)$/;
+
+/** Glass and glow: a blur filter, or a shadow layer with no offset that blurs. */
+function glowOrBlur(prop, value) {
+  if (/^(-webkit-)?(backdrop-)?filter$/.test(prop) && /\bblur\(/.test(value)) return 'a blur filter (glass)';
+  if (prop === 'box-shadow' || prop === 'text-shadow') {
+    for (const layer of splitTop(value)) {
+      const lengths = splitTop(layer, ' ').filter((t) => /^[-+]?[\d.]+(?:px|rem|em)?$/.test(t));
+      if (lengths.length >= 3 && ZERO.test(lengths[0]) && ZERO.test(lengths[1]) && parseFloat(lengths[2]) > 0) return `a glow (${layer.slice(0, 50)}): a shadow with no offset that blurs`;
+    }
+  }
+  return null;
+}
+
 /** Problems in one stylesheet; file is its repository path (for HEXAGON_PENDING), radius its tokens. */
 export function shapeProblems(css, { file = 'stylesheet', radius = {} } = {}) {
   const problems = [];
@@ -127,6 +211,14 @@ export function shapeProblems(css, { file = 'stylesheet', radius = {} } = {}) {
     const glyph = DRAWN_GLYPHS.some(([, re]) => re.test(selector));
     for (const [prop, value] of declarations) {
       const where = `${file}: ${selector} { ${prop}: ${value.slice(0, 70)} }`;
+      if (PAINTS.test(prop) || prop.startsWith('--')) {
+        for (const g of gradients(value)) {
+          const blends = gradientBlends(g.args);
+          if (blends.length) problems.push(`${where}: a ${g.name} that blends (${blends[0]}); grounds are flat, and a gradient changes colour only at a hard stop (R19, D5)`);
+        }
+      }
+      const gb = glowOrBlur(prop, value);
+      if (gb) problems.push(`${where}: ${gb}; grounds are flat (R19)`);
       if (RADIUS_PROP.test(prop) && !round) {
         const why = roundedValue(value, radius);
         if (why) problems.push(`${where}: rounded corners (${why}); boxes are square, round only for the radio dot, the switch thumb and the spinner`);

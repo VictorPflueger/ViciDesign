@@ -1,10 +1,12 @@
 /* ==========================================================================
-   Overlays — dialog, drawer, menu, popover (native <dialog> and [popover])
+   Overlays — dialog, drawer, menu, popover (native <dialog> and [popover]).
+   Square boxes with a hairline edge; overlays are the one place a shadow
+   lifts a surface off the page. The backdrop dims the page, it doesn't blur it.
    ========================================================================== */
 
 @keyframes vc-dialog-in {
-  from { opacity: 0; translate: 0 16px; scale: 0.97; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
 }
 @keyframes vc-drawer-in {
   from { translate: 100% 0; }
@@ -15,8 +17,8 @@
   to { opacity: 1; }
 }
 @keyframes vc-pop-in {
-  from { opacity: 0; translate: 0 -4px; scale: 0.98; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
+  from { opacity: 0; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 @layer vici.components {
@@ -26,8 +28,7 @@
     max-height: min(85vh, 52rem);
     margin: auto;
     padding: 0;
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-xl);
+    border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-surface-raised);
     color: var(--vc-text);
     box-shadow: var(--vc-shadow-xl);
@@ -40,8 +41,6 @@
   }
   .vc-dialog::backdrop {
     background: color-mix(in oklab, var(--vc-scrim) 55%, transparent);
-    backdrop-filter: blur(3px);
-    -webkit-backdrop-filter: blur(3px);
     animation: vc-fade-in var(--vc-duration-base) var(--vc-ease-standard);
   }
   .vc-dialog__header {
@@ -79,8 +78,7 @@
     justify-content: flex-end;
     gap: var(--vc-space-2);
     padding: var(--vc-space-4) var(--vc-space-6);
-    border-top: 1px solid var(--vc-border-subtle);
-    background: var(--vc-bg-subtle);
+    border-top: var(--vc-stroke-thin) solid var(--vc-border);
   }
   .vc-dialog--sm { --vc-dialog-width: 25rem; }
   .vc-dialog--lg { --vc-dialog-width: 50rem; }
@@ -91,14 +89,10 @@
     height: 100dvh;
     max-height: 100dvh;
     margin: 0 0 0 auto;
-    border-width: 0 0 0 1px;
-    border-radius: var(--vc-radius-xl) 0 0 var(--vc-radius-xl);
+    border-width: 0 0 0 var(--vc-stroke-thin);
   }
   .vc-dialog--drawer[open] {
     animation: vc-drawer-in var(--vc-duration-slow) var(--vc-ease-enter);
-  }
-  @media (max-width: 639px) {
-    .vc-dialog--drawer { border-radius: 0; }
   }
 
   /* ---------- Menu (popover) ---------- */
@@ -114,8 +108,7 @@
     padding: var(--vc-space-1);
     min-width: 12rem;
     max-width: min(22rem, calc(100vw - 1rem));
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-lg);
+    border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-surface-raised);
     color: var(--vc-text);
     box-shadow: var(--vc-shadow-lg);
@@ -133,10 +126,9 @@
     align-items: center;
     gap: var(--vc-space-3);
     width: 100%;
-    min-height: 2.25rem;
+    min-height: var(--vc-control-md);
     padding: 0 var(--vc-space-3);
     border: 0;
-    border-radius: var(--vc-radius-md);
     background: none;
     color: var(--vc-text);
     font-size: var(--vc-font-size-sm);
@@ -167,13 +159,15 @@
     background: none;
     color: var(--vc-text-subtle);
   }
+  /* a checked item shows a tick at its end: the state in a shape, not in a colour */
   .vc-menu__item[aria-checked='true']::after {
     content: '';
-    width: 8px;
-    height: 6.93px;
+    flex: none;
+    width: 1rem;
+    height: 1rem;
     margin-inline-start: auto;
-    background: var(--vc-accent-text);
-    clip-path: var(--vc-hex);
+    background: currentColor;
+    mask: var(--vc-svg-check) center / contain no-repeat;
   }
   .vc-menu__item--danger,
   .vc-menu__item--danger > .vc-icon { color: var(--vc-danger-text); }
@@ -186,11 +180,9 @@
   .vc-menu__label {
     margin: 0;
     padding: var(--vc-space-2) var(--vc-space-3) var(--vc-space-1);
-    color: var(--vc-text-subtle);
+    color: var(--vc-text-muted);
     font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-semibold);
-    letter-spacing: var(--vc-tracking-caps);
-    text-transform: uppercase;
   }
   .vc-menu__divider {
     height: 1px;
@@ -240,7 +232,7 @@
     text-wrap: balance;
   }
   .vc-guide__chapter > h3:focus { outline: none; }
-  .vc-guide__chapter > h3:focus-visible { outline: 2px solid var(--vc-focus); outline-offset: 4px; border-radius: var(--vc-radius-sm); }
+  .vc-guide__chapter > h3:focus-visible { outline: 2px solid var(--vc-focus); outline-offset: 4px; }
   /* Turned by a click or a tap (vici.js sets data-vc-pointer): the heading takes focus for screen readers, without a ring. */
   .vc-guide[data-vc-pointer] .vc-guide__chapter > h3:focus-visible { outline: none; }
   .vc-guide__lead {
@@ -256,7 +248,7 @@
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
   }
-  /* The presenter's path: numbered hexagons, what to show in bold, the line to say, the time. */
+  /* The presenter's path: numbered squares, what to show in bold, the line to say, the time. */
   .vc-guide__path {
     display: grid;
     gap: var(--vc-space-4);
@@ -281,14 +273,13 @@
     left: 0;
     display: grid;
     place-items: center;
-    width: calc(1.75rem * 1.1547);
+    width: 1.75rem;
     height: 1.75rem;
-    background: var(--vc-accent-soft);
-    color: var(--vc-on-accent-soft);
+    border: var(--vc-stroke-thin) solid var(--vc-text);
+    color: var(--vc-text);
     font-size: var(--vc-font-size-sm);
     font-weight: var(--vc-weight-semibold);
     font-variant-numeric: tabular-nums;
-    clip-path: var(--vc-hex);
   }
   .vc-guide__path > li > :not(.vc-guide__time) { grid-column: 1; }
   /* The sentence to say, as one element when it holds markup such as figures a script fills in.
@@ -309,7 +300,7 @@
     font-size: var(--vc-font-size-sm);
     font-variant-numeric: tabular-nums;
   }
-  /* Below 900 px the rail becomes a strip of numbered hexagons above the chapter. */
+  /* Below 900 px the rail becomes a strip of numbered squares above the chapter. */
   @media (max-width: 899px) {
     .vc-guide__body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
     .vc-guide__rail {
@@ -340,7 +331,6 @@
       height: 100dvh;
       max-height: 100dvh;
       border: 0;
-      border-radius: 0;
     }
     .vc-guide__path > li { grid-template-columns: minmax(0, 1fr); }
     .vc-guide__time { grid-column: 1; grid-row: auto; }

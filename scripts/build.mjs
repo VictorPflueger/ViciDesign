@@ -130,9 +130,12 @@ ${dark.map((l) => '    ' + l).join('\n')}
     }
   }
 
-  /* …or when requested explicitly, on <html> or on any element. The brand footer is always dark. */
+  /* …or when requested explicitly, on <html> or on any element. The brand footer and the band (the
+     header and the bare strip) are always dark: merlot in either theme. */
   [data-theme='dark'],
-  .vc-footer--brand {
+  .vc-footer--brand,
+  .vc-band,
+  .vc-header {
 ${indent(dark)}
   }
 
@@ -207,6 +210,7 @@ const CSS_ORDER = [
   'src/css/components/forms.css',
   'src/css/components/content.css',
   'src/css/components/navigation.css',
+  'src/css/components/band.css',
   'src/css/components/feedback.css',
   'src/css/components/overlays.css',
   'src/css/components/data.css',

@@ -7,7 +7,9 @@
 // contrast themes (forced colours) the highlighter keeps its mark: a marked word keeps a Mark background or
 // an underline. A second pass at 1920 and 2560 px fails when the docs content drifts away from the sidebar,
 // On this page runs past the window, the page block is off centre or anything overflows
-// (scripts/lib/layout-probe.mjs). Needs Playwright with Chromium: `npm i -D playwright && npx playwright install chromium`.
+// (scripts/lib/layout-probe.mjs). The band (header and tracker) is rendered from a fixture in three themes: merlot,
+// 60 px, readable, its current section and step marked in rose along its bottom edge.
+// Needs Playwright with Chromium: `npm i -D playwright && npx playwright install chromium`.
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -68,6 +70,94 @@ let forcedMarks = 0;
         r.kept.forEach((k, i) => { if (!k) failures.push(`under forced colours the highlighter (${i ? '.vc-mark' : 'mark'}) loses its mark: ${JSON.stringify(r.marks[i])}`); else forcedMarks++; });
         if (r.controlKept) failures.push('forced-colours self-test: a plain background kept its colour, so the test cannot tell a lost mark');
       }
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+// The band (Vici 2.0's header and tracker): merlot #250010 and 60 px high in both themes; its words, its
+// keyboard focus and its selection readable on the merlot; the current section and the current step marked
+// with the rose #c77d74 along the band's bottom edge, the others unmarked. A band painted white is the
+// control that shows the colour test can fail; the unmarked items show the mark test can.
+let bandRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-band-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  writeFileSync(join(dir, 'band.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Band</title><link rel="stylesheet" href="${css}"></head><body>
+<header class="vc-header" id="header"><div class="vc-header__inner"><a class="vc-header__brand" href="#top" id="brand">Duty Radar</a>
+<nav class="vc-header__nav" aria-label="Sections"><a href="#a" aria-current="page" id="nav-current">Start</a><a href="#b" id="nav-other">Guidelines</a></nav>
+<div class="vc-header__actions"><button type="button" class="vc-icon-button" id="band-button" aria-label="Theme"><span class="vc-icon vc-icon--moon" aria-hidden="true"></span></button></div></div></header>
+<div class="vc-band" id="band"><ol class="vc-stepper" aria-label="Run"><li class="vc-step vc-step--done"><span class="vc-step__marker">1</span><span class="vc-step__label">The target</span></li><li class="vc-step vc-step--current" aria-current="step" id="step-current"><span class="vc-step__marker">2</span><span class="vc-step__label" id="step-label">It reads</span></li><li class="vc-step" id="step-next"><span class="vc-step__marker">3</span><span class="vc-step__label">It prices</span></li></ol><span id="band-text">Selected words</span></div>
+<div class="vc-band" id="planted" style="background: #fff"></div>
+<main><h1>Page</h1><nav class="vc-sidenav" aria-label="Section"><ul><li><a href="#c" aria-current="page" id="side-current">Getting started</a></li><li><a href="#d" id="side-other">Theming</a></li></ul></nav>
+<span id="hl" style="forced-color-adjust: none; background-color: Highlight">probe</span></main></body></html>`);
+  const MERLOT = 'rgb(37, 0, 16)';
+  const ROSE = 'rgb(199, 125, 116)';
+  try {
+    for (const run of [{ label: 'light', scheme: 'light' }, { label: 'dark', scheme: 'dark' }, { label: 'dark (toggle)', scheme: 'light', attr: 'dark' }, { label: 'forced colours', scheme: 'light', forced: true }]) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 600 }, colorScheme: run.scheme, forcedColors: run.forced ? 'active' : 'none' });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(join(dir, 'band.html')).href, { waitUntil: 'load' });
+      if (run.attr) await page.evaluate((a) => document.documentElement.setAttribute('data-theme', a), run.attr);
+      // Keyboard focus on the band's button, as a person's Tab reaches it.
+      for (let i = 0; i < 8 && !(await page.evaluate(() => document.activeElement?.id === 'band-button')); i++) await page.keyboard.press('Tab');
+      const r = await page.evaluate(([MERLOT, ROSE, forced]) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 1;
+        const g = canvas.getContext('2d', { willReadFrequently: true });
+        const rgb = (c) => { g.clearRect(0, 0, 1, 1); g.fillStyle = '#000'; g.fillStyle = c; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data]; };
+        const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        const lum = ([r, gr, b]) => 0.2126 * lin(r) + 0.7152 * lin(gr) + 0.0722 * lin(b);
+        const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+        const $ = (id) => document.getElementById(id);
+        const problems = [];
+        const merlot = rgb(MERLOT);
+        // Under forced colours the merlot and the rose are gone: the marks must take the system's Highlight.
+        const MARK = forced ? getComputedStyle($('hl')).backgroundColor : ROSE;
+        const mark = (el) => ['::before', '::after'].some((p) => {
+          const s = getComputedStyle(el, p);
+          return s.content !== 'none' && s.display !== 'none' && s.backgroundColor === MARK && parseFloat(s.height) >= 3 && s.position === 'absolute' && parseFloat(s.bottom) === 0;
+        }) || (getComputedStyle(el).borderBottomColor === MARK && parseFloat(getComputedStyle(el).borderBottomWidth) >= 3);
+        for (const [id, band] of [['nav-current', 'header'], ['step-current', 'band']]) {
+          if (!mark($(id))) problems.push(`#${id} carries no ${forced ? 'Highlight' : 'rose'} mark of 3 px along its bottom`);
+          const a = $(id).getBoundingClientRect();
+          const b = $(band).getBoundingClientRect();
+          if (Math.abs(a.bottom - b.bottom) > 1) problems.push(`#${id} ends ${Math.round(b.bottom - a.bottom)} px above the band's bottom edge, so its mark is not on the edge`);
+        }
+        for (const id of ['nav-other', 'step-next']) if (mark($(id))) problems.push(`#${id} is not current but carries the mark`);
+        // The page on show in a side navigation carries the highlighter across its row (Highlight under forced colours).
+        const rowBg = (id) => getComputedStyle($(id)).backgroundColor;
+        if (forced ? rowBg('side-current') !== MARK : (rowBg('side-current') === rowBg('side-other') || /, 0\)$/.test(rowBg('side-current')))) problems.push(`the side navigation's current page is painted ${rowBg('side-current')}, the others ${rowBg('side-other')}: it carries no highlighter`);
+        if (forced) return problems;
+        for (const id of ['header', 'band']) {
+          const el = $(id);
+          const bg = getComputedStyle(el).backgroundColor;
+          if (bg !== MERLOT) problems.push(`#${id} is painted ${bg}, not merlot ${MERLOT}`);
+          const h = Math.round(el.getBoundingClientRect().height);
+          if (h !== 60) problems.push(`#${id} is ${h} px high, not the band's 60 px`);
+        }
+        if (getComputedStyle($('planted')).backgroundColor === MERLOT) problems.push('self-test: a band painted white still reads as merlot, so the colour test proves nothing');
+        for (const [id, min] of [['brand', 7], ['nav-other', 4.5], ['step-label', 4.5], ['band-text', 7]]) {
+          const c = ratio(rgb(getComputedStyle($(id)).color), merlot);
+          if (c < min) problems.push(`#${id}'s words are ${c.toFixed(2)}:1 on the band, need ${min}:1`);
+        }
+        const active = document.activeElement;
+        if (active?.id !== 'band-button') problems.push('Tab never reached the band\'s button');
+        else {
+          const s = getComputedStyle(active);
+          if (s.outlineStyle === 'none' || parseFloat(s.outlineWidth) < 2) problems.push(`the band's button shows no focus ring (${s.outlineStyle} ${s.outlineWidth})`);
+          else if (ratio(rgb(s.outlineColor), merlot) < 3) problems.push(`the focus ring on the band is ${ratio(rgb(s.outlineColor), merlot).toFixed(2)}:1, needs 3:1`);
+        }
+        const sel = getComputedStyle($('band-text'), '::selection');
+        const sb = rgb(sel.backgroundColor);
+        if (ratio(sb, merlot) < 3) problems.push(`selected words on the band show a selection of ${ratio(sb, merlot).toFixed(2)}:1 against it, need 3:1`);
+        if (ratio(rgb(sel.color), sb) < 4.5) problems.push(`selected words on the band are ${ratio(rgb(sel.color), sb).toFixed(2)}:1 on their selection, need 4.5:1`);
+        return problems;
+      }, [MERLOT, ROSE, !!run.forced]);
+      await context.close();
+      bandRuns++;
+      for (const p of r) failures.push(`the band [${run.label}]: ${p}`);
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -205,5 +295,6 @@ if (shapesChecked === 0 || textChecked === 0) {
 console.log(`${renders} renders (${pages.length} pages × light, dark, 375 px, 320 px): no console errors, no failed requests, no phone overflow; opening the numbers widens no risk matrix or horizon strip; fonts loaded.`);
 console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round only for the radio dot, the switch thumb and the spinner; ${textChecked} text elements at 13 px or more.`);
 console.log(`Under forced colours ${forcedMarks} highlighted words keep their mark; a plain highlight loses it.`);
+console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its words, focus ring and selection readable on it; the current section and step marked in rose along its bottom edge, the others not; a band painted white is caught. Under forced colours the marks and the side navigation's current page take the Highlight colour.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log('RENDER OK');
