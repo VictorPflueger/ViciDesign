@@ -8,10 +8,10 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
 -->
 <header class="doc-hero">
   <h1>Overlays</h1>
-  <p class="vc-lead">Everything that floats above the page is built on the platform: <code>&lt;dialog&gt;</code> for modal work, the Popover API for menus. Focus handling, the <kbd>Esc</kbd> key and the top layer come from the browser. <code>vici.js</code> only adds open and close triggers and positioning.</p>
+  <p class="vc-lead">Everything that floats above the page is built on the platform: <code>&lt;dialog&gt;</code> for modal work, the Popover API for menus. Focus handling, the <kbd>Esc</kbd> key and the top layer come from the browser. <code>vici.js</code> only adds open and close triggers and positioning. Each overlay is square, with a hairline edge and the overlay shadow, over a backdrop that dims the page without blurring it.</p>
 </header>
 
-<h2>Dialog</h2>
+<h2 id="dialog">Dialog</h2>
 <p>A modal dialog interrupts the flow for a decision or a short task. Open it with <code>data-vc-open="id"</code>, or with <code>dialog.showModal()</code> in your own script. Close it with any element that has <code>data-vc-close</code>, with <kbd>Esc</kbd>, or by clicking the backdrop.</p>
 <!-- demo center -->
 <button type="button" class="vc-button" data-vc-open="demo-dialog">Open dialog</button>
@@ -50,7 +50,7 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
 <p>Sizes: <code>--sm</code> (25rem), default (34rem), <code>--lg</code> (50rem). In destructive dialogs, put <code>autofocus</code> on the safe choice. Add <code>data-vc-dismissable="false"</code> to stop the backdrop from closing it.</p>
 <p>A body that holds only text and scrolls, such as a method or a glossary, takes the keyboard's focus so the arrow keys can scroll it: Chromium makes such a box focusable. Its focus ring sits just inside its edge, where the dialog doesn't cut it off, and the guide's rail and chapters do the same. With reduced motion the dialog and its backdrop appear without moving. <code>scripts/check-dialog-render.mjs</code>, part of the render checks, opens a dialog with reduced motion and fails when anything moves, and Tabs into a scrolling body and fails when its ring doesn't show along its side.</p>
 
-<h2>Drawer</h2>
+<h2 id="drawer">Drawer</h2>
 <p>A drawer is a dialog that slides in from the side. Use it for details and forms that need more room than a dialog but shouldn't leave the page.</p>
 <!-- demo center -->
 <button type="button" class="vc-button vc-button--secondary" data-vc-open="demo-drawer"><span class="vc-icon vc-icon--filter" aria-hidden="true"></span>Filters</button>
@@ -86,7 +86,7 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
   <li>The budget cap for this run is a <a href="{{root}}components/forms.html">slider</a> with its value in words beside it.</li>
   <li>In the acknowledgement the person promises to enter public information only. It is unticked at every opening, and its label takes at least 40&nbsp;px to hit.</li>
   <li>The estimate gives cost and time with these settings and is announced as they change.</li>
-  <li>The start button sits in the footer, disabled until the key looks right and the box is ticked, with “You are interacting with an AI system” in a lilac tag beside it.</li>
+  <li>The start button sits in the footer, disabled until the key looks right and the box is ticked, with “You are interacting with an AI system” in the AI tag beside it.</li>
 </ol>
 <p>Where the page finds what is usually private in what the person entered, such as an e-mail address or the word “confidential”, a warning lists it above the footer and asks them to remove it or confirm it is public. It warns; it does not block.</p>
 <p>From 1280 × 720 to 1920 × 1080 every part shows without scrolling, the estimate too: up to 880&nbsp;px of height the dialog takes up to 94&nbsp;% of the window and its parts sit 8&nbsp;px apart; above it a dialog's 85&nbsp;% holds them. When a warning appears, the body scrolls and the footer stays, so the start button and the notice remain in view. <code>scripts/check-live-fit.mjs</code>, part of the render checks, opens the demo with no warning at 1280 × 720, 1366 × 768, 1440 × 900 and 1920 × 1080 and at every height from 720 to 1080&nbsp;px, and fails when the body has to scroll.</p>
@@ -98,14 +98,14 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
     <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
   </header>
   <div class="vc-dialog__body vc-live__body" data-doc-live>
-    <section class="vc-live__part vc-live__key">
+    <section class="vc-live__part" data-doc-live-key>
       <label class="vc-label" for="demo-live-key">Your API key</label>
       <div class="vc-live__key-row">
         <input class="vc-input" id="demo-live-key" type="password" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="Any test value, never a real key" aria-describedby="demo-live-note">
         <button type="button" class="vc-icon-button" aria-controls="demo-live-key" aria-pressed="false" aria-label="Show key" data-doc-live-show><span class="vc-icon vc-icon--eye" aria-hidden="true"></span></button>
       </div>
       <p class="vc-help" id="demo-live-note">Needs a key from the Claude Console. It stays in this tab's memory and is gone when you close or reload it. <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Get a key</a></p>
-      <p class="vc-live__current" hidden>Key in memory: <span class="vc-live__masked" data-doc-live-masked></span> <button type="button" class="vc-button vc-button--ghost vc-button--sm vc-live__forget" data-doc-live-forget>Forget key</button></p>
+      <p class="vc-live__current" hidden>Key in memory: <span class="vc-live__masked" data-doc-live-masked></span> <button type="button" class="vc-button vc-button--ghost vc-button--sm" data-doc-live-forget>Forget key</button></p>
     </section>
     <fieldset class="vc-live__part vc-live__setting">
       <legend class="vc-label">Setting</legend>
@@ -116,7 +116,7 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
       </div>
       <p class="vc-help">Balanced suits most runs. Thorough uses a larger model and costs about twenty times as much.</p>
     </fieldset>
-    <div class="vc-live__part vc-live__research">
+    <div class="vc-live__part">
       <label class="vc-switch"><input type="checkbox" role="switch"> Look up recent news first</label>
       <p class="vc-help">Adds about €0.05 for five searches. The models know the world up to their training cutoff.</p>
     </div>
@@ -143,14 +143,14 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
   </div>
   <footer class="vc-dialog__footer vc-live__footer">
     <span class="vc-tag vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>You are interacting with an AI system</span>
-    <button type="button" class="vc-button vc-live__start" disabled data-doc-live-start>Start the live run</button>
+    <button type="button" class="vc-button" disabled data-doc-live-start>Start the live run</button>
   </footer>
 </dialog>
 <!-- /demo -->
 <p class="vc-caption">Type any test value and tick the box, and the start button turns on; it starts nothing here. The value lives in a variable of this page's script, so a reload forgets it. Never type a real key into a demo.</p>
 <p>Keep the key in one variable of one module, as <a href="{{root}}start/prototypes.html#nothing-kept">Nothing is kept</a> sets out, and check it with the provider's free call before the run, such as listing the models. The field sits in no <code>&lt;form&gt;</code>, carries <code>autocomplete="off"</code>, <code>spellcheck="false"</code>, <code>data-1p-ignore</code> and <code>data-lpignore="true"</code>, and the dialog refuses to work inside another page's frame. The start button stays disabled until the key looks right and the box is ticked, and the box is unticked every time the dialog opens. <code>liveDialogProblems(html)</code> from <code>scripts/lib/live.mjs</code> checks the parts, their order, the key field, the setting, the cap, the box, the estimate and the notice beside the start button, with a self-test of planted mistakes.</p>
 
-<h2>Menu</h2>
+<h2 id="menu">Menu</h2>
 <p>A menu is a list of actions in a <code>popover</code>. The browser handles light dismiss (click outside, <kbd>Esc</kbd>) and the top layer. <code>vici.js</code> places it under its trigger, moves focus into it, adds arrow-key navigation and returns focus when it closes.</p>
 <!-- demo center -->
 <button type="button" class="vc-button vc-button--outline" popovertarget="demo-menu" aria-haspopup="menu">
@@ -172,15 +172,15 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
   <button type="button" class="vc-menu__item" role="menuitemradio" aria-checked="false">Alphabetical</button>
 </div>
 <!-- /demo -->
-<p>The selected item in a radio menu is marked with a small hexagon, not a dot.</p>
+<p>The chosen item in a radio menu carries a tick, as a checked option does everywhere in Vici.</p>
 
-<h2>Popover</h2>
+<h2 id="popover">Popover</h2>
 <p>For richer, non-modal content such as a definition, a short form or a preview, use <code>.vc-popover</code> with the same mechanics.</p>
 <!-- demo center -->
-<button type="button" class="vc-button vc-button--ghost" popovertarget="demo-popover"><span class="vc-icon vc-icon--help" aria-hidden="true"></span>What is a hex capsule?</button>
+<button type="button" class="vc-button vc-button--ghost" popovertarget="demo-popover"><span class="vc-icon vc-icon--help" aria-hidden="true"></span>What is a cluster?</button>
 <div class="vc-popover" id="demo-popover" popover>
-  <p style="margin:0 0 var(--vc-space-2);font-weight:600">Hex capsule</p>
-  <p style="margin:0;color:var(--vc-text-muted)">A pill shape with pointed ends. The point sits 0.2887 × height in from each side, which makes the ends part of a regular hexagon.</p>
+  <p style="margin:0 0 var(--vc-space-2);font-weight:600">Cluster</p>
+  <p style="margin:0;color:var(--vc-text-muted)">Duties that ask the same addressees for overlapping items. Duty Radar compares duties only with the same addressee and the same population.</p>
 </div>
 <!-- /demo -->
 

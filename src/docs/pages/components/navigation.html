@@ -4,122 +4,138 @@ section: Components
 order: 4
 icon: menu
 layout: wide
-description: Header, side navigation, footer, tabs, breadcrumb, hexagon pagination, hexagon stepper and a carousel with hexagon dots.
+description: The band with its sections and the run's tracker, side navigation, footer, tabs, breadcrumb, pagination, stepper and carousel.
 -->
 <header class="doc-hero">
   <h1>Navigation</h1>
-  <p class="vc-lead">Components for finding your way: across a site, within a page and through a process. The current location is always shown twice: by weight or colour, and by a small hexagon marker.</p>
+  <p class="vc-lead">The parts that say where you are: the merlot band across the top of every screen, the pages beside the content, tabs within it, and the steps of a run. The current place always shows twice, in a mark and in <code>aria-current</code>.</p>
 </header>
 
-<h2>Header</h2>
-<p>A sticky, translucent bar with brand, main navigation and actions. Below 768&nbsp;px the navigation folds into a menu button (<code>.vc-header__toggle</code>), which <code>vici.js</code> wires up. The current section gets <code>aria-current</code> and a hexagon marker.</p>
+<h2 id="band">Band</h2>
+<p>The merlot strip at the top of every screen, 60&nbsp;px high and merlot in both themes. <code>.vc-header</code> is the band with a brand, sections and actions; every part inside it takes the dark theme's colours, so it reads on the merlot without rules of its own. The current section carries the rose mark along the band's bottom edge.</p>
 <!-- demo flush -->
 <header class="vc-header" style="position:relative">
   <div class="vc-header__inner">
-    <a class="vc-header__brand" href="#header"><span class="vc-cell vc-cell--sm vc-cell--solid" aria-hidden="true"></span>Atlas</a>
-    <nav class="vc-header__nav" aria-label="Main">
-      <a href="#header" aria-current="page">Overview</a>
-      <a href="#header">Reports</a>
-      <a href="#header">Agents</a>
-      <a href="#header">Settings</a>
+    <a class="vc-header__brand" href="#band"><span class="vc-icon vc-icon--grid" aria-hidden="true"></span>Vici</a>
+    <nav class="vc-header__nav" aria-label="Sections">
+      <a href="#band">Start</a>
+      <a href="#band">Guidelines</a>
+      <a href="#band" aria-current="page">Components</a>
+      <a href="#band">Brand</a>
     </nav>
     <div class="vc-header__actions">
       <button type="button" class="vc-icon-button" aria-label="Search"><span class="vc-icon vc-icon--search" aria-hidden="true"></span></button>
-      <span class="vc-avatar vc-avatar--sm">VP</span>
       <button type="button" class="vc-icon-button vc-header__toggle" aria-expanded="false" aria-label="Menu"><span class="vc-icon vc-icon--menu" aria-hidden="true"></span></button>
     </div>
   </div>
 </header>
 <!-- /demo -->
-
-<h2>Side navigation</h2>
-<!-- demo block -->
-<nav class="vc-sidenav" aria-label="Workspace" style="max-width:16rem">
-  <div>
-    <p class="vc-sidenav__title">Workspace</p>
-    <ul>
-      <li><a href="#side-navigation" aria-current="page"><span class="vc-icon vc-icon--home" aria-hidden="true"></span>Overview</a></li>
-      <li><a href="#side-navigation"><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Reports <span class="vc-badge vc-badge--soft">4</span></a></li>
-      <li><a href="#side-navigation"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Agents</a></li>
-    </ul>
+<p>On a phone the sections fold behind the menu button, <code>.vc-header__toggle</code>, which <code>vici.js</code> opens and closes; the script marks the page with <code>vc-js</code> on <code>&lt;html&gt;</code>, and without it the sections stay in the band.</p>
+<p>On a prototype screen the band carries the run instead of sections: the tool's name, the mode it runs in, the tracker and the controls of the session. The tracker is a <a href="#stepper">stepper</a> on the band that shows each step by its number and name, the current one under the rose mark.</p>
+<!-- demo flush -->
+<header class="vc-header" style="position:relative">
+  <div class="vc-header__inner">
+    <span class="vc-header__brand"><span class="vc-icon vc-icon--filter" aria-hidden="true"></span>Duty Radar</span>
+    <span class="vc-tag vc-tag--lg">SIMULATION</span>
+    <ol class="vc-stepper" aria-label="The run">
+      <li class="vc-step"><span class="vc-step__marker">1</span><span class="vc-step__label">The target</span></li>
+      <li class="vc-step"><span class="vc-step__marker">2</span><span class="vc-step__label">It reads</span></li>
+      <li class="vc-step"><span class="vc-step__marker">3</span><span class="vc-step__label">Asked twice</span></li>
+      <li class="vc-step vc-step--current" aria-current="step"><span class="vc-step__marker">4</span><span class="vc-step__label">It prices</span></li>
+      <li class="vc-step"><span class="vc-step__marker">5</span><span class="vc-step__label">You decide</span></li>
+    </ol>
+    <div class="vc-header__actions">
+      <button type="button" class="vc-button vc-button--secondary vc-button--sm"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
+    </div>
   </div>
+</header>
+<!-- /demo -->
+<p><code>.vc-band</code> is the bare strip, for a cover or a page without sections; the same rules apply to what you put in it.</p>
+
+<h2 id="side-navigation">Side navigation</h2>
+<p>The pages of the current section, beside the content: the section's name in the serif over an ink rule, its pages as rows between hairlines, and the page on show under the highlighter. A group can fold away in a native <code>&lt;details&gt;</code>.</p>
+<!-- demo block -->
+<nav class="vc-sidenav" aria-label="Components" style="max-width:16rem">
   <div>
-    <p class="vc-sidenav__title">Data</p>
+    <p class="vc-sidenav__title">Components</p>
     <ul>
+      <li><a href="#side-navigation">Exhibits</a></li>
+      <li><a href="#side-navigation">Actions</a></li>
+      <li><a href="#side-navigation" aria-current="page">Navigation</a></li>
       <li>
         <details open>
-          <summary>Sources</summary>
+          <summary>Prototypes</summary>
           <ul>
-            <li><a href="#side-navigation">ERP</a></li>
-            <li><a href="#side-navigation">Contracts</a></li>
+            <li><a href="#side-navigation">How it works guide</a></li>
+            <li><a href="#side-navigation">Report</a></li>
           </ul>
         </details>
       </li>
-      <li><a href="#side-navigation"><span class="vc-icon vc-icon--settings" aria-hidden="true"></span>Settings</a></li>
     </ul>
   </div>
 </nav>
 <!-- /demo -->
 
-<h2>Footer</h2>
+<h2 id="footer">Footer</h2>
+<p><code>.vc-footer</code> sits on the subtle grey; <code>--brand</code> sets it on the band's merlot in both themes. The byline goes at its end, as on every page (see <a href="{{root}}brand/profile-links.html#byline">Byline</a>).</p>
 <!-- demo flush -->
 <footer class="vc-footer vc-footer--brand">
   <div class="vc-container">
     <div class="vc-footer__grid">
-      <div><p class="vc-footer__title">Victor Pflüger</p><p style="margin:0">Notes, prototypes and experiments</p></div>
-      <div><p class="vc-footer__title">Work</p><ul><li><a href="#footer">Prototypes</a></li><li><a href="#footer">Articles</a></li></ul></div>
-      <div><p class="vc-footer__title">Elsewhere</p><ul><li><a href="#footer">LinkedIn</a></li><li><a href="#footer">GitHub</a></li></ul></div>
+      <div><p class="vc-footer__title">Vici</p><p style="margin:0">The design system of Victor's prototypes</p></div>
+      <div><p class="vc-footer__title">Docs</p><ul><li><a href="#footer">Start</a></li><li><a href="#footer">Components</a></li></ul></div>
+      <div><p class="vc-footer__title">Elsewhere</p><ul><li><a href="#footer">LinkedIn</a></li></ul></div>
     </div>
     <div class="vc-footer__bottom"><span>© 2026</span><span>Built with Vici</span></div>
   </div>
 </footer>
 <!-- /demo -->
-<p>The default <code>.vc-footer</code> uses the subtle background. <code>--brand</code> sets it on the base colour in both themes.</p>
 
-<h2>Tabs</h2>
-<p>Tabs switch between views of the same subject. <code>vici.js</code> handles selection and the keyboard (arrow keys, Home, End) and shows only the active panel.</p>
+<h2 id="tabs">Tabs</h2>
+<p>Tabs switch between views of the same subject; the tab on show carries the rose mark under its name. <code>vici.js</code> handles the choice and the keyboard (the arrow keys, <kbd>Home</kbd> and <kbd>End</kbd>) and shows only the panel on show.</p>
 <!-- demo block -->
 <div class="vc-tabs">
-  <div class="vc-tabs__list" role="tablist" aria-label="Report sections">
-    <button type="button" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">Summary</button>
-    <button type="button" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false">Findings <span class="vc-badge vc-badge--soft">12</span></button>
-    <button type="button" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false">Data</button>
+  <div class="vc-tabs__list" role="tablist" aria-label="The run">
+    <button type="button" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">Exhibits</button>
+    <button type="button" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false">Duties <span class="vc-badge vc-badge--soft">745</span></button>
+    <button type="button" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false">Sources</button>
   </div>
-  <div class="vc-tabs__panel" role="tabpanel" id="panel-a" aria-labelledby="tab-a" tabindex="0"><p style="margin:0">The summary of the report goes here.</p></div>
-  <div class="vc-tabs__panel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" tabindex="0" hidden><p style="margin:0">Twelve findings, sorted by impact.</p></div>
-  <div class="vc-tabs__panel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" tabindex="0" hidden><p style="margin:0">The underlying data as a table.</p></div>
+  <div class="vc-tabs__panel" role="tabpanel" id="panel-a" aria-labelledby="tab-a" tabindex="0"><p style="margin:0">Exhibit 4.1 and 4.2 prove the claim.</p></div>
+  <div class="vc-tabs__panel" role="tabpanel" id="panel-b" aria-labelledby="tab-b" tabindex="0" hidden><p style="margin:0">Every duty the agent found, with its sentence.</p></div>
+  <div class="vc-tabs__panel" role="tabpanel" id="panel-c" aria-labelledby="tab-c" tabindex="0" hidden><p style="margin:0">What is real, sourced, counted, assumed and simulated.</p></div>
 </div>
 <!-- /demo -->
-<h3>Capsule tabs</h3>
+<h3>Filled tabs</h3>
+<p><code>.vc-tabs--capsule</code> fills the tab on show with ink, for a few short options side by side.</p>
 <!-- demo block -->
 <div class="vc-tabs vc-tabs--capsule">
-  <div class="vc-tabs__list" role="tablist" aria-label="Environment">
-    <button type="button" role="tab" id="ctab-a" aria-controls="cpanel-a" aria-selected="true">Production</button>
-    <button type="button" role="tab" id="ctab-b" aria-controls="cpanel-b" aria-selected="false">Staging</button>
-    <button type="button" role="tab" id="ctab-c" aria-controls="cpanel-c" aria-selected="false">Local</button>
+  <div class="vc-tabs__list" role="tablist" aria-label="Option">
+    <button type="button" role="tab" id="ctab-a" aria-controls="cpanel-a" aria-selected="true">Merge</button>
+    <button type="button" role="tab" id="ctab-b" aria-controls="cpanel-b" aria-selected="false">Register lookup</button>
+    <button type="button" role="tab" id="ctab-c" aria-controls="cpanel-c" aria-selected="false">Keep both</button>
   </div>
-  <div class="vc-tabs__panel" role="tabpanel" id="cpanel-a" aria-labelledby="ctab-a" tabindex="0"><p style="margin:0">Production settings.</p></div>
-  <div class="vc-tabs__panel" role="tabpanel" id="cpanel-b" aria-labelledby="ctab-b" tabindex="0" hidden><p style="margin:0">Staging settings.</p></div>
-  <div class="vc-tabs__panel" role="tabpanel" id="cpanel-c" aria-labelledby="ctab-c" tabindex="0" hidden><p style="margin:0">Local settings.</p></div>
+  <div class="vc-tabs__panel" role="tabpanel" id="cpanel-a" aria-labelledby="ctab-a" tabindex="0"><p style="margin:0">Both reports ask for the same items.</p></div>
+  <div class="vc-tabs__panel" role="tabpanel" id="cpanel-b" aria-labelledby="ctab-b" tabindex="0" hidden><p style="margin:0">The register holds the data.</p></div>
+  <div class="vc-tabs__panel" role="tabpanel" id="cpanel-c" aria-labelledby="ctab-c" tabindex="0" hidden><p style="margin:0">Both reports stay as they are.</p></div>
 </div>
 <!-- /demo -->
 
-<h2>Breadcrumb</h2>
+<h2 id="breadcrumb">Breadcrumb</h2>
+<p>The path to the page on show, for a site deeper than two levels. The last item is the page itself, with <code>aria-current="page"</code> and no link.</p>
 <!-- demo -->
 <nav class="vc-breadcrumb" aria-label="Breadcrumb">
   <ol>
-    <li><a href="#breadcrumb">Home</a></li>
-    <li><a href="#breadcrumb">Reports</a></li>
-    <li><a href="#breadcrumb">2026</a></li>
-    <li><span aria-current="page">Supplier risk Q3</span></li>
+    <li><a href="#breadcrumb">Vici</a></li>
+    <li><a href="#breadcrumb">Components</a></li>
+    <li><span aria-current="page">Navigation</span></li>
   </ol>
 </nav>
 <!-- /demo -->
 
-<h2>Pagination</h2>
-<p>Pages are hexagon cells, and the current page is solid merlot. Keep the first and last page visible and collapse the middle with a gap. On the first or last page, drop the <code>href</code> of the step that leads nowhere and add <code>role="link" aria-disabled="true"</code>: it stays visible but can't be focused or followed.</p>
+<h2 id="pagination">Pagination</h2>
+<p>Pages are square cells, and the page on show fills with ink. Keep the first and the last page in view and fold the middle into a gap. On the first or the last page, drop the <code>href</code> of the step that leads nowhere and add <code>role="link" aria-disabled="true"</code>: it stays in view but can't be pressed.</p>
 <!-- demo -->
-<nav class="vc-pagination" aria-label="Pagination">
+<nav class="vc-pagination" aria-label="Pages of duties">
   <ul>
     <li><a class="vc-pagination__step" href="#pagination" aria-label="Previous page"><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span></a></li>
     <li><a class="vc-pagination__page" href="#pagination">1</a></li>
@@ -128,38 +144,40 @@ description: Header, side navigation, footer, tabs, breadcrumb, hexagon paginati
     <li><a class="vc-pagination__page" href="#pagination" aria-current="page">7</a></li>
     <li><a class="vc-pagination__page" href="#pagination">8</a></li>
     <li><span class="vc-pagination__gap" aria-hidden="true">…</span></li>
-    <li><a class="vc-pagination__page" href="#pagination">24</a></li>
+    <li><a class="vc-pagination__page" href="#pagination">30</a></li>
     <li><a class="vc-pagination__step" href="#pagination" aria-label="Next page"><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></a></li>
   </ul>
 </nav>
 <!-- /demo -->
 
-<h2>Stepper</h2>
-<p>Shows progress through a fixed sequence. Steps are hexagon cells joined by rails: done steps are solid with a check, the current step is pastel, and upcoming steps are outlined. <code>--vc-step-fill</code>, from 0 to 1 on the current step, fills its rail towards the next one, as when a prototype plays its steps by itself (see <a href="{{root}}components/guide.html#steps">Presenting step by step</a>).</p>
+<h2 id="stepper">Stepper</h2>
+<p>Progress through a fixed sequence, in square markers: a done step is filled with ink and carries a tick, the current one is the highlighter inside an ink edge, and a step to come is a grey outline. <code>--vc-step-fill</code>, from 0 to 1 on the current step, fills the way to the next one, as a run moves through its step. On the band the stepper becomes the tracker (see <a href="#band">Band</a>).</p>
 <!-- demo block -->
-<ol class="vc-stepper" aria-label="Onboarding progress">
-  <li class="vc-step vc-step--done"><span class="vc-step__marker">1<span class="vc-visually-hidden"> (completed)</span></span><span class="vc-step__label">Connect data</span></li>
-  <li class="vc-step vc-step--done"><span class="vc-step__marker">2<span class="vc-visually-hidden"> (completed)</span></span><span class="vc-step__label">Choose scope</span></li>
-  <li class="vc-step vc-step--current" aria-current="step" style="--vc-step-fill: 0.4"><span class="vc-step__marker">3</span><span class="vc-step__label">Review findings<span class="vc-step__hint">In progress</span></span></li>
-  <li class="vc-step"><span class="vc-step__marker">4</span><span class="vc-step__label">Approve</span></li>
+<ol class="vc-stepper" aria-label="The run">
+  <li class="vc-step vc-step--done"><span class="vc-step__marker">1<span class="vc-visually-hidden"> (done)</span></span><span class="vc-step__label">The target</span></li>
+  <li class="vc-step vc-step--done"><span class="vc-step__marker">2<span class="vc-visually-hidden"> (done)</span></span><span class="vc-step__label">It reads</span></li>
+  <li class="vc-step vc-step--done"><span class="vc-step__marker">3<span class="vc-visually-hidden"> (done)</span></span><span class="vc-step__label">Asked twice</span></li>
+  <li class="vc-step vc-step--current" aria-current="step" style="--vc-step-fill: 0.4"><span class="vc-step__marker">4</span><span class="vc-step__label">It prices<span class="vc-step__hint">Three options</span></span></li>
+  <li class="vc-step"><span class="vc-step__marker">5</span><span class="vc-step__label">You decide</span></li>
 </ol>
 <!-- /demo -->
+<p><code>--vertical</code> stacks the steps, with a hint under each name.</p>
 <!-- demo block -->
-<ol class="vc-stepper vc-stepper--vertical" aria-label="Deployment">
-  <li class="vc-step vc-step--done"><span class="vc-step__marker">1<span class="vc-visually-hidden"> (completed)</span></span><span class="vc-step__label">Build<span class="vc-step__hint">2 min ago</span></span></li>
-  <li class="vc-step vc-step--current" aria-current="step"><span class="vc-step__marker">2</span><span class="vc-step__label">Evaluate<span class="vc-step__hint">Running 48 test prompts</span></span></li>
-  <li class="vc-step"><span class="vc-step__marker">3</span><span class="vc-step__label">Release</span></li>
+<ol class="vc-stepper vc-stepper--vertical" aria-label="Checking a change to Vici">
+  <li class="vc-step vc-step--done"><span class="vc-step__marker">1<span class="vc-visually-hidden"> (done)</span></span><span class="vc-step__label">Build<span class="vc-step__hint">node scripts/build.mjs</span></span></li>
+  <li class="vc-step vc-step--current" aria-current="step"><span class="vc-step__marker">2</span><span class="vc-step__label">Check<span class="vc-step__hint">npm run check, 24 checks</span></span></li>
+  <li class="vc-step"><span class="vc-step__marker">3</span><span class="vc-step__label">Render<span class="vc-step__hint">npm run check:render</span></span></li>
 </ol>
 <!-- /demo -->
 
-<h2>Carousel</h2>
-<p>A scroll-snap track with previous/next buttons and hexagon dots. It works by touch, by trackpad and with the arrow keys on the focused track. <code>vici.js</code> creates the dots and keeps them in sync. Off-screen slides become inert, so keyboard focus can't land in a hidden slide.</p>
+<h2 id="carousel">Carousel</h2>
+<p>A scroll-snap track with previous and next buttons and a bar for each slide. It moves by touch, by trackpad and with the arrow keys on the focused track; <code>vici.js</code> draws the bars and keeps them in step. Slides out of view become inert, so the focus can't land in a hidden slide.</p>
 <!-- demo block -->
-<section class="vc-carousel" aria-roledescription="carousel" aria-label="Highlights" data-vc-carousel>
+<section class="vc-carousel" aria-roledescription="carousel" aria-label="Principles" data-vc-carousel>
   <div class="vc-carousel__track" tabindex="0">
-    <article class="vc-carousel__slide" aria-roledescription="slide" aria-label="1 of 3"><div class="vc-card vc-tint-merlot"><div class="vc-card__body"><h3 class="vc-card__title">Faster month-end</h3><p>Matching runs overnight; finance reviews exceptions only.</p></div></div></article>
-    <article class="vc-carousel__slide" aria-roledescription="slide" aria-label="2 of 3"><div class="vc-card vc-tint-lilac"><div class="vc-card__body"><h3 class="vc-card__title">Explainable</h3><p>Every suggestion links to the documents it is based on.</p></div></div></article>
-    <article class="vc-carousel__slide" aria-roledescription="slide" aria-label="3 of 3"><div class="vc-card vc-tint-sage"><div class="vc-card__body"><h3 class="vc-card__title">Governed</h3><p>Approvals, audit trail and a clear owner for each agent.</p></div></div></article>
+    <article class="vc-carousel__slide" aria-roledescription="slide" aria-label="1 of 3"><div class="vc-card"><div class="vc-card__body"><h3 class="vc-card__title">One claim per screen</h3><p>Each screen says one thing, with its figure under the highlighter.</p></div></div></article>
+    <article class="vc-carousel__slide" aria-roledescription="slide" aria-label="2 of 3"><div class="vc-card"><div class="vc-card__body"><h3 class="vc-card__title">Grey with one point</h3><p>The datum that proves the claim takes the colour; the rest stays grey.</p></div></div></article>
+    <article class="vc-carousel__slide" aria-roledescription="slide" aria-label="3 of 3"><div class="vc-card"><div class="vc-card__body"><h3 class="vc-card__title">Signed and explained</h3><p>Every screen ends with the byline and opens with How it works.</p></div></div></article>
   </div>
   <div class="vc-carousel__controls">
     <button type="button" class="vc-icon-button vc-icon-button--sm" data-vc-prev aria-label="Previous slide"><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span></button>
