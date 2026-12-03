@@ -553,7 +553,8 @@ emit('integrations/python/vici_palette.py', pythonModule());
 emit('integrations/tailwind/vici-theme.css', tailwindTheme());
 
 for (const [path, content] of buildLogos({ root: ROOT })) emit(path, content);
-for (const [path, content] of renderDocs({ root: ROOT, version: VERSION, tokens, flat, icons, css, stats: { minCss: Buffer.byteLength(minCss), gzCss: gzipSync(minCss, { level: 9 }).length } })) emit(path, content);
+const dist = [...outputs.keys()].filter((p) => p.startsWith('dist/'));
+for (const [path, content] of renderDocs({ root: ROOT, version: VERSION, tokens, flat, icons, css, dist, stats: { minCss: Buffer.byteLength(minCss), gzCss: gzipSync(minCss, { level: 9 }).length } })) emit(path, content);
 
 // ------------------------------------------------------------ outputs list
 // Checks that must tell sources from generated files (check-profile) read this list; nothing is written.

@@ -4,122 +4,84 @@ nav: Getting started
 section: Start
 order: 1
 icon: flag
-description: Add Vici to any page with one stylesheet and an optional script, from a CDN, a local copy or a clone of the repository.
+description: Copy a starter, put Vici beside it in a vici/ folder, open it and replace its content. Or add Vici to a page you already have.
 -->
 <header class="doc-hero">
   <h1>Getting started</h1>
-  <p class="vc-lead">Vici is plain CSS with an optional sprinkle of JavaScript. There is no framework, no build step and no package to install. Link one stylesheet and the components work in any HTML: a static website, a Streamlit custom component, a Jinja template or a React app.</p>
+  <p class="vc-lead">Copy a starter, open it, replace its content. The byline and the How it works guide are already in it, so the page is <mark>signed and explains itself</mark> from the first minute.</p>
 </header>
 
-<h2>Link the stylesheet</h2>
-<p>Choose one of three sources. All of them serve the same files from <code>dist/</code>, and the fonts load from <code>assets/fonts/</code> next to it.</p>
+<ol class="doc-steps">
+  <li><h2 data-toc="false">Copy a starter</h2><p>Press Copy beside one in Exhibit&nbsp;1 and save it as <code>index.html</code> in an empty folder.</p></li>
+  <li><h2 data-toc="false">Put Vici beside it</h2><p>Copy <code>dist/</code> and <code>assets/</code> from the repository into a folder named <code>vici/</code> next to <code>index.html</code>, as <a href="#get-vici">Get Vici</a> shows.</p></li>
+  <li><h2 data-toc="false">Open it</h2><p>Open <code>index.html</code> in a browser. A prototype's guide opens first and the byline ends the page. Nothing loads from another server, so it works offline.</p></li>
+  <li><h2 data-toc="false">Replace the content</h2><p>Keep the byline and the guide's order: what it does, how it works, how to present it. <a href="{{root}}start/prototypes.html">Build a prototype</a> says what else a prototype needs.</p></li>
+</ol>
 
-<h3>From the CDN</h3>
-<p>jsDelivr serves files straight from the GitHub repository. Pin a release tag (for example <code>@v1.0.0</code>) for production work and use <code>@main</code> while you experiment.</p>
-<pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v<!-- @version -->/dist/vici.min.css"&gt;
+<!-- @starters-exhibit 1 -->
+
+<h2 id="get-vici">Get Vici</h2>
+<p>A page keeps its own copy of Vici in <code>vici/</code>: the folders <code>dist/</code> and <code>assets/</code> of the <a href="https://github.com/VictorPflueger/ViciDesign">ViciDesign repository</a>, unchanged. The copy is the version the page was built with, so a later change to Vici never changes the page. From your page's folder:</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>Terminal</span><!-- @copy-button get-vici-commands Copy the commands --></div>
+  <pre><code id="get-vici-commands">git clone --depth 1 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
+mkdir vici
+cp -R ../ViciDesign/dist ../ViciDesign/assets vici/</code></pre>
+</div>
+<p>Without a terminal, download the repository from GitHub as a ZIP and copy the two folders by hand. To move a page to a newer Vici, replace both folders. The clone next to your folder also holds the checks a prototype runs, as <a href="{{root}}start/prototypes.html#before-you-share">Before you share it</a> shows.</p>
+<!-- @vici-files -->
+
+<h2 id="existing-page">Add Vici to a page you have</h2>
+<p>With <code>vici/</code> beside the page, add three lines to its <code>&lt;head&gt;</code>: the stylesheet, the script that sets the theme before the first paint, and the optional script that runs the components.</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>index.html</span><!-- @copy-button head-lines Copy the three lines --></div>
+  <pre><code id="head-lines">&lt;link rel="stylesheet" href="vici/dist/vici.min.css"&gt;
+&lt;script src="vici/dist/vici-theme.js"&gt;&lt;/script&gt;
+&lt;script src="vici/dist/vici.js" defer&gt;&lt;/script&gt;</code></pre>
+</div>
+<p>Plain HTML looks right without a class: headings, text, lists, tables, code and form controls. Components are classes that start with <code>vc-</code>, with parts and modifiers such as <code>vc-stat__value</code> and <code>vc-button--secondary</code>. <a href="{{root}}components/classes.html">Classes A–Z</a> lists every one, and <kbd>/</kbd> finds it on any page.</p>
+<p>End the page with the byline: its markup is on <a href="{{root}}brand/profile-links.html#byline-anywhere">Profile links</a>. A prototype, demo, challenge or showcase also opens with its <a href="{{root}}components/guide.html">How it works guide</a>.</p>
+
+<h3 id="jsdelivr">From jsDelivr</h3>
+<p>A page that may load files from another server can link Vici from jsDelivr instead, pinned to a release so it never changes under the page. Prototypes keep their copy in <code>vici/</code>, because some run under a policy that allows only their own files.</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>index.html</span><!-- @copy-button cdn-lines Copy the three lines from jsDelivr --></div>
+  <pre><code id="cdn-lines">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v<!-- @version -->/dist/vici.min.css"&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v<!-- @version -->/dist/vici-theme.js"&gt;&lt;/script&gt;
 &lt;script src="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v<!-- @version -->/dist/vici.js" defer&gt;&lt;/script&gt;</code></pre>
-
-<h3>From GitHub Pages</h3>
-<p>The documentation is published at <a href="https://victorpflueger.github.io/ViciDesign/">victorpflueger.github.io/ViciDesign</a>, and the stylesheet sits next to it at <code>…/ViciDesign/dist/vici.min.css</code>. Pages always serves the latest state of <code>main</code>, so pin the CDN for anything that has to stay stable.</p>
-
-<h3>As a local copy</h3>
-<p>For offline prototypes, or anything that must not load from a third-party server, copy <code>dist/</code> and <code>assets/fonts/</code> into your project and keep their relative positions:</p>
-<pre><code>my-prototype/
-├── index.html
-└── vici/
-    ├── dist/vici.min.css      ← link this
-    ├── dist/vici.js
-    └── assets/fonts/*.woff2   ← loaded by the stylesheet</code></pre>
-
-<div class="vc-callout vc-callout--note">
-  <span class="vc-callout__cell" aria-hidden="true"><span class="vc-icon vc-icon--lock"></span></span>
-  <div class="vc-callout__body">
-    <p class="vc-callout__title">No third-party font requests</p>
-    <p>The three typefaces are bundled as WOFF2 files and load from the same place as the stylesheet. Readers' IP addresses never reach a font CDN, which keeps the system easy to use on sites that need to comply with the GDPR.</p>
-  </div>
 </div>
 
-<h2>Start from a blank page</h2>
-<p>This is the smallest complete page. <code>vici-theme.js</code>, loaded in <code>&lt;head&gt;</code> without <code>defer</code>, applies a saved theme before the first paint, so dark mode never flashes white.</p>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;My prototype&lt;/title&gt;
-  &lt;link rel="stylesheet" href="vici/dist/vici.min.css"&gt;
-  &lt;script src="vici/dist/vici-theme.js"&gt;&lt;/script&gt;
-  &lt;script src="vici/dist/vici.js" defer&gt;&lt;/script&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;main class="vc-container vc-section vc-stack"&gt;
-    &lt;h1&gt;Hello, Vici&lt;/h1&gt;
-    &lt;p class="vc-lead"&gt;Plain HTML already looks right.&lt;/p&gt;
-    &lt;div class="vc-cluster"&gt;
-      &lt;button class="vc-button"&gt;Primary&lt;/button&gt;
-      &lt;button class="vc-button vc-button--secondary"&gt;Secondary&lt;/button&gt;
-    &lt;/div&gt;
-  &lt;/main&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-<p>Ready-made pages for an app prototype, a dashboard, a personal landing page and a blank prototype are on <a href="{{root}}start/starters.html">Starters</a>. For a prototype, demo or tech showcase, go on to <a href="{{root}}start/prototypes.html">Build a prototype</a>: it has the brief to give an agent and the review the prototype must pass.</p>
-<p><strong>With a content security policy</strong> that allows only the page's own files (<code>script-src 'self'; style-src 'self'</code>), inline scripts and <code>style</code> attributes are blocked. Vici's stylesheet, scripts, icons and fonts still work, and the page above needs no change. Keep your own styles in a stylesheet and your own scripts in files. The <a href="{{root}}starters/blank.html">blank starter</a> carries such a policy, and <code>policyProblems(html)</code> from <code>scripts/lib/policy.mjs</code> finds what it would block. For the logo in a header, use the colour and dark files as two images with <code>.vc-when-light</code> and <code>.vc-when-dark</code>. Victor's website works this way.</p>
-
-<h2>Use the components</h2>
-<p>Every component is a class prefixed with <code>vc-</code> and uses BEM-style parts and modifiers: <code>.vc-card</code>, <code>.vc-card__title</code>, <code>.vc-card--elevated</code>. The demos throughout these pages are live, and each one has its exact HTML under <strong>HTML</strong>, ready to copy.</p>
-<!-- demo center -->
-<button class="vc-button">Save changes</button>
-<button class="vc-button vc-button--secondary">Preview</button>
-<span class="vc-avatar vc-avatar--lilac">VP</span>
-<span class="vc-tag vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>AI draft</span>
-<span class="vc-badge">3</span>
-<!-- /demo -->
-
-<h3>Plain HTML gets sensible defaults</h3>
-<p>Headings, paragraphs, links, lists, tables, code and form controls are styled without classes, so quick prototypes look finished before you add a single class. Unordered lists get hexagon bullets.</p>
-
-<h2>Know the files</h2>
+<h2 id="troubleshooting">If it doesn't look right</h2>
+<p>Most problems are a page that can't reach part of its copy of Vici:</p>
 <div class="vc-table-wrap">
 <table class="vc-table">
-  <thead><tr><th scope="col">File</th><th scope="col">What it is</th></tr></thead>
+  <caption>What you see when a page misses part of vici/</caption>
+  <thead><tr><th scope="col">What you see</th><th scope="col">Why</th><th scope="col">Fix</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>dist/vici.css</code> / <code>vici.min.css</code></th><td>Everything: fonts, tokens, both themes, base styles, layout, components, icons, utilities.</td></tr>
-    <tr><th scope="row"><code>dist/vici-tokens.css</code></th><td>Only the CSS custom properties, for projects that bring their own components.</td></tr>
-    <tr><th scope="row"><code>dist/vici.js</code></th><td>Optional behaviours: theme toggle, tabs, toasts, dialog triggers, menus, slider fill, carousel, table sorting, copy buttons.</td></tr>
-    <tr><th scope="row"><code>dist/vici-icons.svg</code></th><td>SVG sprite of all icons (<code>&lt;use href="…#vc-search"&gt;</code>), for same-origin use.</td></tr>
-    <tr><th scope="row"><code>dist/tokens.json</code></th><td>All resolved token values as JSON, for scripts and other tools.</td></tr>
-    <tr><th scope="row"><code>integrations/</code></th><td>Streamlit, Power BI, Python and Tailwind themes generated from the same tokens.</td></tr>
-    <tr><th scope="row"><code>assets/logo/</code></th><td>The Vertex logo with its lockups, app icon and favicon, the wordmarks, the monogram options and the archived concepts, as SVG. Victor Pflüger's brand assets: not covered by the MIT licence.</td></tr>
-    <tr><th scope="row"><code>assets/marks/</code></th><td>Other brands' logos for profile links, unchanged from their owners: LinkedIn's [in] logo and GitHub's Invertocat.</td></tr>
-    <tr><th scope="row"><code>assets/brand/</code></th><td>Victor Pflüger's portrait, the original and a 96&nbsp;px copy for bylines. Not covered by the MIT licence.</td></tr>
-    <tr><th scope="row"><code>LICENSE</code></th><td>MIT for code, tokens, icons, docs and the Vici Mask font; the personal brand is reserved, including <code>scripts/lib/logos.mjs</code>; Bricolage Grotesque, Inter and JetBrains Mono under the SIL Open Font License.</td></tr>
-    <tr><th scope="row"><code>src/</code></th><td>The sources: tokens, CSS per component group, icons, docs pages.</td></tr>
+    <tr><td>Black text in the browser's own serif, blue links</td><td>The page doesn't find the stylesheet</td><td>Keep <code>index.html</code> beside <code>vici/</code> and link <code>vici/dist/vici.min.css</code></td></tr>
+    <tr><td>Vici's colours in the wrong typeface</td><td><code>vici/assets/fonts/</code> is missing</td><td>Copy all of <code>assets/</code> into <code>vici/</code></td></tr>
+    <tr><td>An empty square where the portrait should be</td><td><code>vici/assets/brand/</code> is missing</td><td>Copy all of <code>assets/</code> into <code>vici/</code></td></tr>
+    <tr><td>The guide doesn't open, and the theme button does nothing</td><td><code>vici.js</code> isn't loaded</td><td>Link <code>vici/dist/vici.js</code> with <code>defer</code></td></tr>
+    <tr><td>A white flash before the dark theme</td><td>The theme script is missing or deferred</td><td>Load <code>vici/dist/vici-theme.js</code> in the head, without <code>defer</code></td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Change the system</h2>
-<p>The generated files are committed, so nobody needs to build anything to use them. To change Vici itself, edit the sources and rebuild. The only requirement is Node 18 or later; there are no dependencies to install.</p>
-<pre><code>node scripts/build.mjs        # rebuild dist/, the docs pages and the exports
-npm run check                 # contrast, hexagon rule, fonts, links, logos, exports
-npm run palette               # regenerate the colour ramps after editing scripts/palette.mjs</code></pre>
-<p><code>npm run check</code> fails if, for example, a colour pair drops below WCAG AA, a circle sneaks into the CSS, or a generated file is out of date.</p>
-
-<h2>Left out on purpose</h2>
-<p>Vici stays small by leaning on the platform. Some components from larger systems are missing on purpose:</p>
+<h2 id="left-out">What Vici leaves out</h2>
+<p>Vici stays small by leaning on the browser. Where a larger system has a component of its own, use what the platform has:</p>
 <div class="vc-table-wrap">
 <table class="vc-table">
   <caption>Components Vici leaves out</caption>
   <thead><tr><th scope="col">Instead of</th><th scope="col">Use</th></tr></thead>
   <tbody>
-    <tr><th scope="row">A custom select, listbox or multi-select</th><td>The native <code>&lt;select&gt;</code>, a <a href="{{root}}components/forms.html#chip">chip group</a> for multiple choices, or a <a href="{{root}}components/forms.html#combobox">combobox</a> built on <code>&lt;datalist&gt;</code>.</td></tr>
-    <tr><th scope="row">A custom date picker</th><td>The native date input, which brings the platform's own calendar, keyboard support and localisation.</td></tr>
-    <tr><th scope="row">A range slider with two thumbs</th><td>Two sliders, or two number inputs for “from” and “to”.</td></tr>
-    <tr><th scope="row">A data grid</th><td>Plain HTML tables. Sorting, row selection and bulk actions are covered on <a href="{{root}}components/data.html#table">Data display</a>; for editing cells or virtual scrolling, bring a grid library and style it with the tokens.</td></tr>
-    <tr><th scope="row">A mega menu</th><td>The header, side navigation and menus. Personal sites and prototypes rarely need more.</td></tr>
+    <tr><th scope="row">A custom select, listbox or multi-select</th><td>The native <code>&lt;select&gt;</code>, a <a href="{{root}}components/forms.html#chip">chip group</a> for several choices, or a <a href="{{root}}components/forms.html#combobox">combobox</a> built on <code>&lt;datalist&gt;</code></td></tr>
+    <tr><th scope="row">A custom date picker</th><td>The native date input, with the platform's own calendar, keyboard and language</td></tr>
+    <tr><th scope="row">A range slider with two thumbs</th><td>Two sliders, or two number inputs for “from” and “to”</td></tr>
+    <tr><th scope="row">A data grid</th><td>Plain tables: sorting, row selection and bulk actions are on <a href="{{root}}components/data.html#table">Data display</a>. To edit cells or scroll thousands of rows, bring a grid library and style it with the tokens.</td></tr>
+    <tr><th scope="row">A mega menu</th><td>The band, the side navigation and menus</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Browser support</h2>
-<p>Vici targets evergreen browsers from 2024 onwards: Chrome, Edge, Firefox and Safari. It relies on CSS cascade layers, custom properties, <code>clip-path</code>, <code>color-mix()</code>, <code>:has()</code>, the <code>&lt;dialog&gt;</code> element and the Popover API. Older browsers still get readable content, but the hexagon shapes and some interactive details may be missing.</p>
+<h2 id="browser-support">Browser support</h2>
+<p>Vici is built for current Chrome, Edge, Firefox and Safari, from 2024 on. It relies on cascade layers, custom properties, <code>color-mix()</code>, <code>:has()</code>, container queries, subgrid, the <code>&lt;dialog&gt;</code> element and the Popover API. In an older browser the content stays readable, but some interactive details may not work.</p>

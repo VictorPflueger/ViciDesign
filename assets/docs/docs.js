@@ -227,25 +227,43 @@
     }
   });
 
-  // Copy feedback, once vici.js reports the result: demo buttons change their label,
-  // swatches and icons confirm with a toast. A failed copy says so.
+  // Copy feedback, once vici.js reports the result: copy buttons say Copied or Copy failed for a moment, with the
+  // icon to match, then return to their own label; swatches and icons confirm with a toast.
+  function showCopied(btn, ok) {
+    var icon = btn.querySelector('.vc-icon');
+    var label = btn.lastChild;
+    if (!label || label.nodeType !== 3) return;
+    if (!btn.hasAttribute('data-doc-label')) btn.setAttribute('data-doc-label', label.textContent);
+    label.textContent = ok ? 'Copied' : 'Copy failed';
+    if (icon) icon.className = 'vc-icon vc-icon--' + (ok ? 'check' : 'warning');
+    window.clearTimeout(btn.docCopyTimer);
+    btn.docCopyTimer = window.setTimeout(function () {
+      label.textContent = btn.getAttribute('data-doc-label');
+      if (icon) icon.className = 'vc-icon vc-icon--copy';
+    }, 1600);
+  }
   document.addEventListener('vc:copy', function (e) {
     var btn = e.target instanceof Element ? e.target : null;
     if (!btn) return;
     var ok = e.detail && e.detail.ok;
-    if (btn.classList.contains('doc-demo__copy')) {
-      var icon = btn.querySelector('.vc-icon');
-      btn.lastChild.textContent = ok ? 'Copied' : 'Copy failed';
-      if (icon) icon.className = 'vc-icon vc-icon--' + (ok ? 'check' : 'warning');
-      window.setTimeout(function () {
-        btn.lastChild.textContent = 'Copy';
-        if (icon) icon.className = 'vc-icon vc-icon--copy';
-      }, 1600);
-    } else if (window.Vici && (btn.classList.contains('doc-swatch') || btn.classList.contains('doc-icon'))) {
+    if (btn.matches('.doc-copy, .doc-demo__copy')) showCopied(btn, ok);
+    else if (window.Vici && (btn.classList.contains('doc-swatch') || btn.classList.contains('doc-icon'))) {
       window.Vici.toast(ok
         ? { title: 'Copied', message: e.detail.text, tone: 'success', duration: 2200 }
         : { title: 'Copy failed', message: 'Your browser blocked the clipboard.', tone: 'warning', duration: 3200 });
     }
+  });
+
+  // The starters' Copy (home and Getting started): the starter as starters/ has it, with its links into vici/, from
+  // assets/docs/starters.js, which the build writes and the exhibit loads. A copy that isn't there says it failed.
+  document.addEventListener('click', function (e) {
+    var btn = e.target instanceof Element ? e.target.closest('[data-doc-starter]') : null;
+    if (!btn) return;
+    var text = window.ViciStarters && window.ViciStarters[btn.getAttribute('data-doc-starter')];
+    if (text && window.Vici) { window.Vici.copy(text, btn); return; }
+    btn.setAttribute('data-vc-copied', 'false');
+    window.setTimeout(function () { btn.removeAttribute('data-vc-copied'); }, 1600);
+    showCopied(btn, false);
   });
 
   // Motion page: replay the easing curves.

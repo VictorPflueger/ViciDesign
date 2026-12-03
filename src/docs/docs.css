@@ -222,6 +222,42 @@
   margin: var(--vc-space-4) 0 0;
 }
 
+/* Getting started's steps: an ink rule over them, then a row each between hairlines: its number and name, what to do. */
+.doc-article > .doc-steps {
+  max-width: none;
+  margin: 0 0 var(--vc-space-12);
+  padding: 0;
+  list-style: none;
+  counter-reset: doc-step;
+  border-top: var(--vc-exhibit-rule) solid var(--vc-text);
+}
+.doc-steps > li {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  gap: var(--vc-space-1) var(--vc-space-6);
+  margin: 0;
+  padding: var(--vc-space-4) 0;
+  border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+  counter-increment: doc-step;
+}
+.doc-steps h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--vc-space-3);
+  margin: 0;
+  font-size: var(--vc-font-size-xl);
+}
+.doc-steps h2::before {
+  content: counter(doc-step);
+  min-width: 1ch;
+  color: var(--vc-text-subtle);
+  font-family: var(--vc-font-text);
+  font-size: var(--vc-font-size-md);
+  font-variant-numeric: tabular-nums;
+}
+.doc-steps p { margin: 0; max-width: 44rem; }
+@media (max-width: 40rem) { .doc-steps > li { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------------------------------------------------------------- demos */
 .doc-demo {
   margin: var(--vc-space-5) 0 var(--vc-space-8);
@@ -304,10 +340,42 @@
   top: 0.4rem;
   right: 0.5rem;
 }
-.doc-demo__copy[data-vc-copied='true'] { color: var(--vc-success-text); }
+.doc-demo__copy[data-vc-copied='true'],
+.doc-copy[data-vc-copied='true'] { color: var(--vc-success-text); }
 
-/* The agent brief on Build a prototype: the file with its two actions, then its text, folded.
-   The copy button swaps its label with vici.js's data-vc-copied state. */
+/* The starters' exhibit (home, Getting started): Copy closes each row; without a script it can't copy, so it goes.
+   On a phone each row is a block: the name and Copy on one line, then what it is for, then the guide it opens with. */
+.doc-starters .doc-starters__copy { width: 1%; text-align: end; white-space: nowrap; }
+.doc-starters__label { display: none; }
+@media (scripting: none) { .doc-starters .doc-copy { display: none; } }
+@media (max-width: 40rem) {
+  .doc-starters table,
+  .doc-starters tbody { display: block; min-width: 0; }
+  .doc-starters thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .doc-starters tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--vc-space-1) var(--vc-space-4);
+    padding: var(--vc-space-3) var(--vc-space-3);
+    border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+  }
+  .doc-starters tbody tr.is-point { background: var(--vc-highlight); }
+  .doc-starters tbody :is(th, td) { display: block; padding: 0; border: 0; }
+  .doc-starters tbody td:not(.doc-starters__copy) { grid-column: 1 / -1; }
+  .doc-starters tbody td:nth-child(3) { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+  .doc-starters .doc-starters__copy { grid-row: 1; grid-column: 2; width: auto; }
+  .doc-starters__label { display: inline; }
+}
+
+/* The agent brief on Build a prototype: the file with its two actions, then its text, folded. */
 .doc-brief {
   margin: var(--vc-space-5) 0 var(--vc-space-8);
   border: 1px solid var(--vc-border-subtle);
@@ -330,12 +398,6 @@
   font-size: var(--vc-font-size-sm);
 }
 .doc-brief__file .vc-icon { color: var(--vc-text-muted); }
-.doc-brief__idle { display: contents; }
-.doc-brief__done,
-.doc-brief__failed,
-.doc-brief [data-vc-copied] .doc-brief__idle { display: none; }
-.doc-brief [data-vc-copied='true'] .doc-brief__done,
-.doc-brief [data-vc-copied='false'] .doc-brief__failed { display: contents; }
 .doc-brief__text pre {
   max-height: none;
   white-space: pre-wrap;
