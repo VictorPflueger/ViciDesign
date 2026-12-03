@@ -43,7 +43,7 @@
     transition: border-color var(--vc-duration-quick) var(--vc-ease-standard),
       background-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-dropzone__target > .vc-cell { margin-bottom: var(--vc-space-1); }
+  .vc-dropzone__target > .vc-icon { width: 1.5rem; height: 1.5rem; margin-bottom: var(--vc-space-1); }
   .vc-dropzone__target:hover { border-color: var(--vc-accent); color: var(--vc-text); }
   .vc-dropzone__input:focus-visible + .vc-dropzone__target {
     outline: var(--vc-stroke-focus) solid var(--vc-focus);

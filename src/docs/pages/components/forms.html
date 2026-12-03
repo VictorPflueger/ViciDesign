@@ -4,14 +4,14 @@ section: Components
 order: 2
 icon: edit
 layout: wide
-description: Field anatomy, text inputs, textarea, select, combobox, date and file inputs, a drop zone, checkbox, hexagon radio, hex-capsule switch, slider, chips and hexagon rating.
+description: Fields, text inputs, textarea, select, combobox, date and file inputs, checkbox, radio, switch, slider, chips, rating and the drop zone.
 -->
 <header class="doc-hero">
   <h1>Forms</h1>
-  <p class="vc-lead">Form controls are native elements with a Vici skin, so validation, autofill, keyboard support and mobile keyboards all work as usual. The hexagon shows up where other systems draw circles: in the radio, the switch knob, the slider thumb and the rating cells.</p>
+  <p class="vc-lead">Form controls are native elements in Vici's square skin, so validation, autofill, the keyboard and a phone's keyboards work as they always do. Only the radio's dot and the switch's knob are round, because their shape is their meaning.</p>
 </header>
 
-<h2>Field</h2>
+<h2 id="field">Field</h2>
 <p>A field stacks a label, the control, and optional help or error text. Connect the help text with <code>aria-describedby</code>.</p>
 <!-- demo stack narrow -->
 <div class="vc-field">
@@ -33,8 +33,8 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </div>
 <!-- /demo -->
 
-<h2>Text input</h2>
-<p>Sizes <code>--sm</code>, default and <code>--lg</code>. Password fields mask their characters with small hexagons: browsers draw the mask with the font's bullet, so Vici ships a one-glyph font whose bullet is a hexagon (372 bytes, used only for that character).</p>
+<h2 id="text-input">Text input</h2>
+<p>Sizes <code>--sm</code> (32&nbsp;px), default (40&nbsp;px) and <code>--lg</code> (48&nbsp;px). A field is square with a hairline border; an error draws a full 2&nbsp;px border in the danger colour and says what to do in words under it.</p>
 <!-- demo stack narrow -->
 <div class="vc-field">
   <label class="vc-label" for="f-search">Search</label>
@@ -80,7 +80,7 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </div>
 <!-- /demo -->
 
-<h2>Textarea</h2>
+<h2 id="textarea">Textarea</h2>
 <!-- demo stack narrow -->
 <div class="vc-field">
   <label class="vc-label" for="f-prompt">Prompt</label>
@@ -89,7 +89,7 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </div>
 <!-- /demo -->
 
-<h2>Select</h2>
+<h2 id="select">Select</h2>
 <p>A native <code>&lt;select&gt;</code> with a Vici chevron. Use it for six or more options. For fewer, radios or a segmented control show all choices at once.</p>
 <!-- demo stack narrow -->
 <div class="vc-field">
@@ -105,7 +105,7 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </div>
 <!-- /demo -->
 
-<h2>Combobox</h2>
+<h2 id="combobox">Combobox</h2>
 <p>For “type or choose”, combine a text input with a native <code>&lt;datalist&gt;</code>. The browser handles filtering and keyboard selection.</p>
 <!-- demo stack narrow -->
 <div class="vc-field">
@@ -120,8 +120,8 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </div>
 <!-- /demo -->
 
-<h2>Checkbox</h2>
-<p>Checkboxes stay square: squares aren't circles. Group them in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>. Add <code>data-vc-indeterminate</code> for a mixed parent state.</p>
+<h2 id="checkbox">Checkbox</h2>
+<p>A square box that shows a tick when checked. Group checkboxes in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>, and add <code>data-vc-indeterminate</code> for a parent whose children are mixed.</p>
 <!-- demo start -->
 <fieldset class="vc-fieldset">
   <legend>Data sources</legend>
@@ -132,8 +132,8 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </fieldset>
 <!-- /demo -->
 
-<h2>Radio</h2>
-<p>A hexagon ring with a hexagon dot that grows when selected, drawn with one even-odd <code>clip-path</code> on the native input. Focus shows as an outer hexagon ring.</p>
+<h2 id="radio">Radio</h2>
+<p>A round ring with an ink dot when chosen, one of the few round parts in Vici (see <a href="{{root}}guidelines/form.html#what-may-be-round">Form</a>). It is the native input, so the arrow keys move the choice; the focus ring sits outside it.</p>
 <!-- demo start -->
 <fieldset class="vc-fieldset">
   <legend>Forecast horizon</legend>
@@ -149,8 +149,8 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </fieldset>
 <!-- /demo -->
 
-<h2>Switch</h2>
-<p>A hex-capsule track with a hexagon knob. Use a switch for settings that apply immediately. Use a checkbox when the change only takes effect after the user submits the form. Add <code>role="switch"</code>.</p>
+<h2 id="switch">Switch</h2>
+<p>A square track whose round knob moves to the far side when on, and the track fills with ink. Use a switch for a setting that applies at once, and a checkbox when the change waits for the form to be sent. Add <code>role="switch"</code>.</p>
 <!-- demo start -->
 <div class="vc-stack vc-stack--sm">
   <label class="vc-switch"><input type="checkbox" role="switch" checked> Email digest</label>
@@ -159,8 +159,8 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </div>
 <!-- /demo -->
 
-<h2>Slider</h2>
-<p>A native range input with a hexagon thumb. <code>vici.js</code> fills the track up to the thumb and updates a connected <code>&lt;output&gt;</code>. An output with <code>data-vc-currency="EUR"</code> shows the value as money in the language of the page around it, such as “€0.50” or “0,50&nbsp;€”.</p>
+<h2 id="slider">Slider</h2>
+<p>A native range input with a square fader on an ink fill. <code>vici.js</code> fills the track up to the fader and updates a connected <code>&lt;output&gt;</code>. An output with <code>data-vc-currency="EUR"</code> shows the value as money in the language of the page around it, such as “€0.50” or “0,50&nbsp;€”.</p>
 <!-- demo stack narrow -->
 <div class="vc-field">
   <label class="vc-label" for="f-conf">Confidence threshold</label>
@@ -185,8 +185,8 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 </div>
 <!-- /demo -->
 
-<h2>Chip</h2>
-<p>Chips are selectable filters in a hex capsule. Use toggle buttons with <code>aria-pressed</code> and a <code>.vc-chip__check</code> icon, or checkboxes inside a label, where the checkbox itself turns into the check mark. Selected chips get the accent fill and a check, so the state doesn't depend on colour.</p>
+<h2 id="chip">Chip</h2>
+<p>Chips are filters a person turns on and off: outlined tokens that fill with ink and show a tick when pressed, so the state never rests on colour. Use toggle buttons with <code>aria-pressed</code> and a <code>.vc-chip__check</code> icon, or checkboxes inside a label, where the checkbox itself becomes the tick.</p>
 <!-- demo block -->
 <div class="vc-chip-group" role="group" aria-label="Filter by status">
   <button type="button" class="vc-chip" aria-pressed="true"><span class="vc-icon vc-icon--check vc-chip__check" aria-hidden="true"></span>Open</button>
@@ -206,8 +206,8 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 <!-- /demo -->
 <p>For chips that only display information, use a <a href="{{root}}components/content.html#tag">tag</a> instead.</p>
 
-<h2>Rating</h2>
-<p>Five hexagon cells, filled in honey up to the chosen value. It's a group of native radios, so the arrow keys work. Hovering previews a value.</p>
+<h2 id="rating">Rating</h2>
+<p>Five outlined squares, filled up to the chosen value. It is a group of native radios, so the arrow keys work, and hovering previews a value.</p>
 <!-- demo center -->
 <fieldset class="vc-rating">
   <legend class="vc-visually-hidden">How useful was this answer?</legend>
@@ -230,7 +230,7 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
 <div class="vc-dropzone" data-vc-dropzone>
   <input class="vc-dropzone__input" id="dz-files" type="file" multiple accept=".pdf,.md,.txt,.csv,.json">
   <label class="vc-dropzone__target" for="dz-files">
-    <span class="vc-cell vc-cell--lg vc-cell--lilac" aria-hidden="true"><span class="vc-icon vc-icon--upload"></span></span>
+    <span class="vc-icon vc-icon--upload" aria-hidden="true"></span>
     <span class="vc-dropzone__title">Drop files here or <span class="vc-dropzone__browse">choose files</span></span>
     <span class="vc-dropzone__hint">PDF, Markdown, text, CSV or a challenger's JSON report. Five files and 20 MB at most.</span>
   </label>
@@ -243,7 +243,7 @@ description: Field anatomy, text inputs, textarea, select, combobox, date and fi
     </li>
     <li class="vc-dropzone__file" data-state="warning">
       <span class="vc-icon vc-icon--layers" aria-hidden="true"></span>
-      <span class="vc-dropzone__body"><span class="vc-dropzone__name">swot-report.json</span><span class="vc-dropzone__meta">Challenger's report · 11 KB <span class="vc-tag vc-tag--sm vc-tag--honey">Stand-in</span></span><span class="vc-dropzone__error"><span class="vc-icon vc-icon--warning" aria-hidden="true"></span>Written for a scenario until the challenger exports its own.</span></span>
+      <span class="vc-dropzone__body"><span class="vc-dropzone__name">swot-report.json</span><span class="vc-dropzone__meta">Challenger's report · 11 KB <span class="vc-tag vc-tag--sm vc-tag--warning">Stand-in</span></span><span class="vc-dropzone__error"><span class="vc-icon vc-icon--warning" aria-hidden="true"></span>Written for a scenario until the challenger exports its own.</span></span>
       <button type="button" class="vc-icon-button vc-icon-button--sm" aria-label="Remove swot-report.json" onclick="this.closest('li').remove()"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
     </li>
     <li class="vc-dropzone__file" data-state="refused">
