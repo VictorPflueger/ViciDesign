@@ -73,6 +73,11 @@ typography:
     fontSize: "0.875rem"
     fontWeight: 600
     lineHeight: 1.2
+  note:
+    fontFamily: "Source Sans 3, ui-sans-serif, system-ui, Segoe UI, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.4
   source:
     fontFamily: "Source Sans 3, ui-sans-serif, system-ui, Segoe UI, Helvetica Neue, Arial, sans-serif"
     fontSize: "0.8125rem"
@@ -265,17 +270,18 @@ Paper `#13060b`, subtle paper `#250010`, sunken `#090103`, raised surface `#2d06
 **Character:** A deck's pairing: the serif states the claim and the numbers that prove it, the sans carries everything a person reads to operate the screen. All three faces are self-hosted under the SIL Open Font Licence.
 
 ### Hierarchy
-- **Display** (600, `clamp(2.375rem, 1.8rem + 2.4vw, 3.0625rem)`, 1.08, −0.028em): `h1`, a docs page title, the landing's cover line.
+- **Display** (600, `clamp(2.375rem, 1.8rem + 2.4vw, 3.0625rem)`, 1.08, −0.028em): `h1`, a docs page title, and the section heads of a long page (the landing starter's parts). The ramp's next step, 6xl (`clamp(2.875rem, 2rem + 3.6vw, 3.875rem)`), is for the one closing line on the merlot field at the end of such a page.
 - **Claim** (600, `clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem)`, 1.12, at most 30ch, balanced): a prototype screen's action title; about 38 px at 1280 px, two lines at most. Its figure goes in `<mark>`.
 - **Headline** (600, `clamp(1.9375rem, 1.6rem + 1.4vw, 2.4375rem)`, 1.12, −0.028em): `h2`, serif.
 - **Title** (600, `clamp(1.625rem, 1.42rem + 0.8vw, 1.9375rem)`, 1.18, −0.016em): `h3`, serif; card titles, callout titles and the "Your turn" title are serif at 1.125–1.3125 rem.
 - **Key figure** (600, `clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem)`, 1.05, tabular lining figures): the serif numeral of a key figure; its unit in the sans at 1 rem, muted; label above at 0.875 rem 600, qualifier below.
-- **Body** (400, 1 rem, 1.5): Source Sans 3; `h4`–`h6` are the sans at 600 (1.5625, 1.3125, 1.125 rem).
+- **Body** (400, 1 rem, 1.5): Source Sans 3, running text at 75 characters a line at most (a lede, the ask in the decision bar, a printed report's paragraphs); `h4`–`h6` are the sans at 600 (1.5625, 1.3125, 1.125 rem).
 - **Caption** (600, 1 rem, 1.3): an exhibit's caption, its number muted and tabular.
 - **Label** (600, 0.875 rem): buttons, key-figure labels, table cells; a table's header words at 0.8125 rem 600, muted, in sentence case.
-- **Source** (400, 0.8125 rem, 1.45, `text-subtle`, up to 90ch): the source line under an exhibit.
+- **Source** (400, 0.8125 rem, 1.45, `text-subtle`, up to 90ch): the source line under an exhibit; the one line of text allowed past 75 characters, because it is one line of small type.
+- **Note** (400, 0.875 rem, 1.4): a key figure's qualifier, a bar's note under its label, the axis numbers under the bars and a timeline's dates and text, in `text-subtle` or `text-muted`.
 
-The size scale: 0.8125, 0.875, 1, 1.125, 1.3125, 1.5625 rem, then fluid steps up to `clamp(3.25rem, 2rem + 5.2vw, 4.875rem)`.
+The size scale: xs 0.8125, sm 0.875, md 1, lg 1.125, xl 1.3125, 2xl 1.5625 rem, then the fluid steps 3xl (`h3`), 4xl (`h2`), 5xl (`h1`), 6xl and 7xl (up to `clamp(3.25rem, 2rem + 5.2vw, 4.875rem)`). One title leaves the ramp: a long page's cover claim on the merlot field, set like a deck's title slide at `clamp(2.25rem, 0.25rem + 6vw, 6rem)` (up to 96 px), line height 1.04, at most 11 characters a line, so it stands as a block beside the exhibit next to it.
 
 ### Named Rules
 **The 13 px Floor Rule.** No visible text under 13 px (0.8125 rem) on any page or starter, in either theme, at 375 and 1280 px. Notes, axis numbers and key-figure notes sit at 14 px, because a projector in a lit room needs it.
@@ -284,15 +290,23 @@ The size scale: 0.8125, 0.875, 1, 1.125, 1.3125, 1.5625 rem, then fluid steps up
 
 **The Serif Claims Rule.** The serif is for claims, headings and figures; the interface never sets a control, label or table cell in it.
 
+**The Sentence Case Rule.** No stylesheet sets text in capitals or small capitals, or tracks letters past 0.03em: labels, captions, table heads and a divider's label are the text face a step smaller, in sentence case. An avatar's initials are the one exception, because they are capitals by nature. `check-craft` enforces it.
+
 ## Layout
 
 A screen reads top to bottom as a deck page: the 60 px band; the claim and its one-sentence account on the left with the key figures on the right; the exhibits (two side by side at 7:5 on the prototype screen); the "Your turn" bar; the byline strip. At 1280 × 720 the claim, the key figures, both exhibits with their source lines, the decision bar and the byline are all in view.
 
+**The screen** (`vc-screen`) is the frame every single-screen prototype uses: the band; then the head (claim and account left, key figures right, over a hairline); the body; the decision bar; the foot with the byline (0.875 rem, muted, over a hairline). On a desk the screen is exactly as high as the window: the band, the head, the decision bar and the foot stay in view while the exhibits scroll inside the body. From 1200 px two exhibits stand side by side at 7:5 (a screen may set its own split through `--vc-screen-split`); narrower, where bars would have no room, they stack. A lone exhibit takes the body's whole width, and an exhibit still to be made fills the body with its empty state in the middle. Narrower than 1000 px or lower than 600 px the screen flows as an ordinary page and the foot comes last.
+
+**Sticky heads:** a table's head sticks at the band's foot (`--vc-sticky-top`, the band's 60 px wherever a sticky header is on the page) and at the top of a body or wrapper that scrolls.
+
 - **Gutter:** `clamp(1rem, 4vw, 2.5rem)` on the band, containers and the decision bar.
 - **Containers:** prose 50ch, narrow 760 px, content 1160 px, wide 1400 px.
 - **Spacing:** a 4 px base (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128 px) and a 2 px hair.
-- **Breakpoints:** 480, 768, 1024, 1280, 1536 px. Below 480 px a bar's label stands above its track; below 900 px the guide's rail becomes a strip of 40 px numbered squares; on a phone the band's steps scroll inside the band with the current one kept in view, and wide tables scroll inside `.vc-table-wrap`. Pages reflow at 320 px.
-- **Key figures** sit in a row kept apart by hairlines, each at least 9 rem wide.
+- **Breakpoints:** 480, 768, 1024, 1280, 1536 px, plus the screen's own 1000 px (page flow) and 1200 px (exhibits side by side). Below 480 px a bar's label stands above its track; below 768 px the header's sections fold behind a toggle; below 900 px the guide's rail becomes a strip of 40 px numbered squares; wide tables scroll inside `.vc-table-wrap`. Pages reflow at 320 px.
+- **The band's steps** take the room the band's brand and actions leave and scroll sideways inside the band where they don't fit (a phone, or long German step names on a narrow desk), with the current step kept in view; they never wrap the band's actions onto a second row. Where less than one step's 10 rem is left, they move to a row of their own.
+- **Key figures** sit in a row kept apart by hairlines, each at least 9 rem wide. On a phone (below 48 em) they stand two to a row, and the first of each row has no hairline before it, so it lines up with the claim.
+- **Widths:** a box is never `100vw` wide (on a desk the scrollbar is part of the viewport, so it makes the page scroll sideways); a fixed or top-layer box takes 100 % instead.
 - **Docs** use a left side navigation, the page column, and an "On this page" list; a page opens with its title, a lede and numbered exhibits.
 - **Targets:** every control and link a person acts on is at least 40 px (`control-md`); small controls are 32 px, large 48 px.
 
@@ -326,7 +340,9 @@ Controls are square and quiet; state shows in light as well as hue, by filling w
 - **Secondary:** transparent with a 1 px ink border; **Outline:** the strong rule's border; **Ghost:** nothing until hovered. Their hover is the blush ground.
 - **Pressed / toggle:** a pressed button fills with ink; in a choice among buttons it also shows a check (`.vc-button__check`), and the page says in words what was chosen.
 - **Danger:** the danger solid with its own words.
-- **Focus:** 2 px `focus` outline, 2 px offset. Transitions 150 ms on colour.
+- **Focus:** 2 px `focus` outline, 2 px offset. Background, border and word colour change in 150 ms (`quick`); the 1 px press moves in 70 ms (`instant`).
+- **Disabled:** a control that fades when disabled also turns the pointer away (`cursor: not-allowed`, or no pointer events at all).
+- **One filled action:** a screen has one filled (primary) button, and it lives in the decision bar. Decisions on a row of a table use secondary (ink outline) and ghost buttons at the small size, so the bar's action stays the one filled shape on the screen.
 - **On the band:** edges drawn in a hairline mixed from the band's words into the merlot.
 
 ### Chips
@@ -352,10 +368,17 @@ Controls are square and quiet; state shows in light as well as hue, by filling w
 - **Tabs:** the selected tab in ink with the 3 px marker under it.
 
 ### Tables
-- Rows of 12 px × 16 px between hairlines, 0.875 rem; the header in muted 0.8125 rem 600 words over an ink rule, sticky on the paper; hover the blush ground; a selected row in `surface-selected`; an exhibit's point row under the highlighter. On a phone a table scrolls in its wrapper.
+- Rows of 12 px × 16 px between hairlines, 0.875 rem; the header in muted 0.8125 rem 600 words over an ink rule, in sentence case, sticky on the paper at the band's foot (Layout, Sticky heads); hover the blush ground; a selected row in `surface-selected`; an exhibit's point row under the highlighter. On a phone a table scrolls in its wrapper.
 
-### Tags
-- Square, 24 px minimum, 0.8125 rem 600; neutral by default (sunken ground), an ink outline (`--accent`), ink solid, and the four status tints.
+### Tags and badges
+- **Tags:** square, 24 px minimum, 0.8125 rem semibold (600); neutral by default (sunken ground), an ink outline for a mark the screen carries, ink solid for one that must stand out, and the four status tints. The word carries the meaning, never the colour.
+- **Badges:** square counts and dots, 20 px high, 0.8125 rem semibold (600), tabular; ink by default, a soft neutral and the four status solids.
+
+### Divider
+- A 1 px `border` rule; a labelled divider carries its label between two rules in 0.8125 rem semibold `text-subtle`, in sentence case.
+
+### Tooltip
+- A square label in ink (`surface-inverse`, paper words at 0.8125 rem), up to 16 rem wide; it opens at once on keyboard focus, and after 120 ms on hover, so passing the pointer over a row of buttons does not flash their labels.
 
 ### Callouts
 - No box: a 2 px rule in the callout's colour above, a hairline below, an icon in a narrow cell, a serif title. Tip green, note blue, caution amber, AI blue.
@@ -364,20 +387,23 @@ Controls are square and quiet; state shows in light as well as hue, by filling w
 - **Claim** (`.vc-claim`): the action title in the serif, up to 30ch; `<mark>` around its figure.
 - **Key figures** (`.vc-figures` of `.vc-stat`): label, serif numeral with its unit, qualifier; a figure a decision moved shows its old value struck through and an arrow, and `Vici.figure()` draws the highlighter on it.
 - **Exhibit** (`figure.vc-exhibit`): a caption with its number ("Exhibit 4.1") over a 1 px ink rule, the figure, and `.vc-exhibit__source` under it. It prints with its colours (`print-color-adjust: exact`).
-- **Bars** (`.vc-bars`): label with an optional note, a 28 px track with hairline ticks, the value in the serif; grey bars, the point's bar and value in `data-point` / `point`; an axis of tick numbers centred on the hairlines.
-- **Your turn** (`.vc-turn`, `role="region"`, named "Your turn"): an ink rule above, the blush ground, a serif title, the ask in up to 75 characters, the one primary action and its alternatives.
+- **Bars** (`.vc-bars`): label with an optional note (0.875 rem), a 28 px track with hairline ticks, the value in the serif at 1.125 rem; grey bars, the point's bar and value in `data-point` / `point`; an axis of tick numbers (0.875 rem, tabular) centred on the hairlines.
+- **Sequence** (`.vc-timeline` inside `figure.vc-exhibit`): the steps of a run in order, each a square on a 2 px rail with its time, title and text; the step that is the point (`.is-point`) has its square filled and its time set in the point colour, as the point's bar has. Outside an exhibit the timeline marks progress instead: done steps ink, the current step's square rose.
+- **Your turn** (`.vc-turn`, `role="region"`, named "Your turn"): an ink rule above, the blush ground (`bg-subtle`), a serif title at 1.3125 rem, the ask in up to 75 characters, the one primary action and its alternatives as secondary buttons.
 
 ### The highlighter (signature)
 A hard-edged band from 40 % to 88 % of the line behind `mark` or `.vc-mark`, drawn as a background gradient (decision D5: the only gradient that colours words; no soft gradients or glows). It prints, and under forced colours it becomes a Mark background. When a decision changes a figure, `Vici.figure()` draws it left to right in 400 ms on the enter easing; under reduced motion it is simply there.
 
 ### How it works guide
-A dialog 64 rem wide and up to 46 rem high: its header is the merlot band, a 15 rem rail of chapters as 40 px rows, one chapter at a time with Back and Next. It opens once per tab; `?guide=0` keeps it closed and `?guide=present` opens the presenting chapter.
+A dialog 64 rem wide and `min(85vh, 46rem)` high: its header is the merlot band at 60 px with the title at 1.3125 rem, a 15 rem rail of chapters as 40 px rows between hairlines with the chapter on show under the highlighter, and one chapter at a time (up to 46 rem wide) with Back and Next. It opens once per tab; `?guide=0` keeps it closed and `?guide=present` opens the presenting chapter.
 
 ### Byline
 "Built by" with Victor's 24 px square portrait, his name (a 40 px target) and the profile links, at 0.875 rem in muted words; at the end of a page or in the strip under a single-screen app.
 
 ### Motion
-Interface transitions show state only: 150 ms (`quick`), 200 ms (`base`) and 250 ms (`slow`) on `cubic-bezier(0.32, 0.08, 0.24, 1)`, entrances on `cubic-bezier(0.12, 0.76, 0.32, 1)`, exits on `cubic-bezier(0.52, 0, 0.84, 0.36)`. Under reduced motion every change appears at once.
+Interface transitions show state only: 70 ms (`instant`: a button's press, a table row's hover), 150 ms (`quick`), 200 ms (`base`) and 250 ms (`slow`) on `cubic-bezier(0.32, 0.08, 0.24, 1)`, entrances on `cubic-bezier(0.12, 0.76, 0.32, 1)`, exits on `cubic-bezier(0.52, 0, 0.84, 0.36)`. Under reduced motion every change appears at once.
+
+**The Paint Only Rule.** A transition moves paint and transform only: colour, background, border colour, opacity, shadow, `translate`, `scale`. Never width, height, an offset (`top`, `inset`) or `all`, which lay the page out again on every frame. `check-craft` enforces it.
 
 ## Do's and Don'ts
 
@@ -390,6 +416,9 @@ Interface transitions show state only: 150 ms (`quick`), 200 ms (`base`) and 250
 - **Do** keep text at 13 px or more and targets at 40 px or more.
 - **Do** keep corners square and rules at 1 px; use the 2 px rule for state.
 - **Do** end every surface with the byline.
+- **Do** build a single-screen prototype on `vc-screen`: exhibits side by side at 7:5 from 1200 px, stacked below, the page flowing below 1000 px wide or 600 px high.
+- **Do** keep a screen's one filled button in the decision bar; decide rows with secondary and ghost buttons.
+- **Do** take every colour from a token, white included.
 
 ### Don't:
 - **Don't** build a dashboard of equal tiles, or the SaaS AI screen of dark sidebar, violet sparkle and glass cards.
@@ -401,3 +430,7 @@ Interface transitions show state only: 150 ms (`quick`), 200 ms (`base`) and 250
 - **Don't** use magenta or anything from Detecon's or Telekom's corporate design.
 - **Don't** redraw, recolour or crop Vertex, the wordmarks, the monograms or the portrait.
 - **Don't** set controls, labels or table cells in the serif.
+- **Don't** set capitals or letter tracking in a stylesheet; labels, captions, table heads and divider labels are in sentence case (an avatar's initials aside).
+- **Don't** transition width, height, an offset or `all`; don't size a box with `100vw`.
+- **Don't** set running text wider than 75 characters; only an exhibit's one-line source runs longer.
+- **Don't** fade a disabled control and leave the pointer inviting a click, or make a keyboard user wait for a tooltip.
