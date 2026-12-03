@@ -93,12 +93,12 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=ad5e7e0ff7de092bd6375accfb822e82412165e0e4e25d0ae9629cf25f460273; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=926086d7bfac/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=2f54841440bd9bfe4d508d6dd1179ca818b3412ab74b02db80243c93e7de112f; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=926086d7bfac/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=48ab5723b3f356ff9ee146b1efff80fb2c9a0c674d03a43187bbfe317d667cba; output-bytes=90; shell=/bin/sh; cwd=/home/claude/vicidesign; path=926086d7bfac/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=f1e8add365328ed5c7ebdccf8485524068dc468a483f1a830bc6087a35cbcbc8; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=926086d7bfac/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
@@ -225,20 +225,20 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [ ] G46: nothing that Fixed keeps changed without Victor's approval: the marks, the byline's required parts and the guide's content and behaviour
   EVIDENCE: pending
 
-- [ ] G47: npm run check fails when a box outside the allowlist (radio dot, switch thumb, spinner) gets rounded corners, and check-shape replaced check-hex in the chain
+- [x] G47: npm run check fails when a box outside the allowlist (radio dot, switch thumb, spinner) gets rounded corners, and check-shape replaced check-hex in the chain
   CHECK: node rework/gates/negative.mjs shape
   EXPECT: SHAPE NEGATIVE CONTROLS OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=8349f97690742eb33a0081bd17bd6ce3e4c62b6eeb251d2998389e429b4f78f1; exit=0; EXPECT=matched; output-sha256=a8a9e235aea3bf9b4221a7ca1bff0b81d0b595027c1dbe3f4bc209ffc73524dc; output-bytes=162; shell=/bin/sh; cwd=/home/claude/vicidesign; path=926086d7bfac/17 entries
 
 - [ ] G48: every exhibit on the docs pages and starters has a numbered caption, a source line and at most one point, and check-exhibit fails on a planted exhibit without its source
   CHECK: node rework/gates/negative.mjs exhibit
   EXPECT: EXHIBIT NEGATIVE CONTROLS OK
   EVIDENCE: pending
 
-- [ ] G49: no visible text under 13 px on any docs page or starter, in light and dark, at 375 and 1280 px
+- [x] G49: no visible text under 13 px on any docs page or starter, in light and dark, at 375 and 1280 px
   CHECK: node rework/gates/render.mjs text-floor
   EXPECT: TEXT FLOOR OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=a4b65a53d1c7662cbf8e498c40abef38f20cd2320043de7281c6073ba770719b; exit=0; EXPECT=matched; output-sha256=0b5db9e2b164d88c473cd781fdef66d942b0f7fc4c8f10a138e9e3a599e87ae7; output-bytes=116; shell=/bin/sh; cwd=/home/claude/vicidesign; path=926086d7bfac/17 entries
 
 - [ ] G50: in the app starter a decision moves a key figure and draws the highlighter, chips filter the table, Review opens the case, Approve can be undone, and under reduced motion the mark appears without animation
   CHECK: node rework/gates/render.mjs app
