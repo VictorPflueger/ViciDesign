@@ -22,9 +22,7 @@ export const DRAWN_GLYPHS = [
  */
 export const HEXAGON_PENDING = {
   'src/css/shape.css': 'the transitional --vc-hex geometry, until the last component below is restyled',
-  'src/css/forced-colors.css': 'Tasks 4, 5 and 7 (icon buttons, avatars, ring cells)',
-  'src/css/components/actions.css': 'Task 4',
-  'src/css/components/forms.css': 'Task 4',
+  'src/css/forced-colors.css': 'Tasks 5 and 7 (avatars, ring cells)',
   'src/css/components/content.css': 'Task 5',
   'src/css/components/navigation.css': 'Task 5',
   'src/css/components/feedback.css': 'Task 5',

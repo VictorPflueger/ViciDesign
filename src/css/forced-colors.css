@@ -34,21 +34,6 @@
       color: transparent;
     }
 
-    /* Filled icon buttons keep a hexagon outline, so they still read as buttons */
-    .vc-icon-button--soft::before,
-    .vc-icon-button--solid::before,
-    .vc-icon-button--floating::before,
-    .vc-icon-button--outline::before,
-    .vc-icon-button--outline:hover::before {
-      forced-color-adjust: none;
-      background-color: ButtonText;
-      clip-path: polygon(evenodd,
-        25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-        calc(25% + 0.8660px) 1.5px, 1.7321px 50%, calc(25% + 0.8660px) calc(100% - 1.5px),
-        calc(75% - 0.8660px) calc(100% - 1.5px), calc(100% - 1.7321px) 50%,
-        calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
-    }
-
     /* Parts drawn with a fill alone */
     :where(ul:not([class]):not(nav ul, header ul, footer ul, menu ul), .vc-prose ul) > li::before,
     .vc-list > li::before,
@@ -56,9 +41,6 @@
     .vc-timeline > li::after,
     .vc-presence::after,
     .vc-badge--dot::after,
-    .vc-radio > input,
-    .vc-rating > label::before,
-    .vc-rating > .vc-rating__cell::before,
     .vc-step__marker::before,
     .vc-guide__path > li::before,
     .vc-carousel__dots > button::before {
@@ -66,8 +48,15 @@
       background-color: CanvasText;
     }
 
+    /* A checked radio keeps its dot: the ring of page colour inside the border stays */
+    .vc-radio > input:checked {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      box-shadow: inset 0 0 0 0.25rem Canvas;
+    }
+
     /* Selected, checked and current parts */
-    .vc-radio > input:checked,
     .vc-rating:not(:has(label:hover)) > label:has(~ input:checked)::before,
     .vc-rating:not(:has(label:hover)) > input:checked + label::before,
     .vc-rating > .vc-rating__cell--on::before,
@@ -92,13 +81,8 @@
     }
 
     /* Focus rings drawn on pseudo-elements */
-    .vc-icon-button::after,
     .vc-pagination__page::after,
     .vc-pagination__step::after,
-    .vc-radio::before,
-    .vc-switch::before,
-    .vc-chip::after,
-    .vc-rating > label::after,
     .vc-carousel__dots > button::after,
     .vc-tabs--capsule .vc-tabs__list > [role='tab']::after,
     .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::after {
@@ -154,10 +138,13 @@
       forced-color-adjust: none;
       color: HighlightText;
     }
+    .vc-chip[aria-pressed='true'],
+    .vc-chip[aria-selected='true'],
+    .vc-chip:has(input:checked) {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
     .vc-pagination__page[aria-current='page']::before,
-    .vc-chip[aria-pressed='true']::before,
-    .vc-chip[aria-selected='true']::before,
-    .vc-chip:has(input:checked)::before,
     .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::before {
       background-color: Highlight;
     }
@@ -170,7 +157,6 @@
     }
 
     /* Shapes that only exist as a fill get an outline, so the control stays recognisable */
-    .vc-chip,
     .vc-tag,
     .vc-badge:not(.vc-badge--dot),
     .vc-stat__delta,

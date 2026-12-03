@@ -1729,7 +1729,10 @@
 }
 
 /* ==========================================================================
-   Actions — button, icon button, link, segmented control, button group
+   Actions — button, icon button, link, segmented control, button group.
+   Square controls: the primary action is ink, a secondary one is outlined in
+   ink, quieter ones are a hairline or nothing until hovered. A pressed or
+   checked control fills with ink, so its state shows in light as well as hue.
    ========================================================================== */
 
 @layer vici.components {
@@ -1752,8 +1755,7 @@
     max-width: 100%;
     min-height: var(--_h);
     padding: var(--vc-space-1) var(--_px);
-    border: 1px solid var(--_bd);
-    border-radius: var(--vc-radius-md);
+    border: var(--vc-stroke-thin) solid var(--_bd);
     background: var(--_bg);
     color: var(--_fg);
     font-family: var(--vc-font-text);
@@ -1793,10 +1795,11 @@
   }
 
   .vc-button--secondary {
-    --_bg: var(--vc-accent-soft);
-    --_bg-hover: var(--vc-accent-soft-hover);
-    --_bg-active: var(--vc-accent-soft-hover);
-    --_fg: var(--vc-on-accent-soft);
+    --_bg: transparent;
+    --_bg-hover: var(--vc-surface-hover);
+    --_bg-active: var(--vc-surface-pressed);
+    --_fg: var(--vc-text);
+    --_bd: var(--vc-text);
   }
   .vc-button--outline {
     --_bg: transparent;
@@ -1833,12 +1836,13 @@
     width: 100%;
   }
   /* .vc-button--toggle: vici.js flips its aria-pressed on click. Any pressed button (toggle
-     buttons, theme pickers) shows its state in the fill and the border. */
+     buttons, theme pickers) fills with ink, so the state reads in light as well as hue. */
   .vc-button--toggle { user-select: none; }
   .vc-button[aria-pressed='true'] {
-    --_bg: var(--vc-accent-soft);
-    --_bg-hover: var(--vc-accent-soft-hover);
-    --_fg: var(--vc-on-accent-soft);
+    --_bg: var(--vc-accent);
+    --_bg-hover: var(--vc-accent-hover);
+    --_bg-active: var(--vc-accent-pressed);
+    --_fg: var(--vc-on-accent);
     --_bd: var(--vc-accent);
   }
   .vc-button:disabled,
@@ -1860,97 +1864,63 @@
     display: inline-flex;
     isolation: isolate;
   }
-  .vc-button-group > .vc-button {
-    border-radius: 0;
-  }
   .vc-button-group > .vc-button + .vc-button {
     margin-inline-start: -1px;
-  }
-  .vc-button-group > .vc-button:first-child {
-    border-start-start-radius: var(--vc-radius-md);
-    border-end-start-radius: var(--vc-radius-md);
-  }
-  .vc-button-group > .vc-button:last-child {
-    border-start-end-radius: var(--vc-radius-md);
-    border-end-end-radius: var(--vc-radius-md);
   }
   .vc-button-group > .vc-button:focus-visible {
     z-index: 1;
   }
 
   /* ---------- Attention: the control a person acts on next ----------
-     Where a run waits for a person ("Your turn"), the button they press next draws the eye: a merlot
-     ring pulses out three times, then rests as a soft frame. Reduced motion keeps only the frame. */
+     Where a run waits for a person ("Your turn"), the button they press next draws the eye once: a rose
+     outline closes in from a distance and settles around it, then stays. Reduced motion shows it settled.
+     Focus replaces it with the focus ring while the control has the focus. */
   .vc-attention {
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--vc-accent) 28%, transparent);
-    animation: vc-attention 1.4s var(--vc-ease-standard) 3;
+    outline: var(--vc-stroke-thick) solid var(--vc-marker);
+    outline-offset: 3px;
+    animation: vc-attention 600ms var(--vc-ease-enter) 1 both;
   }
   @keyframes vc-attention {
-    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--vc-accent) 60%, transparent); }
-    70% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--vc-accent) 0%, transparent); }
-    100% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--vc-accent) 28%, transparent); }
+    from { outline-offset: 14px; outline-color: transparent; }
   }
 
-  /* ---------- Icon button: a hexagon cell ----------
-     The host stays unclipped so the focus ring (::after) can sit outside the
-     hexagon; ::before paints the cell. */
+  /* ---------- Icon button: a square cell ----------
+     A transparent border keeps every variant outlined where forced colours drop the fill. */
   .vc-icon-button {
     --_h: var(--vc-control-md);
     --_fill: transparent;
     --_fill-hover: var(--vc-surface-hover);
     --_fill-active: var(--vc-surface-pressed);
     --_fg: var(--vc-text);
-    position: relative;
-    isolation: isolate;
+    --_bd: transparent;
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: calc(var(--_h) * 1.1547);
+    width: var(--_h);
     height: var(--_h);
     padding: 0;
-    border: 0;
-    background: none;
+    border: var(--vc-stroke-thin) solid var(--_bd);
+    background: var(--_fill);
     color: var(--_fg);
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), border-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-icon-button::before,
-  .vc-icon-button::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
+  .vc-icon-button:hover { background: var(--_fill-hover); }
+  .vc-icon-button:active { background: var(--_fill-active); }
+  .vc-icon-button:focus-visible {
+    outline: var(--vc-stroke-focus) solid var(--vc-focus);
+    outline-offset: 2px;
   }
-  .vc-icon-button::before {
-    inset: 0;
-    background: var(--_fill);
-    clip-path: var(--vc-hex);
-    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard);
-  }
-  .vc-icon-button::after {
-    inset: -4px -4.6188px;
-    background: var(--vc-focus);
-    opacity: 0;
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
-  }
-  .vc-icon-button:hover::before { background: var(--_fill-hover); }
-  .vc-icon-button:active::before { background: var(--_fill-active); }
-  .vc-icon-button:focus-visible { outline: none; }
-  .vc-icon-button:focus-visible::after { opacity: 1; }
   .vc-icon-button > .vc-icon {
     width: calc(var(--_h) * 0.5);
     height: calc(var(--_h) * 0.5);
   }
   .vc-icon-button--soft {
-    --_fill: var(--vc-accent-soft);
-    --_fill-hover: var(--vc-accent-soft-hover);
-    --_fill-active: var(--vc-accent-soft-hover);
-    --_fg: var(--vc-on-accent-soft);
+    --_fill: var(--vc-bg-subtle);
+    --_fill-hover: var(--vc-surface-pressed);
+    --_fill-active: var(--vc-surface-pressed);
   }
   .vc-icon-button--solid {
     --_fill: var(--vc-accent);
@@ -1958,25 +1928,14 @@
     --_fill-active: var(--vc-accent-pressed);
     --_fg: var(--vc-on-accent);
   }
-  .vc-icon-button--outline::before {
-    background: var(--vc-border-strong);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 0.8660px) 1.5px, 1.7321px 50%, calc(25% + 0.8660px) calc(100% - 1.5px),
-      calc(75% - 0.8660px) calc(100% - 1.5px), calc(100% - 1.7321px) 50%,
-      calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
-  }
-  .vc-icon-button--outline:hover::before {
-    background: var(--vc-surface-hover);
-    clip-path: var(--vc-hex);
-  }
+  .vc-icon-button--outline { --_bd: var(--vc-border-strong); }
   .vc-icon-button--floating {
     --_h: 3.5rem;
     --_fill: var(--vc-accent);
     --_fill-hover: var(--vc-accent-hover);
     --_fill-active: var(--vc-accent-pressed);
     --_fg: var(--vc-on-accent);
-    filter: drop-shadow(0 10px 14px color-mix(in oklab, var(--vc-shadow-color) 28%, transparent));
+    box-shadow: var(--vc-shadow-lg);
   }
   .vc-icon-button--sm { --_h: var(--vc-control-sm); }
   .vc-icon-button--lg { --_h: var(--vc-control-lg); }
@@ -2024,9 +1983,8 @@
     display: inline-flex;
     gap: 2px;
     padding: 4px;
-    border: 1px solid var(--vc-border);
-    border-radius: var(--vc-radius-md);
-    background: var(--vc-bg-subtle);
+    border: var(--vc-stroke-thin) solid var(--vc-border-strong);
+    background: var(--vc-surface);
     max-width: 100%;
     overflow-x: auto;
   }
@@ -2040,7 +1998,7 @@
     inset: -4px 0;
     margin: 0;
     /* The radio covers its whole option. The browser's own radio is round, so even unseen it takes square
-       corners: nothing in Vici is round. */
+       corners: the option is a square box. */
     appearance: none;
     border-radius: 0;
     cursor: pointer;
@@ -2051,20 +2009,18 @@
     gap: var(--vc-space-2);
     min-height: calc(var(--vc-control-md) - 8px);
     padding: 0 var(--vc-space-4);
-    border-radius: calc(var(--vc-radius-md) - 2px);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
     font-weight: var(--vc-weight-medium);
     white-space: nowrap;
     transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-segmented input:hover + span { color: var(--vc-text); }
+  .vc-segmented input:hover + span { background: var(--vc-surface-hover); color: var(--vc-text); }
   .vc-segmented > label > span > .vc-icon { width: 1.1em; height: 1.1em; }
   .vc-segmented input:checked + span {
-    background: var(--vc-surface);
-    color: var(--vc-text);
+    background: var(--vc-accent);
+    color: var(--vc-on-accent);
     font-weight: var(--vc-weight-semibold);
-    box-shadow: var(--vc-shadow-sm), 0 0 0 1px var(--vc-border-subtle);
   }
   .vc-segmented input:focus-visible + span {
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
@@ -2074,8 +2030,11 @@
 }
 
 /* ==========================================================================
-   Forms — field, inputs, select, checkbox, radio (hex), switch (hex capsule),
-   slider (hex thumb), chip (hex capsule), rating (hex cells)
+   Forms — field, inputs, select, checkbox, radio, switch, slider, chip, rating.
+   Square fields with hairline borders and labels above. Round is kept for the
+   two parts whose shape is their meaning: the radio dot and the switch thumb.
+   Every state shows in shape or light as well as hue: a tick, a dot, the
+   thumb's side, a filled cell, a heavier border on an error.
    ========================================================================== */
 
 @layer vici.components {
@@ -2146,8 +2105,7 @@
     min-height: var(--_h);
     margin: 0;
     padding: 0 var(--vc-space-3);
-    border: 1px solid var(--vc-border-strong);
-    border-radius: var(--vc-radius-md);
+    border: var(--vc-stroke-thin) solid var(--vc-border-strong);
     background-color: var(--vc-surface);
     color: var(--vc-text);
     font-size: var(--vc-font-size-sm);
@@ -2182,7 +2140,7 @@
   .vc-textarea[aria-invalid='true'],
   .vc-select[aria-invalid='true'] {
     border-color: var(--vc-danger-solid);
-    box-shadow: inset 3px 0 0 var(--vc-danger-solid);
+    box-shadow: inset 0 0 0 1px var(--vc-danger-solid);
   }
   .vc-input:disabled,
   .vc-textarea:disabled,
@@ -2249,14 +2207,14 @@
     margin-inline-end: var(--vc-space-3);
     padding: 0 var(--vc-space-4);
     border: 0;
-    border-inline-end: 1px solid var(--vc-border);
-    background: var(--vc-accent-soft);
-    color: var(--vc-on-accent-soft);
+    border-inline-end: var(--vc-stroke-thin) solid var(--vc-border-strong);
+    background: var(--vc-bg-subtle);
+    color: var(--vc-text);
     font-weight: var(--vc-weight-semibold);
     cursor: pointer;
     transition: background-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-input[type='file']:hover::file-selector-button { background: var(--vc-accent-soft-hover); }
+  .vc-input[type='file']:hover::file-selector-button { background: var(--vc-surface-pressed); }
   .vc-input[type='search']::-webkit-search-cancel-button { cursor: pointer; }
 
   /* Input group: leading icon and/or trailing action inside the field */
@@ -2291,24 +2249,8 @@
     font-size: var(--vc-font-size-sm);
     white-space: nowrap;
   }
-  .vc-input-group__addon:first-child {
-    border-inline-end: 0;
-    border-start-start-radius: var(--vc-radius-md);
-    border-end-start-radius: var(--vc-radius-md);
-  }
-  .vc-input-group__addon:last-child {
-    border-inline-start: 0;
-    border-start-end-radius: var(--vc-radius-md);
-    border-end-end-radius: var(--vc-radius-md);
-  }
-  .vc-input-group__addon:first-child + .vc-input {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
-  }
-  .vc-input-group > .vc-input:has(+ .vc-input-group__addon) {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-  }
+  .vc-input-group__addon:first-child { border-inline-end: 0; }
+  .vc-input-group__addon:last-child { border-inline-start: 0; }
 
   /* ---------- Choice controls: shared anatomy ---------- */
   .vc-checkbox,
@@ -2352,13 +2294,12 @@
     cursor: not-allowed;
   }
 
-  /* Checkbox: a square (squares are not circles) */
+  /* Checkbox: a square box; checked, it fills with ink and shows a tick */
   .vc-checkbox > input {
     width: 1.125rem;
     height: 1.125rem;
     margin-top: 0.0625rem;
     border: 1.5px solid var(--vc-border-strong);
-    border-radius: var(--vc-radius-sm);
     background: var(--vc-surface);
     transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), border-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
@@ -2386,7 +2327,7 @@
     opacity: 0;
     scale: 0.6;
     pointer-events: none;
-    transition: opacity var(--vc-duration-quick) var(--vc-ease-standard), scale var(--vc-duration-base) var(--vc-ease-bounce);
+    transition: opacity var(--vc-duration-quick) var(--vc-ease-standard), scale var(--vc-duration-quick) var(--vc-ease-enter);
   }
   .vc-checkbox:has(input:checked)::after {
     opacity: 1;
@@ -2398,55 +2339,35 @@
     scale: 1;
   }
 
-  /* Radio: a hexagon ring with a hexagon dot (one clip-path, even-odd fill) */
+  /* Radio: a round ring; checked, an ink dot grows from its centre (the paper ring inside the border
+     narrows). Round is allowed here (decision D4). The focus ring follows the round edge. */
   .vc-radio > input {
-    width: 1.4434rem;
+    width: 1.25rem;
     height: 1.25rem;
-    background: var(--vc-border-strong);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px,
-      50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%);
-    transition: clip-path var(--vc-duration-base) var(--vc-ease-enter), background-color var(--vc-duration-quick) var(--vc-ease-standard);
+    border: 1.5px solid var(--vc-border-strong);
+    border-radius: var(--vc-radius-round);
+    background: var(--vc-surface);
+    box-shadow: inset 0 0 0 0.625rem var(--vc-surface);
+    transition: box-shadow var(--vc-duration-quick) var(--vc-ease-enter), border-color var(--vc-duration-quick) var(--vc-ease-standard), background-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-radio > input:hover { background: var(--vc-text-muted); }
+  .vc-radio > input:hover { border-color: var(--vc-text-muted); }
   .vc-radio > input:checked {
+    border-color: var(--vc-accent);
     background: var(--vc-accent);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px,
-      38.75% 27.5%, 27.5% 50%, 38.75% 72.5%, 61.25% 72.5%, 72.5% 50%, 61.25% 27.5%, 38.75% 27.5%);
+    box-shadow: inset 0 0 0 0.25rem var(--vc-surface);
   }
-  /* focus: an outer hexagon ring drawn by the label */
-  .vc-radio::before {
-    content: '';
-    position: absolute;
-    top: calc(var(--_reach, 0px) - 4px);
-    left: -4.6188px;
-    width: calc(1.4434rem + 9.2376px);
-    height: calc(1.25rem + 8px);
-    background: var(--vc-focus);
-    opacity: 0;
-    pointer-events: none;
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
+  .vc-radio > input:focus-visible {
+    outline: var(--vc-stroke-focus) solid var(--vc-focus);
+    outline-offset: 2px;
   }
-  .vc-radio:has(input:focus-visible)::before { opacity: 1; }
 
-  /* Switch: hex-capsule track (the input) + hexagon knob (label ::after) */
+  /* Switch: a square track (the input) and a round thumb (the label's ::after) that moves to the far side
+     when on. The track fills with ink; the thumb's side says the same without colour. */
   .vc-switch {
-    --_sw: 2.875rem;   /* track width */
+    --_sw: 2.75rem;    /* track width */
     --_sh: 1.5rem;     /* track height */
-    --_kh: 1.125rem;   /* knob height */
-    --_ki: calc((var(--_sh) - var(--_kh)) / 2 * 1.1547);   /* knob inset, parallel to the track's points */
-    --_fh: calc(var(--_sh) + 8px);   /* focus ring height */
+    --_kh: 1.125rem;   /* thumb */
+    --_ki: calc((var(--_sh) - var(--_kh)) / 2);   /* thumb inset */
     align-items: center;
     /* A target of at least 40 px: the label reaches 0.5rem above and below its 1.5rem track, and gives the
        space back, so the line it stands on keeps its height. */
@@ -2457,46 +2378,31 @@
     width: var(--_sw);
     height: var(--_sh);
     background: var(--vc-border-strong);
-    clip-path: polygon(calc(var(--_sh) * 0.28868) 0%, calc(100% - var(--_sh) * 0.28868) 0%, 100% 50%, calc(100% - var(--_sh) * 0.28868) 100%, calc(var(--_sh) * 0.28868) 100%, 0% 50%);
     transition: background-color var(--vc-duration-base) var(--vc-ease-standard);
   }
   .vc-switch > input:hover { background: var(--vc-text-muted); }
   .vc-switch > input:checked { background: var(--vc-accent); }
   .vc-switch > input:checked:hover { background: var(--vc-accent-hover); }
+  .vc-switch > input:focus-visible {
+    outline: var(--vc-stroke-focus) solid var(--vc-focus);
+    outline-offset: 2px;
+  }
   .vc-switch::after {
     content: '';
     position: absolute;
     left: var(--_ki);
     top: calc(50% - var(--_kh) / 2);
-    width: calc(var(--_kh) * 1.1547);
+    width: var(--_kh);
     height: var(--_kh);
+    border-radius: var(--vc-radius-round);
     background: var(--vc-knob);
-    clip-path: var(--vc-hex);
     pointer-events: none;
-    transition: translate var(--vc-duration-base) var(--vc-ease-bounce), background-color var(--vc-duration-base) var(--vc-ease-standard);
+    transition: translate var(--vc-duration-base) var(--vc-ease-standard), background-color var(--vc-duration-base) var(--vc-ease-standard);
   }
   .vc-switch:has(input:checked)::after {
-    translate: calc(var(--_sw) - 2 * var(--_ki) - var(--_kh) * 1.1547) 0;
+    translate: calc(var(--_sw) - 2 * var(--_ki) - var(--_kh)) 0;
     background: var(--vc-on-accent);
   }
-  .vc-switch::before {
-    --_p: calc(var(--_fh) * 0.28868);
-    content: '';
-    position: absolute;
-    left: -4.6188px;
-    top: calc(50% - var(--_fh) / 2);
-    width: calc(var(--_sw) + 9.2376px);
-    height: var(--_fh);
-    background: var(--vc-focus);
-    opacity: 0;
-    pointer-events: none;
-    clip-path: polygon(evenodd,
-      var(--_p) 0%, calc(100% - var(--_p)) 0%, 100% 50%, calc(100% - var(--_p)) 100%, var(--_p) 100%, 0% 50%, var(--_p) 0%,
-      calc(var(--_p) + 1.1547px) 2px, 2.3094px 50%, calc(var(--_p) + 1.1547px) calc(100% - 2px),
-      calc(100% - var(--_p) - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(100% - var(--_p) - 1.1547px) 2px, calc(var(--_p) + 1.1547px) 2px);
-  }
-  .vc-switch:has(input:focus-visible)::before { opacity: 1; }
   .vc-switch:has(input:disabled)::after { opacity: 0.6; }
 
   /* Invalid choices (aria-invalid on the input or on its fieldset) turn the control to the
@@ -2506,25 +2412,24 @@
     border-color: var(--vc-danger-solid);
   }
   .vc-radio > input[aria-invalid='true'],
-  [aria-invalid='true'] .vc-radio > input,
+  [aria-invalid='true'] .vc-radio > input:not(:checked) {
+    border-color: var(--vc-danger-solid);
+  }
   .vc-switch > input[aria-invalid='true'],
   [aria-invalid='true'] .vc-switch > input:not(:checked) {
     background: var(--vc-danger-solid);
   }
-  .vc-chip[aria-invalid='true']:not([aria-pressed='true'])::before,
-  .vc-chip:has(input[aria-invalid='true']:not(:checked))::before,
-  [aria-invalid='true'] > .vc-chip:not([aria-pressed='true']):not(:has(input:checked))::before {
-    background: var(--vc-danger-bg);
-  }
   .vc-chip[aria-invalid='true']:not([aria-pressed='true']),
   .vc-chip:has(input[aria-invalid='true']:not(:checked)),
   [aria-invalid='true'] > .vc-chip:not([aria-pressed='true']):not(:has(input:checked)) {
+    border-color: var(--vc-danger-solid);
+    background: var(--vc-danger-bg);
     color: var(--vc-danger-text);
   }
 
-  /* ---------- Slider: native range with a hexagon thumb ---------- */
-  /* The thumb is 28 px; the slider's box is a 40 px target, centred on it, and gives the extra 6 px above and
-     below back to the layout. */
+  /* ---------- Slider: native range with a square fader thumb ---------- */
+  /* The thumb is 24 px high; the slider's box is a 40 px target, centred on it, and gives the extra 6 px above
+     and below back to the layout. The track fills with ink up to the thumb's centre. */
   .vc-slider {
     --_fill: var(--vc-accent);
     --_track: var(--vc-track);
@@ -2539,51 +2444,37 @@
   .vc-slider:focus-visible { outline: none; }
   .vc-slider::-webkit-slider-runnable-track {
     height: 6px;
-    border-radius: var(--vc-radius-xs);
-    /* the fill ends under the centre of the thumb (32.33 px box), wherever the value is */
-    --_stop: calc(16.165px + (100% - 32.33px) * var(--vc-slider-value, 0));
+    /* the fill ends under the centre of the thumb (14 px wide), wherever the value is */
+    --_stop: calc(7px + (100% - 14px) * var(--vc-slider-value, 0));
     background: linear-gradient(to right, var(--_fill) var(--_stop), var(--_track) var(--_stop));
   }
   .vc-slider::-moz-range-track {
     height: 6px;
-    border-radius: var(--vc-radius-xs);
     background: var(--_track);
   }
   .vc-slider::-moz-range-progress {
     height: 6px;
-    border-radius: var(--vc-radius-xs);
     background: var(--_fill);
   }
   .vc-slider::-webkit-slider-thumb {
     appearance: none;
-    width: 32.33px;
-    height: 28px;
-    margin-top: -11px;
+    width: 14px;
+    height: 24px;
+    margin-top: -9px;
     border: 0;
     background: var(--_fill);
-    clip-path: polygon(10.97px 5px, 21.36px 5px, 26.56px 14px, 21.36px 23px, 10.97px 23px, 5.77px 14px);
   }
   .vc-slider::-moz-range-thumb {
-    width: 32.33px;
-    height: 28px;
+    width: 14px;
+    height: 24px;
     border: 0;
     border-radius: 0;
     background: var(--_fill);
-    clip-path: polygon(10.97px 5px, 21.36px 5px, 26.56px 14px, 21.36px 23px, 10.97px 23px, 5.77px 14px);
   }
   .vc-slider:hover { --_fill: var(--vc-accent-hover); }
-  .vc-slider:focus-visible::-webkit-slider-thumb {
-    clip-path: polygon(evenodd,
-      8.08px 0px, 24.25px 0px, 32.33px 14px, 24.25px 28px, 8.08px 28px, 0px 14px, 8.08px 0px,
-      9.24px 2px, 23.09px 2px, 30.02px 14px, 23.09px 26px, 9.24px 26px, 2.31px 14px, 9.24px 2px,
-      10.97px 5px, 21.36px 5px, 26.56px 14px, 21.36px 23px, 10.97px 23px, 5.77px 14px, 10.97px 5px);
-  }
-  .vc-slider:focus-visible::-moz-range-thumb {
-    clip-path: polygon(evenodd,
-      8.08px 0px, 24.25px 0px, 32.33px 14px, 24.25px 28px, 8.08px 28px, 0px 14px, 8.08px 0px,
-      9.24px 2px, 23.09px 2px, 30.02px 14px, 23.09px 26px, 9.24px 26px, 2.31px 14px, 9.24px 2px,
-      10.97px 5px, 21.36px 5px, 26.56px 14px, 21.36px 23px, 10.97px 23px, 5.77px 14px, 10.97px 5px);
-  }
+  /* focus: a ring around the thumb, with a gap of paper */
+  .vc-slider:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-focus); }
+  .vc-slider:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--vc-bg), 0 0 0 4px var(--vc-focus); }
   .vc-slider:disabled {
     opacity: 0.45;
     cursor: not-allowed;
@@ -2601,19 +2492,18 @@
     text-align: end;
   }
 
-  /* ---------- Chip: selectable filter token (hex capsule) ---------- */
+  /* ---------- Chip: a filter token that toggles ----------
+     Outlined in a hairline; pressed, it fills with ink and shows a tick, so the state reads without colour. */
   .vc-chip {
     --_h: 2rem;
-    position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
     height: var(--_h);
-    padding: 0 calc(var(--_h) * 0.28868 + 0.7rem);
-    border: 0;
-    background: none;
-    color: var(--vc-on-accent-soft);
+    padding: 0 0.75rem;
+    border: var(--vc-stroke-thin) solid var(--vc-border-strong);
+    background: transparent;
+    color: var(--vc-text);
     font-size: var(--vc-font-size-sm);
     font-weight: var(--vc-weight-medium);
     line-height: 1;
@@ -2621,34 +2511,10 @@
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), border-color var(--vc-duration-quick) var(--vc-ease-standard), color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-chip::before,
-  .vc-chip::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .vc-chip::before {
-    --_p: calc(var(--_h) * 0.28868);
-    inset: 0;
-    background: var(--vc-accent-soft);
-    clip-path: polygon(var(--_p) 0%, calc(100% - var(--_p)) 0%, 100% 50%, calc(100% - var(--_p)) 100%, var(--_p) 100%, 0% 50%);
-    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard);
-  }
-  .vc-chip::after {
-    --_p: calc((var(--_h) + 8px) * 0.28868);
-    inset: -4px -4.6188px;
-    background: var(--vc-focus);
-    opacity: 0;
-    clip-path: polygon(evenodd,
-      var(--_p) 0%, calc(100% - var(--_p)) 0%, 100% 50%, calc(100% - var(--_p)) 100%, var(--_p) 100%, 0% 50%, var(--_p) 0%,
-      calc(var(--_p) + 1.1547px) 2px, 2.3094px 50%, calc(var(--_p) + 1.1547px) calc(100% - 2px),
-      calc(100% - var(--_p) - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(100% - var(--_p) - 1.1547px) 2px, calc(var(--_p) + 1.1547px) 2px);
-  }
-  .vc-chip:hover::before { background: var(--vc-accent-soft-hover); }
-  /* A checkbox inside a label chip becomes the check mark itself: invisible (zero width)
+  .vc-chip:hover { background: var(--vc-surface-hover); }
+  /* A checkbox inside a label chip becomes the tick itself: invisible (zero width)
      until checked, still focusable and announced as a checkbox. */
   .vc-chip > input {
     appearance: none;
@@ -2674,20 +2540,19 @@
   .vc-chip[aria-pressed='true'],
   .vc-chip[aria-selected='true'],
   .vc-chip:has(input:checked) {
+    border-color: var(--vc-accent);
+    background: var(--vc-accent);
     color: var(--vc-on-accent);
   }
-  .vc-chip[aria-pressed='true']::before,
-  .vc-chip[aria-selected='true']::before,
-  .vc-chip:has(input:checked)::before {
-    background: var(--vc-accent);
-  }
-  .vc-chip[aria-pressed='true']:hover::before,
-  .vc-chip:has(input:checked):hover::before {
+  .vc-chip[aria-pressed='true']:hover,
+  .vc-chip:has(input:checked):hover {
     background: var(--vc-accent-hover);
   }
-  .vc-chip:focus-visible { outline: none; }
-  .vc-chip:focus-visible::after,
-  .vc-chip:has(input:focus-visible)::after { opacity: 1; }
+  .vc-chip:focus-visible,
+  .vc-chip:has(input:focus-visible) {
+    outline: var(--vc-stroke-focus) solid var(--vc-focus);
+    outline-offset: 2px;
+  }
   .vc-chip:disabled,
   .vc-chip:has(input:disabled) {
     opacity: 0.45;
@@ -2703,7 +2568,7 @@
     border: 0;
   }
 
-  /* ---------- Rating: hexagon cells ---------- */
+  /* ---------- Rating: square cells, outlined, filled up to the value ---------- */
   .vc-rating {
     display: inline-flex;
     align-items: center;
@@ -2723,7 +2588,7 @@
   .vc-rating > label,
   .vc-rating > .vc-rating__cell {
     position: relative;
-    width: 27.7128px;
+    width: 24px;
     height: 24px;
     cursor: pointer;
   }
@@ -2731,14 +2596,9 @@
   .vc-rating > .vc-rating__cell::before {
     content: '';
     position: absolute;
-    inset: 0;
-    background: var(--vc-border-strong);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
-    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard);
+    inset: 3px;
+    border: 1.5px solid var(--vc-border-strong);
+    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), border-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
   /* filled up to the checked value — except while the pointer previews another value */
   .vc-rating:not(:has(label:hover)) > label:has(~ input:checked)::before,
@@ -2746,26 +2606,18 @@
   .vc-rating > .vc-rating__cell--on::before,
   .vc-rating > label:hover::before,
   .vc-rating > label:has(~ label:hover)::before {
+    border-color: var(--vc-rating);
     background: var(--vc-rating);
-    clip-path: var(--vc-hex);
   }
-  .vc-rating > label::after {
-    content: '';
-    position: absolute;
-    inset: -4px -4.6188px;
-    background: var(--vc-focus);
-    opacity: 0;
-    pointer-events: none;
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
+  .vc-rating > input:focus-visible + label {
+    outline: var(--vc-stroke-focus) solid var(--vc-focus);
+    outline-offset: 0;
   }
-  .vc-rating > input:focus-visible + label::after { opacity: 1; }
   .vc-rating--readonly > .vc-rating__cell { cursor: default; }
   .vc-rating--sm > label,
-  .vc-rating--sm > .vc-rating__cell { width: 18.475px; height: 16px; }
+  .vc-rating--sm > .vc-rating__cell { width: 16px; height: 16px; }
+  .vc-rating--sm > label::before,
+  .vc-rating--sm > .vc-rating__cell::before { inset: 2px; }
 }
 
 /* ==========================================================================
@@ -6058,7 +5910,6 @@
     min-height: 8.5rem;
     padding: var(--vc-space-5) var(--vc-space-6);
     border: var(--vc-stroke-thick) dashed var(--vc-border-strong);
-    border-radius: var(--vc-radius-lg);
     background-color: var(--vc-bg-subtle);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
@@ -6075,19 +5926,20 @@
     outline-offset: 2px;
     border-color: var(--vc-accent);
   }
-  /* While files are dragged over it, the edge turns solid and the zone takes the soft accent. */
+  /* While files are dragged over it, the dashed grey edge turns to solid ink: the change shows in shape
+     as well as colour. */
   .vc-dropzone[data-dragging] .vc-dropzone__target {
     border-style: solid;
     border-color: var(--vc-accent);
-    background-color: var(--vc-accent-soft);
-    color: var(--vc-on-accent-soft);
+    background-color: var(--vc-surface-pressed);
+    color: var(--vc-text);
   }
   .vc-dropzone__title {
     color: var(--vc-text);
     font-size: var(--vc-font-size-md);
     font-weight: var(--vc-weight-semibold);
   }
-  .vc-dropzone[data-dragging] .vc-dropzone__title { color: var(--vc-on-accent-soft); }
+  .vc-dropzone[data-dragging] .vc-dropzone__title { color: var(--vc-text); }
   .vc-dropzone__browse {
     color: var(--vc-text-link);
     text-decoration: underline;
@@ -6127,8 +5979,7 @@
     align-items: center;
     gap: var(--vc-space-1) var(--vc-space-3);
     padding: var(--vc-space-2) var(--vc-space-2) var(--vc-space-2) var(--vc-space-3);
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-md);
+    border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-surface);
   }
   .vc-dropzone__file > .vc-icon:first-child { color: var(--vc-text-muted); }
@@ -6913,21 +6764,6 @@
       color: transparent;
     }
 
-    /* Filled icon buttons keep a hexagon outline, so they still read as buttons */
-    .vc-icon-button--soft::before,
-    .vc-icon-button--solid::before,
-    .vc-icon-button--floating::before,
-    .vc-icon-button--outline::before,
-    .vc-icon-button--outline:hover::before {
-      forced-color-adjust: none;
-      background-color: ButtonText;
-      clip-path: polygon(evenodd,
-        25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-        calc(25% + 0.8660px) 1.5px, 1.7321px 50%, calc(25% + 0.8660px) calc(100% - 1.5px),
-        calc(75% - 0.8660px) calc(100% - 1.5px), calc(100% - 1.7321px) 50%,
-        calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
-    }
-
     /* Parts drawn with a fill alone */
     :where(ul:not([class]):not(nav ul, header ul, footer ul, menu ul), .vc-prose ul) > li::before,
     .vc-list > li::before,
@@ -6935,9 +6771,6 @@
     .vc-timeline > li::after,
     .vc-presence::after,
     .vc-badge--dot::after,
-    .vc-radio > input,
-    .vc-rating > label::before,
-    .vc-rating > .vc-rating__cell::before,
     .vc-step__marker::before,
     .vc-guide__path > li::before,
     .vc-carousel__dots > button::before {
@@ -6945,8 +6778,15 @@
       background-color: CanvasText;
     }
 
+    /* A checked radio keeps its dot: the ring of page colour inside the border stays */
+    .vc-radio > input:checked {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      box-shadow: inset 0 0 0 0.25rem Canvas;
+    }
+
     /* Selected, checked and current parts */
-    .vc-radio > input:checked,
     .vc-rating:not(:has(label:hover)) > label:has(~ input:checked)::before,
     .vc-rating:not(:has(label:hover)) > input:checked + label::before,
     .vc-rating > .vc-rating__cell--on::before,
@@ -6971,13 +6811,8 @@
     }
 
     /* Focus rings drawn on pseudo-elements */
-    .vc-icon-button::after,
     .vc-pagination__page::after,
     .vc-pagination__step::after,
-    .vc-radio::before,
-    .vc-switch::before,
-    .vc-chip::after,
-    .vc-rating > label::after,
     .vc-carousel__dots > button::after,
     .vc-tabs--capsule .vc-tabs__list > [role='tab']::after,
     .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::after {
@@ -7033,10 +6868,13 @@
       forced-color-adjust: none;
       color: HighlightText;
     }
+    .vc-chip[aria-pressed='true'],
+    .vc-chip[aria-selected='true'],
+    .vc-chip:has(input:checked) {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
     .vc-pagination__page[aria-current='page']::before,
-    .vc-chip[aria-pressed='true']::before,
-    .vc-chip[aria-selected='true']::before,
-    .vc-chip:has(input:checked)::before,
     .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::before {
       background-color: Highlight;
     }
@@ -7049,7 +6887,6 @@
     }
 
     /* Shapes that only exist as a fill get an outline, so the control stays recognisable */
-    .vc-chip,
     .vc-tag,
     .vc-badge:not(.vc-badge--dot),
     .vc-stat__delta,
