@@ -73,7 +73,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G14: every 1.x check, class root and rule function has a fate in the inventory, every kept or changed rule names a check that runs, and every drop carries Victor's approval
   CHECK: node rework/gates/records.mjs inventory
   EXPECT: INVENTORY ACCOUNTED FOR
-  EVIDENCE: automatic-evidence=v1; definition-sha256=b8ee76744a1b7b4013d86bf222cf2ca65b34488ec95e98529928c94414c09a47; exit=0; EXPECT=matched; output-sha256=315a746a5851e293c45c723d7c8eb1847767f7151c0e11bf115a4be3c0b02afe; output-bytes=158; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=b8ee76744a1b7b4013d86bf222cf2ca65b34488ec95e98529928c94414c09a47; exit=0; EXPECT=matched; output-sha256=8b86fcbfcaf8ad5383ba7905bd921c567c447bbd47e3a78421cf7ac104894150; output-bytes=158; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
 
 - [x] G15: every generated file matches its sources
   CHECK: node scripts/build.mjs --check
@@ -83,7 +83,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G16: npm run check passes, every step of its chain
   CHECK: node rework/gates/chain.mjs check
   EXPECT: NPM RUN CHECK PASSED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=1ce8ff576c8b058e0b5fb683573d41d540e215de875c97e5dc875394e26360a8; exit=0; EXPECT=matched; output-sha256=9c78cbbe9bad630b5e2236ec122912fe303382c81fcc7e1d666d90707dbc3bef; output-bytes=57; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1ce8ff576c8b058e0b5fb683573d41d540e215de875c97e5dc875394e26360a8; exit=0; EXPECT=matched; output-sha256=f1f21c110859ad28026cd8c4c9351c72fa254c861d64c965f4d61a9d2e673454; output-bytes=57; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
 
 - [x] G17: npm run check:render passes, every step of its chain
   CHECK: node rework/gates/chain.mjs render
@@ -93,12 +93,12 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=dba96d16c1b8028ed8e2a94a1209aae7e396015bc3d4754aeaf85446d05e8581; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=8536dcb9cfc146e029c12e60f7a79afab37af4dd4a4bb1291427ba8e4bf8c3bc; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=abcf2635706330593b2c2823cb570d3bd934655b59807c8b0d213d3541bee8a6; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=6457194cfd56143b1251074f6e710a0a791a1de7eb81644073164b5f3d751247; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
@@ -230,10 +230,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: SHAPE NEGATIVE CONTROLS OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=8349f97690742eb33a0081bd17bd6ce3e4c62b6eeb251d2998389e429b4f78f1; exit=0; EXPECT=matched; output-sha256=a8a9e235aea3bf9b4221a7ca1bff0b81d0b595027c1dbe3f4bc209ffc73524dc; output-bytes=162; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
 
-- [ ] G48: every exhibit on the docs pages and starters has a numbered caption, a source line and at most one point, and check-exhibit fails on a planted exhibit without its source
+- [x] G48: every exhibit on the docs pages and starters has a numbered caption, a source line and at most one point, and check-exhibit fails on a planted exhibit without its source
   CHECK: node rework/gates/negative.mjs exhibit
   EXPECT: EXHIBIT NEGATIVE CONTROLS OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=690b08b104dc4e83cad3f9b45962c00c6b1719731fb5078026b19c4b6c630605; exit=0; EXPECT=matched; output-sha256=6ee456cb57267442577e6cf44a948c37c17fd05d0f3fc771f643b35d9ec16303; output-bytes=167; shell=/bin/sh; cwd=/home/claude/vicidesign; path=41dcc57184b3/17 entries
 
 - [x] G49: no visible text under 13 px on any docs page or starter, in light and dark, at 375 and 1280 px
   CHECK: node rework/gates/render.mjs text-floor
