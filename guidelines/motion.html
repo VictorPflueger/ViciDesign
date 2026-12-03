@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="vici-build">
   <title>Motion · Vici Design System</title>
-  <meta name="description" content="Five durations and four easing curves; motion that explains change, stays quick and respects reduced-motion settings.">
+  <meta name="description" content="One motion of Vici's own, the highlighter drawn across a figure a decision moved; transitions of 150 to 250 ms that show state; and nothing that moves under reduced motion.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#250010">
   <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
@@ -45,7 +45,7 @@
 
   <div class="doc-shell">
     <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
-      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html">Start</a></li><li><a href="../guidelines/principles.html" aria-current="true">Guidelines</a></li><li><a href="../components/actions.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Guidelines</p><ul><li><a href="../guidelines/principles.html">Principles</a></li><li><a href="../guidelines/writing.html">Writing</a></li><li><a href="../guidelines/colour.html">Colour</a></li><li><a href="../guidelines/typography.html">Typography</a></li><li><a href="../guidelines/hexagon.html">Hexagon</a></li><li><a href="../guidelines/layout.html">Layout &amp; spacing</a></li><li><a href="../guidelines/elevation.html">Elevation</a></li><li><a href="../guidelines/motion.html" aria-current="page">Motion</a></li><li><a href="../guidelines/icons.html">Icons</a></li><li><a href="../guidelines/data-viz.html">Data visualisation</a></li><li><a href="../guidelines/accessibility.html">Accessibility</a></li></ul></nav>
+      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html">Start</a></li><li><a href="../guidelines/principles.html" aria-current="true">Guidelines</a></li><li><a href="../components/actions.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Guidelines</p><ul><li><a href="../guidelines/principles.html">Principles</a></li><li><a href="../guidelines/writing.html">Writing</a></li><li><a href="../guidelines/colour.html">Colour</a></li><li><a href="../guidelines/typography.html">Typography</a></li><li><a href="../guidelines/form.html">Form</a></li><li><a href="../guidelines/layout.html">Layout &amp; spacing</a></li><li><a href="../guidelines/motion.html" aria-current="page">Motion</a></li><li><a href="../guidelines/icons.html">Icons</a></li><li><a href="../guidelines/data-viz.html">Exhibits and charts</a></li><li><a href="../guidelines/accessibility.html">Accessibility</a></li></ul></nav>
     </aside>
     <div class="doc-scrim" data-doc-close-sidebar hidden></div>
 
@@ -53,57 +53,66 @@
       <article class="doc-article">
 <header class="doc-hero">
   <h1>Motion</h1>
-  <p class="vc-lead">Motion in Vici explains what changed. It never decorates. It is quick enough that nobody waits for it, soft enough to feel calm, and it switches itself off when the operating system asks for reduced motion.</p>
+  <p class="vc-lead">Motion in Vici shows that something changed, and nothing else. <mark>One motion is Vici's own</mark>: the highlighter drawn across a figure that a decision just moved.</p>
 </header>
 
-<h2 id="principles">Principles</h2>
-<div class="vc-grid vc-grid--3">
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title" id="quick">Quick</h3><p class="vc-card__meta">Most transitions finish in 130–210&nbsp;ms. Only dialogs and drawers take longer.</p></div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title" id="directional">Directional</h3><p class="vc-card__meta">Things enter fast and land softly, and leave the other way round. Elements move from where they came from.</p></div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title" id="optional">Optional</h3><p class="vc-card__meta">Every interaction works without animation. Reduced motion turns it off, except for the spinner's slow sweep.</p></div></div>
+<h2 id="the-highlighter">The highlighter's stroke</h2>
+<p>When a person decides and a key figure moves, the room has to see which figure moved. <code>Vici.figure()</code> sets the new value and draws the highlighter across it from left to right; the stroke takes <code>--vc-highlight-duration</code>, 400ms, on the entering curve. Press a button to see it:</p>
+<div class="doc-demo"><div class="doc-demo__preview">
+<div class="vc-figures">
+  <div class="vc-stat" id="motion-relief"><span class="vc-stat__label">Relief a year</span><span class="vc-stat__value">€1.45m</span><span class="vc-stat__note">of the option chosen</span></div>
 </div>
+<div class="vc-cluster vc-cluster--sm">
+  <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-doc-figure="motion-relief" data-doc-figure-text="€1.51m">Choose the merge</button>
+  <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-doc-figure="motion-relief" data-doc-figure-text="€1.45m">Choose the lookup</button>
+</div>
+</div></div>
+<p>In a prototype, the code that carries out a decision moves the figure:</p>
+<pre><code>// the figure with id="relief" now reads €1.51m, under the highlighter
+Vici.figure('relief', '€1.51m');</code></pre>
+<ul>
+  <li>The figure carries <code>data-vc-changed</code> while it is marked, and the mark stays until the figure is set again.</li>
+  <li>One decision can move several figures, so <code>Vici.figure()</code> leaves the marks on the others. To mark only the latest, set the others with <code>{ mark: false }</code> first.</li>
+  <li>Nothing else on a screen moves on its own: no counting up, no page-load or scroll animation.</li>
+</ul>
 
 <h2 id="durations-and-easing">Durations and easing</h2>
+<p>Interface transitions take 150 to 250&nbsp;ms and show a state: a colour on hover, a knob that slides, a dialog that opens. Three curves set the pace: standard for a change in place, enter for what comes in (a fast start and a soft landing) and exit for what leaves (a gentle start and a quick finish).</p>
 <div class="vc-table-wrap"><table class="vc-table">
 <thead><tr><th scope="col">Duration</th><th scope="col" class="vc-num">Value</th><th scope="col">Typical use</th></tr></thead>
-<tbody><tr><th scope="row"><code>--vc-duration-instant</code></th><td class="vc-num">70ms</td><td>Hover colour, press feedback</td></tr><tr><th scope="row"><code>--vc-duration-quick</code></th><td class="vc-num">150ms</td><td>Small state changes, tooltips</td></tr><tr><th scope="row"><code>--vc-duration-base</code></th><td class="vc-num">200ms</td><td>Toggles, menus, accordions</td></tr><tr><th scope="row"><code>--vc-duration-slow</code></th><td class="vc-num">250ms</td><td>Dialogs, drawers, toasts</td></tr><tr><th scope="row"><code>--vc-duration-deliberate</code></th><td class="vc-num">540ms</td><td>Large surfaces, page-level transitions</td></tr></tbody></table></div>
+<tbody><tr><th scope="row"><code>--vc-duration-instant</code></th><td class="vc-num">70ms</td><td>A button's press, a table row's hover</td></tr><tr><th scope="row"><code>--vc-duration-quick</code></th><td class="vc-num">150ms</td><td>Colour on hover and focus: links, buttons, fields</td></tr><tr><th scope="row"><code>--vc-duration-base</code></th><td class="vc-num">200ms</td><td>Toggles and small movements, such as the switch's knob</td></tr><tr><th scope="row"><code>--vc-duration-slow</code></th><td class="vc-num">250ms</td><td>Dialogs, drawers and toasts coming in, an accordion opening</td></tr><tr><th scope="row"><code>--vc-duration-deliberate</code></th><td class="vc-num">540ms</td><td>Nothing in Vici's components; a prototype's own large change</td></tr></tbody></table></div>
 <div class="doc-ease-grid"><div class="doc-ease"><div class="doc-ease__track"><span class="doc-ease__dot" style="transition-timing-function:var(--vc-ease-standard)"></span></div><code>--vc-ease-standard</code><small>cubic-bezier(0.32, 0.08, 0.24, 1)</small><small>Most UI changes</small></div><div class="doc-ease"><div class="doc-ease__track"><span class="doc-ease__dot" style="transition-timing-function:var(--vc-ease-enter)"></span></div><code>--vc-ease-enter</code><small>cubic-bezier(0.12, 0.76, 0.32, 1)</small><small>Things appearing: fast start, soft landing</small></div><div class="doc-ease"><div class="doc-ease__track"><span class="doc-ease__dot" style="transition-timing-function:var(--vc-ease-exit)"></span></div><code>--vc-ease-exit</code><small>cubic-bezier(0.52, 0, 0.84, 0.36)</small><small>Things leaving: gentle start, quick finish</small></div></div>
 <p><button type="button" class="vc-button vc-button--secondary vc-button--sm" data-doc-play=".doc-ease-grid"><span class="vc-icon vc-icon--play" aria-hidden="true"></span>Play the curves</button></p>
 
 <h2 id="patterns">Patterns</h2>
 <div class="vc-table-wrap">
 <table class="vc-table">
+  <caption>Which change moves how</caption>
   <thead><tr><th scope="col">Change</th><th scope="col">Duration</th><th scope="col">Easing</th><th scope="col">Example</th></tr></thead>
   <tbody>
-    <tr><td>Colour, border, background</td><td><code>quick</code></td><td><code>standard</code></td><td>Button hover, row hover</td></tr>
-    <tr><td>Toggle</td><td><code>base</code></td><td><code>bounce</code></td><td>Switch knob, checkbox tick</td></tr>
-    <tr><td>Reveal</td><td><code>base</code>–<code>slow</code></td><td><code>enter</code></td><td>Menu, toast, radio dot growing</td></tr>
-    <tr><td>Dismiss</td><td><code>base</code></td><td><code>exit</code></td><td>Toast leaving</td></tr>
-    <tr><td>Overlay</td><td><code>slow</code></td><td><code>enter</code></td><td>Dialog, drawer</td></tr>
-    <tr><td>Loading</td><td>900&nbsp;ms loop</td><td>linear</td><td>Spinner sweep</td></tr>
-    <tr><td>Attention</td><td>1.4&nbsp;s, three times</td><td><code>standard</code></td><td>The button a person presses next, <code>vc-attention</code>; then a soft frame stays (see <a href="../components/guide.html#steps">Presenting step by step</a>)</td></tr>
+    <tr><td>Press</td><td><code>instant</code></td><td><code>standard</code></td><td>A button's press, a table row's hover</td></tr>
+    <tr><td>Colour, rule, ground</td><td><code>quick</code></td><td><code>standard</code></td><td>Hover on a button, a link or a field</td></tr>
+    <tr><td>Toggle</td><td><code>base</code></td><td><code>standard</code></td><td>The switch's knob</td></tr>
+    <tr><td>Reveal</td><td><code>base</code>–<code>slow</code></td><td><code>enter</code></td><td>A menu, a toast, an accordion</td></tr>
+    <tr><td>Dismiss</td><td><code>base</code></td><td><code>exit</code></td><td>A toast leaving</td></tr>
+    <tr><td>Overlay</td><td><code>slow</code></td><td><code>enter</code></td><td>A dialog, a drawer, the How it works guide</td></tr>
+    <tr><td>Attention</td><td>600&nbsp;ms, once</td><td><code>enter</code></td><td>The action a person takes next, <code>vc-attention</code>: a rose outline closes in and settles round it</td></tr>
+    <tr><td>The highlighter</td><td><code>--vc-highlight-duration</code></td><td><code>enter</code></td><td>A figure that a decision moved, through <code>Vici.figure()</code></td></tr>
+    <tr><td>Loading</td><td>900&nbsp;ms, looping</td><td>linear</td><td>The spinner's arc</td></tr>
   </tbody>
 </table>
 </div>
-<div class="doc-demo doc-demo--center"><div class="doc-demo__preview">
-<label class="vc-switch"><input type="checkbox" role="switch"> Toggle me</label>
-<label class="vc-radio"><input type="radio" name="motion-r"> Grow</label>
-<label class="vc-radio"><input type="radio" name="motion-r"> the dot</label>
-<span class="vc-spinner vc-spinner--lg" role="status" aria-label="Loading"></span>
-</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-100"><span class="tk-punct">&lt;</span><span class="tk-tag">label</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-switch&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">input</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;checkbox&quot;</span> <span class="tk-attr">role</span>=<span class="tk-str">&quot;switch&quot;</span><span class="tk-punct">&gt;</span> Toggle me<span class="tk-punct">&lt;/</span><span class="tk-tag">label</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;</span><span class="tk-tag">label</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-radio&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">input</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;radio&quot;</span> <span class="tk-attr">name</span>=<span class="tk-str">&quot;motion-r&quot;</span><span class="tk-punct">&gt;</span> Grow<span class="tk-punct">&lt;/</span><span class="tk-tag">label</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;</span><span class="tk-tag">label</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-radio&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">input</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;radio&quot;</span> <span class="tk-attr">name</span>=<span class="tk-str">&quot;motion-r&quot;</span><span class="tk-punct">&gt;</span> the dot<span class="tk-punct">&lt;/</span><span class="tk-tag">label</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-spinner vc-spinner--lg&quot;</span> <span class="tk-attr">role</span>=<span class="tk-str">&quot;status&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Loading&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-100" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+<p>Vici has no bounce: the 1.x curve <code>--vc-ease-bounce</code> becomes <code>--vc-ease-standard</code>.</p>
 
 <h2 id="reduced-motion">Reduced motion</h2>
-<p>When the operating system asks for reduced motion (<code>prefers-reduced-motion: reduce</code>), Vici cuts every transition and animation to a single frame. The one exception is the spinner, which slows to a 2.4&nbsp;s sweep, because without it nobody can tell that work is in progress. Do the same in your own CSS:</p>
+<p>When the system asks for reduced motion (<code>prefers-reduced-motion: reduce</code>), Vici cuts every transition and animation to a single frame: the highlighter is simply there, and the attention outline has already settled. The spinner is the one exception. It slows to a 2.4&nbsp;s turn, because without it nobody can tell that work is under way; an indeterminate progress bar stops moving and shows a striped track instead. Do the same in your own CSS:</p>
 <pre><code>@media (prefers-reduced-motion: reduce) {
-  .my-hero-animation { animation: none; }
+  .my-panel { animation: none; }
 }</code></pre>
 
-<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../guidelines/elevation.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Elevation &amp; surfaces</span></a><a class="doc-pager__link doc-pager__link--next" href="../guidelines/icons.html" rel="next"><span class="doc-pager__dir">Next</span><span>Iconography</span></a></nav>
+<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../guidelines/layout.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Layout &amp; spacing</span></a><a class="doc-pager__link doc-pager__link--next" href="../guidelines/icons.html" rel="next"><span class="doc-pager__dir">Next</span><span>Iconography</span></a></nav>
       </article>
-<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#principles">Principles</a></li><li><a href="#durations-and-easing">Durations and easing</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#reduced-motion">Reduced motion</a></li></ul></nav>
+<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#the-highlighter">The highlighter's stroke</a></li><li><a href="#durations-and-easing">Durations and easing</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#reduced-motion">Reduced motion</a></li></ul></nav>
     </main>
   </div>
 

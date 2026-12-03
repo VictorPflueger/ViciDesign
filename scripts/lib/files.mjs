@@ -28,9 +28,19 @@ export function listFiles(dir = '', filter = () => true) {
 
 export const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 
-/** Generated documentation pages and starters. */
+const builtHtml = () => listFiles('', (r) => r.endsWith('.html') && !r.startsWith('src/') && !r.startsWith('dist/') && !r.startsWith('assets/'));
+/** A redirect page: the build writes one at the address of a page that moved, and it refreshes at once. */
+const isRedirect = (rel) => /<meta http-equiv="refresh"/i.test(read(rel));
+
+/** Generated documentation pages and starters. Redirect pages are not among them: a browser leaves one the
+ *  moment it loads, so the checks that render pages would measure its successor; check-docs checks them. */
 export function sitePages() {
-  return listFiles('', (r) => r.endsWith('.html') && !r.startsWith('src/') && !r.startsWith('dist/') && !r.startsWith('assets/'));
+  return builtHtml().filter((r) => !isRedirect(r));
+}
+
+/** The redirect pages the build writes at moved addresses (src/docs/redirects.json). */
+export function redirectPages() {
+  return builtHtml().filter(isRedirect);
 }
 
 export function rel(abs) {

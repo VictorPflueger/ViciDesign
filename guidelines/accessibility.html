@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="vici-build">
   <title>Accessibility · Vici Design System</title>
-  <meta name="description" content="WCAG 2.2 AA as the floor: contrast checked by the build, visible focus on every control, keyboard patterns per component, semantics and motion.">
+  <meta name="description" content="WCAG 2.2 AA as the floor: contrast, the text floor and the form checked by the build, visible focus on every control, keyboard patterns per component, semantics and motion.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#250010">
   <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
@@ -45,7 +45,7 @@
 
   <div class="doc-shell">
     <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
-      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html">Start</a></li><li><a href="../guidelines/principles.html" aria-current="true">Guidelines</a></li><li><a href="../components/actions.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Guidelines</p><ul><li><a href="../guidelines/principles.html">Principles</a></li><li><a href="../guidelines/writing.html">Writing</a></li><li><a href="../guidelines/colour.html">Colour</a></li><li><a href="../guidelines/typography.html">Typography</a></li><li><a href="../guidelines/hexagon.html">Hexagon</a></li><li><a href="../guidelines/layout.html">Layout &amp; spacing</a></li><li><a href="../guidelines/elevation.html">Elevation</a></li><li><a href="../guidelines/motion.html">Motion</a></li><li><a href="../guidelines/icons.html">Icons</a></li><li><a href="../guidelines/data-viz.html">Data visualisation</a></li><li><a href="../guidelines/accessibility.html" aria-current="page">Accessibility</a></li></ul></nav>
+      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html">Start</a></li><li><a href="../guidelines/principles.html" aria-current="true">Guidelines</a></li><li><a href="../components/actions.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Guidelines</p><ul><li><a href="../guidelines/principles.html">Principles</a></li><li><a href="../guidelines/writing.html">Writing</a></li><li><a href="../guidelines/colour.html">Colour</a></li><li><a href="../guidelines/typography.html">Typography</a></li><li><a href="../guidelines/form.html">Form</a></li><li><a href="../guidelines/layout.html">Layout &amp; spacing</a></li><li><a href="../guidelines/motion.html">Motion</a></li><li><a href="../guidelines/icons.html">Icons</a></li><li><a href="../guidelines/data-viz.html">Exhibits and charts</a></li><li><a href="../guidelines/accessibility.html" aria-current="page">Accessibility</a></li></ul></nav>
     </aside>
     <div class="doc-scrim" data-doc-close-sidebar hidden></div>
 
@@ -53,7 +53,7 @@
       <article class="doc-article">
 <header class="doc-hero">
   <h1>Accessibility</h1>
-  <p class="vc-lead">Vici aims at WCAG 2.2 level AA as the minimum. Some of it is enforced by the build: contrast, the colour-blindness spacing of chart colours, focus colours. The rest depends on how the components are used, and this page explains how.</p>
+  <p class="vc-lead">WCAG 2.2 level AA is Vici's floor. <mark>The build enforces what a script can measure</mark>: contrast, the distance between chart colours, the 13&nbsp;px text floor and the reach of targets. The rest depends on how the components are used, and this page explains how.</p>
 </header>
 
 <h2 id="what-the-system-guarantees">What the system guarantees</h2>
@@ -61,22 +61,23 @@
   <li>Every semantic text pairing reaches at least 4.5:1 in both themes. Body text reaches 7:1 (AAA). See the <a href="../guidelines/colour.html#contrast">contrast table</a>.</li>
   <li>Input borders, unchecked controls, focus rings and chart marks reach 3:1 against their surroundings.</li>
   <li>The six categorical chart colours stay measurably apart under simulated protanopia, deuteranopia and tritanopia.</li>
-  <li>Every interactive component has a visible focus indicator: a 2&nbsp;px ring with a 2&nbsp;px gap, hexagonal on hexagon controls.</li>
+  <li>Every interactive component shows where the focus is: a 2&nbsp;px outline, 2&nbsp;px away from it.</li>
+  <li>No visible text is smaller than 13&nbsp;px, in either theme, on a phone or a desk, and every target is at least 40&nbsp;px each way.</li>
   <li>Native elements come first: <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code> and <code>popover</code> bring keyboard support and semantics for free.</li>
   <li>Animations stop when the user asks for reduced motion.</li>
 </ul>
 
 <h2 id="focus">Focus</h2>
-<p>Focus appears for keyboard users only (<code>:focus-visible</code>), and always in <code>--vc-focus</code>: merlot 700 in light mode, blush in dark mode. Text inputs show it whenever they are focused, because typing needs to see where it goes.</p>
+<p>Focus appears for keyboard users only (<code>:focus-visible</code>), and always in <code>--vc-focus</code>: claret (merlot 700) in the light theme, rose in the dark one, and on the band, a dark island, the dark theme's rose, so it reads on the merlot. Text inputs show it whenever they are focused, because typing needs to see where it goes.</p>
 <div class="doc-demo doc-demo--center"><div class="doc-demo__preview">
-<button class="vc-button">Rectangle</button>
+<button class="vc-button">Button</button>
 <button type="button" class="vc-icon-button vc-icon-button--soft" aria-label="Settings"><span class="vc-icon vc-icon--settings" aria-hidden="true"></span></button>
-<label class="vc-radio"><input type="radio" name="a11y-focus"> Hexagon ring</label>
-<button type="button" class="vc-chip" aria-pressed="false">Capsule ring</button>
-</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-87"><span class="tk-punct">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-button&quot;</span><span class="tk-punct">&gt;</span>Rectangle<span class="tk-punct">&lt;/</span><span class="tk-tag">button</span><span class="tk-punct">&gt;</span>
+<label class="vc-radio"><input type="radio" name="a11y-focus"> Radio</label>
+<button type="button" class="vc-chip" aria-pressed="false">Chip</button>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-87"><span class="tk-punct">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-button&quot;</span><span class="tk-punct">&gt;</span>Button<span class="tk-punct">&lt;/</span><span class="tk-tag">button</span><span class="tk-punct">&gt;</span>
 <span class="tk-punct">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;button&quot;</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-icon-button vc-icon-button--soft&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Settings&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-icon vc-icon--settings&quot;</span> <span class="tk-attr">aria-hidden</span>=<span class="tk-str">&quot;true&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">button</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;</span><span class="tk-tag">label</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-radio&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">input</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;radio&quot;</span> <span class="tk-attr">name</span>=<span class="tk-str">&quot;a11y-focus&quot;</span><span class="tk-punct">&gt;</span> Hexagon ring<span class="tk-punct">&lt;/</span><span class="tk-tag">label</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;button&quot;</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-chip&quot;</span> <span class="tk-attr">aria-pressed</span>=<span class="tk-str">&quot;false&quot;</span><span class="tk-punct">&gt;</span>Capsule ring<span class="tk-punct">&lt;/</span><span class="tk-tag">button</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-87" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+<span class="tk-punct">&lt;</span><span class="tk-tag">label</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-radio&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">input</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;radio&quot;</span> <span class="tk-attr">name</span>=<span class="tk-str">&quot;a11y-focus&quot;</span><span class="tk-punct">&gt;</span> Radio<span class="tk-punct">&lt;/</span><span class="tk-tag">label</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;button&quot;</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-chip&quot;</span> <span class="tk-attr">aria-pressed</span>=<span class="tk-str">&quot;false&quot;</span><span class="tk-punct">&gt;</span>Chip<span class="tk-punct">&lt;/</span><span class="tk-tag">button</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-87" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
 <p class="vc-caption">Press <kbd>Tab</kbd> to move through the demo.</p>
 
 <h2 id="keyboard-patterns">Keyboard patterns</h2>
@@ -108,22 +109,22 @@
   <li>Connect every form control to a visible <code>&lt;label&gt;</code>. Connect help and error text with <code>aria-describedby</code>, and mark errors with <code>aria-invalid="true"</code>.</li>
   <li>Group related radios and checkboxes in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.</li>
   <li>Use <code>role="switch"</code> on switch checkboxes so screen readers announce “on/off”.</li>
-  <li>Give progress bars and hex progress rings <code>role="progressbar"</code>, <code>aria-valuenow</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code> and a label.</li>
+  <li>Give progress bars <code>role="progressbar"</code>, <code>aria-valuenow</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code> and a label.</li>
   <li>Announce toasts in a live region. <code>Vici.toast()</code> creates one with <code>aria-live="polite"</code> and uses <code>role="alert"</code> for errors.</li>
   <li>The How it works guide has no live region: moving focus to each chapter's heading makes screen readers read the chapter once. The current chapter in the list of chapters has <code>aria-current="step"</code>. See <a href="../components/guide.html#behaviour">the guide's behaviour</a>.</li>
-  <li>The byline is two links with full names: the person link reads “Victor Pflüger on LinkedIn”, and the globe is labelled “Victor Pflüger's website”. Both are at least 24 × 24&nbsp;px, the WCAG 2.2 minimum for targets.</li>
-  <li>Charts need a text alternative: an <code>aria-label</code> that states the finding, plus the data as a table.</li>
+  <li>The byline is two links with full names: the person link reads “Victor Pflüger on LinkedIn”, and the globe is labelled “Victor Pflüger's website”. Both are 40&nbsp;px targets.</li>
+  <li>Charts need a text alternative: an <code>aria-label</code> that states the finding, plus the data as a table. Bars (<code>.vc-bars</code>) are rows of HTML, so a screen reader reads each label and value, and the claim states the point in words.</li>
 </ul>
 
 <h2 id="contrast-themes-and-text-size">Contrast themes and text size</h2>
 <ul>
-  <li>Windows contrast themes (forced colours) replace the palette with a few system colours and drop background colours. Vici repaints everything it draws with backgrounds, such as icons, hexagon rings, check marks, switches, ratings and focus rings, in system colours, so every control stays visible and operable.</li>
+  <li>Windows contrast themes (forced colours) replace the palette with a few system colours and drop background colours. Vici repaints everything it draws with backgrounds in system colours, so every control stays visible and operable: icons, check marks, switches, ratings and focus rings, the band's marks and the page on show. The highlighter becomes the system's mark colour, so a marked figure stays marked.</li>
   <li>Sizes are in <code>rem</code>, so controls and labels grow with the reader's font size setting. Checkboxes, radios and switches grow with it, and long labels wrap without overlapping.</li>
   <li>Every page reflows at 320&nbsp;px without horizontal scrolling. Wide tables and charts scroll inside their own frame.</li>
 </ul>
 
 <h2 id="colour-is-never-the-only-signal">Colour is never the only signal</h2>
-<p>Status always combines colour with an icon and words. Selected chips show a filled shape <em>and</em> a check. Trends pair sage or coral with an arrow. Rating cells change from outline to solid, not only from grey to honey.</p>
+<p>Status always combines colour with an icon and words. A pressed chip fills with ink <em>and</em> shows a check. A change pairs green or red with an arrow. Rating cells change from outline to filled, not only in colour. An exhibit's point is drawn in merlot and named in the claim.</p>
 
 <h2 id="testing">Testing</h2>
 <ol>
@@ -134,7 +135,7 @@
   <li>Run <code>npm run check</code> after changing tokens. It fails on contrast regressions.</li>
 </ol>
 
-<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../guidelines/data-viz.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Data visualisation</span></a><a class="doc-pager__link doc-pager__link--next" href="../components/actions.html" rel="next"><span class="doc-pager__dir">Next</span><span>Actions</span></a></nav>
+<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../guidelines/data-viz.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Exhibits and charts</span></a><a class="doc-pager__link doc-pager__link--next" href="../components/actions.html" rel="next"><span class="doc-pager__dir">Next</span><span>Actions</span></a></nav>
       </article>
 <nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#what-the-system-guarantees">What the system guarantees</a></li><li><a href="#focus">Focus</a></li><li><a href="#keyboard-patterns">Keyboard patterns</a></li><li><a href="#semantics-checklist">Semantics checklist</a></li><li><a href="#contrast-themes-and-text-size">Contrast themes and text size</a></li><li><a href="#colour-is-never-the-only-signal">Colour is never the only signal</a></li><li><a href="#testing">Testing</a></li></ul></nav>
     </main>

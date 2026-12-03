@@ -2,7 +2,7 @@
 title: Iconography
 nav: Icons
 section: Guidelines
-order: 9
+order: 8
 icon: sparkle
 layout: wide
 description: An original set of line icons ruled on a 24 px grid with one 1.6 px stroke, used as CSS classes, a sprite or inline SVG.
@@ -22,16 +22,16 @@ description: An original set of line icons ruled on a 24 px grid with one 1.6 px
 <!-- demo center -->
 <span class="vc-icon vc-icon--search" aria-hidden="true"></span>
 <span class="vc-icon vc-icon--sparkle vc-icon--lg vc-text-accent" aria-hidden="true"></span>
-<span class="vc-icon vc-icon--chart-line vc-icon--xl" style="color: var(--vc-fjord-600)" aria-hidden="true"></span>
+<span class="vc-icon vc-icon--chart-line vc-icon--xl vc-text-muted" aria-hidden="true"></span>
 <button type="button" class="vc-button vc-button--secondary"><span class="vc-icon vc-icon--download" aria-hidden="true"></span>Export</button>
 <!-- /demo -->
 <p>Sizes: <code>--xs</code> 14&nbsp;px, <code>--sm</code> 16&nbsp;px, default 20&nbsp;px, <code>--lg</code> 24&nbsp;px, <code>--xl</code> 32&nbsp;px, or any value through <code>--vc-icon-size</code>.</p>
 
 <h3>From the sprite</h3>
 <pre><code>&lt;svg class="my-icon" width="24" height="24" aria-hidden="true"&gt;
-  &lt;use href="/dist/vici-icons.svg#vc-search"&gt;&lt;/use&gt;
+  &lt;use href="vici/dist/vici-icons.svg#vc-search"&gt;&lt;/use&gt;
 &lt;/svg&gt;</code></pre>
-<p>Sprites only work from the same origin, so copy <code>dist/vici-icons.svg</code> into your site. The single SVG files are in <code>src/icons/</code> for design tools and inline use.</p>
+<p>A sprite only works from the same origin as the page, which <code>vici/dist/vici-icons.svg</code> is in a page's own copy of Vici. The single SVG files are in <code>src/icons/</code> of the repository, for design tools and for drawing an icon inline.</p>
 
 <h2>Drawing new icons</h2>
 <ul>

@@ -274,6 +274,12 @@
     if (grid) grid.toggleAttribute('data-playing');
   });
 
+  // Motion page: a decision moves a key figure through Vici.figure(), which draws the highlighter across it.
+  document.addEventListener('click', function (e) {
+    var b = e.target instanceof Element ? e.target.closest('[data-doc-figure]') : null;
+    if (b && window.Vici && window.Vici.figure) window.Vici.figure(b.getAttribute('data-doc-figure'), b.getAttribute('data-doc-figure-text'));
+  });
+
   // Build a prototype, Nothing is kept: the key lives in this variable and nowhere else, so a reload forgets it.
   var heldKey = null;
   function masked(v) {

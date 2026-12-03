@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Documentation integrity: required guideline topics and sections exist, every page has the
-// basic document metadata, ids are unique, and every internal link and anchor resolves. The docs
+// basic document metadata, ids are unique, and every internal link and anchor resolves. A moved page
+// leaves a redirect page at its old address, and no page links to a moved address. Pages rebuilt for 2.0
+// use only the classes and custom properties 2.0 ships. The docs
 // pages and starters also keep to the Writing guideline's checkable rules: no eyebrows or aurora,
 // no numbered headings with a middle dot, no list items that start with a bold label and a colon,
 // no em dashes as punctuation, no stock words from src/docs/banned-words.json, no escaped quotes
@@ -8,8 +10,9 @@
 // example and passes a clean one.
 import { existsSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
-import { ROOT, read, sitePages } from './lib/files.mjs';
+import { ROOT, read, sitePages, redirectPages } from './lib/files.mjs';
 import { writingProblems, BANNED } from './lib/writing.mjs';
+import { bylineProblems, profile } from './lib/byline.mjs';
 
 // ------------------------------------------------------------- writing rules
 // Prototypes import the rule from scripts/lib/writing.mjs; this export stays for older imports.
@@ -68,16 +71,17 @@ for (const page of pages) {
 
 // Required guideline topics, by page and section id.
 const REQUIRED = {
-  'guidelines/principles.html': ['the-idea-a-honeycomb', 'principles', 'signed', 'explained'],
-  'guidelines/writing.html': ['voice', 'headings-and-labels', 'short-forms', 'numbers-and-units', 'punctuation', 'patterns-vici-doesnt-use', 'stock-words', 'german'],
-  'guidelines/colour.html': ['the-base-colour', 'palette', 'colour-coding', 'status-separation', 'semantic-tokens', 'contrast', 'the-dark-theme'],
-  'guidelines/typography.html': ['typefaces', 'type-scale', 'text-styles', 'capitals', 'numbers'],
-  'guidelines/hexagon.html': ['anatomy', 'where-cells-appear', 'cells-carry-meaning', 'sizes', 'rectangles', 'recipes', 'honeycomb-layout'],
-  'guidelines/layout.html': ['spacing-scale', 'containers-and-breakpoints', 'layout-primitives'],
-  'guidelines/elevation.html': ['surface-levels', 'shadows', 'layers-z-index'],
-  'guidelines/motion.html': ['durations-and-easing', 'reduced-motion'],
-  'guidelines/icons.html': ['the-set', 'using-icons'],
-  'guidelines/data-viz.html': ['palettes', 'examples', 'rules'],
+  'guidelines/principles.html': ['the-idea', 'principles', 'one-claim', 'one-point', 'signed', 'explained', 'worth', 'ai'],
+  'guidelines/writing.html': ['voice', 'claims-and-captions', 'headings-and-labels', 'short-forms', 'numbers-and-units', 'punctuation', 'patterns-vici-doesnt-use', 'stock-words', 'german'],
+  'guidelines/colour.html': ['the-base-colour', 'the-two-roses', 'palette', 'colour-coding', 'status-separation', 'semantic-tokens', 'contrast', 'the-dark-theme'],
+  'guidelines/typography.html': ['typefaces', 'which-face', 'type-scale', 'text-styles', 'capitals', 'numbers', 'typesetting-german'],
+  // Form (2.0) takes over from Hexagon geometry and Elevation & surfaces, which moved there (MOVED below).
+  'guidelines/form.html': ['corners', 'what-may-be-round', 'rules', 'surfaces', 'shadow', 'layers'],
+  'guidelines/layout.html': ['the-screen', 'spacing-scale', 'containers-and-breakpoints', 'layout-primitives'],
+  'guidelines/motion.html': ['the-highlighter', 'durations-and-easing', 'reduced-motion'],
+  'guidelines/icons.html': ['the-set', 'using-icons', 'drawing-new-icons'],
+  // Exhibits and charts keeps the address of 1.x's Data visualisation.
+  'guidelines/data-viz.html': ['the-exhibit', 'one-point', 'forms', 'palettes', 'rules', 'two-scales'],
   'guidelines/accessibility.html': ['focus', 'keyboard-patterns', 'semantics-checklist'],
   'brand/logo.html': ['symbol', 'lockup', 'app-icon-and-favicon', 'wordmark', 'monogram', 'monogram-ligature', 'monogram-stem', 'monogram-cell', 'monogram-seal', 'monogram-initials', 'monogram-compare', 'usage', 'earlier-concepts'],
   'brand/profile-links.html': ['every-surface', 'byline', 'byline-several', 'byline-anywhere', 'in-footers-and-contact-sections', 'personal-site', 'other-brands-logos', 'link-rules', 'portrait'],
@@ -139,6 +143,93 @@ if (idsOf.has('components/classes.html')) {
 const tokenRows = idsOf.has('start/tokens.html') ? [...new Set([...read('start/tokens.html').matchAll(/<th scope="row"><code>(--vc-[a-z0-9-]+)<\/code><\/th>/g)].map((m) => m[1]))] : [];
 const undeclared = tokenRows.filter((t) => !declared.has(t));
 if (undeclared.length) failures.push(`start/tokens.html names ${undeclared.length} custom properties that dist/vici.css does not declare, such as ${undeclared.slice(0, 5).join(', ')}`);
+
+// Pages rebuilt for 2.0 speak 2.0 only: every vc- class in their markup and their code samples is one
+// dist/vici.css defines, and every custom property they read with var() is declared there and is no 1.x name
+// (src/tokens/renamed.json lists them; their aliases go before 2.0.0). The sections still to be rebuilt are
+// listed with the task that rebuilds them; the list only shrinks, and is empty before 2.0.0.
+const REBUILD_PENDING = { 'components/': 'Task 16', 'brand/': 'Task 17', 'starters/': 'Task 19' };
+// Hooks the build writes into every page that dist/vici.css doesn't style: the inline Vertex and wordmark
+// (scripts/lib/logos.mjs; the docs' own stylesheet sizes them) and the byline's "Built by" (it reads as its line).
+const HOOKS = new Set(['vc-logo', 'vc-wordmark', 'vc-byline__label']);
+const renamed = JSON.parse(read('src/tokens/renamed.json'));
+const own = (o) => Object.keys(o || {}).filter((k) => !k.startsWith('$'));
+const oldProperties = new Set([...own(renamed.properties), ...own(renamed.removed)]);
+const oldFamilies = [...own(renamed.families), ...own(renamed.removedFamilies)];
+const isOldName = (p) => oldProperties.has(p) || oldFamilies.some((f) => p.startsWith(`--vc-${f}-`));
+/** What in a page rebuilt for 2.0 isn't 2.0: a class dist/vici.css doesn't define, a custom property it doesn't
+ *  declare, or a 1.x name it still declares as an alias. */
+function namesProblems(html) {
+  const out = [];
+  const used = new Set([...html.matchAll(/(?<![\w-])class="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter((c) => c.startsWith('vc-')));
+  const unknown = [...used].filter((c) => !cssClasses.includes(c) && !HOOKS.has(c));
+  if (unknown.length) out.push(`uses ${unknown.length} class(es) dist/vici.css doesn't define: ${unknown.slice(0, 6).join(', ')}`);
+  const reads = new Set([...html.matchAll(/var\(\s*(--vc-[a-z0-9-]+)/g)].map((m) => m[1]));
+  const missing = [...reads].filter((p) => !declared.has(p));
+  if (missing.length) out.push(`reads ${missing.length} custom propert(ies) dist/vici.css doesn't declare: ${missing.slice(0, 6).join(', ')}`);
+  const old = [...reads].filter((p) => declared.has(p) && isOldName(p));
+  if (old.length) out.push(`reads ${old.length} 1.x name(s) that 2.0 removes (src/tokens/renamed.json): ${old.slice(0, 6).join(', ')}`);
+  return out;
+}
+// The rule's own test: a removed class, an undeclared property and a 1.x name are caught; 2.0's names and the hooks pass.
+{
+  const planted = { 'a removed class': '<span class="vc-tag vc-hex"></span>', 'an undeclared property': '<p style="color: var(--vc-no-such-token)">x</p>', 'a 1.x name': '<p style="background: var(--vc-lilac-200)">x</p>' };
+  const missed = Object.entries(planted).filter(([, h]) => !namesProblems(h).length).map(([k]) => k);
+  const clean = namesProblems('<p class="vc-lead">A <span class="vc-mark">mark</span></p><svg class="vc-logo"></svg><span class="vc-byline__label">Built by</span><p style="color: var(--vc-point)">x</p>');
+  if (missed.length || clean.length) {
+    console.error(`self-test failed: the 2.0 names rule ${missed.length ? `missed ${missed.join(', ')}` : ''}${clean.length ? `rejected clean markup: ${clean.join('; ')}` : ''}`);
+    process.exit(1);
+  }
+}
+let rebuilt = 0;
+for (const page of pages) {
+  if (Object.keys(REBUILD_PENDING).some((dir) => page.startsWith(dir))) continue;
+  rebuilt++;
+  for (const problem of namesProblems(read(page))) failures.push(`${page} ${problem}`);
+}
+
+// Moved pages. A 1.x address whose page moved keeps a redirect page, which the build writes from
+// src/docs/redirects.json: it sends the reader on at once (a refresh after 0 seconds, which WCAG allows) to a
+// page that exists, at a section it has, and links there for a browser that doesn't follow the refresh. It is
+// a page like the others, signed and in the Writing guideline's words, but no search, list or link leads to it:
+// every link goes to the successor. The moves of the plan's page map (REWORK.md, Plan section 4) are required.
+const MOVED = { 'guidelines/hexagon.html': 'guidelines/form.html', 'guidelines/elevation.html': 'guidelines/form.html' };
+const REDIRECTS = 'src/docs/redirects.json';
+const moves = existsSync(join(ROOT, REDIRECTS)) ? Object.fromEntries(Object.entries(JSON.parse(read(REDIRECTS))).filter(([k]) => !k.startsWith('$'))) : {};
+for (const [from, to] of Object.entries(MOVED)) if ((moves[from]?.to || '').split('#')[0] !== to) failures.push(`${REDIRECTS} does not move ${from} to ${to}`);
+/** What a redirect page lacks: a refresh after 0 seconds to url, a link there, noindex, the page's basics, the
+ *  Writing guideline's words and the byline. */
+function redirectProblems(html, url) {
+  const out = [];
+  if (!html.includes(`<meta http-equiv="refresh" content="0; url=${url}">`)) out.push(`no refresh after 0 seconds to ${url}`);
+  if (!html.includes(`href="${url}"`)) out.push(`no link to ${url} for a browser that doesn't follow the refresh`);
+  if (!html.includes('<meta name="robots" content="noindex">')) out.push('no <meta name="robots" content="noindex">, which keeps search engines out');
+  if (!/<html lang="en-GB"/.test(html) || !/<title>[^<]+<\/title>/.test(html) || (html.match(/<h1[\s>]/g) || []).length !== 1) out.push('a redirect page needs lang="en-GB", a title and one h1');
+  return [...out, ...writingProblems(html), ...bylineProblems(html)];
+}
+// The rule's own test: a redirect page without its link, one that waits before it refreshes and an unsigned one are caught.
+{
+  const url = 'form.html#corners';
+  const byline = `<footer><p class="vc-byline"><span class="vc-byline__label">Built by</span><a href="${profile.linkedin}" rel="author">${profile.name}</a><a href="${profile.website}" rel="author" aria-label="${profile.name}'s website"></a></p></footer>`;
+  const good = `<html lang="en-GB"><head><meta http-equiv="refresh" content="0; url=${url}"><meta name="robots" content="noindex"><title>Moved</title></head><body><h1>Moved</h1><a href="${url}">Go to Form</a>${byline}</body></html>`;
+  const planted = { 'no link': good.replace(`<a href="${url}">Go to Form</a>`, ''), 'a refresh that waits': good.replace('content="0; url', 'content="5; url'), 'no byline': good.replace(byline, '') };
+  const missed = Object.entries(planted).filter(([, h]) => !redirectProblems(h, url).length).map(([k]) => k);
+  const clean = redirectProblems(good, url);
+  if (missed.length || clean.length) {
+    console.error(`self-test failed: the redirect rule ${missed.length ? `missed ${missed.join(', ')}` : ''}${clean.length ? `rejected a complete redirect page: ${clean.join('; ')}` : ''}`);
+    process.exit(1);
+  }
+}
+const redirects = redirectPages();
+for (const [from, entry] of Object.entries(moves)) {
+  if (!redirects.includes(from)) { failures.push(`${from}: no redirect page at the moved address (${REDIRECTS})`); continue; }
+  const [toPath, toHash] = (entry.to || '').split('#');
+  const url = posix.relative(posix.dirname(from), toPath) + (toHash ? `#${toHash}` : '');
+  for (const problem of redirectProblems(read(from), url)) failures.push(`${from}: ${problem}`);
+  if (!idsOf.has(toPath)) failures.push(`${from} moves to ${toPath}, which is not a page`);
+  else if (toHash && !idsOf.get(toPath).has(toHash)) failures.push(`${from} moves to ${entry.to}, which has no section #${toHash}`);
+}
+for (const from of redirects) if (!moves[from]) failures.push(`${from} redirects, but ${REDIRECTS} doesn't list it`);
 const INDEX = 'assets/docs/search-index.js';
 let indexed = 0;
 if (!existsSync(join(ROOT, INDEX))) failures.push(`${INDEX} is missing, so the docs search has nothing to read`);
@@ -248,6 +339,7 @@ for (const page of pages) {
     const [withQuery, hash] = url.split('#');
     const path = withQuery.split('?')[0];
     const target = path ? posix.normalize(posix.join(posix.dirname(page), path)) : page;
+    if (moves[target]) { failures.push(`${page}: links to ${url}, an address that moved; link to ${moves[target].to}`); continue; }
     if (path && !existsSync(join(ROOT, target))) { failures.push(`${page}: broken link ${url}`); continue; }
     if (hash && target.endsWith('.html')) {
       const ids = idsOf.get(target);
@@ -263,6 +355,8 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`${pages.length} pages checked: metadata, unique ids, one h1 each, ${Object.keys(REQUIRED).length} required topics present.`);
+console.log(`${rebuilt} pages rebuilt for 2.0 use only classes and custom properties 2.0 ships (3 planted names caught first); still to rebuild: ${Object.entries(REBUILD_PENDING).map(([dir, task]) => `${dir} (${task})`).join(', ')}.`);
+console.log(`${redirects.length} moved addresses keep a redirect page to their successor (3 planted mistakes caught first), and no page links to one.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
 console.log(`llms.txt and the prototype brief: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);

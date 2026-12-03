@@ -446,7 +446,7 @@
   justify-content: flex-end;
   gap: 2px;
   min-height: 4.75rem;
-  padding: var(--vc-space-2);
+  padding: var(--vc-space-2) calc(var(--vc-space-1) + var(--vc-space-hair));
   border: 0;
   background: var(--sw);
   font: inherit;
@@ -454,7 +454,8 @@
   cursor: copy;
 }
 .doc-swatch__step { font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
-.doc-swatch__hex { font-family: var(--vc-font-mono); font-size: var(--vc-font-size-xs); }
+/* the value without its #, so an 11-step ramp keeps it on one line in the text column; Copy gives the # too */
+.doc-swatch__hex { font-family: var(--vc-font-mono); font-size: var(--vc-font-size-xs); white-space: nowrap; }
 .doc-swatch:focus-visible { outline-offset: -3px; }
 @media (max-width: 767px) {
   .doc-family__ramp { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -515,7 +516,6 @@
   font-size: var(--vc-font-size-xs);
   font-weight: var(--vc-weight-bold);
 }
-.doc-data-cell > span { opacity: 0.9; }
 
 /* ------------------------------------------------------- scales & specimens */
 .doc-type-scale { border-top: 1px solid var(--vc-border-subtle); }
@@ -541,21 +541,8 @@
   font-size: var(--vc-font-size-sm);
 }
 .doc-scale__row code { font-size: var(--vc-font-size-xs); justify-self: start; }
-.doc-scale__bar { height: 0.85rem; background: var(--vc-merlot-300); min-width: 1px; max-width: 100%; }
+.doc-scale__bar { height: 0.85rem; background: var(--vc-data-rest); min-width: 1px; max-width: 100%; }
 
-.doc-radius-grid,
-.doc-cell-scale {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--vc-space-6);
-  margin: var(--vc-space-4) 0 var(--vc-space-6);
-}
-.doc-radius-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: var(--vc-space-4) var(--vc-space-2); }
-.doc-radius { display: grid; justify-items: center; gap: var(--vc-space-1); font-size: var(--vc-font-size-xs); color: var(--vc-text-muted); }
-.doc-radius code { font-size: var(--vc-font-size-xs); }
-.doc-radius > span { width: 4.5rem; height: 4.5rem; border: 2px solid var(--vc-accent-text); background: var(--vc-accent-soft); }
-.doc-cell-scale { align-items: flex-end; }
-.doc-cell-item { display: grid; justify-items: center; gap: var(--vc-space-1); font-size: var(--vc-font-size-xs); color: var(--vc-text-muted); }
 .doc-shadow-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
@@ -564,6 +551,41 @@
 }
 .doc-shadow { display: grid; place-items: end start; height: 6.5rem; padding: var(--vc-space-3); background: var(--vc-surface-raised); }
 .doc-shadow code { font-size: var(--vc-font-size-xs); }
+
+/* Form: each rule of the rules table drawn at its weight and in its colour */
+.doc-rule { display: block; width: 5rem; margin-block: 0.6em; }
+
+/* Colour: the base colour as a panel of the band's merlot, its value in the band's words */
+.doc-base-colour {
+  display: grid;
+  align-content: end;
+  min-height: 13rem;
+  padding: var(--vc-space-6);
+  background: var(--vc-band);
+  color: var(--vc-on-band);
+}
+.doc-base-colour > * { margin: 0; }
+.doc-base-colour .vc-caption,
+.doc-base-colour__values { color: var(--vc-on-band-muted); }
+.doc-base-colour .vc-h2 { color: var(--vc-on-band); }
+.doc-base-colour__values { margin-top: var(--vc-space-2) !important; font-size: var(--vc-font-size-sm); }
+
+/* Typography: the three faces as rows between hairlines, a sample in each face beside what it sets */
+.doc-faces { margin: var(--vc-space-4) 0 var(--vc-space-6); border-top: 1px solid var(--vc-border-subtle); }
+.doc-face {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--vc-space-6);
+  padding: var(--vc-space-5) 0;
+  border-bottom: 1px solid var(--vc-border-subtle);
+}
+.doc-face__sample { margin: 0; font-size: 2.5rem; line-height: 1; white-space: nowrap; }
+.doc-face__about > * { margin: 0; }
+.doc-face__about > * + * { margin-top: var(--vc-space-2); }
+.doc-face__name { font-size: var(--vc-font-size-xl) !important; }
+.doc-face__axes { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+@media (max-width: 767px) { .doc-face { grid-template-columns: minmax(0, 1fr); gap: var(--vc-space-3); } }
 
 .doc-ease-grid {
   display: grid;
@@ -851,8 +873,6 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 /* ---------------------------------------------------------------- changelog */
 /* Its entries are paragraphs in a list: a little air between them. */
 .doc--plain .doc-article > ul > li + li { margin-top: var(--vc-space-3); }
-.doc-palette-band { display: flex; height: 3.5rem; overflow: hidden; margin-top: var(--vc-space-6); box-shadow: 0 0 0 1px var(--vc-border-subtle); /* the merlot end stays visible on the dark canvas */ }
-.doc-palette-band > span { flex: 1; }
 .doc-nav-cards .vc-card__body { gap: var(--vc-space-3); }
 
 /* ---------------------------------------------------------------- brand */
@@ -903,11 +923,6 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 
 /* misc */
 .doc-kbd-row { display: flex; gap: var(--vc-space-1); }
-.doc-anatomy { width: 100%; max-width: 40rem; height: auto; }
-.doc-anatomy text { font-family: var(--vc-font-text); font-size: var(--vc-font-size-xs); fill: var(--vc-text-muted); }
-.doc-anatomy .a-line { stroke: var(--vc-text-subtle); stroke-width: 1; fill: none; stroke-dasharray: 3 3; }
-.doc-anatomy .a-shape { fill: var(--vc-accent-soft); stroke: var(--vc-accent-text); stroke-width: 1.5; }
-.doc-anatomy .a-accent { fill: var(--vc-accent-text); }
 
 /* licence page: the LICENSE file as reflowed paragraphs */
 .doc-licence {

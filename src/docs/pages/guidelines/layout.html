@@ -4,39 +4,52 @@ nav: Layout & spacing
 section: Guidelines
 order: 6
 icon: layout
-description: The 4 px grid, spacing scale, containers, breakpoints and the layout primitives: stack, cluster, grid, split and honeycomb.
+description: How a screen reads from top to bottom, the 4 px grid and its spacing scale, containers and breakpoints, and the layout primitives: stack, cluster, grid and split.
 -->
 <header class="doc-hero">
   <h1>Layout &amp; spacing</h1>
-  <p class="vc-lead">Everything sits on a 4&nbsp;px grid. A handful of layout primitives (stack, cluster, grid, split) cover almost every arrangement, so a page is built from intent rather than from margins.</p>
+  <p class="vc-lead">A Vici screen reads from top to bottom like a page of a deck: <mark>the claim, the exhibits that prove it, then the decision</mark>. Everything sits on a 4&nbsp;px grid, and four layout primitives place it.</p>
 </header>
 
-<h2>Spacing scale</h2>
-<p>A token's number is its multiple of 4&nbsp;px: <code>--vc-space-4</code> is 16&nbsp;px. Small steps separate related things, large steps separate sections.</p>
+<h2 id="the-screen">A screen, top to bottom</h2>
+<p>Every prototype's screen keeps one order, so a partner who has presented one finds their way around the next:</p>
+<ol>
+  <li>The band, 60&nbsp;px of merlot (<code>--vc-band-height</code>): the prototype's name, SIMULATION or LIVE, the run's steps with the current one marked, How it works and the theme.</li>
+  <li>The claim on the left with one sentence of account under it, and two to four key figures on the right.</li>
+  <li>The exhibits: two side by side at 7:5 on a desk, one above the other on a phone.</li>
+  <li>The decision bar, <code>.vc-turn</code>, wherever the story waits for a person.</li>
+  <li>The byline, in a strip at the foot of the screen.</li>
+</ol>
+<p>At 1280&nbsp;×&nbsp;720, a projector's resolution, the claim, the key figures, both exhibits with their source lines, the decision bar and the byline are all in view; on a shorter screen the decision bar and the byline stay in view while the exhibits scroll. <a href="{{root}}start/prototypes.html#page-structure">Build a prototype</a> says what goes into each part.</p>
+<p>A docs page follows the same band. Below it, the section's pages run down the left, the article takes up to 54&nbsp;rem (62&nbsp;rem on a wide page, such as Colour), and from 1200&nbsp;px On this page lists the article's sections on the right.</p>
+
+<h2 id="spacing-scale">Spacing scale</h2>
+<p>A token's number is its multiple of 4&nbsp;px: <code>--vc-space-4</code> is 16&nbsp;px. <code>--vc-space-hair</code>, 2&nbsp;px, is for the finest gaps. Small steps keep related things together, large steps separate sections.</p>
 <!-- @spacing-scale -->
 <div class="vc-table-wrap">
 <table class="vc-table vc-table--compact">
-  <thead><tr><th scope="col">Range</th><th scope="col">Use</th></tr></thead>
+  <caption>Which step for which gap</caption>
+  <thead><tr><th scope="col">Steps</th><th scope="col">Use</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>1</code>–<code>2</code></th><td>Icon to label, inside chips and badges</td></tr>
-    <tr><th scope="row"><code>3</code>–<code>4</code></th><td>Between controls in a group, padding of compact components</td></tr>
-    <tr><th scope="row"><code>5</code>–<code>6</code></th><td>Card padding, gaps in grids</td></tr>
+    <tr><th scope="row"><code>1</code>–<code>2</code></th><td>Icon to label, inside chips and tags</td></tr>
+    <tr><th scope="row"><code>3</code>–<code>4</code></th><td>Between controls in a group, the padding of compact parts</td></tr>
+    <tr><th scope="row"><code>5</code>–<code>6</code></th><td>The padding of a card, the gaps of a grid</td></tr>
     <tr><th scope="row"><code>8</code>–<code>12</code></th><td>Between groups within a section</td></tr>
-    <tr><th scope="row"><code>16</code>–<code>32</code></th><td>Between page sections</td></tr>
+    <tr><th scope="row"><code>16</code>–<code>32</code></th><td>Between the sections of a page</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Containers and breakpoints</h2>
+<h2 id="containers-and-breakpoints">Containers and breakpoints</h2>
 <div class="vc-grid vc-grid--2">
   <div class="vc-table-wrap">
   <table class="vc-table vc-table--compact">
     <caption>Containers (<code>.vc-container</code>)</caption>
-    <thead><tr><th scope="col">Modifier</th><th scope="col" class="vc-num">Max width</th></tr></thead>
+    <thead><tr><th scope="col">Modifier</th><th scope="col" class="vc-num">Widest</th></tr></thead>
     <tbody>
       <tr><th scope="row"><code>--prose</code></th><td class="vc-num"><!-- @token container.prose --></td></tr>
       <tr><th scope="row"><code>--narrow</code></th><td class="vc-num"><!-- @token container.narrow --></td></tr>
-      <tr><th scope="row">(default)</th><td class="vc-num"><!-- @token container.content --></td></tr>
+      <tr><th scope="row">(none)</th><td class="vc-num"><!-- @token container.content --></td></tr>
       <tr><th scope="row"><code>--wide</code></th><td class="vc-num"><!-- @token container.wide --></td></tr>
     </tbody>
   </table>
@@ -55,9 +68,10 @@ description: The 4 px grid, spacing scale, containers, breakpoints and the layou
   </table>
   </div>
 </div>
-<p>Containers add fluid side gutters (16–40&nbsp;px, <code>--vc-gutter</code>). Custom properties can't be used inside media queries, so the breakpoints are documented values. They are also exported to <code>dist/tokens.json</code> and the Tailwind theme.</p>
+<p>Containers add side gutters that grow with the window, from 16 to 40&nbsp;px (<code>--vc-gutter</code>); the band and the decision bar use the same gutters, so their content lines up with the page's. Custom properties can't be read inside media queries, so the breakpoints are values to copy; <code>dist/tokens.json</code> and the Tailwind theme carry them too.</p>
+<p>Some parts change their layout below a width of their own. Below 480&nbsp;px a bar's label stands above its track. Below 900&nbsp;px the guide's list of chapters becomes a strip of numbered squares. On a phone, the run's steps scroll inside the band with the current one in view, and a wide table scrolls inside <code>.vc-table-wrap</code>. Every page reflows at 320&nbsp;px without scrolling sideways.</p>
 
-<h2>Layout primitives</h2>
+<h2 id="layout-primitives">Layout primitives</h2>
 <h3>Stack: vertical rhythm</h3>
 <!-- demo stack -->
 <div class="vc-stack" style="--vc-stack-gap: var(--vc-space-3)">
@@ -69,15 +83,15 @@ description: The 4 px grid, spacing scale, containers, breakpoints and the layou
 <h3>Cluster: things in a row that wrap</h3>
 <!-- demo block -->
 <div class="vc-cluster">
-  <span class="vc-tag vc-tag--fjord">Procurement</span>
-  <span class="vc-tag vc-tag--teal">Supply chain</span>
-  <span class="vc-tag vc-tag--lilac">GenAI</span>
-  <span class="vc-tag vc-tag--honey">Operations</span>
-  <span class="vc-tag vc-tag--sage">Power BI</span>
+  <span class="vc-tag">Procurement</span>
+  <span class="vc-tag">Supply chain</span>
+  <span class="vc-tag">Agentic AI</span>
+  <span class="vc-tag">Operations</span>
+  <span class="vc-tag">Power BI</span>
 </div>
 <!-- /demo -->
 <h3>Grid: responsive columns</h3>
-<p><code>.vc-grid</code> fits as many columns as there is room for, never narrower than <code>--vc-grid-min</code>. <code>.vc-grid--2/3/4</code> fix the number of columns and collapse on small screens. <code>.vc-grid-12</code> with <code>.vc-span-1…12</code> gives a classic 12-column grid from 768&nbsp;px.</p>
+<p><code>.vc-grid</code> fits as many columns as there is room for, none narrower than <code>--vc-grid-min</code>. <code>.vc-grid--2</code>, <code>--3</code> and <code>--4</code> fix the number of columns and collapse on small screens. <code>.vc-grid-12</code> with <code>.vc-span-1</code>…<code>12</code> gives a 12-column grid from 768&nbsp;px.</p>
 <!-- demo block -->
 <div class="vc-grid" style="--vc-grid-min: 9rem; --vc-grid-gap: var(--vc-space-3)">
   <div class="vc-card vc-card--flat"><div class="vc-card__body">One</div></div>
@@ -86,36 +100,37 @@ description: The 4 px grid, spacing scale, containers, breakpoints and the layou
   <div class="vc-card vc-card--flat"><div class="vc-card__body">Four</div></div>
 </div>
 <!-- /demo -->
-<h3>Split: sidebar and main</h3>
-<p><code>.vc-split</code> puts a side pane (<code>--vc-split-side</code>, default 18rem) next to a fluid main pane and stacks them when the main pane would get too narrow. No media query needed.</p>
+<h3>Split: side and main</h3>
+<p><code>.vc-split</code> puts a side pane (<code>--vc-split-side</code>, 18&nbsp;rem unless you set it) beside a main pane that takes the rest, and stacks them when the main pane would get too narrow. No media query needed.</p>
 <!-- demo block -->
 <div class="vc-split" style="--vc-split-side: 12rem; --vc-split-gap: var(--vc-space-4)">
-  <div class="vc-card vc-card--tinted"><div class="vc-card__body">Side</div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body">Main content takes the remaining width and wraps below the side pane on narrow screens.</div></div>
+  <div class="vc-card vc-card--flat"><div class="vc-card__body">Side</div></div>
+  <div class="vc-card"><div class="vc-card__body">The main pane takes the remaining width and wraps below the side pane on narrow screens.</div></div>
 </div>
 <!-- /demo -->
 
-<h2>Utility classes</h2>
-<p>Single-purpose classes for the cases where a component would be too much. They live in the last cascade layer, so they win over component styles.</p>
+<h2 id="utility-classes">Utility classes</h2>
+<p>Single-purpose classes for when a component would be too much. They sit in the last cascade layer, so they win over the components' styles.</p>
 <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+  <caption>The utility classes</caption>
   <thead><tr><th scope="col">Classes</th><th scope="col">Effect</th></tr></thead>
   <tbody>
-    <tr><td><code>.vc-display</code> <code>.vc-h1</code>…<code>.vc-h6</code> <code>.vc-lead</code> <code>.vc-caption</code></td><td>Text styles, independent of the element (see <a href="{{root}}guidelines/typography.html#text-styles">Typography</a>)</td></tr>
-    <tr><td><code>.vc-text-xs</code> <code>-sm</code> <code>-md</code> <code>-lg</code></td><td>Font size from the type scale</td></tr>
-    <tr><td><code>.vc-text-muted</code> <code>.vc-text-subtle</code> <code>.vc-text-accent</code></td><td>Secondary, tertiary and brand-coloured text</td></tr>
+    <tr><td><code>.vc-display</code> <code>.vc-h1</code>…<code>.vc-h6</code> <code>.vc-lead</code> <code>.vc-caption</code></td><td>Text styles on any element (see <a href="{{root}}guidelines/typography.html#text-styles">Typography</a>)</td></tr>
+    <tr><td><code>.vc-text-xs</code> <code>-sm</code> <code>-md</code> <code>-lg</code></td><td>A size from the type scale</td></tr>
+    <tr><td><code>.vc-text-muted</code> <code>.vc-text-subtle</code> <code>.vc-text-accent</code></td><td>Secondary, tertiary and accent text</td></tr>
     <tr><td><code>.vc-mono</code> <code>.vc-tabular</code> <code>.vc-medium</code> <code>.vc-semibold</code></td><td>Monospace, tabular figures, weights</td></tr>
     <tr><td><code>.vc-balance</code> <code>.vc-truncate</code> <code>.vc-nowrap</code> <code>.vc-align-center</code> <code>.vc-align-end</code></td><td>Balanced wrapping, one line with an ellipsis, no wrapping, alignment</td></tr>
-    <tr><td><code>.vc-prose</code></td><td>Long-form text: line length, rhythm, hexagon bullets</td></tr>
-    <tr><td><code>.vc-surface</code> <code>.vc-surface-subtle</code></td><td>Card and subtle backgrounds</td></tr>
-    <tr><td><code>.vc-surface-inverse</code></td><td>A section in the opposite theme: dark on a light page, light on a dark one (see <a href="{{root}}start/theming.html#theme-islands">Theming</a>)</td></tr>
-    <tr><td><code>.vc-bg-honeycomb</code></td><td>Honeycomb line pattern</td></tr>
-    <tr><td><code>.vc-rounded</code> <code>.vc-border</code> <code>.vc-shadow-sm</code> <code>-md</code> <code>-lg</code></td><td>Radius, border and elevation</td></tr>
+    <tr><td><code>.vc-mark</code></td><td>The highlighter, on words that aren't a <code>&lt;mark&gt;</code></td></tr>
+    <tr><td><code>.vc-prose</code></td><td>Long-form text: line length, rhythm, square bullets</td></tr>
+    <tr><td><code>.vc-surface</code> <code>.vc-surface-subtle</code></td><td>The surface or the subtle ground</td></tr>
+    <tr><td><code>.vc-surface-inverse</code></td><td>A section in the other theme: dark on a light page, light on a dark one (see <a href="{{root}}start/theming.html#theme-islands">Theming</a>)</td></tr>
+    <tr><td><code>.vc-border</code> <code>.vc-shadow-lg</code></td><td>A rule round a box; the shadow of what floats (see <a href="{{root}}guidelines/form.html#shadow">Form</a>)</td></tr>
     <tr><td><code>.vc-hide</code> <code>.vc-hide-mobile</code> <code>.vc-hide-desktop</code></td><td>Hide always, below 768&nbsp;px, or from 768&nbsp;px</td></tr>
-    <tr><td><code>.vc-when-light</code> <code>.vc-when-dark</code></td><td>Show only in one page theme, e.g. the moon and sun of a theme toggle</td></tr>
+    <tr><td><code>.vc-when-light</code> <code>.vc-when-dark</code></td><td>Show only in one page theme, such as the moon and the sun of a theme toggle</td></tr>
     <tr><td><code>.vc-visually-hidden</code> <code>.vc-skip-link</code></td><td>Text for screen readers only; a skip link that appears on focus</td></tr>
   </tbody>
 </table></div>
 
-<h2>Density</h2>
-<p>Components default to a comfortable density: 40&nbsp;px controls and 16–20&nbsp;px card padding. For data-heavy screens, use the small control size (<code>--sm</code> modifiers, 32&nbsp;px), <code>.vc-table--compact</code> and a <code>--vc-space-3</code> grid gap. Don't go below 32&nbsp;px for anything clickable on a touch screen. 44&nbsp;px is the comfortable minimum for touch targets.</p>
-<p>At the default size every target takes at least 40&nbsp;px each way, also where the control draws smaller: a segmented option's radio covers the control's padding around it, a switch's label reaches above and below its track, a slider's box is centred on its thumb, the summary that opens a chart's numbers and the live-run dialog's acknowledgement reach above and below their line. Each gives the extra space back to the layout. <code>scripts/check-targets.mjs</code> measures them.</p>
+<h2 id="density">Density</h2>
+<p>Parts default to a comfortable density: 40&nbsp;px controls and 20&nbsp;px of padding in a card. For a screen full of data, use the small size of a control (the <code>--sm</code> modifiers, 32&nbsp;px), <code>.vc-table--compact</code> and a grid gap of <code>--vc-space-3</code>. Nothing clickable on a touch screen goes below 32&nbsp;px, and 44&nbsp;px is the comfortable minimum for a finger.</p>
+<p>At the default size every target takes at least 40&nbsp;px each way, also where the control draws smaller: a segmented option's radio covers the control's padding around it, a switch's label reaches above and below its track, a slider's box is centred on its thumb, and the summary that opens a chart's numbers and the live-run dialog's acknowledgement reach above and below their line. Each gives the extra space back to the layout. <code>scripts/check-targets.mjs</code> measures them.</p>

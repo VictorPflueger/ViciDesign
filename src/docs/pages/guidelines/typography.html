@@ -3,110 +3,122 @@ title: Typography
 section: Guidelines
 order: 4
 icon: type
-description: Bricolage Grotesque for headlines, Inter for reading and UI, JetBrains Mono for code. All three are open source, self-hosted and variable.
+description: Source Serif 4 for claims, headings and figures, Source Sans 3 for everything a person reads to work a screen, Source Code Pro for code; the type scale, text styles and numbers.
 -->
 <header class="doc-hero">
   <h1>Typography</h1>
-  <p class="vc-lead">Three free, open-source variable fonts with clear jobs: a characterful grotesque for headlines, a highly legible sans for everything you read and click, and a monospace for code and identifiers. All three ship with Vici under the SIL Open Font License 1.1.</p>
+  <p class="vc-lead">Three open-source faces with one job each: <mark>Source Serif 4 states the claim and its figures</mark>, Source Sans 3 carries everything a person reads to work the screen, and Source Code Pro sets code. All three ship with Vici under the SIL Open Font License.</p>
 </header>
 
-<h2>Typefaces</h2>
-<div class="vc-grid" style="--vc-grid-min: 15rem">
-  <article class="vc-card">
-    <div class="vc-card__body">
-      <p class="vc-caption">Display</p>
-      <p style="margin:0;font-family:var(--vc-font-display);font-size:3.25rem;font-weight:650;letter-spacing:-0.03em;line-height:1">Aa Gg</p>
-      <h3 class="vc-card__title">Bricolage Grotesque</h3>
-      <p class="vc-card__meta">Headlines H1–H3, display numbers, the wordmark. Its optical-size axis adds ink traps and tighter spacing at large sizes, which gives headlines a crafted, personal look.</p>
+<h2 id="typefaces">Typefaces</h2>
+<div class="doc-faces">
+  <div class="doc-face">
+    <p class="doc-face__sample" style="font-family:var(--vc-font-display);font-weight:600" aria-hidden="true">Aa €1.51m</p>
+    <div class="doc-face__about">
+      <h3 class="doc-face__name">Source Serif 4</h3>
+      <p>Claims, headings and figures. Its optical size axis draws large sizes finer and small sizes sturdier, so a claim and a key figure stay crisp on a phone and on a projector.</p>
+      <p class="doc-face__axes">Weight 200–900, optical size 8–60, <code>--vc-font-display</code></p>
     </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">wght 200–800</span><span class="vc-tag vc-tag--sm">opsz 12–96</span></div>
-  </article>
-  <article class="vc-card">
-    <div class="vc-card__body">
-      <p class="vc-caption">Text &amp; UI</p>
-      <p style="margin:0;font-family:var(--vc-font-text);font-size:3.25rem;font-weight:550;letter-spacing:-0.02em;line-height:1">Aa Gg</p>
-      <h3 class="vc-card__title">Inter</h3>
-      <p class="vc-card__meta">Body copy, labels, buttons, tables, H4–H6. Built for screens, with tabular figures, a large x-height and clear shapes that keep small UI text readable.</p>
+  </div>
+  <div class="doc-face">
+    <p class="doc-face__sample" style="font-family:var(--vc-font-text);font-weight:500" aria-hidden="true">Aa 745</p>
+    <div class="doc-face__about">
+      <h3 class="doc-face__name">Source Sans 3</h3>
+      <p>Body text, labels, buttons, tables, captions and source lines. It stays open and clear at the small sizes of an interface, and has tabular figures for columns of numbers.</p>
+      <p class="doc-face__axes">Weight 200–900, with italics, <code>--vc-font-text</code></p>
     </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">wght 100–900</span><span class="vc-tag vc-tag--sm">opsz 14–32</span><span class="vc-tag vc-tag--sm">italic</span></div>
-  </article>
-  <article class="vc-card">
-    <div class="vc-card__body">
-      <p class="vc-caption">Code &amp; data</p>
-      <p style="margin:0;font-family:var(--vc-font-mono);font-size:3rem;font-weight:500;line-height:1.05">Aa 0O</p>
-      <h3 class="vc-card__title">JetBrains Mono</h3>
-      <p class="vc-card__meta">Code, IDs, keyboard keys, hex values. Distinguishes 0/O and 1/l/I at a glance, which matters for data work.</p>
+  </div>
+  <div class="doc-face">
+    <p class="doc-face__sample" style="font-family:var(--vc-font-mono)" aria-hidden="true">0O 1lI</p>
+    <div class="doc-face__about">
+      <h3 class="doc-face__name">Source Code Pro</h3>
+      <p>Code, class and token names, file names, keys and hex values. It tells 0 from O and 1 from l and I at a glance.</p>
+      <p class="doc-face__axes">Weight 200–900, <code>--vc-font-mono</code></p>
     </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">wght 100–800</span></div>
-  </article>
+  </div>
 </div>
-<p>The fonts load from <code>assets/fonts/</code> next to the stylesheet. Latin and Latin Extended subsets are split by <code>unicode-range</code>, so a German page downloads one file per family (umlauts and ß are part of the base Latin subset). To swap a family, override <code>--vc-font-display</code>, <code>--vc-font-text</code> or <code>--vc-font-mono</code>.</p>
+<p>The fonts load from <code>assets/fonts/</code> beside the stylesheet, as WOFF2 files with their licences. Latin and Latin Extended are split by <code>unicode-range</code>, so a German page downloads one file per face: umlauts and ß are in the Latin subset. To swap a face, override <code>--vc-font-display</code>, <code>--vc-font-text</code> or <code>--vc-font-mono</code>.</p>
 
-<h2>Type scale</h2>
-<p>Sizes from <code>2xs</code> to <code>2xl</code> are fixed. Headline sizes from <code>3xl</code> upwards are fluid: they grow with the viewport between the two values given, so a hero never overflows on a phone.</p>
+<h2 id="which-face">Which face for what</h2>
+<p>The serif sets what a screen states, the sans what a person operates. On a screen read from across a room, the claim and its figures have to stand apart from the controls around them.</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>What each face sets</caption>
+  <thead><tr><th scope="col">Face</th><th scope="col">Sets</th><th scope="col">Never sets</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Source Serif 4</th><td>The claim, headings <code>h1</code>–<code>h3</code>, key figures, the values of bars, quotations, the titles of cards, callouts and the decision bar</td><td>Controls, labels, table cells and body text</td></tr>
+    <tr><th scope="row">Source Sans 3</th><td>Body text, headings <code>h4</code>–<code>h6</code>, buttons, labels, tables, exhibit captions and source lines</td><td>The claim and key figures</td></tr>
+    <tr><th scope="row">Source Code Pro</th><td>Code, class and token names, file names, keys and hex values</td><td>Words that aren't code, or a look of being technical</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="type-scale">Type scale</h2>
+<p>The smallest size, <code>xs</code> at 13&nbsp;px, is the floor: no visible text on a page or a starter is smaller, and <code>npm run check:render</code> fails on any that is. Notes under a figure and the numbers on an axis sit at 14&nbsp;px, because a projector in a lit room needs them. Sizes up to <code>2xl</code> are fixed; from <code>3xl</code> they are fluid and grow with the window between the two values given, so a heading never overflows on a phone. The 1.x size <code>--vc-font-size-2xs</code> becomes <code>--vc-font-size-xs</code>.</p>
 <!-- @type-scale -->
 
-<h2>Text styles</h2>
-<p>The elements <code>h1</code>–<code>h6</code> are styled without classes. The same styles also exist as classes (<code>.vc-h1</code> … <code>.vc-h6</code>, <code>.vc-display</code>, <code>.vc-lead</code>, <code>.vc-caption</code>), so the visual size can differ from the document outline. The specimen below uses the classes.</p>
+<h2 id="text-styles">Text styles</h2>
+<p>The elements <code>h1</code>–<code>h6</code> are styled without classes. The same styles also exist as classes (<code>.vc-h1</code>…<code>.vc-h6</code>, <code>.vc-display</code>, <code>.vc-lead</code>, <code>.vc-caption</code>), so the size you see can differ from the document's outline. The specimen below uses the classes.</p>
 <!-- demo block -->
 <p class="vc-display" style="margin:0 0 var(--vc-space-4)">Display</p>
-<p class="vc-h1">Heading 1 in Bricolage</p>
-<p class="vc-h2">Heading 2 in Bricolage</p>
-<p class="vc-h3">Heading 3 in Bricolage</p>
-<p class="vc-h4">Heading 4 in Inter</p>
-<p class="vc-h5">Heading 5 in Inter</p>
-<p class="vc-h6">Heading 6 in Inter</p>
-<p class="vc-lead">A lead paragraph introduces a page. It's set a step larger and in the muted text colour.</p>
-<p>Body text is Inter at 16&nbsp;px with a line height of 1.5. Use <strong>semibold for emphasis</strong>, <em>italics for titles and terms</em>, <a href="#text-styles">links in merlot</a>, <code>inline code</code> and <kbd>Ctrl</kbd> + <kbd>K</kbd> for keys.</p>
-<p class="vc-caption">Caption, 12 px, muted. For figure notes, sources and timestamps.</p>
+<p class="vc-h1">Heading 1 in Source Serif 4</p>
+<p class="vc-h2">Heading 2 in Source Serif 4</p>
+<p class="vc-h3">Heading 3 in Source Serif 4</p>
+<p class="vc-h4">Heading 4 in Source Sans 3</p>
+<p class="vc-h5">Heading 5 in Source Sans 3</p>
+<p class="vc-h6">Heading 6 in Source Sans 3</p>
+<p class="vc-lead">A lead introduces a page. It is a step larger and in the muted text colour.</p>
+<p>Body text is Source Sans 3 at 16&nbsp;px on a line height of 1.5. Use <strong>semibold for emphasis</strong>, <em>italics for titles and terms</em>, <a href="#text-styles">links in claret</a>, <mark>the highlighter for the point</mark>, <code>inline code</code> and <kbd>Ctrl</kbd> + <kbd>K</kbd> for keys.</p>
+<p class="vc-caption">A caption, 13&nbsp;px and muted, for a note under a figure or a timestamp.</p>
 <!-- /demo -->
+<p>The claim (<code>.vc-claim</code>) is the serif at <code>--vc-claim-size</code>, 28 to 40&nbsp;px, and is at most 30ch wide; a key figure's numeral is the serif at <code>--vc-figure-size</code>, 28 to 36&nbsp;px. Both are on <a href="{{root}}guidelines/data-viz.html">Exhibits and charts</a>.</p>
 
 <h3 id="capitals">When to use capitals</h3>
-<p>Write every heading and label in sentence case. A few short component labels are set in capitals by CSS: table column headers, group titles in the side navigation and in menus, divider labels, timeline dates and the initials in an avatar. Write their text in sentence case too and let the style add the capitals, so a screen reader doesn't take a word for an abbreviation and spell it out. The one other place for capitals is a status word that has to read from across the room, such as SIMULATION or LIVE on a prototype that is being presented.</p>
+<p>Write every heading and label in sentence case, table headers included. CSS sets two short labels in capitals: the label of a divider and the initials in an avatar. Write their text in sentence case too and let the style add the capitals, so a screen reader doesn't take a word for an abbreviation and spell it out. The one other place for capitals is a status word that has to read from across a room, such as SIMULATION or LIVE on the band of a prototype that is being presented.</p>
 
-<h2>Numbers</h2>
-<p>Numbers in tables, KPIs and anything that changes live use <strong>tabular figures</strong>. Every digit is equally wide, so columns line up and values don't jitter while they update. Vici's tables and stat cards switch them on automatically; elsewhere add <code>.vc-tabular</code>.</p>
+<h2 id="numbers">Numbers</h2>
+<p>Figures that line up use <strong>tabular figures</strong>: every digit is equally wide, so columns align and values don't jitter while they update. Number cells (<code>.vc-num</code>), key figures, the values and axis of bars and the numbers of exhibits switch them on; elsewhere add <code>.vc-tabular</code>.</p>
 <!-- demo start -->
 <div class="vc-stack vc-stack--xs">
   <span class="vc-caption">Proportional (default)</span>
-  <span style="font-size:1.25rem">1.111.111 €<br>9.807.420 €<br>4.040.404 €</span>
+  <span style="font-size:1.25rem">€1,111,111<br>€9,807,420<br>€4,040,404</span>
 </div>
 <div class="vc-stack vc-stack--xs">
   <span class="vc-caption">Tabular (.vc-tabular)</span>
-  <span class="vc-tabular" style="font-size:1.25rem">1.111.111 €<br>9.807.420 €<br>4.040.404 €</span>
+  <span class="vc-tabular" style="font-size:1.25rem">€1,111,111<br>€9,807,420<br>€4,040,404</span>
 </div>
 <!-- /demo -->
 <ul>
-  <li>Right-align numbers in tables, and align the column heading with them.</li>
+  <li>Right-align numbers in tables, and align the column's heading with them.</li>
   <li>Use the same number of decimals in a column.</li>
-  <li>Use a thin space or the locale's separator for thousands. German pages use <code>1.234,5</code>, English pages <code>1,234.5</code>.</li>
+  <li>Follow the page's language for separators: German pages write <code>1.234,5</code>, English pages <code>1,234.5</code>. See <a href="{{root}}guidelines/writing.html#numbers-and-units">Numbers and units</a>.</li>
 </ul>
 
-<h2>Line length and rhythm</h2>
+<h2 id="line-length-and-rhythm">Line length and rhythm</h2>
 <ul>
-  <li>Keep reading text between 55 and 75 characters per line. <code>.vc-prose</code> and <code>--vc-container-prose</code> (50ch, about 65 characters of Inter) do this for you.</li>
-  <li>Body line height is 1.5, long-form prose 1.65, headlines 1.02–1.3. Larger text needs less leading.</li>
-  <li>Headlines get tighter letter-spacing as they grow (<code>--vc-tracking-display</code>). All-caps labels get wider spacing (<code>--vc-tracking-caps</code>).</li>
-  <li>Headings use <code>text-wrap: balance</code> and paragraphs <code>text-wrap: pretty</code>, so lines break evenly without manual line breaks.</li>
+  <li>Keep reading text between 55 and 75 characters a line. <code>.vc-prose</code> and <code>--vc-container-prose</code> (50ch) do it for you. A claim is at most 30ch wide, a source line 90ch and the ask in the decision bar 75ch, so the bar stays one line high on a projector.</li>
+  <li>Body text sits on a line height of 1.5, leads and long prose on 1.65, headings on 1.08 to 1.18 and the claim on 1.12. Larger text needs less leading.</li>
+  <li>Headings tighten their letter-spacing as they grow (<code>--vc-tracking-display</code>, <code>--vc-tracking-heading</code>); capitals get wider spacing (<code>--vc-tracking-caps</code>).</li>
+  <li>Headings and claims use <code>text-wrap: balance</code> and paragraphs <code>text-wrap: pretty</code>, so lines break evenly without manual line breaks.</li>
 </ul>
 
-<h2>Typesetting German</h2>
-<p>For pages in German, a few details make the difference between translated and professionally set:</p>
+<h2 id="typesetting-german">Typesetting German</h2>
+<p>For pages in German, a few details make the difference between translated and properly set:</p>
 <ul>
   <li>Set <code>lang="de"</code> on <code>&lt;html&gt;</code>. Screen readers then pronounce the text correctly, and <code>hyphens: auto</code> can break long compounds such as <em>Datenschutzgrundverordnung</em>.</li>
   <li>Use German quotation marks „…“ and ‚…‘, real dashes (– for ranges and parenthetical asides), and a non-breaking space between number and unit: <code>20&amp;nbsp;%</code>, <code>5&amp;nbsp;GB</code>.</li>
-  <li>The fonts include ß and the capital ẞ for all-caps labels.</li>
+  <li>The faces include ß and the capital ẞ for words in capitals.</li>
 </ul>
 
 <div class="doc-dos">
   <div class="doc-do">
     <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
-    <div class="doc-do__stage"><p class="vc-h3" style="margin:0">Quarterly review</p></div>
-    <p>Use Bricolage for short, large headlines, and keep them to a line or two.</p>
+    <div class="doc-do__stage"><p class="vc-h3" style="margin:0">Merging saves <mark>€1.51m a year</mark></p></div>
+    <p>Set the claim and its figures in the serif, short and large.</p>
   </div>
   <div class="doc-dont">
     <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
-    <div class="doc-do__stage"><p style="margin:0;font-family:var(--vc-font-display);font-size:var(--vc-font-size-sm)">Small body text set in the display face is harder to read at UI sizes.</p></div>
-    <p>Don't set body text, labels or table cells in the display face. That's Inter's job.</p>
+    <div class="doc-do__stage"><p style="margin:0;font-family:var(--vc-font-display);font-size:var(--vc-font-size-sm)">A label or a table cell set in the serif reads like a footnote.</p></div>
+    <p>Don't set controls, labels, table cells or body text in the serif. That is the sans's job.</p>
   </div>
 </div>

@@ -1,50 +1,62 @@
 <!--
 title: Motion
 section: Guidelines
-order: 8
+order: 7
 icon: zap
-description: Five durations and four easing curves; motion that explains change, stays quick and respects reduced-motion settings.
+description: One motion of Vici's own, the highlighter drawn across a figure a decision moved; transitions of 150 to 250 ms that show state; and nothing that moves under reduced motion.
 -->
 <header class="doc-hero">
   <h1>Motion</h1>
-  <p class="vc-lead">Motion in Vici explains what changed. It never decorates. It is quick enough that nobody waits for it, soft enough to feel calm, and it switches itself off when the operating system asks for reduced motion.</p>
+  <p class="vc-lead">Motion in Vici shows that something changed, and nothing else. <mark>One motion is Vici's own</mark>: the highlighter drawn across a figure that a decision just moved.</p>
 </header>
 
-<h2>Principles</h2>
-<div class="vc-grid vc-grid--3">
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title">Quick</h3><p class="vc-card__meta">Most transitions finish in 130–210&nbsp;ms. Only dialogs and drawers take longer.</p></div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title">Directional</h3><p class="vc-card__meta">Things enter fast and land softly, and leave the other way round. Elements move from where they came from.</p></div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title">Optional</h3><p class="vc-card__meta">Every interaction works without animation. Reduced motion turns it off, except for the spinner's slow sweep.</p></div></div>
+<h2 id="the-highlighter">The highlighter's stroke</h2>
+<p>When a person decides and a key figure moves, the room has to see which figure moved. <code>Vici.figure()</code> sets the new value and draws the highlighter across it from left to right; the stroke takes <code>--vc-highlight-duration</code>, <!-- @token component.highlight.duration -->, on the entering curve. Press a button to see it:</p>
+<!-- demo nocode -->
+<div class="vc-figures">
+  <div class="vc-stat" id="motion-relief"><span class="vc-stat__label">Relief a year</span><span class="vc-stat__value">€1.45m</span><span class="vc-stat__note">of the option chosen</span></div>
 </div>
+<div class="vc-cluster vc-cluster--sm">
+  <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-doc-figure="motion-relief" data-doc-figure-text="€1.51m">Choose the merge</button>
+  <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-doc-figure="motion-relief" data-doc-figure-text="€1.45m">Choose the lookup</button>
+</div>
+<!-- /demo -->
+<p>In a prototype, the code that carries out a decision moves the figure:</p>
+<pre><code>// the figure with id="relief" now reads €1.51m, under the highlighter
+Vici.figure('relief', '€1.51m');</code></pre>
+<ul>
+  <li>The figure carries <code>data-vc-changed</code> while it is marked, and the mark stays until the figure is set again.</li>
+  <li>One decision can move several figures, so <code>Vici.figure()</code> leaves the marks on the others. To mark only the latest, set the others with <code>{ mark: false }</code> first.</li>
+  <li>Nothing else on a screen moves on its own: no counting up, no page-load or scroll animation.</li>
+</ul>
 
-<h2>Durations and easing</h2>
+<h2 id="durations-and-easing">Durations and easing</h2>
+<p>Interface transitions take 150 to 250&nbsp;ms and show a state: a colour on hover, a knob that slides, a dialog that opens. Three curves set the pace: standard for a change in place, enter for what comes in (a fast start and a soft landing) and exit for what leaves (a gentle start and a quick finish).</p>
 <!-- @motion-table -->
 <p><button type="button" class="vc-button vc-button--secondary vc-button--sm" data-doc-play=".doc-ease-grid"><span class="vc-icon vc-icon--play" aria-hidden="true"></span>Play the curves</button></p>
 
-<h2>Patterns</h2>
+<h2 id="patterns">Patterns</h2>
 <div class="vc-table-wrap">
 <table class="vc-table">
+  <caption>Which change moves how</caption>
   <thead><tr><th scope="col">Change</th><th scope="col">Duration</th><th scope="col">Easing</th><th scope="col">Example</th></tr></thead>
   <tbody>
-    <tr><td>Colour, border, background</td><td><code>quick</code></td><td><code>standard</code></td><td>Button hover, row hover</td></tr>
-    <tr><td>Toggle</td><td><code>base</code></td><td><code>bounce</code></td><td>Switch knob, checkbox tick</td></tr>
-    <tr><td>Reveal</td><td><code>base</code>–<code>slow</code></td><td><code>enter</code></td><td>Menu, toast, radio dot growing</td></tr>
-    <tr><td>Dismiss</td><td><code>base</code></td><td><code>exit</code></td><td>Toast leaving</td></tr>
-    <tr><td>Overlay</td><td><code>slow</code></td><td><code>enter</code></td><td>Dialog, drawer</td></tr>
-    <tr><td>Loading</td><td>900&nbsp;ms loop</td><td>linear</td><td>Spinner sweep</td></tr>
-    <tr><td>Attention</td><td>1.4&nbsp;s, three times</td><td><code>standard</code></td><td>The button a person presses next, <code>vc-attention</code>; then a soft frame stays (see <a href="{{root}}components/guide.html#steps">Presenting step by step</a>)</td></tr>
+    <tr><td>Press</td><td><code>instant</code></td><td><code>standard</code></td><td>A button's press, a table row's hover</td></tr>
+    <tr><td>Colour, rule, ground</td><td><code>quick</code></td><td><code>standard</code></td><td>Hover on a button, a link or a field</td></tr>
+    <tr><td>Toggle</td><td><code>base</code></td><td><code>standard</code></td><td>The switch's knob</td></tr>
+    <tr><td>Reveal</td><td><code>base</code>–<code>slow</code></td><td><code>enter</code></td><td>A menu, a toast, an accordion</td></tr>
+    <tr><td>Dismiss</td><td><code>base</code></td><td><code>exit</code></td><td>A toast leaving</td></tr>
+    <tr><td>Overlay</td><td><code>slow</code></td><td><code>enter</code></td><td>A dialog, a drawer, the How it works guide</td></tr>
+    <tr><td>Attention</td><td>600&nbsp;ms, once</td><td><code>enter</code></td><td>The action a person takes next, <code>vc-attention</code>: a rose outline closes in and settles round it</td></tr>
+    <tr><td>The highlighter</td><td><code>--vc-highlight-duration</code></td><td><code>enter</code></td><td>A figure that a decision moved, through <code>Vici.figure()</code></td></tr>
+    <tr><td>Loading</td><td>900&nbsp;ms, looping</td><td>linear</td><td>The spinner's arc</td></tr>
   </tbody>
 </table>
 </div>
-<!-- demo center -->
-<label class="vc-switch"><input type="checkbox" role="switch"> Toggle me</label>
-<label class="vc-radio"><input type="radio" name="motion-r"> Grow</label>
-<label class="vc-radio"><input type="radio" name="motion-r"> the dot</label>
-<span class="vc-spinner vc-spinner--lg" role="status" aria-label="Loading"></span>
-<!-- /demo -->
+<p>Vici has no bounce: the 1.x curve <code>--vc-ease-bounce</code> becomes <code>--vc-ease-standard</code>.</p>
 
-<h2>Reduced motion</h2>
-<p>When the operating system asks for reduced motion (<code>prefers-reduced-motion: reduce</code>), Vici cuts every transition and animation to a single frame. The one exception is the spinner, which slows to a 2.4&nbsp;s sweep, because without it nobody can tell that work is in progress. Do the same in your own CSS:</p>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>When the system asks for reduced motion (<code>prefers-reduced-motion: reduce</code>), Vici cuts every transition and animation to a single frame: the highlighter is simply there, and the attention outline has already settled. The spinner is the one exception. It slows to a 2.4&nbsp;s turn, because without it nobody can tell that work is under way; an indeterminate progress bar stops moving and shows a striped track instead. Do the same in your own CSS:</p>
 <pre><code>@media (prefers-reduced-motion: reduce) {
-  .my-hero-animation { animation: none; }
+  .my-panel { animation: none; }
 }</code></pre>

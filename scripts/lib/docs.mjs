@@ -4,7 +4,7 @@
 // computed from the tokens — so the docs can never drift from the system.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { resolve, cssVarName } from './tokens.mjs';
 import { cssClasses, classPlaces, searchIndex, searchIndexScript, tokenId } from './search.mjs';
 import { markdownHtml } from './markdown.mjs';
@@ -284,28 +284,6 @@ export const CHARTS = {
     return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">How invoices are processed</p><p class="vc-chart__subtitle">Each cell is 2 % of 12,400 invoices</p></figcaption><svg viewBox="0 0 ${W} ${H}" style="max-width:24rem" role="img" aria-label="Hexagon waffle chart: 64 percent automated, 22 percent assisted, 14 percent manual.">${out}</svg><ul class="vc-legend">${parts.map((p) => `<li style="--vc-series:var(--vc-${p.token})">${p.name} · ${p.pct} %</li>`).join('')}</ul></figure>`;
   },
 
-  hexbin() {
-    const cols = 16, rows = 7;
-    const r = 11;
-    const w = 2 * r, h = Math.sqrt(3) * r;
-    let out = '';
-    for (let c = 0; c < cols; c++) {
-      for (let rr = 0; rr < rows; rr++) {
-        const cx = r + 1 + c * (0.75 * w + 1);
-        const cy = h / 2 + 1 + rr * (h + 1) + (c % 2 ? (h + 1) / 2 : 0);
-        const dx = (c - 10.5) / 4.5, dy = (rr - 2.6) / 2.4;
-        const dx2 = (c - 4) / 3, dy2 = (rr - 4.6) / 2;
-        const v = Math.exp(-(dx * dx + dy * dy)) + 0.65 * Math.exp(-(dx2 * dx2 + dy2 * dy2));
-        const bin = Math.max(1, Math.min(7, 1 + Math.round(v * 6.4)));
-        out += `<polygon points="${hexPts(cx, cy, r - 0.5)}" style="fill:var(--vc-seq-${bin})"/>`;
-      }
-    }
-    const W = n1(r + 1 + (cols - 1) * (0.75 * w + 1) + r + 1);
-    const H = n1(h / 2 + 1 + (rows - 1) * (h + 1) + (h + 1) / 2 + h / 2 + 1);
-    const ramp = [1, 2, 3, 4, 5, 6, 7].map((i) => `<span class="doc-data-cell" style="--sw:var(--vc-seq-${i});flex:0 0 1.6rem"></span>`).join('');
-    return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">Density as a hexbin map</p><p class="vc-chart__subtitle">Sequential merlot ramp, light to dark = low to high</p></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hexagonal binning chart showing two clusters of high density on a sequential merlot scale.">${out}</svg><div class="vc-cluster vc-cluster--sm" style="gap:2px"><span class="vc-caption" style="margin-right:6px">low</span>${ramp}<span class="vc-caption" style="margin-left:6px">high</span></div></figure>`;
-  },
-
   diverging(arg) {
     const rows = [
       { name: 'North', v: 14 }, { name: 'East', v: 8 }, { name: 'Central', v: 3 },
@@ -366,8 +344,16 @@ function makeWidgets(ctx) {
   const swatch = (fam, step) => {
     const hex = v(`color.${fam}.${step}`);
     const [l, c, h] = hexToOklch(hex);
-    return `<button type="button" class="doc-swatch" style="--sw:${hex};color:${readable(hex)}" data-vc-copy="${hex}" data-vc-label="Copy ${hex}" aria-label="Copy ${fam} ${step}: ${hex}" title="oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})"><span class="doc-swatch__step">${step}</span><span class="doc-swatch__hex">${hex}</span></button>`;
+    return `<button type="button" class="doc-swatch" style="--sw:${hex};color:${readable(hex)}" data-vc-copy="${hex}" data-vc-label="Copy ${hex}" aria-label="Copy ${fam} ${step}: ${hex}" title="oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})"><span class="doc-swatch__step">${step}</span><span class="doc-swatch__hex">${hex.slice(1)}</span></button>`;
   };
+
+  // <!-- @widget n --> on a table the build measures makes it Exhibit n: its caption over the ink rule, the table and
+  // a source line that says how the build measured it (guidelines are exhibits too).
+  const exhibit = (n, caption, table, source) => `<figure class="vc-exhibit">
+  <figcaption><span class="vc-exhibit__no">Exhibit ${esc(n)}</span>${caption}</figcaption>
+  ${table}
+  <p class="vc-exhibit__source">Source: ${source}</p>
+</figure>`;
 
   const ratioBadge = (r) => {
     const level = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large / UI' : 'fail';
@@ -390,7 +376,7 @@ function makeWidgets(ctx) {
           const ramp = (list) => `<div class="doc-family__ramp" style="--n:${list.length}">${list.map((st) => swatch(fam, st)).join('')}</div>`;
           return `<section class="doc-family" aria-labelledby="family-${fam}">
   <div class="doc-family__head"><h3 id="family-${fam}" class="doc-family__name">${fam[0].toUpperCase() + fam.slice(1)}</h3><p class="doc-family__role">${esc(famDesc(fam))}</p></div>
-  ${ramp(numbered)}${named.length ? `\n  <p class="doc-family__sub">Tints for the accent and the status tones</p>\n  ${ramp(named)}` : ''}
+  ${ramp(numbered)}${named.length ? `\n  <p class="doc-family__sub">Tints for the dark theme's highlighter and status grounds</p>\n  ${ramp(named)}` : ''}
 </section>`;
         })
         .join('\n'),
@@ -434,7 +420,7 @@ function makeWidgets(ctx) {
         .join('')}</tbody></table></div>`;
     },
 
-    'contrast-table': () => {
+    'contrast-table': (n) => {
       // [foreground, background, kind] — kind 'ui' means a non-text boundary (needs 3:1)
       const pairs = [
         ['text', 'bg'], ['text', 'surface'], ['text-muted', 'bg'], ['text-muted', 'bg-subtle'], ['text-subtle', 'surface'],
@@ -449,7 +435,7 @@ function makeWidgets(ctx) {
       const sample = (T, fg, bg, kind) => kind === 'ui'
         ? `<span class="doc-contrast-sample" style="background:${T[bg]};box-shadow:inset 0 0 0 2px ${T[fg]}" aria-hidden="true"></span>`
         : `<span class="doc-contrast-sample" style="color:${T[fg]};background:${T[bg]}">Aa</span>`;
-      return `<div class="vc-table-wrap"><table class="vc-table doc-token-table">
+      const table = `<div class="vc-table-wrap"><table class="vc-table doc-token-table">
 <thead><tr><th scope="col">Foreground on background</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
 <tbody>${pairs
         .map(([fg, bg, kind]) => {
@@ -458,11 +444,12 @@ function makeWidgets(ctx) {
           return `<tr><th scope="row"><code>${fg}</code> on <code>${bg}</code></th><td>${sample(L, fg, bg, kind)} <span class="vc-tabular">${rl.toFixed(2)}:1</span> ${badge(rl, kind)}</td><td>${sample(D, fg, bg, kind)} <span class="vc-tabular">${rd.toFixed(2)}:1</span> ${badge(rd, kind)}</td></tr>`;
         })
         .join('')}</tbody></table></div>`;
+      return n ? exhibit(n, `Contrast of ${pairs.length} pairs of colour and ground, light and dark`, table, 'the tokens in <code>src/tokens/tokens.json</code>, measured by the build; <code>scripts/check-tokens.mjs</code> fails <code>npm run check</code> when a pair falls below its minimum.') : table;
     },
 
     // <!-- @separation-table --> → the status separations check-tokens enforces, measured from the
     // tokens in both themes.
-    'separation-table': () => {
+    'separation-table': (n) => {
       // Every row passes, or the build has already failed, so the cells show measurements only.
       const sw = (hex) => `<span class="doc-contrast-sample" style="background:${hex}" aria-hidden="true"></span>`;
       const cell = (T, a, b, cvd) => {
@@ -474,13 +461,14 @@ function makeWidgets(ctx) {
         const g = Math.abs(hexToOklch(T['danger-solid'])[0] - hexToOklch(T['success-solid'])[0]);
         return `<td>${sw(T['danger-solid'])}${sw(T['success-solid'])} <span class="vc-tabular">${g.toFixed(3)}</span></td>`;
       };
-      return `<div class="vc-table-wrap"><table class="vc-table doc-token-table">
-<caption>Distances between status colours in ΔOK, measured from the tokens</caption>
+      const caption = n ? '' : '\n<caption>Distances between status colours in ΔOK, measured from the tokens</caption>';
+      const table = `<div class="vc-table-wrap"><table class="vc-table doc-token-table">${caption}
 <thead><tr><th scope="col">Pair</th><th scope="col">At least</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
 <tbody>${SEPARATION.map(([a, b, min, cvd]) => `<tr><th scope="row"><code>${a}</code><br><code>${b}</code></th><td class="vc-tabular">${min.toFixed(2)}</td>${cell(L, a, b, cvd)}${cell(D, a, b, cvd)}</tr>`).join('')}<tr><th scope="row">Lightness of<br><code>danger-solid</code> and <code>success-solid</code></th><td class="vc-tabular">${DANGER_SUCCESS_LIGHTNESS_GAP.toFixed(2)}</td>${gapCell(L)}${gapCell(D)}</tr></tbody></table></div>`;
+      return n ? exhibit(n, 'How far apart the status colours stay, in ΔOK, light and dark', table, 'the tokens, measured by the build in OKLab with <code>scripts/lib/separation.mjs</code>, red-green under simulated protanopia and deuteranopia; <code>npm run check</code> fails below the least distance.') : table;
     },
 
-    'data-palette': () => {
+    'data-palette': (n) => {
       const strip = (T, keys, label) =>
         `<div class="doc-data-strip" role="img" aria-label="${esc(label)}">${keys.map((k) => `<span class="doc-data-cell" style="--sw:${T[k]};color:${readable(T[k])}"><span>${k.replace('data-', '').replace('seq-', '').replace('div-', '')}</span></span>`).join('')}</div>`;
       const cat = ['data-1', 'data-2', 'data-3', 'data-4', 'data-5', 'data-6'];
@@ -493,7 +481,13 @@ function makeWidgets(ctx) {
         return m.toFixed(3);
       };
       const distRow = (T) => ['normal', 'protan', 'deutan', 'tritan'].map((m) => `<td class="vc-num">${minDist(T, m)}</td>`).join('');
+      const distCaption = 'Smallest perceptual distance (ΔOKLab) between any two of the six categorical series, measured by the build, also under simulated colour-vision deficiencies.';
+      const distances = `<div class="vc-table-wrap"><table class="vc-table vc-table--compact">${n ? '' : `\n<caption>${distCaption}</caption>`}
+<thead><tr><th scope="col">Theme</th><th scope="col" class="vc-num">Normal</th><th scope="col" class="vc-num">Protanopia</th><th scope="col" class="vc-num">Deuteranopia</th><th scope="col" class="vc-num">Tritanopia</th></tr></thead>
+<tbody><tr><th scope="row">Light</th>${distRow(L)}</tr><tr><th scope="row">Dark</th>${distRow(D)}</tr></tbody></table></div>`;
       return `<div class="doc-data-grid">
+  <div><h3 class="doc-data-grid__title">Point and rest, light theme</h3>${strip(L, ['data-point', 'data-rest'], 'The point and the rest, light theme')}</div>
+  <div class="doc-dark-panel" data-theme="dark"><h3 class="doc-data-grid__title">Point and rest, dark theme</h3>${strip(D, ['data-point', 'data-rest'], 'The point and the rest, dark theme')}</div>
   <div><h3 class="doc-data-grid__title">Categorical, light theme</h3>${strip(L, cat, 'Categorical series colours, light theme')}</div>
   <div class="doc-dark-panel" data-theme="dark"><h3 class="doc-data-grid__title">Categorical, dark theme</h3>${strip(D, cat, 'Categorical series colours, dark theme')}</div>
   <div><h3 class="doc-data-grid__title">Sequential, light theme</h3>${strip(L, seq, 'Sequential ramp, light theme')}</div>
@@ -501,10 +495,7 @@ function makeWidgets(ctx) {
   <div><h3 class="doc-data-grid__title">Diverging, light theme</h3>${strip(L, div, 'Diverging ramp, light theme')}</div>
   <div class="doc-dark-panel" data-theme="dark"><h3 class="doc-data-grid__title">Diverging, dark theme</h3>${strip(D, div, 'Diverging ramp, dark theme')}</div>
 </div>
-<div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-<caption>Smallest perceptual distance (ΔOKLab) between any two of the six categorical series, measured by the build, also under simulated colour-vision deficiencies.</caption>
-<thead><tr><th scope="col">Theme</th><th scope="col" class="vc-num">Normal</th><th scope="col" class="vc-num">Protanopia</th><th scope="col" class="vc-num">Deuteranopia</th><th scope="col" class="vc-num">Tritanopia</th></tr></thead>
-<tbody><tr><th scope="row">Light</th>${distRow(L)}</tr><tr><th scope="row">Dark</th>${distRow(D)}</tr></tbody></table></div>`;
+${n ? exhibit(n, 'Smallest distance between any two of the six series, in ΔOK, by kind of colour vision', distances, 'the tokens, measured by the build under simulated protanopia, deuteranopia and tritanopia; <code>scripts/check-tokens.mjs</code> fails <code>npm run check</code> when two series come too close.') : distances}`;
     },
 
     'type-scale': () => {
@@ -515,7 +506,7 @@ function makeWidgets(ctx) {
           const key = p.split('.')[2];
           const value = v(p);
           const font = display.has(key) ? 'display' : 'text';
-          return `<div class="doc-type-row"><div class="doc-type-meta"><code>--vc-font-size-${key}</code><span>${esc(flat[p].description || '')}</span></div><div class="doc-type-sample" style="font-size:var(--vc-font-size-${key});font-family:var(--vc-font-${font});${font === 'display' ? 'font-weight:var(--vc-weight-display);letter-spacing:var(--vc-tracking-display);line-height:1.1' : ''}">${font === 'display' ? (['6xl', '7xl'].includes(key) ? 'Honeycomb' : 'Hexagons tessellate') : 'Data and design, side by side'}</div></div>`;
+          return `<div class="doc-type-row"><div class="doc-type-meta"><code>--vc-font-size-${key}</code><span>${esc(flat[p].description || '')}</span></div><div class="doc-type-sample" style="font-size:var(--vc-font-size-${key});font-family:var(--vc-font-${font});${font === 'display' ? 'font-weight:var(--vc-weight-display);letter-spacing:var(--vc-tracking-display);line-height:1.1' : ''}">${font === 'display' ? (['6xl', '7xl'].includes(key) ? '€1.51m a year' : 'One claim per screen') : 'Every figure carries its unit: 745 duties'}</div></div>`;
         })
         .join('')}</div>`;
     },
@@ -531,21 +522,6 @@ function makeWidgets(ctx) {
         .join('')}</div>`;
     },
 
-    'radius-scale': () =>
-      `<div class="doc-radius-grid">${Object.keys(flat)
-        .filter((p) => p.startsWith('radius.'))
-        // round is drawn by the one part that may use it, a radio dot, never on a plain box
-        .map((p) => (p === 'radius.round'
-          ? `<div class="doc-radius"><input type="radio" checked disabled aria-label="A radio dot"><code>--vc-radius-round</code><small>${v(p)}: the radio dot, the switch thumb and the spinner only</small></div>`
-          : `<div class="doc-radius"><span style="border-radius:${v(p)}"></span><code>--vc-radius-${p.split('.')[1]}</code><small>${v(p)}</small></div>`))
-        .join('')}</div>`,
-
-    'cell-scale': () =>
-      `<div class="doc-cell-scale">${Object.keys(flat)
-        .filter((p) => p.startsWith('cell.'))
-        .map((p) => `<div class="doc-cell-item"><span class="vc-hex" style="height:${v(p)};background:var(--vc-merlot-300)"></span><code>--vc-cell-${p.split('.')[1]}</code><small>${v(p)} high</small></div>`)
-        .join('')}</div>`,
-
     'shadow-scale': () =>
       `<div class="doc-shadow-grid">${Object.keys(flat)
         .filter((p) => p.startsWith('shadow.'))
@@ -560,7 +536,7 @@ function makeWidgets(ctx) {
 <tbody>${durs
         .map((p) => {
           const k = p.split('.')[1];
-          const use = { instant: 'Hover colour, press feedback', quick: 'Small state changes, tooltips', base: 'Toggles, menus, accordions', slow: 'Dialogs, drawers, toasts', deliberate: 'Large surfaces, page-level transitions' }[k] || '';
+          const use = { instant: "A button's press, a table row's hover", quick: 'Colour on hover and focus: links, buttons, fields', base: "Toggles and small movements, such as the switch's knob", slow: 'Dialogs, drawers and toasts coming in, an accordion opening', deliberate: "Nothing in Vici's components; a prototype's own large change" }[k] || '';
           return `<tr><th scope="row"><code>--vc-duration-${k}</code></th><td class="vc-num">${v(p)}</td><td>${use}</td></tr>`;
         })
         .join('')}</tbody></table></div>
@@ -930,7 +906,19 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
   const notFound = { path: '404.html', meta: { title: 'Page not found', description: 'This address leads nowhere in the Vici docs. Search them, or start from a section.' }, body: NOT_FOUND, order: 0, depth: 0 };
   // The changelog: CHANGELOG.md as a page, so the release log has a place of its own off the home page.
   const changelog = { path: 'changelog.html', meta: { title: 'Changelog', description: 'Every change to Vici, newest first: what each release adds, changes and removes.' }, body: markdownHtml(readFileSync(join(root, 'CHANGELOG.md'), 'utf8')), order: 0, depth: 0 };
-  pages.push(classIndex, notFound, changelog);
+  // Moved pages (src/docs/redirects.json): the old address keeps a page that sends the reader on at once and links
+  // to the successor for a browser that doesn't follow the refresh. No section, search or llms.txt lists it.
+  const moves = Object.entries(JSON.parse(readFileSync(join(SRC, 'redirects.json'), 'utf8'))).filter(([from]) => !from.startsWith('$'));
+  const redirects = moves.map(([from, { to, title, note }]) => {
+    if (files.includes(from)) throw new Error(`src/docs/redirects.json moves ${from}, but src/docs/pages still has it`);
+    const [toPath, hash] = to.split('#');
+    const target = pages.find((p) => p.path === toPath);
+    if (!target) throw new Error(`src/docs/redirects.json moves ${from} to ${to}, which is no page`);
+    const url = posix.relative(posix.dirname(from), toPath) + (hash ? `#${hash}` : '');
+    const body = `<header class="doc-hero">\n  <h1>${esc(title)} has moved</h1>\n  <p class="vc-lead">${esc(note)}</p>\n</header>\n<p><a class="vc-button" href="${url}">Go to ${esc(target.meta.title)}</a></p>`;
+    return { path: from, meta: { title: `${title} has moved`, description: note }, body, order: 0, depth: from.split('/').length - 1, redirect: url };
+  });
+  pages.push(classIndex, notFound, changelog, ...redirects);
 
   const ordered = SECTIONS.flatMap((s) => pages.filter((p) => p.meta.section === s).sort((a, b) => a.order - b.order));
   const firstOf = (s) => ordered.find((p) => p.meta.section === s);
@@ -1013,7 +1001,7 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
       : '';
 
     const html = layout
-      .replace(/\{\{headExtra\}\}/g, page === notFound ? NOT_FOUND_HEAD : '')
+      .replace(/\{\{headExtra\}\}/g, page === notFound ? NOT_FOUND_HEAD : page.redirect ? `  <meta http-equiv="refresh" content="0; url=${page.redirect}">\n  <meta name="robots" content="noindex">\n` : '')
       .replace(/\{\{pageTitle\}\}/g, esc(isHome ? 'Vici Design System' : `${page.meta.title} · Vici Design System`))
       .replace(/\{\{description\}\}/g, esc(page.meta.description || 'Vici, the design system of Victor Pflüger\'s prototypes, demos and websites.'))
       .replace(/\{\{logo\}\}/g, logoMarkSvg({ size: 26, title: false }) + viciWordmarkSvg(root, { height: 21, title: 'Vici' }))

@@ -4,7 +4,7 @@ nav: Writing
 section: Guidelines
 order: 2
 icon: memo
-description: How Vici's pages, prototypes and guides are worded: voice, headings and labels, numbers and units, punctuation, German, and the patterns Vici leaves out.
+description: How Vici's pages, prototypes and guides are worded: voice, claims and captions, headings and labels, numbers and units, punctuation, German, and the patterns Vici leaves out.
 -->
 <header class="doc-hero">
   <h1>Writing</h1>
@@ -32,13 +32,44 @@ description: How Vici's pages, prototypes and guides are worded: voice, headings
   <li>Use the active voice and say who does what: “The agent matched 342 invoices”, not “342 invoices were matched”.</li>
   <li>Contractions are fine: isn't, you'll, doesn't.</li>
   <li>Cut words that change nothing: simply, just, really, in order to, please note.</li>
-  <li>Mark what a model wrote with the <span class="vc-tag vc-tag--sm vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>AI</span> feature tone, so readers know which content is generated.</li>
+  <li>Mark what a model wrote with the AI's mark, the info colour and the sparkle, as the AI notice's tag <span class="vc-tag vc-tag--sm vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>AI</span> and the AI callout draw it, so readers know which content is generated.</li>
+</ul>
+
+<h2 id="claims-and-captions">Claims and captions</h2>
+<p>A screen built as an exhibit has three kinds of text that other pages lack: the claim over it, a caption on each exhibit and a source line under each. Each has one job.</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>The words of an exhibit</caption>
+  <thead><tr><th scope="col">Part</th><th scope="col">Its job</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Claim</th><td>Says what is true, in one sentence with its figure, on two lines at most. The words that carry the figure go in <code>&lt;mark&gt;</code>.</td><td>Merging the two reports saves businesses <mark>up to €1.51m a year</mark>.</td></tr>
+    <tr><th scope="row">Caption</th><td>Says what the exhibit shows, and in which unit, after its number; the claim says what it proves.</td><td>Exhibit 4.1 Net relief a year by option, in € million</td></tr>
+    <tr><th scope="row">Source</th><td>Says where the figures come from and as of when, after “Source:”. A figure that rests on an assumption says which.</td><td>Source: the federal compliance-cost method (Destatis guide, February 2026)</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="doc-dos">
+  <div class="doc-do">
+    <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
+    <div class="doc-do__stage"><p class="vc-claim" style="font-size: var(--vc-font-size-xl)">Merging the two reports saves businesses <mark>up to €1.51m a year</mark>.</p></div>
+    <p>A claim: what is true, with the figure that proves it.</p>
+  </div>
+  <div class="doc-dont">
+    <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
+    <div class="doc-do__stage"><p class="vc-claim" style="font-size: var(--vc-font-size-xl)">Relief by option</p></div>
+    <p>A topic. The room has to work out from the chart what it is meant to see.</p>
+  </div>
+</div>
+<ul>
+  <li>The claim and its exhibits agree: the figure under the highlighter is the exhibit's point, and the key figures never contradict the screen.</li>
+  <li>Number exhibits by step on a screen with steps, as 4.1 and 4.2 on step 4; elsewhere 1, 2 and 3. A German page writes “Abbildung” for “Exhibit” and “Quelle” for “Source”.</li>
+  <li>Every value carries its unit, on the value itself or once for all in the caption, as in “in € million”.</li>
 </ul>
 
 <h2 id="headings-and-labels">Headings and labels</h2>
 <p>Readers scan before they read, so headings and labels carry the page. Each one names its subject in a few plain words.</p>
 <ul>
-  <li>Write headings, buttons, tabs, menu items and table headers in sentence case. Where a style shows capitals, such as table column headers, CSS sets them; see <a href="{{root}}guidelines/typography.html#capitals">Typography</a>.</li>
+  <li>Write headings, buttons, tabs, menu items and table headers in sentence case. Where a style shows capitals, such as a divider's label, CSS sets them; see <a href="{{root}}guidelines/typography.html#capitals">Typography</a>.</li>
   <li>A page's title, its navigation label and the links to it use the same words.</li>
   <li>A heading names what follows. No questions (“Why Vici?”), puns or taglines.</li>
   <li>A lead is one or two sentences, at most 40 words, and says what the page or section helps you do.</li>
@@ -143,7 +174,7 @@ description: How Vici's pages, prototypes and guides are worded: voice, headings
     <tr><td>Dashes as all-purpose punctuation</td><td>“Built for speed — and for you”</td><td>A comma, a colon, brackets or a full stop.</td><td>Em dashes</td></tr>
     <tr><td>Happy talk and hero clichés</td><td>“Welcome to…”, “Hello, I'm…”, “Why Vici?”</td><td>Start with what the page is for.</td><td>No</td></tr>
     <tr><td>Groups of three, and “not just X, it's Y”</td><td>“Fast, flexible and fun”</td><td>The one claim that is true, with its evidence.</td><td>No</td></tr>
-    <tr><td>Decorative icon grids</td><td>Three icons in shapes over three short blurbs</td><td>Icons only where they help someone find or recognise something; see <a href="{{root}}guidelines/hexagon.html#where-cells-appear">where cells appear</a>.</td><td>No</td></tr>
+    <tr><td>Decorative icon grids</td><td>Three icons in squares over three short blurbs</td><td>Icons only where they help someone find or recognise something; see <a href="{{root}}guidelines/form.html#shapes-carry-meaning">Shapes carry meaning</a>.</td><td>No</td></tr>
     <tr><td>Stock words</td><td>seamless, robust, leverage</td><td>The words in the table below.</td><td>Yes</td></tr>
   </tbody>
 </table>
@@ -173,6 +204,8 @@ description: How Vici's pages, prototypes and guides are worded: voice, headings
     <tr><td>Guide count, <code>data-vc-guide-count</code></td><td>{n} of {total}</td><td>{n} von {total}</td></tr>
     <tr><td>Name of the guide's list of chapters, <code>data-vc-guide-rail</code></td><td>Chapters</td><td>Kapitel</td></tr>
     <tr><td>Close button</td><td>Close</td><td>Schließen</td></tr>
+    <tr><td>Exhibit caption</td><td>Exhibit 4.1</td><td>Abbildung 4.1</td></tr>
+    <tr><td>Source line</td><td>Source:</td><td>Quelle:</td></tr>
     <tr><td>Byline</td><td>Built by</td><td>Erstellt von</td></tr>
     <tr><td>Byline, LinkedIn link</td><td>Victor Pflüger on LinkedIn</td><td>Victor Pflüger auf LinkedIn</td></tr>
     <tr><td>Byline, website link</td><td>Victor Pflüger's website</td><td>Website von Victor Pflüger</td></tr>
