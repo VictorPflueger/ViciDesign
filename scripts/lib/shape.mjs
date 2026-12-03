@@ -27,7 +27,7 @@ export const DRAWN_GLYPHS = [
  */
 export const HEXAGON_PENDING = {
   'src/css/shape.css': 'the transitional --vc-hex geometry, until the last component below is restyled',
-  'src/css/components/data.css': 'Task 6',
+  'src/css/components/data.css': 'Task 7 (the risk matrix\'s markers; Task 6 restyled the rest)',
   'src/css/components/framework.css': 'Task 7',
   'src/css/components/ring.css': 'Task 7',
   'src/docs/docs.css': 'Task 12',

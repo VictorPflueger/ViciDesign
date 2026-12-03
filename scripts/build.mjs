@@ -214,6 +214,7 @@ const CSS_ORDER = [
   'src/css/components/feedback.css',
   'src/css/components/overlays.css',
   'src/css/components/data.css',
+  'src/css/components/exhibit.css',
   'src/css/components/framework.css',
   'src/css/components/ring.css',
   'src/css/components/dropzone.css',

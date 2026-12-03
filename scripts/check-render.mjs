@@ -9,6 +9,7 @@
 // On this page runs past the window, the page block is off centre or anything overflows
 // (scripts/lib/layout-probe.mjs). The band (header and tracker) is rendered from a fixture in three themes: merlot,
 // 60 px, readable, its current section and step marked in rose along its bottom edge.
+// The exhibit components (claim, key figures, exhibit, bars, decision bar) are rendered from a fixture too.
 // Needs Playwright with Chromium: `npm i -D playwright && npx playwright install chromium`.
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -164,6 +165,79 @@ let bandRuns = 0;
   }
 }
 
+// The exhibit components (Vici 2.0's screen): the claim in the serif with its figure under the highlighter, key
+// figures in serif numerals, an exhibit with its caption over an ink rule, bars in grey with the one point in the
+// point colour, a table whose point row carries the highlighter, a source line and the decision bar. Rendered from
+// a fixture in light and dark at 1280 px and on a 320 px phone: nothing overflows, no text under 13 px, the point
+// and the rest keep their colours. The rest's bars are the control: they must not take the point colour.
+let exhibitRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-exhibit-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  writeFileSync(join(dir, 'exhibit.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exhibit</title><link rel="stylesheet" href="${css}"></head><body><main class="vc-container">
+<h1 class="vc-claim" id="claim">Merging the two reports saves businesses <mark id="claim-mark">up to €1.51m a year</mark>.</h1>
+<div class="vc-figures" id="figures"><div class="vc-stat" data-vc-kpi="Asked twice"><p class="vc-stat__label">Asked twice</p><p class="vc-stat__value" id="figure-value">203<span class="vc-stat__unit">of 745</span></p><p class="vc-stat__note">duties in clusters</p></div><button type="button" class="vc-stat" id="figure-button" data-vc-kpi="Relief" aria-controls="exhibit"><span class="vc-stat__label">Relief at stake a year</span><span class="vc-stat__value">€1.51m</span><span class="vc-stat__note">assumed: 22,217 file both</span></button></div>
+<figure class="vc-exhibit" id="exhibit"><figcaption id="caption"><span class="vc-exhibit__no">Exhibit 4.1</span>Net relief a year by option, in € million</figcaption>
+<div class="vc-bars" role="img" aria-label="Net relief a year by option"><div class="vc-bars__row is-point"><span class="vc-bars__label">Merge<small>The production survey's own report is repealed.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" id="bar-point" style="--value: 100"></span></span><span class="vc-bars__value" id="value-point">€1.51m</span></div>
+<div class="vc-bars__row"><span class="vc-bars__label">Register lookup</span><span class="vc-bars__track"><span class="vc-bars__bar" id="bar-rest" style="--value: 96.3"></span></span><span class="vc-bars__value" id="value-rest">€1.45m</span></div></div>
+<p class="vc-exhibit__source" id="source">Source: the federal compliance-cost method, February 2026.</p></figure>
+<figure class="vc-exhibit"><figcaption><span class="vc-exhibit__no">Exhibit 4.2</span>Two reports</figcaption><table class="vc-table"><tbody><tr><td>Who files</td><td>Businesses</td></tr><tr class="is-point" id="row-point"><td>Asked in both</td><td>Turnover</td></tr></tbody></table><p class="vc-exhibit__source">Source: the laws as published.</p></figure>
+</main><div class="vc-turn" role="region" aria-label="Your turn" id="turn"><p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Choose what goes into the dossier.</p><button type="button" class="vc-button">Approve merge</button><button type="button" class="vc-button vc-button--secondary">Keep both</button></div></body></html>`);
+  try {
+    for (const run of [{ width: 1280, scheme: 'light' }, { width: 1280, scheme: 'dark' }, { width: 320, scheme: 'light' }]) {
+      const context = await browser.newContext({ viewport: { width: run.width, height: 900 }, colorScheme: run.scheme });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(join(dir, 'exhibit.html')).href, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const r = await page.evaluate(() => {
+        const $ = (id) => document.getElementById(id);
+        const probe = (v) => { const s = document.createElement('span'); s.style.color = `var(${v})`; document.body.append(s); const c = getComputedStyle(s).color; s.remove(); return c; };
+        const problems = [];
+        const vw = document.documentElement.clientWidth;
+        if (document.documentElement.scrollWidth > vw + 1) problems.push(`the page is ${document.documentElement.scrollWidth} px wide in a ${vw} px window`);
+        for (const el of document.querySelectorAll('body *')) {
+          if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || !el.checkVisibility()) continue;
+          const size = parseFloat(getComputedStyle(el).fontSize);
+          if (size < 13) problems.push(`${el.tagName.toLowerCase()}.${[...el.classList].join('.')} is set at ${size} px`);
+        }
+        const serif = (el) => /Source Serif 4/.test(getComputedStyle(el).fontFamily);
+        if (!serif($('claim'))) problems.push('the claim is not set in Source Serif 4');
+        if (!serif($('figure-value'))) problems.push('a key figure is not set in Source Serif 4');
+        if (!/tabular-nums/.test(getComputedStyle($('figure-value')).fontVariantNumeric)) problems.push('a key figure has no tabular figures');
+        if (!/gradient/.test(getComputedStyle($('claim-mark')).backgroundImage)) problems.push('the claim\'s figure carries no highlighter');
+        const cap = getComputedStyle($('caption'));
+        if (cap.borderBottomStyle === 'none' || cap.borderBottomColor !== probe('--vc-text')) problems.push(`the caption stands over no ink rule (${cap.borderBottomStyle} ${cap.borderBottomColor})`);
+        const point = probe('--vc-data-point');
+        const rest = probe('--vc-data-rest');
+        if (getComputedStyle($('bar-point')).backgroundColor !== point) problems.push(`the point's bar is ${getComputedStyle($('bar-point')).backgroundColor}, not the point colour ${point}`);
+        if (getComputedStyle($('bar-rest')).backgroundColor !== rest) problems.push(`the rest's bar is ${getComputedStyle($('bar-rest')).backgroundColor}, not the grey ${rest}`);
+        if (getComputedStyle($('bar-rest')).backgroundColor === point) problems.push('control: the rest\'s bar takes the point colour');
+        const bp = $('bar-point').getBoundingClientRect();
+        const br = $('bar-rest').getBoundingClientRect();
+        const track = $('bar-point').parentElement.getBoundingClientRect();
+        if (!(bp.width > 0 && Math.abs(bp.width - track.width) <= 1)) problems.push(`the point's bar at 100 fills ${Math.round(bp.width)} of ${Math.round(track.width)} px of its track`);
+        if (!(br.width < bp.width && br.width > bp.width * 0.9)) problems.push(`the rest's bar at 96.3 is ${Math.round(br.width)} px against the point's ${Math.round(bp.width)} px`);
+        if (getComputedStyle($('value-point')).color !== probe('--vc-point')) problems.push('the point\'s value is not in the point colour');
+        if (getComputedStyle($('value-rest')).color === probe('--vc-point')) problems.push('control: the rest\'s value takes the point colour');
+        const cell = getComputedStyle($('row-point').firstElementChild).backgroundColor;
+        const hl = (() => { const s = document.createElement('span'); s.style.backgroundColor = 'var(--vc-highlight)'; document.body.append(s); const c = getComputedStyle(s).backgroundColor; s.remove(); return c; })();
+        if (cell !== hl) problems.push(`the table's point row is painted ${cell}, not the highlighter ${hl}`);
+        if (getComputedStyle($('turn')).borderTopStyle === 'none') problems.push('the decision bar has no rule above it');
+        // key figures after the first, a button among them, are kept apart by a hairline
+        const sep = getComputedStyle($('figure-button'));
+        if (sep.borderInlineStartStyle === 'none' || parseFloat(sep.borderInlineStartWidth) < 1) problems.push('the second key figure (a button) has no hairline before it');
+        if (getComputedStyle($('figures').firstElementChild).borderInlineStartStyle !== 'none') problems.push('the first key figure has a hairline before it');
+        return problems;
+      });
+      await context.close();
+      exhibitRuns++;
+      for (const p of r) failures.push(`the exhibit components [${run.scheme} ${run.width}px]: ${p}`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 const runs = [
   { width: 1280, scheme: 'light' },
   { width: 1280, scheme: 'dark' },
@@ -296,5 +370,6 @@ console.log(`${renders} renders (${pages.length} pages × light, dark, 375 px, 3
 console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round only for the radio dot, the switch thumb and the spinner; ${textChecked} text elements at 13 px or more.`);
 console.log(`Under forced colours ${forcedMarks} highlighted words keep their mark; a plain highlight loses it.`);
 console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its words, focus ring and selection readable on it; the current section and step marked in rose along its bottom edge, the others not; a band painted white is caught. Under forced colours the marks and the side navigation's current page take the Highlight colour.`);
+console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, no overflow, nothing under 13 px.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log('RENDER OK');

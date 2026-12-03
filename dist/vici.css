@@ -4623,7 +4623,9 @@
 }
 
 /* ==========================================================================
-   Data — table, stat card, sparkline, legend, chart frame, risk matrix
+   Data — table, key figure, count, sparkline, legend, chart frame, risk matrix.
+   Ruled, as an exhibit's table is: the header over an ink rule, hairlines
+   between rows, no boxes. Figures in tabular numerals.
    ========================================================================== */
 
 @layer vici.components {
@@ -4631,9 +4633,6 @@
   .vc-table-wrap {
     max-width: 100%;
     overflow: auto;
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-lg);
-    background: var(--vc-surface);
   }
   /* vici.js makes wrappers that actually scroll focusable, so keyboards can scroll them too */
   .vc-table-wrap:focus-visible,
@@ -4641,8 +4640,8 @@
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
     outline-offset: 2px;
   }
-  /* Tabular figures only in number cells (.vc-num and [data-type='number'] below): Inter's also give the
-     hyphen a figure's width, so a text cell that set them read "person - days". */
+  /* Tabular figures only in number cells (.vc-num and [data-type='number'] below): a face's tabular figures can
+     also give the hyphen a figure's width, so a text cell that set them read "person - days". */
   .vc-table {
     width: 100%;
     margin: 0;
@@ -4665,18 +4664,17 @@
     text-align: start;
     vertical-align: middle;
   }
+  /* the header over an ink rule, in sentence case; on the page's paper, so a sticky header covers the rows */
   .vc-table thead th {
     position: sticky;
     top: 0;
     z-index: 1;
     padding-block: var(--vc-space-2);
-    border-bottom-color: var(--vc-border);
-    background: var(--vc-bg-subtle);
+    border-bottom-color: var(--vc-text);
+    background: var(--vc-bg);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-semibold);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     white-space: nowrap;
   }
   .vc-table tbody tr:last-child > * { border-bottom: 0; }
@@ -4699,9 +4697,8 @@
     gap: var(--vc-space-2) var(--vc-space-3);
     margin-bottom: var(--vc-space-2);
     padding: var(--vc-space-2) var(--vc-space-3);
-    border-radius: var(--vc-radius-lg);
-    background: var(--vc-accent-soft);
-    color: var(--vc-on-accent-soft);
+    background: var(--vc-bg-subtle);
+    color: var(--vc-text);
     font-size: var(--vc-font-size-sm);
   }
   .vc-table-toolbar[hidden] { display: none; }
@@ -4713,9 +4710,10 @@
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
+  /* the total under a rule of ink, as a deck's table sums its rows */
   .vc-table tfoot td,
   .vc-table tfoot th {
-    border-top: 1px solid var(--vc-border);
+    border-top: 1px solid var(--vc-text);
     border-bottom: 0;
     font-weight: var(--vc-weight-semibold);
   }
@@ -4734,7 +4732,6 @@
     margin: -0.2rem -0.4rem;
     padding: 0.2rem 0.4rem;
     border: 0;
-    border-radius: var(--vc-radius-sm);
     background: none;
     color: inherit;
     font: inherit;
@@ -4761,15 +4758,14 @@
   }
   .vc-num > .vc-table__sort { flex-direction: row-reverse; }
 
-  /* ---------- Stat (KPI) card ---------- */
+  /* ---------- Key figure (.vc-stat) ----------
+     A figure, not a card: its label above, its value in the serif's numerals, its qualifier below. In a row
+     of key figures (.vc-figures) hairlines keep them apart. A figure that changed carries the highlighter
+     (Vici.figure() draws it). */
   .vc-stat {
     display: flex;
     flex-direction: column;
     gap: var(--vc-space-1);
-    padding: var(--vc-space-5);
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-lg);
-    background: var(--vc-surface);
     min-width: 0;
   }
   .vc-stat > * { margin: 0; }
@@ -4779,30 +4775,32 @@
     gap: var(--vc-space-2);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
-    font-weight: var(--vc-weight-medium);
+    font-weight: var(--vc-weight-semibold);
   }
   .vc-stat__value {
+    color: var(--vc-text);
     font-family: var(--vc-font-display);
-    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    font-size: var(--vc-figure-size);
     font-weight: var(--vc-weight-semibold);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1.05;
+    white-space: nowrap;
   }
+  /* the unit or the base beside the number: in the text face, quieter */
   .vc-stat__unit {
-    margin-inline-start: 0.15em;
+    margin-inline-start: 0.25em;
     color: var(--vc-text-muted);
-    font-size: max(0.55em, var(--vc-font-size-xs));
-    font-weight: var(--vc-weight-medium);
-    letter-spacing: 0;
+    font-family: var(--vc-font-text);
+    font-size: var(--vc-font-size-md);
+    font-weight: var(--vc-weight-regular);
   }
   /* The value before a decision moved the figure: struck through, then an arrow to the new value. */
   .vc-stat__was {
     margin-inline-end: 0.3em;
     color: var(--vc-text-muted);
-    font-size: max(0.55em, var(--vc-font-size-xs));
-    font-weight: var(--vc-weight-medium);
-    letter-spacing: 0;
+    font-family: var(--vc-font-text);
+    font-size: var(--vc-font-size-md);
+    font-weight: var(--vc-weight-regular);
     text-decoration-thickness: 1px;
     vertical-align: 0.15em;
   }
@@ -4812,36 +4810,26 @@
     margin-inline-start: 0.3em;
     color: var(--vc-text-subtle);
   }
-  .vc-stat__value:has(> .vc-stat__was) { white-space: nowrap; }
+  /* A change since the last reading: a square tint, its direction in an arrow as well as its colour */
   .vc-stat__delta {
-    --_h: 1.5rem;
     --_bg: var(--vc-neutral-bg);
     --_fg: var(--vc-neutral-text);
-    position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
     gap: 0.3em;
-    height: var(--_h);
-    padding: 0 calc(var(--_h) * 0.28868 + 0.4rem);
+    min-height: 1.5rem;
+    padding: 0 0.45rem;
+    background: var(--_bg);
     color: var(--_fg);
     font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
-  .vc-stat__delta::before {
-    --_p: calc(var(--_h) * 0.28868);
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--_bg);
-    clip-path: polygon(var(--_p) 0%, calc(100% - var(--_p)) 0%, 100% 50%, calc(100% - var(--_p)) 100%, var(--_p) 100%, 0% 50%);
-  }
   .vc-stat__delta > .vc-icon { width: 1em; height: 1em; }
   .vc-stat__delta--up { --_bg: var(--vc-success-bg); --_fg: var(--vc-success-text); }
   .vc-stat__delta--down { --_bg: var(--vc-danger-bg); --_fg: var(--vc-danger-text); }
+  /* the qualifier under the figure: what it counts, or what it assumes */
   .vc-stat__note {
     color: var(--vc-text-subtle);
     font-size: var(--vc-font-size-xs);
@@ -4881,16 +4869,27 @@
     transition: background-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
   .vc-count:hover { background: var(--vc-surface-hover); text-decoration-color: currentColor; }
-  button.vc-stat {
+  /* A key figure that opens what it counts is the button itself: its value underlines on hover. :where()
+     keeps the reset as weak as a class, so the hairline a row of key figures draws still applies. */
+  :where(button).vc-stat {
+    padding-block: 0;
+    border: 0;
+    background: none;
     color: inherit;
     font: inherit;
     text-align: start;
     cursor: pointer;
-    transition: border-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  button.vc-stat:hover { border-color: var(--vc-border-strong); }
+  button.vc-stat:hover .vc-stat__value {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+  button.vc-stat:focus-visible { outline-offset: 4px; }
 
-  /* ---------- Sparkline (inline SVG) ---------- */
+  /* ---------- Sparkline (inline SVG) ----------
+     Grey with one point: the line and its faint ground in the rest's grey, the last reading marked in the
+     point colour. Set --vc-series to give a sparkline a series colour of its own. */
   .vc-sparkline {
     display: block;
     width: 100%;
@@ -4898,19 +4897,19 @@
     overflow: visible;
   }
   .vc-sparkline__area {
-    fill: var(--vc-series, var(--vc-data-1));
-    opacity: 0.14;
+    fill: var(--vc-series, var(--vc-data-rest));
+    opacity: 0.12;
   }
   .vc-sparkline__line {
     fill: none;
-    stroke: var(--vc-series, var(--vc-data-1));
+    stroke: var(--vc-series, var(--vc-data-rest));
     stroke-width: 2;
     stroke-linejoin: round;
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
   }
   .vc-sparkline__marker {
-    fill: var(--vc-series, var(--vc-data-1));
+    fill: var(--vc-data-point);
     stroke: var(--vc-surface);
     stroke-width: 1.5;
   }
@@ -4934,10 +4933,10 @@
   }
   .vc-legend > li::before {
     content: '';
-    width: 0.81rem;
-    height: 0.7rem;
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
     background: var(--vc-series, var(--vc-data-1));
-    clip-path: var(--vc-hex);
   }
   .vc-legend > li:nth-child(1) { --vc-series: var(--vc-data-1); }
   .vc-legend > li:nth-child(2) { --vc-series: var(--vc-data-2); }
@@ -4945,19 +4944,17 @@
   .vc-legend > li:nth-child(4) { --vc-series: var(--vc-data-4); }
   .vc-legend > li:nth-child(5) { --vc-series: var(--vc-data-5); }
   .vc-legend > li:nth-child(6) { --vc-series: var(--vc-data-6); }
-  .vc-legend > li:nth-child(7) { --vc-series: var(--vc-data-7); }
-  .vc-legend > li:nth-child(8) { --vc-series: var(--vc-data-8); }
+  /* Six series at most (D6): from the seventh on, the rest's grey; more than six belong in a table */
+  .vc-legend > li:nth-child(n + 7) { --vc-series: var(--vc-data-rest); }
 
-  /* ---------- Chart frame ---------- */
+  /* ---------- Chart frame ----------
+     The chart and its parts, unboxed: inside an exhibit (.vc-exhibit) the caption, the rule and the source
+     line come from the exhibit. */
   .vc-chart {
     display: flex;
     flex-direction: column;
     gap: var(--vc-space-3);
     margin: 0;
-    padding: var(--vc-space-5);
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-lg);
-    background: var(--vc-surface);
   }
   .vc-chart__title {
     margin: 0;
@@ -5145,6 +5142,172 @@
   }
   .vc-risk__numbers > summary:focus-visible { outline: var(--vc-stroke-focus) solid var(--vc-focus); outline-offset: 2px; }
   .vc-risk__numbers[open] > summary { margin-bottom: calc(var(--vc-space-2) - 0.625rem); }
+}
+
+/* ==========================================================================
+   Exhibit — the parts of a Vici screen: the claim, the key figures, the
+   exhibit that proves the claim, bars, and the decision bar ("Your turn").
+   One claim per screen, one point per exhibit: the point in the point
+   colour or under the highlighter, everything else grey, a source line
+   under every exhibit (rule R23, scripts/check-exhibit.mjs).
+   The highlighter itself (mark, .vc-mark) is in the base, so a <mark> in
+   any text draws it too.
+   ========================================================================== */
+
+@layer vici.components {
+  /* ---------- Claim: the screen's action title, one sentence in the serif ----------
+     Its figure goes in <mark>: the words that carry the number get the highlighter. */
+  .vc-claim {
+    max-width: 30ch;
+    margin: 0;
+    color: var(--vc-text);
+    font-family: var(--vc-font-display);
+    font-size: var(--vc-claim-size);
+    font-weight: var(--vc-weight-semibold);
+    line-height: 1.12;
+    letter-spacing: normal;
+    text-wrap: balance;
+  }
+
+  /* ---------- Key figures: a row of .vc-stat, kept apart by hairlines ---------- */
+  .vc-figures {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--vc-space-4);
+  }
+  .vc-figures > * {
+    min-width: 9rem;
+    padding-inline: var(--vc-space-5);
+  }
+  .vc-figures > :first-child { padding-inline-start: 0; }
+  .vc-figures > * + * { border-inline-start: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+
+  /* ---------- Exhibit: a numbered caption over an ink rule, the figure, its source ---------- */
+  .vc-exhibit {
+    min-width: 0;
+    margin: 0;
+  }
+  .vc-exhibit > figcaption {
+    margin: 0 0 var(--vc-space-4);
+    padding-bottom: var(--vc-space-2);
+    border-bottom: var(--vc-exhibit-rule) solid var(--vc-text);
+    color: var(--vc-text);
+    font-size: var(--vc-font-size-md);
+    font-weight: var(--vc-weight-semibold);
+    line-height: var(--vc-leading-snug);
+  }
+  .vc-exhibit__no {
+    margin-inline-end: 0.4em;
+    color: var(--vc-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .vc-exhibit__source {
+    max-width: 90ch;
+    margin: var(--vc-space-3) 0 0;
+    color: var(--vc-text-subtle);
+    font-size: var(--vc-font-size-xs);
+    line-height: 1.45;
+  }
+  /* In a table, the row that is the point carries the highlighter across its cells */
+  .vc-exhibit tr.is-point > :is(td, th) {
+    background: var(--vc-highlight);
+    color: var(--vc-text);
+  }
+
+  /* ---------- Bars: a bar chart in HTML rows ----------
+     Each row holds its label, the track with its bar (--value from 0 to 100) and the value. The bars are
+     grey; the row that is the point (.is-point) draws its bar and its value in the point colour. The track's
+     hairlines mark the ticks (--vc-bars-ticks intervals, three by default). */
+  .vc-bars {
+    display: grid;
+    grid-template-columns: minmax(6rem, 15rem) minmax(4rem, 1fr) auto;
+    gap: var(--vc-space-4);
+    align-items: center;
+  }
+  .vc-bars__row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+  .vc-bars__label {
+    min-width: 0;
+    font-weight: var(--vc-weight-semibold);
+    line-height: var(--vc-leading-snug);
+  }
+  .vc-bars__label > small {
+    display: block;
+    color: var(--vc-text-subtle);
+    font-size: var(--vc-font-size-xs);
+    font-weight: var(--vc-weight-regular);
+    line-height: 1.3;
+  }
+  .vc-bars__track {
+    position: relative;
+    height: 1.75rem;
+    background: repeating-linear-gradient(to right, var(--vc-chart-grid) 0 1px, transparent 1px calc(100% / var(--vc-bars-ticks, 3)));
+  }
+  .vc-bars__bar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(clamp(0, var(--value, 0), 100) * 1%);
+    background: var(--vc-data-rest);
+  }
+  .vc-bars__value {
+    color: var(--vc-text);
+    font-family: var(--vc-font-display);
+    font-size: var(--vc-font-size-lg);
+    font-weight: var(--vc-weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+    text-align: end;
+    white-space: nowrap;
+  }
+  .vc-bars__row.is-point .vc-bars__bar { background: var(--vc-data-point); }
+  .vc-bars__row.is-point .vc-bars__value { color: var(--vc-point); }
+  /* The ticks under the track: the second column, its numbers spread across it */
+  .vc-bars__axis {
+    display: flex;
+    grid-column: 2;
+    justify-content: space-between;
+    margin-top: calc(var(--vc-space-2) - var(--vc-space-4));
+    color: var(--vc-text-subtle);
+    font-size: var(--vc-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  /* A phone: the label above its track and value */
+  @media (max-width: 479px) {
+    .vc-bars { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--vc-space-2); }
+    .vc-bars__label { grid-column: 1 / -1; }
+    .vc-bars__axis { grid-column: 1; }
+  }
+
+  /* ---------- Your turn: the decision bar ----------
+     Where the run waits for a person: what to decide in a sentence, the one primary action and its
+     alternatives. Give it role="region" and the name "Your turn" ("Du bist dran"). */
+  .vc-turn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vc-space-3) var(--vc-space-4);
+    padding: var(--vc-space-4) var(--vc-gutter, clamp(1rem, 4vw, 2.5rem));
+    border-top: var(--vc-exhibit-rule) solid var(--vc-text);
+    background: var(--vc-bg-subtle);
+  }
+  .vc-turn__text {
+    max-width: 60ch;
+    margin: 0 auto 0 0;
+    color: var(--vc-text-muted);
+  }
+  .vc-turn__title {
+    display: block;
+    color: var(--vc-text);
+    font-family: var(--vc-font-display);
+    font-size: var(--vc-font-size-xl);
+    font-weight: var(--vc-weight-semibold);
+    line-height: 1.2;
+  }
 }
 
 /* ==========================================================================
