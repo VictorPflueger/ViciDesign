@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-GB" data-vc-theme-default="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Duty Radar: It prices · specimen on Vici 2.0</title>
+  <meta name="color-scheme" content="light dark">
+  <!-- Specimen for the Exhibit direction, rebuilt on the system (Plan, Task 11). Real data from
+       github.com/VictorPflueger/dutyradar: data/story.js, README.md, DATA_SOURCES.md and index.html's guide. -->
+  <link rel="stylesheet" href="../../../../dist/vici.css">
+  <script src="../../../../dist/vici-theme.js"></script>
+  <script src="../../../../dist/vici.js" defer></script>
+  <style>
+    /* The screen's layout only; every part is a Vici component. On a laptop and a projector the decision
+       bar and the byline stay in view while the exhibits scroll. */
+    :root { --gutter: clamp(1rem, 3vw, 1.75rem); }
+    body { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; height: 100dvh; margin: 0; }
+    .vc-header__inner { gap: var(--vc-space-5); }
+    .vc-header__brand .vc-icon { --vc-icon-size: 1.25rem; }
+    .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--vc-space-6) var(--vc-space-10); align-items: end; padding: var(--vc-space-5) var(--gutter); border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .head .vc-claim { margin: 0 0 var(--vc-space-3); }
+    .head__account { max-width: 64ch; margin: 0; color: var(--vc-text-muted); }
+    .exhibits { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-10); align-items: start; padding: var(--vc-space-5) var(--gutter); overflow: auto; }
+    .exhibits .vc-exhibit { margin: 0; }
+    .exhibit-note { margin: var(--vc-space-3) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    .compare :is(th, td) { vertical-align: top; }
+    .compare thead th > span { display: block; color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
+    .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vc-space-1) var(--vc-space-4); padding: 0 var(--gutter); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    @media (max-width: 1000px), (max-height: 600px) {
+      body { display: block; height: auto; }
+      .head, .exhibits { grid-template-columns: minmax(0, 1fr); }
+      .exhibits { overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="vc-header">
+    <div class="vc-header__inner">
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--filter" aria-hidden="true"></span>Duty Radar</span>
+      <span class="vc-tag vc-tag--lg">SIMULATION</span>
+      <ol class="vc-stepper" aria-label="The run"><li class="vc-step"><span class="vc-step__marker">1</span><span class="vc-step__label">The target</span></li><li class="vc-step"><span class="vc-step__marker">2</span><span class="vc-step__label">It reads</span></li><li class="vc-step"><span class="vc-step__marker">3</span><span class="vc-step__label">Asked twice</span></li><li class="vc-step vc-step--current" aria-current="step"><span class="vc-step__marker">4</span><span class="vc-step__label">It prices</span></li><li class="vc-step"><span class="vc-step__marker">5</span><span class="vc-step__label">You decide</span></li></ol>
+      <div class="vc-header__actions">
+        <div class="vc-button-group" role="group" aria-label="Language">
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm" aria-pressed="true">EN</button>
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm" aria-pressed="false" lang="de">DE</button>
+        </div>
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-vc-guide-open="guide"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <section class="head" aria-label="This step">
+    <div>
+      <h1 class="vc-claim">Merging the two reports saves businesses <mark>up to €1.51m a year</mark>.</h1>
+      <p class="head__account">An AI agent read 31 laws and found two monthly reports that ask the same businesses for the same four items. It prices three ways to handle them; a person decides. This is a replay: no model is called.</p>
+    </div>
+    <div class="vc-figures">
+      <button type="button" class="vc-stat" data-vc-kpi="Asked twice"><span class="vc-stat__label">Asked twice</span><span class="vc-stat__value">203<span class="vc-stat__unit">of 745</span></span><span class="vc-stat__note">duties in clusters</span></button>
+      <button type="button" class="vc-stat" data-vc-kpi="Relief at stake a year"><span class="vc-stat__label">Relief at stake a year</span><span class="vc-stat__value"><span class="vc-stat__unit vc-stat__unit--before">up to</span>€1.51m</span><span class="vc-stat__note">assumed: 22,217 file both</span></button>
+      <button type="button" class="vc-stat" data-vc-kpi="Reporting duties cut"><span class="vc-stat__label">Reporting duties cut</span><span class="vc-stat__value">0<span class="vc-stat__unit">of 107</span></span><span class="vc-stat__note">a third of 320</span></button>
+    </div>
+  </section>
+
+  <main class="exhibits" id="main">
+    <figure class="vc-exhibit">
+      <figcaption><span class="vc-exhibit__no">Exhibit 4.1</span>Net relief a year by option, in € million</figcaption>
+      <div class="vc-bars" role="img" aria-label="Net relief a year: merge up to 1.51, register lookup up to 1.45, keep both 0, in € million">
+        <div class="vc-bars__row is-point"><span class="vc-bars__label">Merge<small>The production survey's own report is repealed; its data travels with the monthly trade and services report.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 100"></span></span><span class="vc-bars__value">€1.51m</span></div>
+        <div class="vc-bars__row"><span class="vc-bars__label">Register lookup<small>The monthly trade and services report applies only where the data cannot be retrieved from the business register.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 96.3"></span></span><span class="vc-bars__value">€1.45m</span></div>
+        <div class="vc-bars__row"><span class="vc-bars__label">Keep both<small>Nothing changes.</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0"></span></span><span class="vc-bars__value">€0</span></div>
+        <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span></div>
+      </div>
+      <p class="exhibit-note">Register lookup nets businesses' €1.85m a year against the administration's €0.39m a year of lookups; connecting the register costs €0.25m once.</p>
+      <p class="vc-exhibit__source">Source: the federal compliance-cost method (Destatis guide, February 2026): €38.60 an hour, 10 minutes a report, 12 reports a year. At most 22,217 businesses can file both (public counts for 2025); the figures assume all of them do.</p>
+    </figure>
+
+    <figure class="vc-exhibit">
+      <figcaption><span class="vc-exhibit__no">Exhibit 4.2</span>Two monthly reports, four items asked in both</figcaption>
+      <table class="vc-table compare">
+        <thead><tr><th scope="col"><span class="vc-visually-hidden">Compared</span></th><th scope="col">§ 11 HdlDlStatG<span>Trade and services statistics act</span></th><th scope="col">§ 9 ProdGewStatG<span>Production statistics act</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Who files</th><td>Businesses</td><td>Businesses</td></tr>
+          <tr><th scope="row">How often</th><td>Monthly</td><td>Monthly</td></tr>
+          <tr><th scope="row">Sent to</th><td colspan="2">The statistical offices of the Länder</td></tr>
+          <tr class="is-point"><th scope="row">Asked in both</th><td colspan="2"><ul><li>Company master data</li><li>Number of persons employed</li><li>Turnover</li><li>Sector</li></ul></td></tr>
+        </tbody>
+      </table>
+      <p class="vc-exhibit__source">Source: the laws as gesetze-im-internet.de published them on 19 November 2026: consolidated texts, not the official version.</p>
+    </figure>
+  </main>
+
+  <div class="vc-turn" role="region" aria-label="Your turn">
+    <p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Choose what goes into the dossier. Only your decision moves the key figures.</p>
+    <button type="button" class="vc-button">Approve merge</button>
+    <button type="button" class="vc-button vc-button--secondary">Approve register lookup</button>
+    <button type="button" class="vc-button vc-button--secondary">Keep both</button>
+  </div>
+
+  <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}" data-vc-guide-rail="Chapters">
+    <header class="vc-dialog__header">
+      <h2 class="vc-dialog__title" id="guide-title">How the prototype works</h2>
+      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+    </header>
+    <div class="vc-guide__chapters">
+      <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
+        <h3>An AI agent finds duties that <mark>ask businesses twice</mark></h3>
+        <p class="vc-guide__lead">The federal and state governments want at least a third fewer reporting duties. Duty Radar shows how an AI agent finds where to start, in 31 laws chosen by hand for this demo from five topic areas.</p>
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 1</span>One run on 31 laws</figcaption>
+          <table class="vc-table vc-table--compact">
+            <tbody>
+              <tr><th scope="row">Read</th><td>31 laws, 778 sections, 4,904 sentences</td></tr>
+              <tr><th scope="row">Found</th><td>745 duties, 320 of them reporting duties</td></tr>
+              <tr class="is-point"><th scope="row">Asked twice</th><td>203 duties in 48 clusters</td></tr>
+              <tr><th scope="row">Priced</th><td>Two monthly reports, up to 0.53&nbsp;million a year: up to €3.70m a year for businesses</td></tr>
+              <tr><th scope="row">Decided</th><td>By a person, with a reason. Nothing is sent.</td></tr>
+            </tbody>
+          </table>
+          <p class="vc-exhibit__source">Source: the agent's run, a replay of release 1.0.0's run R1 in which no model is called.</p>
+        </figure>
+      </section>
+      <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
+        <h3>The agent reads and drafts, engines compute every figure</h3>
+        <p class="vc-guide__lead">A language model sorts the duties and drafts the options but never writes a number. Engines compute every figure with the federal method, and a fact checker blocks any without a source. Press any count to see what it counts.</p>
+        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+          <caption>Key figures</caption>
+          <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col" class="vc-num">In this run</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Asked twice</th><td>Duties in clusters: they ask for items another duty already asks for, of the <span>745</span> the agent finds</td><td class="vc-num"><span>203</span> of <span>745</span></td></tr>
+            <tr><th scope="row">Relief at stake a year</th><td>Up to what merging the two reports saves businesses. One report costs <span>22,217</span> × <span>12</span> × (<span>10&nbsp;min</span> at <span>€38.60</span> an hour + <span>€0.50</span>) = <span>€1.85m</span>. It assumes all <span>22,217</span> file both</td><td class="vc-num"><span>€1.51m</span></td></tr>
+            <tr><th scope="row">Reporting duties cut</th><td>Reporting duties an approval removes, against the target: a third of the <span>320</span> in these laws</td><td class="vc-num"><span>1</span> of <span>107</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="vc-guide__chapter" data-vc-chapter="law" data-vc-nav="From law to duty">
+        <h3>From law to duty: what the first counts count</h3>
+        <p class="vc-guide__lead">Each count counts part of the one above it. Press a count on the page, or What each number counts beside the steps, to list it.</p>
+        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+          <caption>The first five rungs</caption>
+          <tbody>
+            <tr><th scope="row"><span>31</span> laws</th><td><span>19</span> acts and <span>12</span> ordinances, chosen by hand for this demo from five topic areas full of business reporting.</td></tr>
+            <tr><th scope="row"><span>778</span> sections</th><td>The numbered sections (§) of those laws.</td></tr>
+            <tr><th scope="row"><span>4,904</span> sentences</th><td>Every sentence of those sections. The agent reads each one.</td></tr>
+            <tr><th scope="row"><span>870</span> flagged</th><td>A pattern finds a duty word and a marker such as “muss” or “verpflichtet” in the same sentence.</td></tr>
+            <tr><th scope="row"><span>745</span> duties</th><td>Flagged sentences the agent confirms: a law makes someone do something. It discards <span>125</span>.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="vc-guide__chapter" data-vc-chapter="decision" data-vc-nav="From duty to decision">
+        <h3>From duty to decision: what the later counts count</h3>
+        <p class="vc-guide__lead">A reporting duty is one type of duty, the one the target cuts. A cluster holds duties that ask the same addressees for overlapping items.</p>
+        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+          <caption>The last five rungs</caption>
+          <tbody>
+            <tr><th scope="row"><span>320</span> reporting duties</th><td>One type of duty: report something to an authority. The target cuts them by a third.</td></tr>
+            <tr><th scope="row"><span>48</span> clusters</th><td>Compared only with the same addressee and the same population, whatever the type; <span>203</span> duties sit in them.</td></tr>
+            <tr><th scope="row"><span>1</span> cluster priced</th><td>The most promising: two monthly reports, trade and services statistics § 11 and production statistics § 9.</td></tr>
+            <tr><th scope="row"><span>3</span> options</th><td>Merge the reports, take the data from the register, or keep both, each priced by the federal method.</td></tr>
+            <tr><th scope="row">1 decision</th><td>A person approves one option or keeps both, with a reason. Nothing is sent.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="vc-guide__chapter" data-vc-chapter="real" data-vc-nav="What is real">
+        <h3>Real law and a federal method, some numbers assumed</h3>
+        <p class="vc-guide__lead">The <span>31</span> laws are real, as gesetze-im-internet.de published them on <span>19 November 2026</span>: consolidated texts, not the official version. The agent's run is a replay.</p>
+        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+          <caption>Where the figures come from</caption>
+          <tbody>
+            <tr><th scope="row">Real</th><td>The law texts and § citations, and the monthly reports under § 4 HdlDlStatG.</td></tr>
+            <tr><th scope="row">Sourced</th><td><span>€38.60</span> an hour for businesses, <span>€44.40</span> for the federal administration and <span>10&nbsp;min</span> a report, from the Destatis guide on compliance cost (February 2026).</td></tr>
+            <tr><th scope="row">Counted</th><td>At most <span>22,217</span> can file both: the sites the production survey asks (2025). The replayed run had assumed <span>60,000</span>.</td></tr>
+            <tr><th scope="row">Assumed</th><td>That all <span>22,217</span> file both, as the law doesn't say how many do; <span>€0.50</span> a report for postage; <span>2&nbsp;min</span> a register lookup; <span>€250,000</span> to connect the register.</td></tr>
+            <tr><th scope="row">Simulated</th><td>The agent's run, replayed from release 1.0.0 with no model called, and the business register.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
+        <h3>Show it in five minutes</h3>
+        <p class="vc-guide__lead">The button by “Your turn” runs to the next step and stops there.</p>
+        <ol class="vc-guide__path">
+          <li><strong>The target: point at the three figures.</strong> <span class="vc-guide__say">“The target: a third fewer reporting duties. At stake: up to <span>€1.51m</span> a year.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>It reads: press Next, then open “<span>745</span> duties”.</strong> <span class="vc-guide__say">“Each count opens what it counts: here every duty, with its sentence.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Asked twice: open “Compare”.</strong> <span class="vc-guide__say">“The same items in both reports; the same businesses are assumed.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>It prices: press “Where does this figure come from?”.</strong> <span class="vc-guide__say">“The federal method, step by step. Assumed: all <span>22,217</span> file both.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>You decide: click Approve merge.</strong> <span class="vc-guide__say">“Only a person approves. Reporting duties cut: <span>1</span> of <span>107</span>.”</span> <span class="vc-guide__time">1 min</span></li>
+        </ol>
+      </section>
+    </div>
+    <footer class="vc-dialog__footer vc-guide__footer">
+      <span class="vc-guide__count"></span>
+      <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Back</button>
+      <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+    </footer>
+  </dialog>
+
+  <footer class="strip">
+    <p class="vc-byline">
+      <span class="vc-byline__label">Built by</span>
+      <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+        <span class="vc-avatar vc-avatar--xs"><img src="../../../../assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+        <span class="vc-byline__name">Victor Pflüger</span>
+        <img class="vc-platform-mark" src="../../../../assets/marks/linkedin.png" alt="" width="840" height="779">
+        <span class="vc-visually-hidden"> on LinkedIn</span>
+      </a>
+      <span class="vc-tooltip-anchor">
+        <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+        <span class="vc-tooltip" aria-hidden="true">Website</span>
+      </span>
+    </p>
+    <span>A replay of the agent's run: no model is called</span>
+  </footer>
+</body>
+</html>

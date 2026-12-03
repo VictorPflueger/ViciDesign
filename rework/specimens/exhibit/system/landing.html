@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victor Pflüger · Vici 2.0 specimen</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../../dist/vici.css">
+  <script src="../../../../dist/vici-theme.js"></script>
+  <script src="../../../../dist/vici.js" defer></script>
+  <style>
+    /* The landing hero's layout only; every part is a Vici component. A cover on the merlot band's field, the work
+       as Exhibit 1 beside it. */
+    :root { --gutter: clamp(1rem, 3vw, 1.75rem); }
+    body { margin: 0; }
+    .brand { display: inline-flex; align-items: center; gap: var(--vc-space-3); color: inherit; font-family: var(--vc-font-display); font-size: var(--vc-font-size-xl); text-decoration: none; }
+    .brand img { display: block; height: 30px; width: auto; }
+    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: calc(100dvh - var(--vc-band-height) - 3.5rem); }
+    .cover { flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--vc-space-6); padding: var(--vc-space-12) var(--gutter); }
+    .cover .vc-claim { margin: 0; max-width: 12ch; font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.5rem); line-height: 1.04; }
+    .cover p { max-width: 36ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
+    .cover .vc-cluster { gap: var(--vc-space-3); }
+    .work { padding: var(--vc-space-10) var(--gutter); }
+    .work .vc-exhibit { margin: 0; }
+    .work tbody th { width: 9rem; vertical-align: top; color: var(--vc-text-muted); font-weight: var(--vc-weight-semibold); }
+    .work .name { font-family: var(--vc-font-display); font-size: var(--vc-font-size-lg); font-weight: var(--vc-weight-semibold); line-height: 1.2; }
+    .work .name a { color: var(--vc-text); text-decoration: none; }
+    .work .name a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    .work td { vertical-align: top; }
+    .work .kind { color: var(--vc-text-muted); text-align: end; white-space: nowrap; }
+    .work tr.group > * { border-top: var(--vc-stroke-thin) solid var(--vc-border); }
+    .foot { border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .foot__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vc-space-2) var(--vc-space-6); padding: var(--vc-space-3) var(--gutter); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    @media (max-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr); } .work tbody th { width: auto; } }
+</style>
+</head>
+<body>
+  <a class="vc-skip-link" href="#work">Skip to the work</a>
+  <header class="vc-header">
+    <div class="vc-header__inner">
+      <a class="vc-header__brand brand" href="#"><img src="../../../../assets/logo/vertex/dark.svg" alt="" width="32" height="30">Victor Pflüger</a>
+      <nav class="vc-header__nav" aria-label="Main"><a href="#work" aria-current="true">Work</a><a href="#">About</a><a href="#">Contact</a></nav>
+      <div class="vc-header__actions">
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
+        </span>
+      </div>
+    </div>
+  </header>
+  <main class="hero">
+    <section class="cover vc-band" aria-labelledby="claim">
+      <h1 class="vc-claim" id="claim">Agentic-AI prototypes, <mark>built to be shown</mark>.</h1>
+      <p>I'm Victor Pflüger, a consultant for data science and AI. I build prototypes, demos and challenges that partners and clients see in meetings, or open from a link.</p>
+      <div class="vc-cluster"><a class="vc-button vc-button--lg" href="#work">See all thirteen</a><a class="vc-button vc-button--secondary vc-button--lg" href="#">Get in touch</a></div>
+    </section>
+    <section class="work" id="work" aria-label="Work">
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 1</span>Thirteen prototypes, demos and showcases, by topic</figcaption>
+        <table class="vc-table">
+          <thead><tr><th scope="col">Topic</th><th scope="col">Name</th><th scope="col">What it is</th><th scope="col" class="kind">Kind</th></tr></thead>
+          <tbody>
+            <tr class="group"><th scope="rowgroup" rowspan="3">Procurement</th><td class="name"><a href="https://victorpflueger.github.io/PROC-Rebate-Hunter/">Rebate Hunter</a></td><td>Procurement Rebate Hunter</td><td class="kind">Prototype</td></tr><tr><td class="name"><a href="https://victorpflueger.github.io/PROC-price-variance/">Price Variance Agent</a></td><td>Procurement price variance</td><td class="kind">Prototype</td></tr><tr><td class="name"><a href="https://victorpflueger.github.io/PROC-data-quality/">Data Quality Agent</a></td><td>Procurement data quality</td><td class="kind">Prototype</td></tr><tr class="group"><th scope="rowgroup" rowspan="3">Strategy</th><td class="name"><a href="https://victorpflueger.github.io/BMC-challenger/">Business Model Canvas Challenger</a></td><td>Find where a business model breaks, and rebuild it</td><td class="kind">Prototype</td></tr><tr><td class="name"><a href="https://victorpflueger.github.io/SWOT-challenger/">SWOT Challenger</a></td><td>Strengths, weaknesses, opportunities and threats, put to the test</td><td class="kind">Prototype</td></tr><tr><td class="name"><a href="https://victorpflueger.github.io/PESTEL-challenger/">PESTEL Challenger</a></td><td>Outside forces, put to the test</td><td class="kind">Prototype</td></tr><tr class="group"><th scope="rowgroup" rowspan="2">Public sector</th><td class="name"><a href="https://victorpflueger.github.io/dutyradar/">Duty Radar</a></td><td>Find, cluster and price duties</td><td class="kind">Prototype</td></tr><tr><td class="name"><a href="https://victorpflueger.github.io/sovereigntyassessment/">Sovereignty Assessment</a></td><td>Digital sovereignty of German public services</td><td class="kind">Prototype</td></tr><tr class="group"><th scope="rowgroup" rowspan="2">Rail</th><td class="name"><a href="https://victorpflueger.github.io/physicalAI-scheduler/">Timetable Translator</a></td><td>Two timetables, one truth</td><td class="kind">Prototype</td></tr><tr><td class="name"><a href="https://victorpflueger.github.io/mobilitychallenge/">Dispatch Lab</a></td><td>T-Brain Mobility Challenge</td><td class="kind">Prototype</td></tr><tr class="group"><th scope="rowgroup" rowspan="1">Supply chain</th><td class="name"><a href="https://victorpflueger.github.io/supply-chain-navigator/">Navigator</a></td><td>Supply Chain Disruption Navigator</td><td class="kind">Prototype</td></tr><tr class="group"><th scope="rowgroup" rowspan="1">Logistics</th><td class="name"><a href="https://victorpflueger.github.io/physicalAI-repacking/">Repack Pilot</a></td><td>Physical AI repacking showcase</td><td class="kind">Showcase</td></tr><tr class="group"><th scope="rowgroup" rowspan="1">Innovation</th><td class="name"><a href="https://victorpflueger.github.io/PrototypeIdeator/">Prototype Ideator</a></td><td>From documents to agentic-AI prototypes worth building</td><td class="kind">Prototype</td></tr>
+          </tbody>
+        </table>
+        <p class="vc-exhibit__source">Source: the prototypes on victorpflueger.github.io/VIP, 3 December 2026.</p>
+      </figure>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="foot__in">
+      <p class="vc-byline">
+        <span class="vc-byline__label">Built by</span>
+        <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+          <span class="vc-avatar vc-avatar--xs"><img src="../../../../assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+          <span class="vc-byline__name">Victor Pflüger</span>
+          <img class="vc-platform-mark" src="../../../../assets/marks/linkedin.png" alt="" width="840" height="779">
+          <span class="vc-visually-hidden"> on LinkedIn</span>
+        </a>
+        <span class="vc-tooltip-anchor">
+          <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+          <span class="vc-tooltip" aria-hidden="true">Website</span>
+        </span>
+      </p>
+      <span>Built with Vici 2.0</span>
+    </div>
+  </footer>
+</body>
+</html>

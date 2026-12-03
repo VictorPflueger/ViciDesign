@@ -1,6 +1,6 @@
 {
   "stop": 1,
-  "note": "Specimens for Stop 1, built on specimen stylesheets before the system exists. After the choice, the chosen direction is rebuilt on dist/vici.css (system: true) in Phase 5.",
+  "note": "Specimens for Stop 1, built on specimen stylesheets before the system existed. The chosen direction, Exhibit, is rebuilt on dist/vici.css (system: true) in Phase 4, Task 11, under exhibit/system/; the guide is part of the screen's page, as in a real prototype.",
   "candidates": [
     "abfahrt",
     "exhibit"
@@ -80,6 +80,42 @@
       "light": "shots/exhibit-landing-1440-light.png",
       "dark": "shots/exhibit-landing-1440-dark.png",
       "system": false
+    },
+    {
+      "kind": "docs",
+      "direction": "exhibit",
+      "html": "exhibit/system/docs.html",
+      "light": "shots/exhibit-system-docs-1440-light.png",
+      "dark": "shots/exhibit-system-docs-1440-dark.png",
+      "system": true
+    },
+    {
+      "kind": "screen",
+      "direction": "exhibit",
+      "html": "exhibit/system/screen.html",
+      "light": "shots/exhibit-system-screen-1440-light.png",
+      "dark": "shots/exhibit-system-screen-1440-dark.png",
+      "system": true,
+      "projector": {
+        "light": "shots/exhibit-system-screen-1280-light.png",
+        "dark": "shots/exhibit-system-screen-1280-dark.png"
+      }
+    },
+    {
+      "kind": "guide",
+      "direction": "exhibit",
+      "html": "exhibit/system/screen.html",
+      "light": "shots/exhibit-system-guide-1440-light.png",
+      "dark": "shots/exhibit-system-guide-1440-dark.png",
+      "system": true
+    },
+    {
+      "kind": "hero",
+      "direction": "exhibit",
+      "html": "exhibit/system/landing.html",
+      "light": "shots/exhibit-system-hero-1440-light.png",
+      "dark": "shots/exhibit-system-hero-1440-dark.png",
+      "system": true
     }
   ],
   "chosen": "3 December 2026, at Stop 1"

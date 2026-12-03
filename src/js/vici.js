@@ -1241,8 +1241,8 @@
   // Vici.figure(el, text, options) sets a key figure and puts the highlighter on it, as a decision that moved
   // it should: base.css draws the mark left to right for --vc-highlight-duration, and under reduced motion it
   // is simply there. el is a key figure (.vc-stat or [data-vc-kpi]), its value, any other element, or an id.
-  // text replaces the figure's number and keeps a unit that stands beside it (.vc-stat__unit); leave it out to
-  // mark the figure as it stands. With { mark: false } the figure is set without a mark, and loses one it had.
+  // text replaces the figure's number and keeps the units beside it (.vc-stat__unit after the number,
+  // .vc-stat__unit--before in front of it); leave it out to mark the figure as it stands. With { mark: false } the figure is set without a mark, and loses one it had.
   // The figure that changed carries data-vc-changed while it is marked. Returns the mark, or the text node.
   function figure(el, text, options) {
     var target = typeof el === 'string' ? document.getElementById(el) : el;
@@ -1250,14 +1250,16 @@
     var host = target.closest('.vc-stat, [data-vc-kpi]') || target;
     var value = target.matches('.vc-stat, [data-vc-kpi]') ? (target.querySelector('.vc-stat__value') || target) : target;
     var unit = null;
+    var lead = null;
     var number = '';
     for (var n = value.firstChild; n; n = n.nextSibling) {
-      if (n.nodeType === 1 && n.classList.contains('vc-stat__unit')) unit = unit || n;
+      if (n.nodeType === 1 && n.classList.contains('vc-stat__unit--before')) lead = lead || n;
+      else if (n.nodeType === 1 && n.classList.contains('vc-stat__unit')) unit = unit || n;
       else number += n.textContent;
     }
     if (text !== undefined && text !== null) number = String(text);
     else number = number.trim();
-    Array.prototype.slice.call(value.childNodes).forEach(function (c) { if (c !== unit) value.removeChild(c); });
+    Array.prototype.slice.call(value.childNodes).forEach(function (c) { if (c !== unit && c !== lead) value.removeChild(c); });
     var marked = !(options && options.mark === false);
     var node;
     if (marked) {
@@ -1274,7 +1276,7 @@
       node = document.createTextNode(number);
       host.removeAttribute('data-vc-changed');
     }
-    value.insertBefore(node, unit);
+    value.insertBefore(node, lead ? lead.nextSibling : (unit || null));
     return node;
   }
 

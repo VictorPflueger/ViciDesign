@@ -346,7 +346,7 @@ let behaviourRuns = 0;
   writeFileSync(join(dir, 'figures.html'), `<!DOCTYPE html><html lang="en-GB" data-vc-theme-default="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Figures</title><link rel="stylesheet" href="${css}"><script src="${themeJs}"></script><script src="${js}" defer></script></head><body>
 <div class="vc-band"><span>Duty Radar</span><button type="button" class="vc-icon-button" id="theme" data-vc-theme-toggle aria-label="Dark theme" aria-pressed="false"><span class="vc-icon vc-icon--moon" aria-hidden="true"></span></button></div>
 <main class="vc-container" id="main"><h1 class="vc-claim">Merging the two reports saves <mark id="claim-mark">up to €1.51m a year</mark>.</h1>
-<div class="vc-figures"><div class="vc-stat" data-vc-kpi="Relief" id="relief"><p class="vc-stat__label">Relief</p><p class="vc-stat__value" id="relief-value">€1.51m<span class="vc-stat__unit">a year</span></p></div><div class="vc-stat" data-vc-kpi="Cases" id="cases"><p class="vc-stat__label">Cases</p><p class="vc-stat__value">22,217</p></div></div></main>
+<div class="vc-figures"><div class="vc-stat" data-vc-kpi="Relief" id="relief"><p class="vc-stat__label">Relief</p><p class="vc-stat__value" id="relief-value">€1.51m<span class="vc-stat__unit">a year</span></p></div><div class="vc-stat" data-vc-kpi="Cases" id="cases"><p class="vc-stat__label">Cases</p><p class="vc-stat__value">22,217</p></div><div class="vc-stat" data-vc-kpi="At stake" id="stake"><p class="vc-stat__label">At stake</p><p class="vc-stat__value" id="stake-value"><span class="vc-stat__unit vc-stat__unit--before" id="stake-unit">up to</span>€1.51m</p></div></div></main>
 <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}">
 <header class="vc-dialog__header"><h2 class="vc-dialog__title" id="guide-title">How the prototype works</h2><button type="button" class="vc-icon-button" id="guide-close" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button></header>
 <div class="vc-guide__chapters">${chapter('what', 'What it does', 'Shows what the agent does')}${chapter('how', 'How it works', 'Three figures show what it is worth')}${chapter('present', 'How to present', 'Show it in five minutes')}</div>
@@ -397,6 +397,12 @@ let behaviourRuns = 0;
         window.Vici.figure('cases', '22,400');
         const cases = document.getElementById('cases');
         if (!cases.querySelector('.vc-stat__value mark') || cases.querySelector('.vc-stat__value').textContent !== '22,400') out.push('an id did not reach its figure');
+        window.Vici.figure('stake', '€2.10m');
+        const stake = document.getElementById('stake-value');
+        if (stake.firstElementChild?.id !== 'stake-unit' || stake.textContent.replace(/\s+/g, '') !== 'upto€2.10m') out.push(`a unit before the number did not stay in front: "${stake.textContent}"`);
+        const unit = document.getElementById('stake-unit');
+        const before = getComputedStyle(unit);
+        if (parseFloat(before.marginInlineStart) !== 0 || !(parseFloat(before.marginInlineEnd) > 0)) out.push(`a unit before the number keeps its space on the wrong side (${before.marginInlineStart} before, ${before.marginInlineEnd} after)`);
         const relief = document.getElementById('relief');
         window.Vici.figure(relief, '€1.51m', { mark: false });
         const value = document.getElementById('relief-value');

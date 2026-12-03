@@ -4905,6 +4905,8 @@
     font-size: var(--vc-font-size-md);
     font-weight: var(--vc-weight-regular);
   }
+  /* a unit in front of the number ("up to", "€") keeps its space on the number's side */
+  .vc-stat__unit--before { margin-inline: 0 0.25em; }
   /* The value before a decision moved the figure: struck through, then an arrow to the new value. */
   .vc-stat__was {
     margin-inline-end: 0.3em;
