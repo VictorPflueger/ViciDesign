@@ -98,14 +98,14 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
     <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
   </header>
   <div class="vc-dialog__body vc-live__body" data-doc-live>
-    <section class="vc-live__part" data-doc-live-key>
+    <section class="vc-live__part vc-live__key">
       <label class="vc-label" for="demo-live-key">Your API key</label>
       <div class="vc-live__key-row">
         <input class="vc-input" id="demo-live-key" type="password" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="Any test value, never a real key" aria-describedby="demo-live-note">
         <button type="button" class="vc-icon-button" aria-controls="demo-live-key" aria-pressed="false" aria-label="Show key" data-doc-live-show><span class="vc-icon vc-icon--eye" aria-hidden="true"></span></button>
       </div>
       <p class="vc-help" id="demo-live-note">Needs a key from the Claude Console. It stays in this tab's memory and is gone when you close or reload it. <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Get a key</a></p>
-      <p class="vc-live__current" hidden>Key in memory: <span class="vc-live__masked" data-doc-live-masked></span> <button type="button" class="vc-button vc-button--ghost vc-button--sm" data-doc-live-forget>Forget key</button></p>
+      <p class="vc-live__current" hidden>Key in memory: <span class="vc-live__masked" data-doc-live-masked></span> <button type="button" class="vc-button vc-button--ghost vc-button--sm vc-live__forget" data-doc-live-forget>Forget key</button></p>
     </section>
     <fieldset class="vc-live__part vc-live__setting">
       <legend class="vc-label">Setting</legend>
@@ -116,7 +116,7 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
       </div>
       <p class="vc-help">Balanced suits most runs. Thorough uses a larger model and costs about twenty times as much.</p>
     </fieldset>
-    <div class="vc-live__part">
+    <div class="vc-live__part vc-live__research">
       <label class="vc-switch"><input type="checkbox" role="switch"> Look up recent news first</label>
       <p class="vc-help">Adds about €0.05 for five searches. The models know the world up to their training cutoff.</p>
     </div>
@@ -143,7 +143,7 @@ description: Modal dialog and drawer on native <dialog>, menus and popovers on t
   </div>
   <footer class="vc-dialog__footer vc-live__footer">
     <span class="vc-tag vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>You are interacting with an AI system</span>
-    <button type="button" class="vc-button" disabled data-doc-live-start>Start the live run</button>
+    <button type="button" class="vc-button vc-live__start" disabled data-doc-live-start>Start the live run</button>
   </footer>
 </dialog>
 <!-- /demo -->

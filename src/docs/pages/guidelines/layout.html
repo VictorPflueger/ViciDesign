@@ -91,7 +91,19 @@ description: How a screen reads from top to bottom, the 4 px grid and its spacin
 </div>
 <!-- /demo -->
 <h3>Grid: responsive columns</h3>
-<p><code>.vc-grid</code> fits as many columns as there is room for, none narrower than <code>--vc-grid-min</code>. <code>.vc-grid--2</code>, <code>--3</code> and <code>--4</code> fix the number of columns and collapse on small screens. <code>.vc-grid-12</code> with <code>.vc-span-1</code>…<code>12</code> gives a 12-column grid from 768&nbsp;px.</p>
+<p><code>.vc-grid</code> fits as many columns as there is room for, none narrower than <code>--vc-grid-min</code>. <code>.vc-grid--2</code>, <code>--3</code> and <code>--4</code> fix the number of columns and collapse on small screens. <code>.vc-grid-12</code> gives a 12-column grid from 768&nbsp;px, where <code>.vc-span-1</code> to <code>.vc-span-12</code> set how many columns a child takes; below 768&nbsp;px every child takes the full width.</p>
+<!-- demo block -->
+<div class="vc-grid-12 doc-span-grid">
+  <div class="vc-span-12">12</div>
+  <div class="vc-span-6">6</div><div class="vc-span-6">6</div>
+  <div class="vc-span-4">4</div><div class="vc-span-8">8</div>
+  <div class="vc-span-3">3</div><div class="vc-span-9">9</div>
+  <div class="vc-span-2">2</div><div class="vc-span-10">10</div>
+  <div class="vc-span-5">5</div><div class="vc-span-7">7</div>
+  <div class="vc-span-11">11</div><div class="vc-span-1">1</div>
+</div>
+<!-- /demo -->
+<p><code>.vc-section</code> gives a band of the page its space above and below (<code>--vc-section-space</code>), <code>.vc-flow</code> spaces running content by <code>--vc-flow-space</code> without a flex box, and <code>.vc-center</code> centres anything in both directions.</p>
 <!-- demo block -->
 <div class="vc-grid" style="--vc-grid-min: 9rem; --vc-grid-gap: var(--vc-space-3)">
   <div class="vc-card vc-card--flat"><div class="vc-card__body">One</div></div>
@@ -116,7 +128,7 @@ description: How a screen reads from top to bottom, the 4 px grid and its spacin
   <thead><tr><th scope="col">Classes</th><th scope="col">Effect</th></tr></thead>
   <tbody>
     <tr><td><code>.vc-display</code> <code>.vc-h1</code>…<code>.vc-h6</code> <code>.vc-lead</code> <code>.vc-caption</code></td><td>Text styles on any element (see <a href="{{root}}guidelines/typography.html#text-styles">Typography</a>)</td></tr>
-    <tr><td><code>.vc-text-xs</code> <code>-sm</code> <code>-md</code> <code>-lg</code></td><td>A size from the type scale</td></tr>
+    <tr><td><code>.vc-text-xs</code> <code>.vc-text-sm</code> <code>.vc-text-md</code> <code>.vc-text-lg</code></td><td>A size from the type scale</td></tr>
     <tr><td><code>.vc-text-muted</code> <code>.vc-text-subtle</code> <code>.vc-text-accent</code></td><td>Secondary, tertiary and accent text</td></tr>
     <tr><td><code>.vc-mono</code> <code>.vc-tabular</code> <code>.vc-medium</code> <code>.vc-semibold</code></td><td>Monospace, tabular figures, weights</td></tr>
     <tr><td><code>.vc-balance</code> <code>.vc-truncate</code> <code>.vc-nowrap</code> <code>.vc-align-center</code> <code>.vc-align-end</code></td><td>Balanced wrapping, one line with an ellipsis, no wrapping, alignment</td></tr>

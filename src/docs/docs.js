@@ -320,7 +320,7 @@
     var dlg = el.closest('.vc-live');
     if (!dlg) return null;
     return {
-      field: dlg.querySelector('[data-doc-live-key] input'),
+      field: dlg.querySelector('.vc-live__key input'),
       show: dlg.querySelector('[data-doc-live-show]'),
       ack: dlg.querySelector('[data-doc-live-ack]'),
       start: dlg.querySelector('[data-doc-live-start]'),
@@ -368,7 +368,7 @@
     var opener = e.target instanceof Element ? e.target.closest('[data-vc-open]') : null;
     var dlg = opener ? document.getElementById(opener.getAttribute('data-vc-open')) : null;
     if (!dlg || !dlg.classList.contains('vc-live')) return;
-    var p = liveParts(dlg.querySelector('[data-doc-live-key]'));
+    var p = liveParts(dlg.querySelector('.vc-live__key'));
     if (p) { p.ack.checked = false; liveSync(p); }
   }, true);
 

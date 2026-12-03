@@ -914,6 +914,10 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 /* class names in a table cell read as a list of names, without a chip around each */
 .doc-parts td code { display: inline; padding: 0; border: 0; background: none; }
 
+/* Layout's 12-column demo: each child a grey cell naming its span */
+.doc-span-grid { --vc-grid-gap: var(--vc-space-2); }
+.doc-span-grid > * { padding: var(--vc-space-2); background: var(--vc-bg-subtle); border: 1px solid var(--vc-border-subtle); font-variant-numeric: tabular-nums; text-align: center; }
+
 /* ---------------------------------------------------------------- changelog */
 /* Its entries are paragraphs in a list: a little air between them. */
 .doc--plain .doc-article > ul > li + li { margin-top: var(--vc-space-3); }

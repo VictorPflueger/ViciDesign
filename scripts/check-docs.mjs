@@ -161,9 +161,10 @@ if (undeclared.length) failures.push(`start/tokens.html names ${undeclared.lengt
 // (src/tokens/renamed.json lists them; their aliases go before 2.0.0). The sections still to be rebuilt are
 // listed with the task that rebuilds them; the list only shrinks, and is empty before 2.0.0.
 const REBUILD_PENDING = { 'brand/': 'Task 17', 'starters/': 'Task 19' };
-// Hooks the build writes into every page that dist/vici.css doesn't style: the inline Vertex and wordmark
-// (scripts/lib/logos.mjs; the docs' own stylesheet sizes them) and the byline's "Built by" (it reads as its line).
-const HOOKS = new Set(['vc-logo', 'vc-wordmark', 'vc-byline__label']);
+// Hooks that dist/vici.css doesn't style: the inline Vertex and wordmark the build writes into every page
+// (scripts/lib/logos.mjs; the docs' own stylesheet sizes them), the byline's "Built by" (it reads as its line), and
+// the live-run dialog's parts that check-live finds by class (scripts/lib/live.mjs), shown on the Overlays page.
+const HOOKS = new Set(['vc-logo', 'vc-wordmark', 'vc-byline__label', 'vc-live__key', 'vc-live__research', 'vc-live__forget', 'vc-live__start']);
 const renamed = JSON.parse(read('src/tokens/renamed.json'));
 const own = (o) => Object.keys(o || {}).filter((k) => !k.startsWith('$'));
 const oldProperties = new Set([...own(renamed.properties), ...own(renamed.removed)]);
