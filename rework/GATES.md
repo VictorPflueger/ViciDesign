@@ -28,7 +28,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G5: Vertex's goal node renders #c77d74 wherever the themed copy appears, in light and dark, and every docs page and the landing starter show Vertex in the header
   CHECK: node rework/gates/render.mjs vertex
   EXPECT: VERTEX GOAL NODE OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=43f664ceaa9c7e5984e88a7cda76fcdb5ce770e6e9424829803d2c6694cef1b8; exit=0; EXPECT=matched; output-sha256=490c3140fad2689452fdc7a57ac6ed1f65cf938b7f3e7e134d3fd9d1328466b9; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=43f664ceaa9c7e5984e88a7cda76fcdb5ce770e6e9424829803d2c6694cef1b8; exit=0; EXPECT=matched; output-sha256=0d7b018d7f4b630934da0d13f4ba414bb4828ed9b33bdf5988b31fcecd54e707; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
 
 - [x] G6: the repository's byline check passes on every docs page, every starter and the Streamlit helper
   CHECK: node scripts/check-byline.mjs
@@ -93,7 +93,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=761b761c1092c1f87b52493d81873bfa7d38a4ed074001f71b949515913d6791; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=5bf52f8949035b7fe7f183a8495142f61e384116ed1a59d3988cd81bbeb811a8; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
@@ -215,7 +215,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G44: no built page links to the published docs or to a root-absolute path, so the site works from disk and on GitHub Pages
   CHECK: node rework/gates/artefacts.mjs relative-links
   EXPECT: DOCS LINKS RELATIVE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=870665c8bba27dcae5bfcaa8734b246cc5507a322abf76861bb79974d9f897bf; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=80e8a62dabeb43a7dbaa88e4cb7389546090acdb5499bcc6740b3c1500d213b1; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
 
 - [x] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
   CHECK: node rework/gates/artefacts.mjs specimens
