@@ -127,15 +127,17 @@ if (mode === 'design-md') {
   for (const f of ['V2_PLAN.md', 'REWORK.md', 'rework']) if (exists(f)) problems.push(`${f} is still at the root`);
   finish(problems, 'V2_PLAN.md, REWORK.md and rework/ are in history/.', 'RECORDS IN HISTORY');
 } else if (mode === 'pr') {
-  const r = run('gh', ['pr', 'list', '--repo', 'VictorPflueger/ViciDesign', '--head', 'rework/ground-up', '--state', 'all', '--json', 'number,state,isDraft,baseRefName,url'], ROOT);
-  if (r.status !== 0) fail(`gh pr list failed: ${r.out.trim()}`);
+  // REST, not GraphQL: Claude Code sessions reach GitHub's REST API only.
+  const r = run('gh', ['api', 'repos/VictorPflueger/ViciDesign/pulls?head=VictorPflueger:rework/ground-up&state=all&per_page=10'], ROOT);
+  if (r.status !== 0) fail(`gh api failed: ${r.out.trim().split('\n').slice(0, 3).join(' ')}`);
   const prs = JSON.parse(r.out.slice(r.out.indexOf('[')));
   if (prs.length !== 1) fail(`${prs.length} pull requests from rework/ground-up`);
   const pr = prs[0];
-  if (pr.state !== 'OPEN') problems.push(`pull request #${pr.number} is ${pr.state}`);
-  if (pr.isDraft) problems.push(`pull request #${pr.number} is still a draft`);
-  if (pr.baseRefName !== 'main') problems.push(`pull request #${pr.number} targets ${pr.baseRefName}`);
-  finish(problems, `Pull request #${pr.number} (${pr.url}) is open against main and ready for review.`, 'PULL REQUEST READY, NOT MERGED');
+  if (pr.state !== 'open') problems.push(`pull request #${pr.number} is ${pr.state}`);
+  if (pr.merged_at) problems.push(`pull request #${pr.number} was merged`);
+  if (pr.draft) problems.push(`pull request #${pr.number} is still a draft`);
+  if (pr.base?.ref !== 'main') problems.push(`pull request #${pr.number} targets ${pr.base?.ref}`);
+  finish(problems, `Pull request #${pr.number} (${pr.html_url}) is open against main and ready for review.`, 'PULL REQUEST READY, NOT MERGED');
 } else if (mode === 'relative-links') {
   const pages = await sitePages();
   let relative = 0;
