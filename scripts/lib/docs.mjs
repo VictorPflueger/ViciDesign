@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolve, cssVarName } from './tokens.mjs';
 import { cssClasses, classPlaces, searchIndex, searchIndexScript, tokenId } from './search.mjs';
+import { markdownHtml } from './markdown.mjs';
 import { contrast, hexToOklch, deltaOk, simulate } from './color.mjs';
 import { logoMarkSvg, viciWordmarkSvg } from './logos.mjs';
 import { SEPARATION, DANGER_SUCCESS_LIGHTNESS_GAP } from './separation.mjs';
@@ -684,6 +685,34 @@ ${rows}
         .join('\n');
     },
 
+    // <!-- @parts-exhibit n --> → Exhibit n: the families of parts, one Components page each, with the classes that
+    // page shows (worked out by the build, as for the A–Z index). Rendered after every other page, when the
+    // build knows each class's place.
+    'parts-exhibit': (n) => {
+      if (!ctx.places) throw new Error('@parts-exhibit needs the class places: render it after the other pages');
+      const families = ctx.indexPages.filter((p) => p.meta.section === 'Components' && p.path !== 'components/classes.html');
+      // a family's blocks, the ones its page shows most first; the base, layout and utility classes belong to no
+      // family, however often a family's demos use them
+      const utilities = new Set(['base', 'shape', 'layout', 'utilities'].flatMap((f) => [...readFileSync(join(ctx.root, `src/css/${f}.css`), 'utf8').matchAll(/\.(vc-[a-z0-9-]+)/g)].map((m) => m[1])));
+      const blocks = (page) => [...ctx.places].filter(([c, place]) => place && ctx.indexPages[place.page] === page && !/__|--/.test(c) && !utilities.has(c) && c !== 'vc-icon')
+        .sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0])).map(([c]) => c);
+      const rows = families.map((page) => {
+        const list = blocks(page);
+        const shown = list.slice(0, 5).map((c) => `<code>${c}</code>`).join(', ');
+        return `<tr><th scope="row"><a href="{{root}}${page.path}">${esc(page.meta.title)}</a></th><td>${shown}${list.length > 5 ? ` and ${list.length - 5} more` : ''}</td><td class="vc-num">${list.length}</td></tr>`;
+      });
+      const total = families.reduce((sum, page) => sum + blocks(page).length, 0);
+      return `<figure class="vc-exhibit">
+  <figcaption><span class="vc-exhibit__no">Exhibit ${esc(n.trim() || '1')}</span> ${families.length} families of parts, each on a page of its own</figcaption>
+  <div class="vc-table-wrap"><table class="vc-table doc-parts">
+    <thead><tr><th scope="col">Family</th><th scope="col">Its blocks, the most shown first</th><th scope="col" class="vc-num">Blocks</th></tr></thead>
+    <tbody>${rows.join('')}</tbody>
+    <tfoot><tr><th scope="row">All</th><td>Every class, its modifiers and parts included, on <a href="{{root}}components/classes.html">Classes A–Z</a></td><td class="vc-num">${total}</td></tr></tfoot>
+  </table></div>
+  <p class="vc-exhibit__source">Source: <code>dist/vici.css</code>, each block counted on the page that shows it most.</p>
+</figure>`;
+    },
+
     'nav-cards': (section) => {
       const list = pages.filter((p) => p.meta.section === section).sort((a, b) => a.order - b.order);
       return `<div class="vc-grid doc-nav-cards" style="--vc-grid-min:15rem">${list
@@ -714,7 +743,7 @@ function renderDemos(body, counter) {
 // ------------------------------------------------------------------- render
 const NOT_FOUND = `<header class="doc-hero">
   <h1>Page not found</h1>
-  <p class="vc-lead">Nothing lives at this address. The page may have moved, or a letter in the address is wrong.</p>
+  <p class="vc-lead">Nothing lives at this address. The page may have moved, or the address has a typo.</p>
 </header>
 <p class="doc-404__search"><button type="button" class="vc-button vc-button--lg" data-doc-search-open aria-haspopup="dialog"><span class="vc-icon vc-icon--search" aria-hidden="true"></span>Search the docs</button></p>
 <nav class="doc-404__sections" aria-labelledby="doc-404-where">
@@ -808,7 +837,9 @@ export function renderDocs({ root, version, tokens, flat, icons, stats, css }) {
   // Two pages come from the build itself: the A–Z index of classes, last in Components, and the 404 page.
   const classIndex = { path: 'components/classes.html', meta: { title: 'Classes A–Z', section: 'Components', icon: 'list', layout: 'wide', description: 'Every class in dist/vici.css, A to Z, with the page and section that show it.' }, body: '', order: Infinity, depth: 1 };
   const notFound = { path: '404.html', meta: { title: 'Page not found', description: 'This address leads nowhere in the Vici docs. Search them, or start from a section.' }, body: NOT_FOUND, order: 0, depth: 0 };
-  pages.push(classIndex, notFound);
+  // The changelog: CHANGELOG.md as a page, so the release log has a place of its own off the home page.
+  const changelog = { path: 'changelog.html', meta: { title: 'Changelog', description: 'Every change to Vici, newest first: what each release adds, changes and removes.' }, body: markdownHtml(readFileSync(join(root, 'CHANGELOG.md'), 'utf8')), order: 0, depth: 0 };
+  pages.push(classIndex, notFound, changelog);
 
   const ordered = SECTIONS.flatMap((s) => pages.filter((p) => p.meta.section === s).sort((a, b) => a.order - b.order));
   const firstOf = (s) => ordered.find((p) => p.meta.section === s);
@@ -829,15 +860,19 @@ export function renderDocs({ root, version, tokens, flat, icons, stats, css }) {
     return `<li><a href="{{root}}${firstOf(s).path}">${s}</a><span>${list.slice(0, 4).map((p) => esc(p.meta.nav || p.meta.title)).join(', ')}${list.length > 4 ? ' and more' : ''}</span></li>`;
   }).join('')}</ul>`);
 
-  // Bodies first, so the A–Z index and the search can read what every page shows.
-  for (const page of pages) if (page !== classIndex) renderBody(page, widgets, counter);
+  // Bodies first, so the A–Z index, the home page's exhibit of parts and the search can read what every page shows.
+  // The home page, the changelog and the A–Z index name classes without showing them, so they place none.
+  const later = new Set([home, classIndex].filter(Boolean));
+  for (const page of pages) if (!later.has(page)) renderBody(page, widgets, counter);
   const classes = cssClasses(css);
-  const indexPages = [home, ...ordered].filter(Boolean);
-  const places = classPlaces(classes, indexPages.map((p) => (p === home || p === classIndex
+  const indexPages = [home, ...ordered, changelog].filter(Boolean);
+  const places = classPlaces(classes, indexPages.map((p) => ([home, classIndex, changelog].includes(p)
     ? { html: '', headings: [] }
     : { html: p.html, headings: p.outline.map((h) => ({ id: h.id, at: p.html.indexOf(`id="${h.id}"`) })) })));
+  ctx.places = places;
+  ctx.indexPages = indexPages;
   classIndex.body = classIndexBody(classes, places, indexPages);
-  renderBody(classIndex, widgets, counter);
+  for (const page of later) renderBody(page, widgets, counter);
 
   const out = [];
   for (const page of pages) {

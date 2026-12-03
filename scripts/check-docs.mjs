@@ -96,10 +96,34 @@ const REQUIRED = {
   // The docs shell: a 404 page that offers search, and the A–Z index of classes that search offers when it finds nothing.
   '404.html': [],
   'components/classes.html': [],
+  // The home page leads to the starters and the parts; the release log has a page of its own.
+  'index.html': ['starters', 'parts'],
+  'changelog.html': [],
 };
 for (const [page, ids] of Object.entries(REQUIRED)) {
   if (!idsOf.has(page)) { failures.push(`missing page ${page}`); continue; }
   for (const id of ids) if (!idsOf.get(page).has(id)) failures.push(`${page}: missing section #${id}`);
+}
+
+// The home page says what Vici is and hands over the starters and the way into the parts; the release log lives on
+// the changelog page, which has every version CHANGELOG.md has (Phase 1: the log was 89 % of the home's words).
+const visibleWords = (html) => (html.match(/<main[\s\S]*?<\/main>/)?.[0] || '').replace(/<(script|style|template)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').split(/\s+/).filter(Boolean).length;
+const HOME_WORDS = 450;
+if (pages.includes('index.html')) {
+  const home = read('index.html');
+  const words = visibleWords(home);
+  if (words > HOME_WORDS) failures.push(`index.html: ${words} words in its main content, more than ${HOME_WORDS}; the release log belongs on changelog.html`);
+  const homeMain = home.match(/<main[\s\S]*?<\/main>/)?.[0] || '';
+  for (const target of ['start/getting-started.html', 'starters/app.html', 'starters/dashboard.html', 'starters/blank.html', 'starters/landing.html', 'changelog.html', 'components/classes.html']) {
+    if (!homeMain.includes(`href="${target}`)) failures.push(`index.html does not link to ${target} from its main content`);
+  }
+}
+if (pages.includes('changelog.html')) {
+  const log = read('changelog.html');
+  for (const m of read('CHANGELOG.md').matchAll(/^## (.+)$/gm)) {
+    const version = m[1].trim().split(/\s/)[0];
+    if (!new RegExp(`<h2[^>]*>[^<]*${version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(log)) failures.push(`changelog.html has no section for ${version}, which CHANGELOG.md lists`);
+  }
 }
 
 // The search's sources. The A–Z index has a row for every class dist/vici.css defines, with an id search can

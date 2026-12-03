@@ -12,7 +12,7 @@ export function cssClasses(css) {
  * page's rendered body and at is where its heading starts in it. A block's place is the page that names it most
  * often (the earlier page wins a tie) and the section of its first mention there. A modifier or an element
  * (a name with __ or --) is placed on its block's page where that page names it, else where it is named most
- * often, else with its block. Returns Map(class → { page, hash } or null).
+ * often, else with its block. Returns Map(class → { page, hash, count } or null); count is how often that page names it.
  */
 export function classPlaces(classes, pages) {
   const wanted = new Set(classes);
@@ -32,14 +32,14 @@ export function classPlaces(classes, pages) {
     let best = null;
     for (const [i, hit] of byPage) if (!best || hit.count > best.hit.count) best = { i, hit };
     const heading = pages[best.i].headings.filter((h) => h.at < best.hit.first).at(-1);
-    return { page: best.i, hash: heading ? heading.id : '' };
+    return { page: best.i, hash: heading ? heading.id : '', count: best.hit.count };
   };
   // The first mention of a class on one page, under the section it falls in.
   const on = (name, i) => {
     const hit = mentions.get(name)?.get(i);
     if (!hit) return null;
     const heading = pages[i].headings.filter((h) => h.at < hit.first).at(-1);
-    return { page: i, hash: heading ? heading.id : '' };
+    return { page: i, hash: heading ? heading.id : '', count: hit.count };
   };
   return new Map(classes.map((c) => {
     const block = c.replace(/(__|--).*$/, '');

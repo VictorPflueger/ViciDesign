@@ -48,6 +48,8 @@
   color: var(--vc-on-band-muted);
 }
 @media (min-width: 1024px) { .doc-search-open { min-width: 13rem; } }
+@media (min-width: 1200px) { .doc-search-open { min-width: 20rem; } }
+@media (max-width: 1199px) { .doc-search-open__more { display: none; } }
 @media (max-width: 1023px) { .doc-search-open__key { display: none; } }
 @media (scripting: none) { .doc-search-open { display: none; } }
 
@@ -174,16 +176,14 @@
   .doc-main { padding-top: var(--vc-space-8); }
 }
 
-/* The home and 404 pages have no list of pages: full width, the sections in the band. */
+/* The home, changelog and 404 pages have no list of pages: one centred column, the sections in the band. */
 .doc--home .doc-shell,
 .doc--plain .doc-shell { grid-template-columns: minmax(0, 1fr); }
-.doc--home .doc-shell { max-width: none; } /* home sections run edge to edge with their own containers */
+.doc--home { --doc-article-max: 62rem; }
 @media (min-width: 1024px) {
   .doc--home .doc-sidebar,
   .doc--plain .doc-sidebar { display: none; }
 }
-.doc--home .doc-main { padding: 0; display: block; }
-.doc--home .doc-article { max-width: none; }
 
 /* ----------------------------------------------------------- typography */
 .doc-article > h1,
@@ -776,31 +776,19 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 .doc-classes th:first-child { width: 55%; }
 
 /* ---------------------------------------------------------------- home */
-.doc-home-hero {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(3rem, 7vw, 6rem);
-  border-bottom: 1px solid var(--vc-border-subtle);
-}
-.doc-home-hero h1 { margin: 0 0 var(--vc-space-5); }
-.doc-home-hero .vc-lead { max-width: 40rem; margin-bottom: var(--vc-space-8); }
-.doc-home-status { margin: var(--vc-space-6) 0 0; color: var(--vc-text-muted); }
-.doc-home-section { padding-block: clamp(3rem, 6vw, 5rem); }
-.doc-home-section + .doc-home-section { border-top: 1px solid var(--vc-border-subtle); }
-.doc-home-section h2 { margin-top: 0; padding-top: 0; border-top: 0; }
-.doc-home-intro { max-width: 44rem; }
-/* a live slice of the app starter */
-.doc-home-slice { margin-block: var(--vc-space-6) var(--vc-space-4); border: 1px solid var(--vc-border); overflow: hidden; background: var(--vc-bg); }
-.doc-home-slice iframe { display: block; inline-size: 100%; block-size: clamp(30rem, 72vh, 42rem); border: 0; }
-/* What's new: groups flow into columns of a readable measure */
-.doc-news { columns: 21rem; column-gap: var(--vc-space-12); margin-top: var(--vc-space-8); }
-.doc-news__group { break-inside: avoid; margin-bottom: var(--vc-space-8); }
-.doc-news__group h3, .doc-news-wide h3 { margin-top: 0; }
-.doc-news__group ul { margin: 0; }
-.doc-news-wide { margin-block: 0 var(--vc-space-10); }
-.doc-news-wide > p { max-width: 44rem; }
-.doc-ref { white-space: nowrap; }
-.doc-ref-swatch { display: inline-block; inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: var(--vc-space-2); vertical-align: -0.25em; box-shadow: inset 0 0 0 1px var(--vc-border); }
+/* The home page is an exhibit page in the article's wide column: the claim with its marked words, the lede and two
+   actions, then the starters and the parts as numbered exhibits. */
+.doc-home-cover { padding-block: var(--vc-space-6) var(--vc-space-4); }
+.doc-home-cover .vc-claim { margin: 0 0 var(--vc-space-5); }
+.doc-home-cover .vc-lead { max-width: 44rem; margin: 0; }
+.doc-home-actions { display: flex; flex-wrap: wrap; gap: var(--vc-space-3); margin: var(--vc-space-8) 0 0; }
+.doc-article > .vc-exhibit { margin-block: var(--vc-space-6) var(--vc-space-4); }
+/* class names in a table cell read as a list of names, without a chip around each */
+.doc-parts td code { display: inline; padding: 0; border: 0; background: none; }
+
+/* ---------------------------------------------------------------- changelog */
+/* Its entries are paragraphs in a list: a little air between them. */
+.doc--plain .doc-article > ul > li + li { margin-top: var(--vc-space-3); }
 .doc-palette-band { display: flex; height: 3.5rem; overflow: hidden; margin-top: var(--vc-space-6); box-shadow: 0 0 0 1px var(--vc-border-subtle); /* the merlot end stays visible on the dark canvas */ }
 .doc-palette-band > span { flex: 1; }
 .doc-nav-cards .vc-card__body { gap: var(--vc-space-3); }

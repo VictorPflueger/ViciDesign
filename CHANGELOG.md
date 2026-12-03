@@ -288,7 +288,7 @@ breaking changes to class names or token names bump the major version.
   once per tab across both languages, and says where `vici.js` notes that a guide has opened. The self-test plants five
   two-language mistakes and accepts the app starter with a German guide added.
 
-## 1.0.0 — 2026-10-23
+## 1.0.0 (23 October 2026)
 
 First release.
 
