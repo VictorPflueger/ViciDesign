@@ -35,10 +35,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: BYLINE OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=d985f8b2ac86be8c91623310008fa4dbae66855713beea1e79dedd07102e1ac5; exit=0; EXPECT=matched; output-sha256=676d488299da72d0eaef533241db3b7735ebd3af0aa6219378ac87959fcb0549; output-bytes=130; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
-- [ ] G7: npm run check fails when the byline loses "Built by" or rel="author", and check-byline catches a Streamlit helper without the website link
+- [x] G7: npm run check fails when the byline loses "Built by" or rel="author", and check-byline catches a Streamlit helper without the website link
   CHECK: node rework/gates/negative.mjs byline
   EXPECT: BYLINE NEGATIVE CONTROLS OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=85f47947dc506a6dbf4ae5e7535c55e461895f1bd4c99e1ce8df176f79edcd37; exit=0; EXPECT=matched; output-sha256=4b30300bbf3f9587994af4ff8dba535cdcb8c09d34b129f7b25947207d85a431; output-bytes=274; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G8: every docs page and starter shows a complete byline outside any dialog, in the footer, at the end of a sidebar, after the main content or under the header of a page that does not scroll, and the Streamlit helper's HTML has the same parts
   CHECK: node rework/gates/render.mjs byline
@@ -50,10 +50,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: GUIDE STARTERS OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=4f6ecff809d6ec44884c6c36cd24c2e40e0c06b46fc67170fee6679ac3588724; exit=0; EXPECT=matched; output-sha256=1b1fd67c720fe6ce948163e7241aaa787891379f3c81933b12c079b0d359e9b7; output-bytes=283; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
-- [ ] G10: npm run check fails when a starter's guide is retitled off the pattern or removed, and the guide's browser test fails when the guide cannot open
+- [x] G10: npm run check fails when a starter's guide is retitled off the pattern or removed, and the guide's browser test fails when the guide cannot open
   CHECK: node rework/gates/negative.mjs guide
   EXPECT: GUIDE NEGATIVE CONTROLS OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1edcd500df708b4ac32305dfd2643fd3bd5bc73220df08cebf2fb28c01a9ed10; exit=0; EXPECT=matched; output-sha256=e7042ae21662c6c797805d57701b7b2b941dc73ebcab6546cda38f731400dc43; output-bytes=195; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G11: no page or starter requests anything but local files, and a vendored copy of dist/ and assets/ renders offline with every font family loaded
   CHECK: node rework/gates/render.mjs third-party
@@ -225,15 +225,15 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [ ] G46: nothing that Fixed keeps changed without Victor's approval: the marks, the byline's required parts and the guide's content and behaviour
   EVIDENCE: pending
 
-- [ ] G47: npm run check fails when a box outside the allowlist (radio dot, switch thumb, spinner) gets rounded corners, and check-shape replaced check-hex in the chain
+- [x] G47: npm run check fails when a box outside the allowlist (radio dot, switch thumb, spinner) gets rounded corners, and check-shape replaced check-hex in the chain
   CHECK: node rework/gates/negative.mjs shape
   EXPECT: SHAPE NEGATIVE CONTROLS OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=8349f97690742eb33a0081bd17bd6ce3e4c62b6eeb251d2998389e429b4f78f1; exit=0; EXPECT=matched; output-sha256=a8a9e235aea3bf9b4221a7ca1bff0b81d0b595027c1dbe3f4bc209ffc73524dc; output-bytes=162; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
-- [ ] G48: every exhibit on the docs pages and starters has a numbered caption, a source line and at most one point, and check-exhibit fails on a planted exhibit without its source
+- [x] G48: every exhibit on the docs pages and starters has a numbered caption, a source line and at most one point, and check-exhibit fails on a planted exhibit without its source
   CHECK: node rework/gates/negative.mjs exhibit
   EXPECT: EXHIBIT NEGATIVE CONTROLS OK
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=690b08b104dc4e83cad3f9b45962c00c6b1719731fb5078026b19c4b6c630605; exit=0; EXPECT=matched; output-sha256=6ee456cb57267442577e6cf44a948c37c17fd05d0f3fc771f643b35d9ec16303; output-bytes=167; shell=/bin/sh; cwd=/home/claude/vicidesign; path=31c54d69c85a/17 entries
 
 - [x] G49: no visible text under 13 px on any docs page or starter, in light and dark, at 375 and 1280 px
   CHECK: node rework/gates/render.mjs text-floor
