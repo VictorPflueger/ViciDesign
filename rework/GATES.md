@@ -73,7 +73,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G14: every 1.x check, class root and rule function has a fate in the inventory, every kept or changed rule names a check that runs, and every drop carries Victor's approval
   CHECK: node rework/gates/records.mjs inventory
   EXPECT: INVENTORY ACCOUNTED FOR
-  EVIDENCE: automatic-evidence=v1; definition-sha256=b8ee76744a1b7b4013d86bf222cf2ca65b34488ec95e98529928c94414c09a47; exit=0; EXPECT=matched; output-sha256=8b86fcbfcaf8ad5383ba7905bd921c567c447bbd47e3a78421cf7ac104894150; output-bytes=158; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=b8ee76744a1b7b4013d86bf222cf2ca65b34488ec95e98529928c94414c09a47; exit=0; EXPECT=matched; output-sha256=b55cd83a694243ddf1788ec6bb92d9a3fd7fa13412b6fd9d094d51102f5fd743; output-bytes=158; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
 - [x] G15: every generated file matches its sources
   CHECK: node scripts/build.mjs --check
@@ -93,12 +93,12 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=73d1255a36e4cc5ac3b0367f00b7852f5dfc538f45a24d8c0a904ca40dd78abe; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=6e324528637467400064adcbf3102b0ed5c58a3d50b1c4584d2068d83636b1fd; output-bytes=134; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=b79164da2d371f62218efb688eb57949db9ac23edc02f46a870ae4e5913178ba; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=2297858f17e08e67ff0c65f30fa02fb899bcd24b2691bccaa1c6bb79dcc46e34; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=f900c65cd639/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
