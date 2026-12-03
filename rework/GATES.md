@@ -9,8 +9,8 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: LINT OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=692d9ed754eba81432dbd8b334aef0996560068e387cdebbbab9d44fcbad93cd; exit=0; EXPECT=matched; output-sha256=901d4a93ec49e0c67d45db2bd7a1b8a6dc21a2833c015d6bca43927605437b23; output-bytes=870; shell=/bin/sh; cwd=/home/claude/vicidesign; path=78af3aa7a58d/17 entries
 
-- [ ] G1: Victor chose the direction at the first stop, and REWORK.md records it as Impeccable's direction contract with the date
-  EVIDENCE: pending
+- [x] G1: Victor chose the direction at the first stop, and REWORK.md records it as Impeccable's direction contract with the date
+  EVIDENCE: Victor answered "Exhibit" to the Stop 1 question on 3 December 2026; REWORK.md (Decisions D1; Direction, "The direction contract (Exhibit, chosen 3 December 2026)") and .impeccable/surfaces/src-starters-app-html.md record the six blocks, the seed reference and the FINISH line
 
 - [ ] G2: Victor approved the plan at the second stop before anything was built, and REWORK.md records the approval and any changes he made
   EVIDENCE: pending

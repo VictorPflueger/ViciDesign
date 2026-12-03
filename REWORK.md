@@ -8,14 +8,14 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 |---|---|
 | 0. Set up | Done, 3 December 2026 |
 | 1. Diagnose and brief | Done, 3 December 2026 |
-| 2. Direction (Stop 1) | Specimens ready, 3 December 2026; waiting for Victor's choice |
-| 3. Plan (Stop 2) | Not started |
+| 2. Direction (Stop 1) | Done, 3 December 2026: Victor chose Exhibit |
+| 3. Plan (Stop 2) | Next |
 | 4. Build the system | Not started |
 | 5. Docs and starters | Not started |
 | 6. Make Vici travel | Not started |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Stop 1. Victor chooses Abfahrt, Exhibit, the quiet exit or a re-roll from the specimens in `rework/specimens/` (screenshots in `rework/specimens/shots/`). Then: record the direction contract (surface brief and Direction below), answer D1, and start Phase 3.
+Now: Phase 3, the plan (superpowers:writing-plans, with Impeccable's shape answered from the brief and Phase 1), ending at Stop 2 where Victor approves it. The direction is Exhibit; its contract is under Direction and in `.impeccable/surfaces/src-starters-app-html.md`.
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
@@ -72,7 +72,7 @@ Measured on 3 December 2026 on `main` at `4398d82` (pull request #57), Node 22.2
 
 | Id | Decision | Recommendation | Answer | Status |
 |---|---|---|---|---|
-| D1 | The direction for Vici 2.0 | Comes with the specimens at Stop 1 | | open |
+| D1 | The direction for Vici 2.0 | Comes with the specimens at Stop 1 | Exhibit, chosen at Stop 1 with the question tool on 3 December 2026; Abfahrt is the challenger on record | answered, 3 December 2026 |
 
 ## Requirements
 
@@ -305,6 +305,24 @@ Faces come from ux-design:web-typography; ui-ux-pro-max's `--domain` searches wi
 ### The quiet exit
 
 The category standard played straight: white and slate greys, one blue accent, a neutral grotesk, rounded cards and standard controls, at full craft. Offered, never recommended.
+
+### The direction contract (Exhibit, chosen 3 December 2026)
+
+Victor chose Exhibit at Stop 1, answering the question tool on 3 December 2026 after the comparison page and the specimens. Recorded as Impeccable's direction contract in the surface brief of the first surface, the prototype screen (`.impeccable/surfaces/src-starters-app-html.md`, for `src/starters/app.html` with the dashboard and blank starters); the docs, the landing and reports get briefs of their own in Phase 5. Build path: code-led (an Operate surface, and no image generation here).
+
+THESIS: Every Vici screen is a consulting exhibit: one claim as its title, one exhibit that proves it, the point marked and everything else grey, a source line underneath. It refuses the dashboard of equal tiles and the SaaS AI screen of dark sidebar, violet sparkle and glass cards.
+
+OWN-WORLD: White paper; Vertex's merlot `#250010` as ink and as the tracker band; the goal node's rose `#c77d74` as the one highlighter (the claim's figure, the current step, the current row) and nowhere else; warm greys for everything that is not the point. Source Serif 4 for claims and figures, Source Sans 3 for interface and exhibits, Source Code Pro for code. Square corners, hairline rules, numbered exhibit captions over an ink rule, a source line under every exhibit. Night: merlot-black paper, rose point.
+
+STORY: Across the room the viewer reads the claim and its marked figure, sees the one exhibit that proves it, trusts it because its source sits underneath, and sees that only the person's decision moves the key figures. Alone later, every count opens what it counts.
+
+FIRST VIEWPORT: At 1280 × 720: the 60 px merlot band with the product's name, SIMULATION, the run's steps as the deck's tracker (rose underline on the current step), language, How it works and theme. Below, left, the action title in serif at about 36 px, two lines at most, its figure highlighted, one sentence of account under it; right, the key figures as serif numerals, label above, qualifier below. Then two exhibits side by side at 7:5, each captioned "Exhibit n.m" over an ink rule, the point in merlot, the rest grey, its source line under it. At the bottom the "Your turn" bar with the one primary action, then the byline strip.
+
+FORM: Exhibit, the consulting exhibit page: first of seven on the ordered list (the roll, degraded, assigned the sixth, Abfahrt; Victor chose Exhibit). seed:a0b6b42433796f24
+
+Signature interaction and motion grammar (code-led): the highlighter draws left to right across a figure that a decision changed (about 400 ms, ease-out) and nothing else moves on its own; interface transitions stay at 150–250 ms and only show state; under reduced motion every change appears at once with the mark in place.
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ### Specimens for Stop 1
 

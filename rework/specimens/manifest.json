@@ -5,8 +5,8 @@
     "abfahrt",
     "exhibit"
   ],
-  "direction": null,
-  "challenger": null,
+  "direction": "exhibit",
+  "challenger": "abfahrt",
   "seed": "seed:a0b6b42433796f24",
   "specimens": [
     {
@@ -81,5 +81,6 @@
       "dark": "shots/exhibit-landing-1440-dark.png",
       "system": false
     }
-  ]
+  ],
+  "chosen": "3 December 2026, at Stop 1"
 }
