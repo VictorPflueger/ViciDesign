@@ -7,15 +7,15 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 | Phase | State |
 |---|---|
 | 0. Set up | Done, 3 December 2026 |
-| 1. Diagnose and brief | Not started |
-| 2. Direction (Stop 1) | Not started |
+| 1. Diagnose and brief | Done, 3 December 2026 |
+| 2. Direction (Stop 1) | Specimens ready, 3 December 2026; waiting for Victor's choice |
 | 3. Plan (Stop 2) | Not started |
 | 4. Build the system | Not started |
 | 5. Docs and starters | Not started |
 | 6. Make Vici travel | Not started |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Phase 1 verdicts (critiques running) and Phase 2 specimens.
+Now: Stop 1. Victor chooses Abfahrt, Exhibit, the quiet exit or a re-roll from the specimens in `rework/specimens/` (screenshots in `rework/specimens/shots/`). Then: record the direction contract (surface brief and Direction below), answer D1, and start Phase 3.
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
@@ -183,7 +183,17 @@ Everything 1.x ships, as of 3 December 2026 (`4398d82`). Fates are provisional u
 
 ## Surfaces and modes
 
-Filled in Phase 1.
+Impeccable's modes, chosen per surface, not per product. The real scene for all of them: a partner presents in a lit meeting room on a projector or a large screen; later the same link is opened alone on a laptop or a phone.
+
+| Surface | Mode | Success looks like |
+|---|---|---|
+| Prototype screens: the app, dashboard and blank starters and the prototypes built on them | Operate | A viewer across the room sees what the agent does, what it is worth and which figure just moved |
+| The How it works guide | Read, then presented | A cold reader understands the screen in a minute; the last chapter carries the presenter through 3–7 timed steps |
+| The documentation site | Read | Victor or an agent finds a rule, a class or a token in one search and copies it |
+| The landing starter and Victor's own site | Persuade | A partner or client opens a prototype or gets in touch |
+| Reports | Read, printed | A one-page record that prints cleanly and still names its sources |
+
+The 1.x look (hexagons, merlot, pastels, Inter with Bricolage Grotesque) is evidence and anti-reference for the new world, not a constraint; Fixed and the requirements are the constraints.
 
 ## Verdicts
 
@@ -191,6 +201,42 @@ Filled in Phase 1.
 
 | Page | Design Health Score | Audit Health Score | Jobs verdict | Heuristics score |
 |---|---|---|---|---|
+| Home (`index.html`) | 21/40 | 14/20 | NOT DONE (4/10) | 5/10 |
+| Getting started (`start/getting-started.html`) | 23/40 | 15/20 | NOT DONE (4/10) | 3/10 |
+| Actions (`components/actions.html`) | 24/40 | 16/20 | — | — |
+| App starter (`starters/app.html`) | 21/40 | 13/20 | — | — |
+
+Measured on 3 December 2026 on the build of `main` at `4398d82`, cold, at 1280 and 375 px, light and dark (the app starter also at 1280 × 720 and 1920 × 1080).
+
+- Design Health Score: Impeccable's `critique`. Assessment A by a sub-agent with the rubric (Nielsen's ten, 0–4 each); Assessment B by Impeccable's detector (CLI, and the URL at 1280 and 390 px), every finding verified in context. Snapshots in `.impeccable/critique/`. Findings: home P1 3, P2 15, P3 20; Getting started P1 4, P2 14, P3 14; Actions P1 1, P2 14, P3 29; app starter P1 7, P2 23, P3 26. No P0.
+- Audit Health Score: Impeccable's `audit`, five dimensions of 0–4, from a Playwright probe (requests and bytes; landmarks, headings, names and labels; overflow at 320, 375 and 768 px and at 200 % zoom; target sizes), the repository's own checks and the verified detector findings. Snapshots in `.impeccable/audit/`. Appendix A of `V2_PLAN.md` scored the home 13, Getting started 14 and Actions 16 on 19 November.
+- Jobs verdict: ux-design:steve-jobs-design-review on the two pages a newcomer meets first. Both pass three of the seven rows (reviewed cold, a working demo, something removed this cycle) and fail four: the One Thing, value in three steps or fewer, edge states as good as the hero, and "would you sign it". The `@v1.0.0` pin that Getting started hands over is dead: the repository has no tags.
+- Heuristics score: ux-design:ux-heuristics on the same two pages; findings below.
+
+| Id | Finding | Heuristic | Severity |
+|---|---|---|---|
+| H1 | No search anywhere on the site | Help and documentation; trunk test | 3 |
+| H2 | Getting started pins `@v1.0.0`, which doesn't exist (no tags) | Error prevention | 4 |
+| H3 | Getting started opens with three sources to choose from, and its snippets have no Copy button | Don't make me think | 3 |
+| H4 | A v1.0.0 badge beside "2.0 in progress" | Consistency | 2 |
+| H5 | The changelog fills the home page (89 % of its words) | Minimalist design | 2 |
+| H6 | On a phone no page says where you are | Trunk test | 2 |
+| H7 | The full sidebar on every page, at every size | Recognition over recall | 2 |
+| H8 | No 404 page | Error recovery | 2 |
+| H9 | The home headline is clever, not clear | Match with the real world | 1 |
+| H10 | The blank snippet says `lang="en"`, the docs `en-GB` | Consistency | 1 |
+| H11 | Code clips on a phone | Flexibility | 1 |
+| H12 | Reference material inside onboarding | Minimalist design | 2 |
+
+The structural trunk test (gate G23) fails on every page type for search, and at 375 px for "where am I".
+
+#### What Phase 1 says, and the critiques' questions answered from the brief
+
+1. The 1.x pages are well built and badly aimed. Tokens, contrast in both themes, keyboard use, skip links, reduced motion and self-hosting all hold (Audit: Theming 4/4 on every page). What fails is what they hand over and what they say: a snippet without a byline, a third-party CDN as the first route, a dead version pin, a home page that is a changelog, an app starter whose controls don't do what they say.
+2. Home: what besides the hero? The starters, copied in one step, and the way in to the components; the release log moves to its own page. Identity without the hexagon: the chosen direction's signature move must say Vici on its own (Stop 1). Which address to paste: neither `@main` nor a tag on a CDN; the brief makes a vendored `vici/` copy the route, offline and third-party-free.
+3. Getting started: yes, it becomes "copy a starter, open it, replace its content", as both specimens show. The code block becomes a labelled file with a Copy button. The facts come from one machine-readable source: the brief's Phase 6 generates the skill's references, `llms.txt` and DESIGN.md from the tokens and the docs data (gates G28, G32, G37).
+4. Actions: each component page leads with its class string and code, the demo illustrates; one page per component and an A–Z class index behind search (the trunk test needs search anyway). Real toolbars from the prototypes' public repositories where one fits.
+5. App starter: built for the room first (the real scene), the desk second. Rows show the agent's decisions and the person approves or overrules them; every control does what it says, and the key figures move only with a decision (carried-over rules). The guide stays a dialog with chapters, opening once per tab, as Fixed keeps it; a docked tour would change Fixed behaviour, so it is not planned without asking.
 
 ### Phase 7 final
 
@@ -259,6 +305,23 @@ Faces come from ux-design:web-typography; ui-ux-pro-max's `--domain` searches wi
 ### The quiet exit
 
 The category standard played straight: white and slate greys, one blue accent, a neutral grotesk, rounded cards and standard controls, at full craft. Offered, never recommended.
+
+### Specimens for Stop 1
+
+Four specimens per direction in `rework/specimens/abfahrt/` and `rework/specimens/exhibit/`, on specimen stylesheets (the system itself is built in Phase 4), listed in `rework/specimens/manifest.json`. Screenshots in `rework/specimens/shots/` at 1440 × 900 in light and dark; the screen also at 1280 × 720, a projector's resolution.
+
+| Specimen | Real data from |
+|---|---|
+| Getting started, with the byline in the footer | Vici's own docs |
+| Duty Radar at step 4, It prices, with the byline in its footer strip | Duty Radar's public repository: `data/story.js` (the options, their figures and wording), `README.md` and `DATA_SOURCES.md` (sources, dates, the 22,217 cap) |
+| The guide's first chapter over that screen | Duty Radar's `index.html`, chapter What it does |
+| The landing hero, with the byline in the footer | The thirteen entries of the VIP site's `data/prototypes.js` |
+
+How each hosts Vertex: Abfahrt sets the white Vertex on the platform-blue rail; Exhibit sets the linen Vertex on the merlot band, where the goal node's rose `#c77d74` is also the highlighter and the tracker's underline. In both the goal node keeps `#c77d74`; the marks' files are untouched.
+
+Checked before the stop: every rendered text pair in both themes at AA or better (weakest: Abfahrt 1.21×, Exhibit 1.24× its minimum); both screens fit 1280 × 720 with the decision bar and the byline in view. Impeccable's hook flagged one low-contrast line on the Exhibit landing; the rendered scan measures it above AA in both themes, so it is a static false positive, left unsuppressed because specimens are not site pages.
+
+Corrected while building: the Abfahrt guide had shortened Duty Radar's lead and put the relief (€1.51m) where the run prices the two reports' cost (€3.70m); both guides now quote Duty Radar's chapter. Both screens quote the options' own wording from `story.js`.
 
 ## Plan
 
