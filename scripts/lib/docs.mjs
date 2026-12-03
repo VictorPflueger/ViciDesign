@@ -677,6 +677,12 @@ ${rows}
 </p>`;
     },
 
+    // <!-- @byline-code vici/ --> → the byline's markup as a page outside this site holds it: the same source as
+    // @byline, its images read from the page's own copy of Vici in the folder given (vici/ when none is). Shown as
+    // code with its quotes as written, so check-docs holds its classes to dist/vici.css like any markup on the page.
+    'byline-code': (folder) =>
+      table.byline().replace(/\{\{root\}\}/g, (folder || '').trim() || 'vici/').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+
     // <!-- @licence-text --> → the repository's LICENSE file, word for word, reflowed for phones
     'licence-text': () => `<div class="doc-licence">\n${licenceHtml(readFileSync(join(ctx.root, 'LICENSE'), 'utf8'))}\n</div>`,
 

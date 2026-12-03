@@ -9,10 +9,14 @@ export function cssClasses(css) {
 
 /**
  * Where each class is shown. pages are { html, headings: [{ id, at }] } in the order of the navigation; html is a
- * page's rendered body and at is where its heading starts in it. A block's place is the page that names it most
- * often (the earlier page wins a tie) and the section of its first mention there. A modifier or an element
- * (a name with __ or --) is placed on its block's page where that page names it, else where it is named most
- * often, else with its block. Returns Map(class → { page, hash, count } or null); count is how often that page names it.
+ * page's rendered body and at is where its heading starts in it. A block's place is the section named after it
+ * (vc-tooltip: #tooltip) on a page that names it, so a page that only uses it many times, as the byline's page uses
+ * the tooltip, never takes over the page that documents it. A block whose name extends another block's
+ * (vc-tooltip-anchor) is placed on the page with that block's section, at its own first mention there. Any other
+ * block is placed on the page that names it most often (the earlier page wins a tie), at its first mention there.
+ * A modifier or an element (a name with __ or --) is placed on its block's page where that page names it, else
+ * where it is named most often, else with its block. Returns Map(class → { page, hash, count } or null); count is
+ * how often that page names it.
  */
 export function classPlaces(classes, pages) {
   const wanted = new Set(classes);
@@ -29,8 +33,23 @@ export function classPlaces(classes, pages) {
   const placeOf = (name) => {
     const byPage = mentions.get(name);
     if (!byPage) return null;
+    // A page with a section named after the block documents it there (Overlays' Tooltip, Content's Card, Brand's
+    // Byline), however often another page uses it; a block named after another one lives with it when it has no
+    // section of its own (vc-tooltip-anchor with the tooltip).
+    const parts = name.replace(/^vc-/, '').split('-');
+    let id = '';
+    let titled = [];
+    for (let n = parts.length; n > 0 && !titled.length; n--) {
+      id = parts.slice(0, n).join('-');
+      titled = [...byPage.keys()].filter((i) => pages[i].headings.some((h) => h.id === id));
+    }
     let best = null;
-    for (const [i, hit] of byPage) if (!best || hit.count > best.hit.count) best = { i, hit };
+    for (const i of titled.length ? titled : byPage.keys()) {
+      const hit = byPage.get(i);
+      if (!best || hit.count > best.hit.count) best = { i, hit };
+    }
+    // Its own section by name; a block that lives with another one, at its first mention on that page.
+    if (titled.length && id === parts.join('-')) return { page: best.i, hash: id, count: best.hit.count };
     const heading = pages[best.i].headings.filter((h) => h.at < best.hit.first).at(-1);
     return { page: best.i, hash: heading ? heading.id : '', count: best.hit.count };
   };

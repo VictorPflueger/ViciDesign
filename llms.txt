@@ -60,8 +60,8 @@ Each starter is a whole page. From a clone of the repository beside your page, t
 
 ## Brand
 
-- [Logo](https://victorpflueger.github.io/ViciDesign/brand/logo.html): Vertex is Victor Pflüger's logo. The symbol, lockups, app icon, favicon and wordmark, five monogram options to choose from, and the rules for using them.
-- [Byline and profile links](https://victorpflueger.github.io/ViciDesign/brand/profile-links.html): How every prototype, demo and website made with Vici says that Victor Pflüger built it. The “Built by” byline with his hexagon portrait, LinkedIn and his website, where it goes, profile links in footers and contact sections, a Streamlit helper, other brands' logos, link rules and the portrait.
+- [Logo](https://victorpflueger.github.io/ViciDesign/brand/logo.html): Vertex is Victor Pflüger's logo. Which file to use where, the symbol, lockup, app icon, favicon and wordmark, five monogram options to choose from, and the rules for using them.
+- [Byline and profile links](https://victorpflueger.github.io/ViciDesign/brand/profile-links.html): How every prototype, demo and website built with Vici says that Victor Pflüger built it. The “Built by” byline and its markup for any page, where it goes, profile links in footers and contact sections, a Streamlit helper, other brands' logos, the link rules and the portrait.
 
 ## Optional
 

@@ -12,6 +12,7 @@ import { existsSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
 import { ROOT, read, sitePages, redirectPages } from './lib/files.mjs';
 import { writingProblems, BANNED } from './lib/writing.mjs';
+import { classPlaces } from './lib/search.mjs';
 
 // ------------------------------------------------------------- writing rules
 // Prototypes import the rule from scripts/lib/writing.mjs; this export stays for older imports.
@@ -151,6 +152,30 @@ if (idsOf.has('components/classes.html')) {
   if (rows.length !== cssClasses.length) failures.push(`components/classes.html: ${rows.length} rows read for ${cssClasses.length} classes, so check-docs no longer reads the A–Z's markup`);
   const unshown = rows.filter((m) => m[2].includes('No page shows it yet')).map((m) => m[1]);
   if (unshown.length) failures.push(`components/classes.html: no page shows ${unshown.length} of the classes in dist/vici.css: ${unshown.slice(0, 8).join(', ')}${unshown.length > 8 ? ' …' : ''}`);
+  // A block with a section of its own (vc-tooltip, #tooltip on Overlays) is placed there in the A–Z and in search,
+  // however often another page uses it: the byline's page uses the tooltip more often than Overlays does.
+  const article = (page) => (read(page).match(/<article\b[\s\S]*<\/article>/) || [''])[0];
+  const sectionsOf = new Map(pages.map((page) => [page, new Set([...article(page).matchAll(/<h[23]\b[^>]*\sid="([a-z0-9-]+)"/g)].map((m) => m[1]))]));
+  for (const [, cls, cells] of rows) {
+    if (/__|--/.test(cls)) continue;
+    const id = cls.replace(/^vc-/, '');
+    const own = pages.filter((page) => sectionsOf.get(page).has(id) && new RegExp(`(?<![\\w-])${cls}(?![\\w-])`).test(article(page)));
+    const href = (cells.match(/href="(?:\.\.\/)?([^"#]+)#?([^"]*)"/) || []).slice(1);
+    if (own.length && !own.some((page) => href[0] === page && href[1] === id)) failures.push(`components/classes.html: ${cls} points to ${href.join('#')}, not to the section that documents it, ${own.map((page) => `${page}#${id}`).join(' or ')}`);
+  }
+}
+// The placing rule's own test: a page that uses a block more often loses to the page with the block's section, and a
+// block whose name extends another's (vc-tip-anchor) follows that block to its page.
+{
+  const planted = classPlaces(['vc-tip', 'vc-tip-anchor', 'vc-other'], [
+    { html: '<section id="uses"><p class="vc-tip vc-tip vc-tip vc-tip-anchor vc-tip-anchor vc-other vc-other"></p></section>', headings: [{ id: 'uses', at: 0 }] },
+    { html: '<h2 id="tip">Tip</h2><p class="vc-tip"><span class="vc-tip-anchor vc-other"></span></p>', headings: [{ id: 'tip', at: 0 }] },
+  ]);
+  const at = (c) => `${planted.get(c)?.page}#${planted.get(c)?.hash}`;
+  if (at('vc-tip') !== '1#tip' || at('vc-tip-anchor') !== '1#tip' || at('vc-other') !== '0#uses') {
+    console.error(`self-test failed: the placing rule put vc-tip at ${at('vc-tip')}, vc-tip-anchor at ${at('vc-tip-anchor')} and vc-other at ${at('vc-other')}; expected 1#tip, 1#tip and 0#uses`);
+    process.exit(1);
+  }
 }
 const tokenRows = idsOf.has('start/tokens.html') ? [...new Set([...read('start/tokens.html').matchAll(/<th scope="row"><code>(--vc-[a-z0-9-]+)<\/code><\/th>/g)].map((m) => m[1]))] : [];
 const undeclared = tokenRows.filter((t) => !declared.has(t));
@@ -160,7 +185,7 @@ if (undeclared.length) failures.push(`start/tokens.html names ${undeclared.lengt
 // dist/vici.css defines, and every custom property they read with var() is declared there and is no 1.x name
 // (src/tokens/renamed.json lists them; their aliases go before 2.0.0). The sections still to be rebuilt are
 // listed with the task that rebuilds them; the list only shrinks, and is empty before 2.0.0.
-const REBUILD_PENDING = { 'brand/': 'Task 17', 'starters/': 'Task 19' };
+const REBUILD_PENDING = { 'starters/': 'Task 19' };
 // Hooks that dist/vici.css doesn't style: the inline Vertex and wordmark the build writes into every page
 // (scripts/lib/logos.mjs; the docs' own stylesheet sizes them), the byline's "Built by" (it reads as its line), and
 // the live-run dialog's parts that check-live finds by class (scripts/lib/live.mjs), shown on the Overlays page.
