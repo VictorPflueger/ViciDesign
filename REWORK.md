@@ -10,12 +10,12 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 | 1. Diagnose and brief | Done, 3 December 2026 |
 | 2. Direction (Stop 1) | Done, 3 December 2026: Victor chose Exhibit |
 | 3. Plan (Stop 2) | Done, 3 December 2026: Victor approved the plan with all recommendations |
-| 4. Build the system | In progress: Tasks 0–1 complete; next Task 2 |
+| 4. Build the system | In progress: Tasks 0–2 complete; next Task 3 |
 | 5. Docs and starters | Not started |
 | 6. Make Vici travel | Not started |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Phase 4, Task 2 (palette and tokens). Victor approved the plan and D2–D10 at Stop 2 on 3 December 2026.
+Now: Phase 4, Task 3 (base, layout and form; check-shape replaces check-hex). Victor approved the plan and D2–D10 at Stop 2 on 3 December 2026.
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
@@ -23,6 +23,7 @@ Task lines from superpowers' executing-plans are copied here as they complete (f
 
 - Task 0: complete (3 December 2026). Oracles for G47–G52 written: `negative.mjs shape` and `exhibit`, `render.mjs text-floor` and `app`, `profile.mjs`, `artefacts.mjs addresses`. Each fails today for the reason it exists (no check-shape or check-exhibit in the chain; text under 13 px on all 35 pages and starters; the app starter's decision, chips, Review and Undo; the address in `PRODUCT.md` and the report page), except G52, which passes: all 35 addresses of 1.x resolve.
 - Task 1: complete (3 December 2026). Source Serif 4 (weight and optical size), Source Sans 3 (with italic) and Source Code Pro, variable WOFF2 from @fontsource-variable 5.3.1, latin and latin-ext, with OFL licences that carry each font's own copyright line; Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask removed (Bricolage stays in `scripts/brand/fonts/` only as the Fixed wordmarks' source). `npm run check` and `check:render` pass; G11, G12 and G4 still met.
+- Task 2: complete (3 December 2026). The Exhibit palette: merlot re-anchored (950 ink and band, 800 point, 700 links, 500 `#c77d74` marker, 200 `#f3cfc9` highlighter; the plan's "400" was a slip, 500 is the goal node's 1.x step), white paper and merlot-tinted greys, status families red, amber, green and blue, night with dark paper `#13060b`; both themes re-pointed with the new roles (band, on-band, point, highlight, marker, data-point, data-rest) and six colour-blind-safe series (weakest pair ΔOK 0.101 in light, under every simulation); a component layer (`--vc-band-height`, `--vc-tracker-mark`, `--vc-exhibit-rule`, `--vc-claim-size`, `--vc-figure-size`, `--vc-highlight-duration`); every 1.x name 2.0 drops is listed in `src/tokens/renamed.json` and emitted as an alias until its component is restyled. `npm run check` and `check:render` pass.
 
 ## Running the gates
 
@@ -72,7 +73,10 @@ Measured on 3 December 2026 on `main` at `4398d82` (pull request #57), Node 22.2
 | `scripts/lib/files.mjs` | The file walker skips `rework/`, `history/`, `.impeccable/` and `.hallmark/` at the repository root; a walk that starts inside one still lists it | Those folders hold this rebuild's records and specimens and the design tools' state, not site pages. A specimen in another direction's shape language, or without a byline, must not count as a page of the site. No site page lives there, so no check loses a page (Phase 0, as the brief asks) |
 | `scripts/check-fonts.mjs` | Requires Source Serif 4, Source Sans 3 (with italic) and Source Code Pro instead of Bricolage Grotesque, Inter and JetBrains Mono; each family needs a latin and a latin-ext face, and a licence that is the SIL OFL and names it; the token stacks must lead with them. The rule for Vici Mask goes with the font | Task 1: the type of the Exhibit world (D3 approved the drops). Stricter than before: the subsets and the licence's naming are new requirements |
 | `scripts/check-render.mjs` | Its font test asks the browser for Source Serif 4 and Source Sans 3 instead of Bricolage Grotesque and Inter | Task 1: same test, new families |
-| `scripts/check-integrations.mjs` | The Tailwind theme's display font is read from the tokens instead of being spelled "Bricolage Grotesque" | Task 1: follows the token, so a later change of face can't slip past it |
+| `scripts/check-integrations.mjs` | The Tailwind theme's display font is read from the tokens instead of being spelled "Bricolage Grotesque" | Task 1: follows the token, so a later change of face can't slip past it. Task 2: six series instead of eight; dark `bg` is dark paper `#13060b`, and the band (`#250010`) and the marker (`#c77d74`) are checked in both themes instead |
+| `scripts/check-tokens.mjs` | The world's fixed colours replace the 1.x base rule: merlot 950 `#250010`, 500 `#c77d74`, 200 `#f3cfc9`, night 1 `#13060b` and 2 `#250010`, band and marker in both themes, white light paper. The pastel-character rule becomes a quiet-tint rule for the four status families, and the 1.x families must be gone. Contrast adds ink on the highlighter, text on the band, the marker on the band, the point and the data roles; the feature tone and `on-accent-soft` leave with their tokens; six series instead of eight. New: no bare `var(--vc-…)` may read a custom property that nothing declares | Task 2: the Exhibit palette (D3, D6). Nothing is weakened: every 1.x contrast pair that survives keeps its minimum, and the new rules add pairs (186, from 178) |
+| `scripts/lib/separation.mjs` | Adds the point against danger text (ΔOK 0.06) | Task 2: an exhibit's marked value must never read as an error |
+| `scripts/lib/docs.mjs` | The colour page's token lists lose the removed roles (feature, `accent-soft`, `data-7`, `data-8`) and gain the Exhibit roles; status families are named red, amber, green, blue | Task 2: the docs renderer reads the tokens, so it follows them; Phase 5 rewrites the page |
 
 ## Decisions
 
@@ -405,7 +409,7 @@ Five conditions no task's main test exercises, most likely first, each pinned by
 
 Colour primitives, from `scripts/palette.mjs`:
 
-- `merlot`, anchored: 950 `#250010` (ink and band), 800 `#5c1230` (the point), 700 `#8f2f42` (links), 400 `#c77d74` (the goal node, the marker), 200 `#f3cfc9` (the highlighter); the other steps interpolated in OKLCH.
+- `merlot`, anchored: 950 `#250010` (ink and band), 800 `#5c1230` (the point), 700 `#8f2f42` (links), 500 `#c77d74` (the goal node, the marker; its 1.x step), 200 `#f3cfc9` (the highlighter); the other steps interpolated in OKLCH.
 - `neutral`: merlot-tinted greys for rules, muted text and the grey data; 50 `#f7f3f1`.
 - `red`, `amber`, `green`, `blue`: status families at print-like chroma (replace `coral`, `honey`, `sage`, `fjord`).
 - `night`: the dark theme's merlot-black grounds, from `#13060b`.
@@ -459,7 +463,7 @@ The Phase 1 inventory stands; with Exhibit chosen, these are the final fates of 
 | U04 Visibility | keep | |
 | B01–B04 | keep | |
 | B05 (new) | new | `Vici.figure(el, text)`: sets a key figure and draws the highlighter; instant under reduced motion |
-| K01 check-tokens | change | Anchors 950 `#250010` and 400 `#c77d74`; highlighter and band pairs; pastel rules go; status and series separations stay |
+| K01 check-tokens | change | Anchors 950 `#250010` and 500 `#c77d74`; highlighter and band pairs; pastel rules go; status and series separations stay |
 | K02 check-hex | replaced by `check-shape` | Square corners except the allowlist (D4); listed under Changed checks |
 | K03 check-fonts | change | The three Source families, self-hosted, licences beside them |
 | K04 check-integrations | change | New values |
@@ -568,7 +572,7 @@ Each task names its files and its test; the test is written first and fails, the
 **Phase 4: the system**
 
 - **Task 1: Fonts.** Test: `check-fonts` requires Source Serif 4, Source Sans 3 and Source Code Pro, each WOFF2 under `assets/fonts/` with an OFL text naming it, and no other family. Files: `scripts/check-fonts.mjs`, `src/css/fonts.css`, `assets/fonts/*`, `src/tokens/tokens.json` (`font.family`). Inter, Bricolage Grotesque, JetBrains Mono and Vici Mask leave with D3.
-- **Task 2: Palette and tokens.** Test: `check-tokens` asserts merlot 950 `#250010` and 400 `#c77d74`, `marker` `#c77d74` in both themes, AA for every pair including ink on `highlight`, `on-band` on `band` and `point` on `bg`, status separations and the six series apart under protan, deutan and tritan simulation. Files: `scripts/palette.mjs`, `src/tokens/tokens.json` (three layers), `scripts/lib/tokens.mjs`, `scripts/build.mjs` (`tokensCss()`, `tokensJson()` emit the component layer), `scripts/check-tokens.mjs`.
+- **Task 2: Palette and tokens.** Test: `check-tokens` asserts merlot 950 `#250010` and 500 `#c77d74`, `marker` `#c77d74` in both themes, AA for every pair including ink on `highlight`, `on-band` on `band` and `point` on `bg`, status separations and the six series apart under protan, deutan and tritan simulation. Files: `scripts/palette.mjs`, `src/tokens/tokens.json` (three layers), `scripts/lib/tokens.mjs`, `scripts/build.mjs` (`tokensCss()`, `tokensJson()` emit the component layer), `scripts/check-tokens.mjs`.
 - **Task 3: Base, layout and form.** Tests: new `scripts/check-shape.mjs` (`shapeProblems(css)` in `scripts/lib/shape.mjs`, self-test with planted rounded rules) passes with the allowlist `.vc-radio`, `.vc-switch` thumb, `.vc-spinner`; `check-render`'s rendered-shape test, its 13 px text floor, and under `forced-colors: active` a `vc-mark` keeps a system-colour background (`Mark`) or an underline. Files: `src/css/base.css`, `layout.css`, `shape.css` (rewritten as form), `forced-colors.css`, `utilities.css`; `scripts/check-hex.mjs` removed from the chain only when `check-shape` replaces it in the same commit.
 - **Task 4: Actions, forms, drop zone** (C01–C03). Tests: `check-targets` (40 px), `check-dropzone`, `check-render`. Files: `src/css/components/actions.css`, `forms.css`, `dropzone.css`.
 - **Task 5: Content, navigation, feedback, overlays** (C04, C06–C08). Tests: `check-callout` (new tones), `check-dialog-render`, `check-render`. Files: `content.css`, `navigation.css` (`vc-header` as the band, `vc-stepper` as the tracker), `feedback.css`, `overlays.css`, new `src/css/components/band.css`.

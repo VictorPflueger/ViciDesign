@@ -9,13 +9,15 @@ const failures = [];
 const tokens = loadTokens();
 const L = resolvedTheme(tokens, 'light');
 const D = resolvedTheme(tokens, 'dark');
-const series = (T) => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => T[`data-${i}`]);
+const series = (T) => [1, 2, 3, 4, 5, 6].map((i) => T[`data-${i}`]);
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // dist/tokens.json
 const dist = JSON.parse(read('dist/tokens.json'));
 if (dist.light.accent !== '#250010') failures.push('dist/tokens.json: light.accent is not #250010');
-if (dist.dark.bg !== '#250010') failures.push('dist/tokens.json: dark.bg is not #250010');
+if (dist.dark.bg !== '#13060b') failures.push('dist/tokens.json: dark.bg is not dark paper #13060b');
+if (dist.light.band !== '#250010' || dist.dark.band !== '#250010') failures.push('dist/tokens.json: the band is not #250010 in both themes');
+if (dist.light.marker !== '#c77d74' || dist.dark.marker !== '#c77d74') failures.push("dist/tokens.json: the marker is not Vertex's goal node #c77d74 in both themes");
 if (!eq(series(dist.light), series(L))) failures.push('dist/tokens.json: data colours differ from tokens');
 
 // Power BI
@@ -59,7 +61,7 @@ try {
   if (!eq(out.cat, series(L).slice(0, 6))) failures.push('vici_palette.CATEGORICAL differs from tokens');
   if (!eq(out.catd, series(D).slice(0, 6))) failures.push('vici_palette.CATEGORICAL_DARK differs from tokens');
   if (out.seq.length !== 7) failures.push('vici_palette.SEQUENTIAL should have 7 steps');
-  if (out.accent !== '#250010' || out.dark_bg !== '#250010' || out.merlot !== '#250010') failures.push('vici_palette base colour mismatch');
+  if (out.accent !== '#250010' || out.dark_bg !== '#13060b' || out.merlot !== '#250010') failures.push('vici_palette base colour mismatch');
 } catch (e) {
   failures.push(`integrations/python/vici_palette.py failed to import (${e.message.split('\n')[0]})`);
 }

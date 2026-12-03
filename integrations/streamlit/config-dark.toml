@@ -2,8 +2,8 @@
 # Copy this file to .streamlit/config.toml in your app.
 [theme]
 base = "dark"
-primaryColor = "#fcd2d5"
-backgroundColor = "#250010"
-secondaryBackgroundColor = "#2d0617"
-textColor = "#f3ebe7"
+primaryColor = "#faf5f5"
+backgroundColor = "#13060b"
+secondaryBackgroundColor = "#13060b"
+textColor = "#faf5f5"
 font = "sans serif"

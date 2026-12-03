@@ -1,0 +1,39 @@
+{
+  "$description": "Names Vici 1.x exported that 2.0 removes or renames, with what replaces each. While the rebuild runs, the build emits each as an alias so 1.x components keep their colours until their own task restyles them; the aliases go before 2.0.0 ships, and the migration guide lists every name here.",
+  "families": {
+    "$description": "Primitive ramps renamed: --vc-<old>-<step> becomes --vc-<new>-<step>.",
+    "coral": "red",
+    "honey": "amber",
+    "sage": "green",
+    "fjord": "blue"
+  },
+  "removedFamilies": {
+    "$description": "Primitive ramps removed (D3). Their alias points at the nearest ramp only during the rebuild; the migration guide sends readers to --vc-data-1 to --vc-data-6.",
+    "apricot": "amber",
+    "teal": "green",
+    "lilac": "blue"
+  },
+  "properties": {
+    "$description": "Custom properties renamed or removed, each with its replacement.",
+    "--vc-feature-bg": "--vc-info-bg",
+    "--vc-feature-border": "--vc-info-border",
+    "--vc-feature-text": "--vc-info-text",
+    "--vc-feature-solid": "--vc-info-solid",
+    "--vc-feature-on-solid": "--vc-info-on-solid",
+    "--vc-accent-soft": "--vc-highlight",
+    "--vc-accent-soft-hover": "--vc-surface-hover",
+    "--vc-on-accent-soft": "--vc-text",
+    "--vc-data-7": "--vc-data-rest",
+    "--vc-data-8": "--vc-data-6",
+    "--vc-data-pastel-1": "--vc-bg-subtle",
+    "--vc-data-pastel-2": "--vc-bg-subtle",
+    "--vc-data-pastel-3": "--vc-bg-subtle",
+    "--vc-data-pastel-4": "--vc-bg-subtle",
+    "--vc-data-pastel-5": "--vc-bg-subtle",
+    "--vc-data-pastel-6": "--vc-bg-subtle",
+    "--vc-data-pastel-7": "--vc-bg-subtle",
+    "--vc-data-pastel-8": "--vc-bg-subtle",
+    "--vc-night-accent": "--vc-night-highlight",
+    "--vc-night-feature": "--vc-night-info"
+  }
+}

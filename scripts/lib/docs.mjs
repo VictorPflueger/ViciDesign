@@ -37,9 +37,13 @@ const SEMANTIC_NOTES = {
   'accent-hover': 'Primary hover',
   'accent-pressed': 'Primary pressed',
   'on-accent': 'Text and icons on accent',
-  'accent-soft': 'Secondary actions, chips, highlights',
-  'accent-soft-hover': 'Secondary hover',
-  'on-accent-soft': 'Text on accent-soft',
+  band: 'The merlot band: the tracker and the docs header',
+  'band-hover': 'Hover on the band',
+  'on-band': 'Text and icons on the band',
+  'on-band-muted': 'Quieter text on the band',
+  point: 'The one marked datum in an exhibit, and its value',
+  highlight: 'The highlighter on words and the current row',
+  marker: "Vertex's goal node: the tracker's underline",
   'accent-text': 'Brand-coloured text and icons',
   focus: 'Focus rings (≥ 3:1 on every surface)',
   'shadow-color': 'Tint of all shadows',
@@ -215,7 +219,7 @@ export const CHARTS = {
     const parts = [
       { name: 'Automated', pct: 64, token: 'data-1' },
       { name: 'Assisted', pct: 22, token: 'data-2' },
-      { name: 'Manual', pct: 14, token: 'data-7' },
+      { name: 'Manual', pct: 14, token: 'data-rest' },
     ];
     const cols = 10, rows = 5; // 50 cells × 2 %
     const r = 13; // flat-top circumradius
@@ -352,7 +356,8 @@ function makeWidgets(ctx) {
         ['Surfaces', ['bg', 'bg-subtle', 'bg-sunken', 'surface', 'surface-raised', 'surface-hover', 'surface-pressed', 'surface-selected', 'surface-inverse', 'scrim']],
         ['Text', ['text', 'text-muted', 'text-subtle', 'text-disabled', 'text-inverse', 'text-link', 'text-link-hover']],
         ['Borders & focus', ['border-subtle', 'border', 'border-strong', 'focus']],
-        ['Accent', ['accent', 'accent-hover', 'accent-pressed', 'on-accent', 'accent-soft', 'accent-soft-hover', 'on-accent-soft', 'accent-text']],
+        ['Accent', ['accent', 'accent-hover', 'accent-pressed', 'on-accent', 'accent-text']],
+        ['Exhibit', ['band', 'band-hover', 'on-band', 'on-band-muted', 'point', 'highlight', 'marker']],
         ['Component helpers', ['rating', 'knob', 'track', 'chart-grid', 'chart-axis', 'shadow-color']],
       ];
       const cell = (hex) => `<span class="doc-chip-swatch" style="--sw:${hex}"></span><code>${hex}</code>`;
@@ -369,12 +374,11 @@ function makeWidgets(ctx) {
 
     'status-colors': () => {
       const tones = [
-        ['info', 'Information, neutral system notices', 'Fjord'],
-        ['success', 'Success, positive results, completion', 'Sage'],
-        ['warning', 'Warnings, pending states, needs attention', 'Honey'],
-        ['danger', 'Errors, destructive actions, negative trends', 'Coral'],
-        ['feature', 'AI-generated, experimental or new', 'Lilac'],
-        ['neutral', 'Default, inactive, archived', 'Linen'],
+        ['info', 'Information, neutral system notices', 'Blue'],
+        ['success', 'Success, positive results, completion', 'Green'],
+        ['warning', 'Warnings, pending states, needs attention', 'Amber'],
+        ['danger', 'Errors, destructive actions, negative trends', 'Red'],
+        ['neutral', 'Default, inactive, archived', 'Neutral'],
       ];
       return `<div class="vc-table-wrap"><table class="vc-table doc-token-table">
 <thead><tr><th scope="col">Tone</th><th scope="col">Family</th><th scope="col">Meaning</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
@@ -390,8 +394,8 @@ function makeWidgets(ctx) {
       // [foreground, background, kind] — kind 'ui' means a non-text boundary (needs 3:1)
       const pairs = [
         ['text', 'bg'], ['text', 'surface'], ['text-muted', 'bg'], ['text-muted', 'bg-subtle'], ['text-subtle', 'surface'],
-        ['text-link', 'bg'], ['on-accent', 'accent'], ['on-accent-soft', 'accent-soft'], ['accent-text', 'surface'],
-        ['info-text', 'info-bg'], ['success-text', 'success-bg'], ['warning-text', 'warning-bg'], ['danger-text', 'danger-bg'], ['feature-text', 'feature-bg'],
+        ['text-link', 'bg'], ['on-accent', 'accent'], ['text', 'highlight'], ['on-band', 'band'], ['point', 'bg'], ['accent-text', 'surface'],
+        ['info-text', 'info-bg'], ['success-text', 'success-bg'], ['warning-text', 'warning-bg'], ['danger-text', 'danger-bg'],
         ['border-strong', 'surface', 'ui'], ['focus', 'bg', 'ui'],
       ];
       const badge = (r, kind) => {
@@ -435,7 +439,7 @@ function makeWidgets(ctx) {
     'data-palette': () => {
       const strip = (T, keys, label) =>
         `<div class="doc-data-strip" role="img" aria-label="${esc(label)}">${keys.map((k) => `<span class="doc-data-cell" style="--sw:${T[k]};color:${readable(T[k])}"><span>${k.replace('data-', '').replace('seq-', '').replace('div-', '')}</span></span>`).join('')}</div>`;
-      const cat = ['data-1', 'data-2', 'data-3', 'data-4', 'data-5', 'data-6', 'data-7', 'data-8'];
+      const cat = ['data-1', 'data-2', 'data-3', 'data-4', 'data-5', 'data-6'];
       const seq = ['seq-1', 'seq-2', 'seq-3', 'seq-4', 'seq-5', 'seq-6', 'seq-7'];
       const div = ['div-1', 'div-2', 'div-3', 'div-4', 'div-5', 'div-6', 'div-7'];
       const minDist = (T, mode) => {

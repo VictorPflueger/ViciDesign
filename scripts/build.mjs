@@ -41,6 +41,7 @@ function varName(path) {
       if (p[1] === 'tracking') return `--vc-tracking-${p[2]}`;
       break;
     case 'easing': return `--vc-ease-${p[1]}`;
+    case 'component': return `--vc-${p.slice(1).join('-')}`;
     case 'theme': return `--vc-${p[2]}`;
     default: return `--vc-${p.join('-')}`;
   }
@@ -93,12 +94,20 @@ function themeAssets(theme) {
   ];
 }
 
+// 1.x names that 2.0 renames or removes (src/tokens/renamed.json), emitted as aliases while the rebuild runs.
+const renamed = JSON.parse(read('src/tokens/renamed.json'));
+const entries = (o) => Object.entries(o || {}).filter(([k]) => !k.startsWith('$'));
+const STEP_NAMES = Object.keys(tokens.color.merlot).filter((k) => !k.startsWith('$'));
+const familyAliases = () => [...entries(renamed.families), ...entries(renamed.removedFamilies)]
+  .flatMap(([from, to]) => STEP_NAMES.map((s) => `  --vc-${from}-${s}: var(--vc-${to}-${s});`));
+const propertyAliases = () => entries(renamed.properties).map(([from, to]) => `  ${from}: var(${to});`);
+
 function themeBlock(theme) {
   const lines = [`  color-scheme: ${theme};`];
   for (const [path, tok] of Object.entries(flat)) {
     if (path.startsWith(`theme.${theme}.`)) lines.push(`  ${varName(path)}: ${cssValue(tok, path)};`);
   }
-  return [...lines, ...shadowCss(theme), ...themeAssets(theme)];
+  return [...lines, ...shadowCss(theme), ...themeAssets(theme), '  /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */', ...propertyAliases()];
 }
 
 function tokensCss() {
@@ -107,6 +116,7 @@ function tokensCss() {
     if (path.startsWith('theme.') || path.startsWith('shadow.')) continue;
     prim.push(`  ${varName(path)}: ${cssValue(tok, path)};`);
   }
+  prim.push('  /* 1.x ramps, aliased until 2.0.0 (src/tokens/renamed.json) */', ...familyAliases());
   const light = themeBlock('light');
   const dark = themeBlock('dark');
   const indent = (arr) => arr.map((l) => '  ' + l).join('\n');
@@ -230,7 +240,7 @@ function minifyCss(css) {
 function bundleCss() {
   const banner = `/*!
  * Vici Design System v${VERSION} — https://github.com/VictorPflueger/ViciDesign
- * Hexagons instead of circles · merlot #250010 with pastel families · light and dark themes.
+ * Hexagons instead of circles · ink and band in merlot #250010, the goal node's rose as the marker · light and dark themes.
  * Fonts: Bricolage Grotesque, Inter, JetBrains Mono (SIL OFL 1.1, self-hosted in assets/fonts).
  */
 @layer vici.tokens, vici.base, vici.layout, vici.components, vici.utilities;
@@ -328,7 +338,7 @@ def vici_byline(dark: bool = False, label: str = "Built by") -> str:
 
 function powerbi(name) {
   const t = theme(name);
-  const data = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => t[`data-${i}`]);
+  const data = [1, 2, 3, 4, 5, 6].map((i) => t[`data-${i}`]);
   const font = 'Segoe UI';
   return JSON.stringify(
     {
@@ -347,7 +357,7 @@ function powerbi(name) {
       maximum: t['seq-7'],
       center: t['seq-4'],
       minimum: t['seq-1'],
-      null: t['data-7'],
+      null: t['data-rest'],
       hyperlink: t['text-link'],
       visitedHyperlink: t['accent-text'],
       textClasses: {
