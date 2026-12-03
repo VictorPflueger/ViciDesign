@@ -308,7 +308,7 @@ The category standard played straight: white and slate greys, one blue accent, a
 
 ### Specimens for Stop 1
 
-Four specimens per direction in `rework/specimens/abfahrt/` and `rework/specimens/exhibit/`, on specimen stylesheets (the system itself is built in Phase 4), listed in `rework/specimens/manifest.json`. Screenshots in `rework/specimens/shots/` at 1440 × 900 in light and dark; the screen also at 1280 × 720, a projector's resolution.
+Shown to Victor on a private comparison page, "Vici 2.0 Stop 1" (<https://claude.ai/artifact/7SgMXpLrYLjmR3XL1Pu3PX>, visible to its owner only), and in draft pull request #58. Four specimens per direction in `rework/specimens/abfahrt/` and `rework/specimens/exhibit/`, on specimen stylesheets (the system itself is built in Phase 4), listed in `rework/specimens/manifest.json`. Screenshots in `rework/specimens/shots/` at 1440 × 900 in light and dark; the screen also at 1280 × 720, a projector's resolution.
 
 | Specimen | Real data from |
 |---|---|
