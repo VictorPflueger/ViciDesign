@@ -17,6 +17,7 @@ import { loadTokens, flatten, resolve } from './lib/tokens.mjs';
 import { renderDocs } from './lib/docs.mjs';
 import { buildLogos } from './lib/logos.mjs';
 import { ICON, ICON_ATTR_STRING } from './lib/icons.mjs';
+import { designMdProblems } from './lib/design-md.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CHECK = process.argv.includes('--check');
@@ -607,12 +608,16 @@ if (CHECK) {
   }
   for (const path of generatedHtmlOnDisk()) if (!outputs.has(path)) stale.push(`orphan   ${path}`);
   for (const path of logoFilesOnDisk()) if (!outputs.has(path)) stale.push(`orphan   ${path}`);
-  if (stale.length) {
-    console.error(stale.join('\n'));
-    console.error(`\n${stale.length} generated file(s) out of date — run: node scripts/build.mjs`);
+  // DESIGN.md is written by Impeccable's documenter, not by this build; its colours must still be the tokens'.
+  const designPath = join(ROOT, 'DESIGN.md');
+  const drift = designMdProblems(existsSync(designPath) ? readFileSync(designPath, 'utf8') : null, theme('light'));
+  if (stale.length || drift.length) {
+    if (stale.length) console.error(stale.join('\n'));
+    if (stale.length) console.error(`\n${stale.length} generated file(s) out of date — run: node scripts/build.mjs`);
+    if (drift.length) console.error(`${drift.join('\n')}\nDESIGN.md drifts from src/tokens/tokens.json: correct its frontmatter colours, or let Impeccable's documenter refresh it.`);
     process.exit(1);
   }
-  console.log(`${outputs.size} generated files match their sources.`);
+  console.log(`${outputs.size} generated files match their sources; DESIGN.md's colours match the tokens.`);
   console.log('BUILD UP TO DATE');
 } else {
   // remove logo files whose source is gone, then any folders that left empty

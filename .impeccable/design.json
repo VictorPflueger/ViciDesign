@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Vici",
+  "extensions": {
+    "colorMeta": {
+      "bg": { "role": "neutral", "displayName": "Paper", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#8e7f80", "#b2a4a3", "#e7ddda", "#faf5f5", "#ffffff"] },
+      "bg-subtle": { "role": "neutral", "displayName": "Blush Paper", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#8e7f80", "#b2a4a3", "#e7ddda", "#f3eceb", "#faf5f5"] },
+      "bg-sunken": { "role": "neutral", "displayName": "Sunken Paper", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#8e7f80", "#b2a4a3", "#d6c9c6", "#e7ddda", "#f3eceb"] },
+      "text": { "role": "primary", "displayName": "Vertex Merlot", "tonalRamp": ["#250010", "#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9"] },
+      "text-muted": { "role": "neutral", "displayName": "Muted Ink", "tonalRamp": ["#1e0e14", "#301f24", "#453438", "#5b4b4e", "#716163", "#8e7f80", "#b2a4a3", "#d6c9c6"] },
+      "text-subtle": { "role": "neutral", "displayName": "Subtle Ink", "tonalRamp": ["#1e0e14", "#301f24", "#453438", "#5b4b4e", "#716163", "#8e7f80", "#b2a4a3", "#d6c9c6"] },
+      "text-link": { "role": "primary", "displayName": "Claret Link", "tonalRamp": ["#250010", "#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9"] },
+      "border-subtle": { "role": "neutral", "displayName": "Hairline", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#716163", "#8e7f80", "#b2a4a3", "#d6c9c6", "#e7ddda"] },
+      "border": { "role": "neutral", "displayName": "Rule", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#716163", "#8e7f80", "#b2a4a3", "#d6c9c6", "#e7ddda"] },
+      "border-strong": { "role": "neutral", "displayName": "Strong Rule", "tonalRamp": ["#1e0e14", "#301f24", "#453438", "#5b4b4e", "#716163", "#8e7f80", "#b2a4a3", "#d6c9c6"] },
+      "accent": { "role": "primary", "displayName": "Vertex Merlot", "tonalRamp": ["#250010", "#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9"] },
+      "accent-hover": { "role": "primary", "displayName": "Deep Merlot", "tonalRamp": ["#250010", "#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9"] },
+      "on-accent": { "role": "neutral", "displayName": "Paper", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#8e7f80", "#b2a4a3", "#e7ddda", "#faf5f5", "#ffffff"] },
+      "focus": { "role": "primary", "displayName": "Claret Link", "tonalRamp": ["#250010", "#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9"] },
+      "band": { "role": "primary", "displayName": "Vertex Merlot (band)", "tonalRamp": ["#250010", "#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9"] },
+      "on-band": { "role": "neutral", "displayName": "Band Words", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#8e7f80", "#b2a4a3", "#d6c9c6", "#e7ddda", "#faf5f5"] },
+      "on-band-muted": { "role": "neutral", "displayName": "Band Words, muted", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#8e7f80", "#b2a4a3", "#d6c9c6", "#e7ddda", "#faf5f5"] },
+      "point": { "role": "primary", "displayName": "Deep Merlot (point)", "tonalRamp": ["#250010", "#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9"] },
+      "highlight": { "role": "secondary", "displayName": "Highlighter Rose", "tonalRamp": ["#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f2bdb8", "#f3cfc9", "#fbe8e5"] },
+      "marker": { "role": "secondary", "displayName": "Goal-Node Rose", "tonalRamp": ["#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9", "#fef4f3"] },
+      "data-point": { "role": "primary", "displayName": "Deep Merlot (data point)", "tonalRamp": ["#250010", "#3d051e", "#5c1230", "#8f2f42", "#ab5558", "#c77d74", "#dd9d96", "#f3cfc9"] },
+      "data-rest": { "role": "neutral", "displayName": "Rest Grey", "tonalRamp": ["#1e0e14", "#301f24", "#453438", "#5b4b4e", "#716163", "#8e7f80", "#b2a4a3", "#d6c9c6"] },
+      "chart-grid": { "role": "neutral", "displayName": "Hairline (chart grid)", "tonalRamp": ["#1e0e14", "#453438", "#5b4b4e", "#716163", "#8e7f80", "#b2a4a3", "#d6c9c6", "#e7ddda"] },
+      "chart-axis": { "role": "neutral", "displayName": "Subtle Ink (chart axis)", "tonalRamp": ["#1e0e14", "#301f24", "#453438", "#5b4b4e", "#716163", "#8e7f80", "#b2a4a3", "#d6c9c6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "h1: a docs page title, the landing's cover line." },
+      "claim": { "displayName": "Claim", "purpose": "A prototype screen's action title, one sentence up to 30ch, its figure in <mark>." },
+      "headline": { "displayName": "Headline", "purpose": "h2, in the serif." },
+      "title": { "displayName": "Title", "purpose": "h3, in the serif." },
+      "figure": { "displayName": "Key figure", "purpose": "A key figure's serif numeral, tabular and lining; its unit in the sans." },
+      "body": { "displayName": "Body", "purpose": "Running text and interface, Source Sans 3." },
+      "caption": { "displayName": "Exhibit caption", "purpose": "\"Exhibit n.m\" and its title, over a 1 px ink rule." },
+      "label": { "displayName": "Label", "purpose": "Buttons, key-figure labels, table cells." },
+      "source": { "displayName": "Source line", "purpose": "The source under every exhibit, at the 13 px floor." },
+      "code": { "displayName": "Code", "purpose": "Inline code and code blocks, Source Code Pro, ligatures off." }
+    },
+    "themes": {
+      "dark": {
+        "bg": "#13060b", "bg-subtle": "#250010", "bg-sunken": "#090103", "surface-raised": "#2d0617",
+        "text": "#faf5f5", "text-muted": "#d6c9c6", "text-subtle": "#b2a4a3", "text-link": "#f3cfc9",
+        "border-subtle": "#3f1927", "border": "#4d2834", "border-strong": "#937178",
+        "accent": "#faf5f5", "accent-hover": "#f3cfc9", "on-accent": "#250010", "focus": "#f2bdb8",
+        "band": "#250010", "on-band": "#faf5f5", "on-band-muted": "#d6c9c6",
+        "point": "#f2bdb8", "highlight": "#573333", "marker": "#c77d74",
+        "data-point": "#f2bdb8", "data-rest": "#716163", "chart-grid": "#3f1927", "chart-axis": "#b2a4a3"
+      }
+    },
+    "dataSeries": {
+      "light": ["#250010", "#477fbb", "#a56f1a", "#123621", "#c77d74", "#716163"],
+      "dark": ["#fbe8e5", "#6ba0d8", "#c3914a", "#2d6e47", "#f2bdb8", "#8e7f80"]
+    },
+    "shadows": [
+      { "name": "shadow-lg", "value": "0px 14px 32px -8px rgb(37 0 16 / 0.2), 0px 4px 10px -4px rgb(37 0 16 / 0.08)", "purpose": "Float: menus, popovers, toasts, the floating icon button, the open mobile navigation." },
+      { "name": "shadow-xl", "value": "0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12)", "purpose": "Overlay: dialogs and the How it works guide." }
+    ],
+    "motion": [
+      { "name": "duration-quick", "value": "150ms", "purpose": "Colour and border changes on controls and links." },
+      { "name": "duration-base", "value": "200ms", "purpose": "Popovers, switch knobs, a chip's check." },
+      { "name": "duration-slow", "value": "250ms", "purpose": "Dialog and toast entrances." },
+      { "name": "highlight-duration", "value": "400ms", "purpose": "Vici.figure() draws the highlighter left to right across a figure a decision changed; the one motion of the world." },
+      { "name": "ease-standard", "value": "cubic-bezier(0.32, 0.08, 0.24, 1)", "purpose": "State transitions." },
+      { "name": "ease-enter", "value": "cubic-bezier(0.12, 0.76, 0.32, 1)", "purpose": "Entrances and the highlighter's draw." },
+      { "name": "ease-exit", "value": "cubic-bezier(0.52, 0, 0.84, 0.36)", "purpose": "Exits." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "480px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ],
+    "containers": [
+      { "name": "prose", "value": "50ch" },
+      { "name": "narrow", "value": "760px" },
+      { "name": "content", "value": "1160px" },
+      { "name": "wide", "value": "1400px" }
+    ],
+    "component": [
+      { "name": "band-height", "value": "60px" },
+      { "name": "tracker-mark", "value": "3px" },
+      { "name": "exhibit-rule", "value": "1px" },
+      { "name": "control-sm", "value": "2rem" },
+      { "name": "control-md", "value": "2.5rem" },
+      { "name": "control-lg", "value": "3rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action: an ink square that fills deep merlot on hover.",
+      "html": "<button class=\"ds-btn-primary\">Approve merge</button>",
+      "css": ".ds-btn-primary { min-height: 2.5rem; padding: 4px 16px; border: 1px solid transparent; border-radius: 0; background: var(--vc-accent, #250010); color: var(--vc-on-accent, #ffffff); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); font-size: 0.875rem; font-weight: 600; line-height: 1.2; letter-spacing: 0.005em; cursor: pointer; transition: background-color 150ms cubic-bezier(0.32, 0.08, 0.24, 1), translate 70ms cubic-bezier(0.32, 0.08, 0.24, 1); } .ds-btn-primary:hover { background: var(--vc-accent-hover, #5c1230); } .ds-btn-primary:active { background: var(--vc-accent-pressed, #3d051e); translate: 0 1px; } .ds-btn-primary:focus-visible { outline: 2px solid var(--vc-focus, #8f2f42); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "An alternative to the primary action: transparent with a 1 px ink border.",
+      "html": "<button class=\"ds-btn-secondary\">Keep both</button>",
+      "css": ".ds-btn-secondary { min-height: 2.5rem; padding: 4px 16px; border: 1px solid var(--vc-text, #250010); border-radius: 0; background: transparent; color: var(--vc-text, #250010); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); font-size: 0.875rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 150ms cubic-bezier(0.32, 0.08, 0.24, 1); } .ds-btn-secondary:hover { background: var(--vc-surface-hover, #faf5f5); } .ds-btn-secondary:active { background: var(--vc-surface-pressed, #f3eceb); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--vc-focus, #8f2f42); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A square 40 px field with a strong hairline; focus draws the claret outline.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Search pages, classes and tokens\">",
+      "css": ".ds-input { display: block; width: 100%; min-height: 2.5rem; padding: 0 12px; border: 1px solid var(--vc-border-strong, #8e7f80); border-radius: 0; background: var(--vc-surface, #ffffff); color: var(--vc-text, #250010); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); font-size: 0.875rem; line-height: 1.4; transition: border-color 150ms cubic-bezier(0.32, 0.08, 0.24, 1); } .ds-input::placeholder { color: var(--vc-text-subtle, #716163); opacity: 1; } .ds-input:hover { border-color: var(--vc-text-muted, #5b4b4e); } .ds-input:focus { outline: 2px solid var(--vc-focus, #8f2f42); outline-offset: 2px; border-color: var(--vc-text-muted, #5b4b4e); }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A square 32 px chip; pressed, it fills with ink and shows its check.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"true\"><svg class=\"ds-chip-check\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"butt\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M4.5 12.5 L9.5 17.5 L19.5 7.5\"/></svg>Monthly</button> <button class=\"ds-chip\" aria-pressed=\"false\">Yearly</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.4em; height: 2rem; padding: 0 0.75rem; border: 1px solid var(--vc-border-strong, #8e7f80); border-radius: 0; background: transparent; color: var(--vc-text, #250010); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); font-size: 0.875rem; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 150ms cubic-bezier(0.32, 0.08, 0.24, 1), color 150ms cubic-bezier(0.32, 0.08, 0.24, 1); } .ds-chip:hover { background: var(--vc-surface-hover, #faf5f5); } .ds-chip[aria-pressed='true'] { border-color: var(--vc-accent, #250010); background: var(--vc-accent, #250010); color: var(--vc-on-accent, #ffffff); } .ds-chip[aria-pressed='false'] .ds-chip-check { display: none; } .ds-chip:focus-visible { outline: 2px solid var(--vc-focus, #8f2f42); outline-offset: 2px; }"
+    },
+    {
+      "name": "Band with Tracker",
+      "kind": "nav",
+      "refersTo": "band",
+      "description": "The 60 px merlot band: the product, its steps as a deck's tracker, the rose marker under the current step.",
+      "html": "<header class=\"ds-band\"><strong class=\"ds-band-brand\">Duty Radar</strong><ol class=\"ds-band-steps\"><li><span>1</span> The target</li><li><span>2</span> It reads</li><li><span>3</span> Asked twice</li><li class=\"is-current\" aria-current=\"step\"><span>4</span> It prices</li><li><span>5</span> You decide</li></ol></header>",
+      "css": ".ds-band { display: flex; align-items: stretch; gap: 16px; min-height: 60px; padding-inline: clamp(1rem, 4vw, 2.5rem); background: var(--vc-band, #250010); color: var(--vc-on-band, #faf5f5); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); } .ds-band-brand { align-self: center; font-size: 1.125rem; font-weight: 600; } .ds-band-steps { display: flex; margin: 0; padding: 0; list-style: none; } .ds-band-steps > li { position: relative; display: flex; align-items: center; gap: 8px; padding-inline: 12px; color: var(--vc-on-band-muted, #d6c9c6); font-size: 1rem; font-weight: 600; white-space: nowrap; } .ds-band-steps > li > span { font-size: 0.875rem; font-weight: 500; } .ds-band-steps > li.is-current { color: var(--vc-on-band, #faf5f5); } .ds-band-steps > li.is-current::before { content: ''; position: absolute; inset-inline: 12px; bottom: 0; height: 3px; background: var(--vc-marker, #c77d74); }"
+    },
+    {
+      "name": "Claim and Key Figures",
+      "kind": "custom",
+      "refersTo": "claim",
+      "description": "The action title in the serif with its figure under the highlighter, and a key figure beside it.",
+      "html": "<div class=\"ds-claim-row\"><h1 class=\"ds-claim\">Merging the two reports saves businesses <mark class=\"ds-mark\">up to €1.51m a year</mark>.</h1><div class=\"ds-stat\"><span class=\"ds-stat-label\">Relief at stake a year</span><span class=\"ds-stat-value\"><span class=\"ds-stat-unit\">up to</span>€1.51m</span><span class=\"ds-stat-note\">assumed: 22,217 file both</span></div></div>",
+      "css": ".ds-claim-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; } .ds-claim { max-width: 30ch; margin: 0; color: var(--vc-text, #250010); font-family: var(--vc-font-display, 'Source Serif 4', serif); font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); font-weight: 600; line-height: 1.12; text-wrap: balance; } .ds-mark { padding-inline: 0.08em; background: linear-gradient(transparent 40%, var(--vc-highlight, #f3cfc9) 40% 88%, transparent 88%) no-repeat; color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; } .ds-stat { display: flex; flex-direction: column; gap: 4px; } .ds-stat-label { color: var(--vc-text-muted, #5b4b4e); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); font-size: 0.875rem; font-weight: 600; } .ds-stat-value { color: var(--vc-text, #250010); font-family: var(--vc-font-display, 'Source Serif 4', serif); font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; line-height: 1.05; white-space: nowrap; } .ds-stat-unit { margin-inline-end: 0.25em; color: var(--vc-text-muted, #5b4b4e); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); font-size: 1rem; font-weight: 400; } .ds-stat-note { color: var(--vc-text-subtle, #716163); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); font-size: 0.875rem; }"
+    },
+    {
+      "name": "Exhibit with Bars",
+      "kind": "card",
+      "refersTo": "exhibit-caption",
+      "description": "A numbered caption over an ink rule, grey bars with one point in merlot, and the source line.",
+      "html": "<figure class=\"ds-exhibit\"><figcaption><span class=\"ds-exhibit-no\">Exhibit 4.1</span>Net relief a year by option, in € million</figcaption><div class=\"ds-bars\"><div class=\"ds-bar-row is-point\"><span class=\"ds-bar-label\">Merge</span><span class=\"ds-bar-track\"><span class=\"ds-bar\" style=\"width: 100%\"></span></span><span class=\"ds-bar-value\">€1.51m</span></div><div class=\"ds-bar-row\"><span class=\"ds-bar-label\">Register lookup</span><span class=\"ds-bar-track\"><span class=\"ds-bar\" style=\"width: 96%\"></span></span><span class=\"ds-bar-value\">€1.45m</span></div><div class=\"ds-bar-row\"><span class=\"ds-bar-label\">Keep both</span><span class=\"ds-bar-track\"><span class=\"ds-bar\" style=\"width: 0%\"></span></span><span class=\"ds-bar-value\">€0</span></div></div><p class=\"ds-exhibit-source\">Source: the federal compliance-cost method (Destatis guide, February 2026).</p></figure>",
+      "css": ".ds-exhibit { margin: 0; font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); color: var(--vc-text, #250010); } .ds-exhibit > figcaption { margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--vc-text, #250010); font-size: 1rem; font-weight: 600; line-height: 1.3; } .ds-exhibit-no { margin-inline-end: 0.4em; color: var(--vc-text-muted, #5b4b4e); font-variant-numeric: tabular-nums; } .ds-bars { display: grid; grid-template-columns: minmax(6rem, 15rem) minmax(4rem, 1fr) auto; gap: 16px; align-items: center; } .ds-bar-row { display: contents; } .ds-bar-label { font-weight: 600; line-height: 1.3; } .ds-bar-track { position: relative; height: 1.75rem; background: linear-gradient(to right, var(--vc-chart-grid, #e7ddda) 0 1px, transparent 1px) 0 0 / calc((100% - 1px) / 3) 100% repeat-x; } .ds-bar { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--vc-data-rest, #8e7f80); } .ds-bar-row.is-point .ds-bar { background: var(--vc-data-point, #5c1230); } .ds-bar-value { font-family: var(--vc-font-display, 'Source Serif 4', serif); font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; text-align: end; white-space: nowrap; } .ds-bar-row.is-point .ds-bar-value { color: var(--vc-point, #5c1230); } .ds-exhibit-source { max-width: 90ch; margin: 12px 0 0; color: var(--vc-text-subtle, #716163); font-size: 0.8125rem; line-height: 1.45; }"
+    },
+    {
+      "name": "Your Turn Bar",
+      "kind": "custom",
+      "refersTo": "turn-bar",
+      "description": "Where the run waits for a person: an ink rule, the blush ground, the ask and the one primary action.",
+      "html": "<section class=\"ds-turn\" role=\"region\" aria-label=\"Your turn\"><p class=\"ds-turn-text\"><strong class=\"ds-turn-title\">Your turn</strong>Decide what goes into the dossier. Only your decision moves the key figures.</p><button class=\"ds-turn-primary\">Approve merge</button></section>",
+      "css": ".ds-turn { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px clamp(1rem, 4vw, 2.5rem); border-top: 1px solid var(--vc-text, #250010); background: var(--vc-bg-subtle, #faf5f5); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); } .ds-turn-text { max-width: 75ch; margin: 0 auto 0 0; color: var(--vc-text-muted, #5b4b4e); } .ds-turn-title { display: block; color: var(--vc-text, #250010); font-family: var(--vc-font-display, 'Source Serif 4', serif); font-size: 1.3125rem; font-weight: 600; line-height: 1.2; } .ds-turn-primary { min-height: 2.5rem; padding: 4px 16px; border: 0; border-radius: 0; background: var(--vc-accent, #250010); color: var(--vc-on-accent, #ffffff); font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.32, 0.08, 0.24, 1); } .ds-turn-primary:hover { background: var(--vc-accent-hover, #5c1230); } .ds-turn-primary:focus-visible { outline: 2px solid var(--vc-focus, #8f2f42); outline-offset: 2px; }"
+    },
+    {
+      "name": "Neutral Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A square label on the sunken ground; status tags take the quiet tints.",
+      "html": "<span class=\"ds-tag\">Prototype</span> <span class=\"ds-tag ds-tag-info\">AI-made</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; min-height: 1.5rem; padding: 0.15em 0.5rem; border-radius: 0; background: var(--vc-neutral-bg, #f3eceb); color: var(--vc-neutral-text, #453438); font-family: var(--vc-font-text, 'Source Sans 3', sans-serif); font-size: 0.8125rem; font-weight: 600; line-height: 1.1; white-space: nowrap; } .ds-tag-info { background: var(--vc-info-bg, #e1f0ff); color: var(--vc-info-text, #214771); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Consulting Exhibit",
+    "overview": "Every Vici screen is a consulting exhibit: one claim as its title, one exhibit that proves it, the point marked and everything else grey, a source line underneath. A partner presents it on a projector in a lit room; the viewer reads the claim and its marked figure from across the room, sees the one exhibit that proves it, and trusts it because its source sits underneath. The system refuses the dashboard of equal tiles and the SaaS AI screen of dark sidebar, violet sparkle and glass cards.\n\nThe world is white paper and merlot ink. Vertex's merlot is the ink of every word and the band across the top of every surface; a pale rose highlighter marks the one figure, row or chapter that is the point; warm, merlot-tinted greys carry everything that is not. Claims and figures are set in Source Serif 4, interface and exhibits in Source Sans 3, code in Source Code Pro. Corners are square, rules are hairlines, and an exhibit stands under a numbered caption over an ink rule. Density is that of a deck page, not a dashboard: one claim, up to three key figures, two exhibits at most in a first viewport, then the decision.\n\nNight is merlot-black paper with the band still merlot and the point turned rose. Both themes pass WCAG 2.2 AA on every rendered pair, and the build checks it.",
+    "keyCharacteristics": [
+      "One claim per screen, in the serif, with the words that carry its number under the highlighter.",
+      "One point per exhibit: the point in merlot or under the highlighter, the rest grey.",
+      "Every exhibit numbered (\"Exhibit 4.1\") over an ink rule, with a source line under it.",
+      "A 60 px merlot band with the deck's tracker: a 3 px rose mark under the current step.",
+      "Square corners and hairline rules; depth only on things that float.",
+      "One motion of its own: the highlighter drawing across a figure a decision changed."
+    ],
+    "rules": [
+      { "name": "The One Point Rule", "body": "An exhibit has at most one point: one bar in `data-point` or one row under `highlight`. Everything else is `data-rest` grey. `check-exhibit` fails an exhibit with two.", "section": "colors" },
+      { "name": "The Grey First Rule", "body": "A chart starts grey and its author colours the point. The six series are for categories a reader must tell apart, never for decoration; Power BI and Python themes ship grey bars by default for the same reason.", "section": "colors" },
+      { "name": "The Two Roses Rule", "body": "The pale highlighter (`highlight`) sits behind words and rows; the deeper marker (`marker`) is a mark: the tracker's 3 px line, a tab's underline, an outline, the current point on a timeline. Neither fills a button, a card or a panel.", "section": "colors" },
+      { "name": "The Inverted Selection Rule", "body": "Selected text inverts the ink (paper on merlot), so a selection never reads as the highlighter.", "section": "colors" },
+      { "name": "The 13 px Floor Rule", "body": "No visible text under 13 px (0.8125 rem) on any page or starter, in either theme, at 375 and 1280 px. Notes, axis numbers and key-figure notes sit at 14 px, because a projector in a lit room needs it.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Figures that line up are tabular: key figures, bar values, axis numbers, exhibit numbers, number cells (`.vc-num`). Every number carries its unit.", "section": "typography" },
+      { "name": "The Serif Claims Rule", "body": "The serif is for claims, headings and figures; the interface never sets a control, label or table cell in it.", "section": "typography" },
+      { "name": "The Paper Rule", "body": "Nothing on the page casts a shadow. A sheet of the printed report has a hairline edge, not a shadow; a card is a 1 px rule round a white surface.", "section": "elevation" },
+      { "name": "The Square Rule", "body": "No rounded boxes. If a shape could be round or square, it is square; `check-shape` keeps boxes square.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do give every screen one claim in the serif and put its figure in `<mark>`.",
+      "Do caption every exhibit with a number over an ink rule and put a source line under it.",
+      "Do draw bars grey (`data-rest`) and the one point in `data-point`.",
+      "Do keep the 60 px merlot band at the top of a prototype screen and a docs page, with the 3 px rose marker under the current step or section.",
+      "Do use tabular figures wherever numbers line up, and give every number its unit.",
+      "Do keep text at 13 px or more and targets at 40 px or more.",
+      "Do keep corners square and rules at 1 px; use the 2 px rule for state.",
+      "Do end every surface with the byline."
+    ],
+    "donts": [
+      "Don't build a dashboard of equal tiles, or the SaaS AI screen of dark sidebar, violet sparkle and glass cards.",
+      "Don't mark two points in one exhibit, or colour a chart's categories when grey with one point says it.",
+      "Don't round a box; round is for the radio dot, the switch knob, the spinner and the ring's orbit only.",
+      "Don't put a shadow on anything that does not float above the page.",
+      "Don't add a soft gradient or a glow; the highlighter is the one gradient that colours words, and the build's other gradients are hard-edged drawing (tick hairlines, a slider's fill, a stepper's rail).",
+      "Don't fill a button, a card or a panel with the highlighter or the marker.",
+      "Don't use magenta or anything from Detecon's or Telekom's corporate design.",
+      "Don't redraw, recolour or crop Vertex, the wordmarks, the monograms or the portrait.",
+      "Don't set controls, labels or table cells in the serif."
+    ]
+  }
+}

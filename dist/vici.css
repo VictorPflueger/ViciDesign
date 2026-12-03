@@ -1308,7 +1308,8 @@
   }
 
   /* The highlighter: a hard-edged band behind the words that carry the point, drawn with a background
-     gradient, the one gradient in Vici (decision D5). It prints, and under forced colours it becomes a
+     gradient, the one gradient seen as colour in Vici (decision D5; other hard stops only draw lines and
+     fills, such as the bars' ticks, and nothing is soft). It prints, and under forced colours it becomes a
      Mark background (forced-colors.css). Vici.figure() draws it by growing its width. */
   :where(mark, .vc-mark) {
     padding-inline: 0.08em;
@@ -1461,7 +1462,7 @@
     width: 100%;
     border-collapse: collapse;
   }
-  /* Tabular figures in number cells only: Inter's also widen the hyphen in words such as person-days. */
+  /* Tabular figures in number cells only: a face's tabular figures can also widen the hyphen in words such as person-days. */
   :where(td, th):where(.vc-num, [data-type='number']) {
     font-variant-numeric: tabular-nums;
   }
