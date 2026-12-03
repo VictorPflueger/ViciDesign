@@ -8,13 +8,3 @@
    toasts) cast a shadow. scripts/check-shape.mjs checks the sources and
    scripts/check-render.mjs the rendered pages.
    ========================================================================== */
-
-@layer vici.layout {
-  /* Transitional: the 1.x hexagon geometry that components not yet restyled still
-     clip to. check-shape lists each file that reads it (HEXAGON_PENDING) and fails
-     once one no longer does; this block goes with the last of them, before 2.0.0. */
-  :root {
-    --vc-hex-ratio: 1.1547;
-    --vc-hex: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
-  }
-}

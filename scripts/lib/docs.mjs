@@ -5,7 +5,8 @@
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { resolve } from './tokens.mjs';
+import { resolve, cssVarName } from './tokens.mjs';
+import { cssClasses, classPlaces, searchIndex, searchIndexScript, tokenId } from './search.mjs';
 import { contrast, hexToOklch, deltaOk, simulate } from './color.mjs';
 import { logoMarkSvg, viciWordmarkSvg } from './logos.mjs';
 import { SEPARATION, DANGER_SUCCESS_LIGHTNESS_GAP } from './separation.mjs';
@@ -55,6 +56,14 @@ const SEMANTIC_NOTES = {
 };
 
 // ---------------------------------------------------------------- helpers
+/** A token's value as the Tokens page and the search show it: a shadow's layers in words, a curve as cubic-bezier(). */
+function tokenValue(flat, path, tok) {
+  const r = resolve(flat, tok.value);
+  if (Array.isArray(r) && typeof r[0] === 'object') return 'layered shadow (see Elevation)';
+  if (Array.isArray(r)) return tok.type === 'cubicBezier' ? `cubic-bezier(${r.join(', ')})` : r.join(', ');
+  return String(r);
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** The plain-text LICENSE as HTML, word for word: the file wraps at 80 columns, so its lines are
@@ -523,7 +532,7 @@ function makeWidgets(ctx) {
 <div class="doc-ease-grid">${eases
         .map((p) => {
           const k = p.split('.')[1];
-          return `<div class="doc-ease"><div class="doc-ease__track"><span class="doc-ease__dot vc-hex" style="transition-timing-function:var(--vc-ease-${k})"></span></div><code>--vc-ease-${k}</code><small>cubic-bezier(${v(p).join(', ')})</small><small>${esc(flat[p].description || '')}</small></div>`;
+          return `<div class="doc-ease"><div class="doc-ease__track"><span class="doc-ease__dot" style="transition-timing-function:var(--vc-ease-${k})"></span></div><code>--vc-ease-${k}</code><small>cubic-bezier(${v(p).join(', ')})</small><small>${esc(flat[p].description || '')}</small></div>`;
         })
         .join('')}</div>`;
     },
@@ -650,34 +659,26 @@ ${rows}
       return `${contrast(T[fg], T[bg]).toFixed(1)}:1`;
     },
 
+    // <!-- @token-reference --> → every token as the custom property the build emits, grouped as in tokens.json.
+    // A name's first row carries the id search links to (token-vc-band-height); a theme token's is its light row.
     'token-reference': () => {
       const groups = {};
       for (const [p, tok] of Object.entries(flat)) {
         const g = p.startsWith('theme.') ? `Theme · ${p.split('.')[1]}` : p.split('.')[0];
         (groups[g] ||= []).push([p, tok]);
       }
-      const name = (p) => {
-        const s = p.split('.');
-        if (s[0] === 'color') return `--vc-${s[1]}-${s[2]}`;
-        if (s[0] === 'theme') return `--vc-${s[2]}`;
-        if (s[0] === 'font') return { family: `--vc-font-${s[2]}`, weight: `--vc-weight-${s[2]}`, size: `--vc-font-size-${s[2]}`, leading: `--vc-leading-${s[2]}`, tracking: `--vc-tracking-${s[2]}` }[s[1]];
-        if (s[0] === 'easing') return `--vc-ease-${s[1]}`;
-        return `--vc-${s.join('-')}`;
-      };
-      const show = (p, tok) => {
-        const r = resolve(flat, tok.value);
-        if (Array.isArray(r) && typeof r[0] === 'object') return 'layered shadow (see Elevation)';
-        if (Array.isArray(r)) return tok.type === 'cubicBezier' ? `cubic-bezier(${r.join(', ')})` : r.join(', ');
-        return String(r);
-      };
+      const named = new Set();
       return Object.entries(groups)
         .map(([g, rows]) => `<h3 id="ref-${slugify(g)}">${esc(g[0].toUpperCase() + g.slice(1))}</h3>
 <div class="vc-table-wrap"><table class="vc-table vc-table--compact doc-token-table"><thead><tr><th scope="col">CSS variable</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead><tbody>${rows
           .map(([p, tok]) => {
-            const r = show(p, tok);
+            const r = tokenValue(flat, p, tok);
+            const name = cssVarName(p);
+            const id = named.has(name) ? '' : ` id="${tokenId(name)}"`;
+            named.add(name);
             const sw = /^#[0-9a-f]{6}$/i.test(r) ? `<span class="doc-chip-swatch" style="--sw:${r}"></span>` : '';
             const ref = typeof tok.value === 'string' && tok.value.startsWith('{') ? `<code>${esc(tok.value)}</code>` : '';
-            return `<tr><th scope="row"><code>${name(p)}</code></th><td>${sw}<code>${esc(r)}</code></td><td>${ref}</td></tr>`;
+            return `<tr${id}><th scope="row"><code>${name}</code></th><td>${sw}<code>${esc(r)}</code></td><td>${ref}</td></tr>`;
           })
           .join('')}</tbody></table></div>`)
         .join('\n');
@@ -711,7 +712,90 @@ function renderDemos(body, counter) {
 }
 
 // ------------------------------------------------------------------- render
-export function renderDocs({ root, version, tokens, flat, icons, stats }) {
+const NOT_FOUND = `<header class="doc-hero">
+  <h1>Page not found</h1>
+  <p class="vc-lead">Nothing lives at this address. The page may have moved, or a letter in the address is wrong.</p>
+</header>
+<p class="doc-404__search"><button type="button" class="vc-button vc-button--lg" data-doc-search-open aria-haspopup="dialog"><span class="vc-icon vc-icon--search" aria-hidden="true"></span>Search the docs</button></p>
+<nav class="doc-404__sections" aria-labelledby="doc-404-where">
+  <h2 id="doc-404-where" data-toc="false">Or start from a section</h2>
+  {{sections}}
+</nav>`;
+
+// GitHub Pages serves 404.html at whatever address was missing, one folder down or more, so its relative links
+// would point into that folder. On a github.io project site the page puts the site's folder in a <base> first.
+// From disk, or on any other host, it does nothing.
+const NOT_FOUND_HEAD = `  <script>(function(){var m=location.protocol.indexOf('http')===0&&/\\.github\\.io$/.test(location.hostname)&&location.pathname.match(/^\\/[^/]+\\//);if(m){var b=document.createElement('base');b.href=m[0];document.head.appendChild(b);}})();</script>
+`;
+
+/** A page's body: widgets expanded, headings given ids, demos made live. Sets page.html, page.toc and page.outline. */
+function renderBody(page, widgets, counter) {
+  const rootRel = page.depth ? '../'.repeat(page.depth) : '';
+  // 1. park demo blocks so their headings stay out of the outline
+  const demos = [];
+  let body = page.body.replace(/<!--\s*demo[^>]*?-->[\s\S]*?<!--\s*\/demo\s*-->/g, (block) => {
+    demos.push(block);
+    return `@@DEMO_${demos.length - 1}@@`;
+  });
+  // 2. widgets
+  const expand = (text) =>
+    text.replace(/<!--\s*@([a-z-]+)\s*([^>]*?)\s*-->/g, (all, name, arg) => {
+      if (!widgets[name]) throw new Error(`Unknown widget @${name} in ${page.path}`);
+      return widgets[name](arg);
+    });
+  body = expand(body);
+  // 3. heading ids, the outline (h2 and h3, for search) and On this page (h2 only)
+  const toc = [];
+  const outline = [];
+  const used = new Set();
+  body = body.replace(/<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g, (all, level, attrs, inner) => {
+    let id = (attrs.match(/\sid="([^"]+)"/) || [])[1];
+    if (!id) {
+      id = slugify(inner) || `section-${used.size + 1}`;
+      while (used.has(id)) id += '-x';
+      attrs += ` id="${id}"`;
+    }
+    used.add(id);
+    // the outline shows the heading text without decorations such as a "Recommended" tag
+    const label = inner.replace(/<span class="vc-tag[^"]*"[^>]*>[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+    outline.push({ id, text: label, level: Number(level) });
+    if (level === '2' && !/data-toc="false"/.test(attrs)) toc.push({ id, text: label });
+    return `<h${level}${attrs}>${inner}</h${level}>`;
+  });
+  // 4. live demos with copyable code
+  body = body.replace(/@@DEMO_(\d+)@@/g, (all, i) => renderDemos(expand(demos[Number(i)]), counter));
+  page.html = body.replace(/\{\{root\}\}/g, rootRel);
+  page.toc = toc;
+  page.outline = outline;
+}
+
+/** The A–Z index: every class of the stylesheet under its letter, with the page and section that show it. */
+function classIndexBody(classes, places, pages) {
+  const letters = new Map();
+  for (const c of classes) {
+    const letter = c.charAt(3).toUpperCase();
+    if (!letters.has(letter)) letters.set(letter, []);
+    letters.get(letter).push(c);
+  }
+  const shown = classes.filter((c) => places.get(c)).length;
+  const where = (c) => {
+    const place = places.get(c);
+    if (!place) return '<span class="vc-text-muted">No page shows it yet</span>';
+    const page = pages[place.page];
+    const section = place.hash ? page.outline.find((h) => h.id === place.hash) : null;
+    return `<a href="{{root}}${page.path}${place.hash ? `#${place.hash}` : ''}">${esc(page.meta.title)}${section ? `, ${esc(section.text)}` : ''}</a>`;
+  };
+  return `<header class="doc-hero">
+  <h1>Classes A–Z</h1>
+  <p class="vc-lead">Every class in <code>dist/vici.css</code>, ${classes.length} in all, with the page and section that show it. ${shown === classes.length ? 'Each one is shown somewhere.' : `${classes.length - shown} are not shown on a page yet.`} Search finds each by its name.</p>
+</header>
+${[...letters].map(([letter, list]) => `<h2 id="letter-${letter.toLowerCase()}">${letter}</h2>
+<div class="vc-table-wrap"><table class="vc-table vc-table--compact doc-classes">
+<thead><tr><th scope="col">Class</th><th scope="col">Shown on</th></tr></thead>
+<tbody>${list.map((c) => `<tr id="class-${c}"><th scope="row"><code>${c}</code></th><td>${where(c)}</td></tr>`).join('')}</tbody></table></div>`).join('\n')}`;
+}
+
+export function renderDocs({ root, version, tokens, flat, icons, stats, css }) {
   const SRC = join(root, 'src/docs');
   const layout = readFileSync(join(SRC, 'layout.html'), 'utf8');
   const files = walk(join(SRC, 'pages'));
@@ -721,8 +805,13 @@ export function renderDocs({ root, version, tokens, flat, icons, stats }) {
     if (!meta.title) throw new Error(`docs page ${path} has no title`);
     return { path, meta, body, order: Number(meta.order || 0), depth: path.split('/').length - 1 };
   });
+  // Two pages come from the build itself: the A–Z index of classes, last in Components, and the 404 page.
+  const classIndex = { path: 'components/classes.html', meta: { title: 'Classes A–Z', section: 'Components', icon: 'list', layout: 'wide', description: 'Every class in dist/vici.css, A to Z, with the page and section that show it.' }, body: '', order: Infinity, depth: 1 };
+  const notFound = { path: '404.html', meta: { title: 'Page not found', description: 'This address leads nowhere in the Vici docs. Search them, or start from a section.' }, body: NOT_FOUND, order: 0, depth: 0 };
+  pages.push(classIndex, notFound);
 
   const ordered = SECTIONS.flatMap((s) => pages.filter((p) => p.meta.section === s).sort((a, b) => a.order - b.order));
+  const firstOf = (s) => ordered.find((p) => p.meta.section === s);
   const home = pages.find((p) => p.path === 'index.html');
   const sequence = home ? [home, ...ordered] : ordered;
 
@@ -733,91 +822,94 @@ export function renderDocs({ root, version, tokens, flat, icons, stats }) {
   const ctx = { root, tokens, flat, icons, pages, version, profile, banned, brief, stats: stats || { minCss: 0, gzCss: 0 } };
   const widgets = makeWidgets(ctx);
   const counter = { n: 0 };
-  const out = [];
 
+  // The 404 page lists the sections with their first pages.
+  notFound.body = NOT_FOUND.replace('{{sections}}', `<ul>${SECTIONS.map((s) => {
+    const list = ordered.filter((p) => p.meta.section === s);
+    return `<li><a href="{{root}}${firstOf(s).path}">${s}</a><span>${list.slice(0, 4).map((p) => esc(p.meta.nav || p.meta.title)).join(', ')}${list.length > 4 ? ' and more' : ''}</span></li>`;
+  }).join('')}</ul>`);
+
+  // Bodies first, so the A–Z index and the search can read what every page shows.
+  for (const page of pages) if (page !== classIndex) renderBody(page, widgets, counter);
+  const classes = cssClasses(css);
+  const indexPages = [home, ...ordered].filter(Boolean);
+  const places = classPlaces(classes, indexPages.map((p) => (p === home || p === classIndex
+    ? { html: '', headings: [] }
+    : { html: p.html, headings: p.outline.map((h) => ({ id: h.id, at: p.html.indexOf(`id="${h.id}"`) })) })));
+  classIndex.body = classIndexBody(classes, places, indexPages);
+  renderBody(classIndex, widgets, counter);
+
+  const out = [];
   for (const page of pages) {
     const rootRel = page.depth ? '../'.repeat(page.depth) : '';
-    // 1. park demo blocks so their headings stay out of the outline
-    const demos = [];
-    let body = page.body.replace(/<!--\s*demo[^>]*?-->[\s\S]*?<!--\s*\/demo\s*-->/g, (block) => {
-      demos.push(block);
-      return `@@DEMO_${demos.length - 1}@@`;
-    });
-    // 2. widgets
-    const expand = (text) =>
-      text.replace(/<!--\s*@([a-z-]+)\s*([^>]*?)\s*-->/g, (all, name, arg) => {
-        if (!widgets[name]) throw new Error(`Unknown widget @${name} in ${page.path}`);
-        return widgets[name](arg);
-      });
-    body = expand(body);
+    const isHome = page === home;
+    const section = page.meta.section || '';
+    const plain = !section; // the home and 404 pages: no list of pages beside them
 
-    // 3. heading ids + table of contents (h2 only)
-    const toc = [];
-    const used = new Set();
-    body = body.replace(/<h([23])([^>]*)>([\s\S]*?)<\/h\1>/g, (all, level, attrs, inner) => {
-      let id = (attrs.match(/\sid="([^"]+)"/) || [])[1];
-      if (!id) {
-        id = slugify(inner) || `section-${used.size + 1}`;
-        while (used.has(id)) id += '-x';
-        attrs += ` id="${id}"`;
-      }
-      used.add(id);
-      // the TOC shows the heading text without decorations such as a "Recommended" tag
-      const label = inner.replace(/<span class="vc-tag[^"]*"[^>]*>[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim();
-      if (level === '2' && !/data-toc="false"/.test(attrs)) toc.push({ id, text: label });
-      return `<h${level}${attrs}>${inner}</h${level}>`;
-    });
-
-    // 4. live demos with copyable code
-    body = body.replace(/@@DEMO_(\d+)@@/g, (all, i) => renderDemos(expand(demos[Number(i)]), counter));
-    body = body.replace(/\{\{root\}\}/g, rootRel);
-
-    const isHome = page.path === 'index.html';
-    const sidebar = [
-      `<ul><li><a href="${rootRel}index.html"${isHome ? ' aria-current="page"' : ''}><span class="vc-icon vc-icon--home" aria-hidden="true"></span>Overview</a></li></ul>`,
-      ...SECTIONS.map((s) => {
-        const items = ordered.filter((p) => p.meta.section === s);
-        if (!items.length) return '';
-        return `<div><p class="vc-sidenav__title">${s}</p><ul>${items
-          .map((p) => `<li><a href="${rootRel}${p.path}"${p === page ? ' aria-current="page"' : ''}><span class="vc-icon vc-icon--${p.meta.icon || 'square'}" aria-hidden="true"></span>${esc(p.meta.nav || p.meta.title)}</a></li>`)
-          .join('')}</ul></div>`;
-      }),
-    ].join('\n');
-
-    const headernav = SECTIONS.map((s) => {
-      const first = ordered.find((p) => p.meta.section === s);
-      if (!first) return '';
-      return `<a href="${rootRel}${first.path}"${page.meta.section === s ? ' aria-current="true"' : ''}>${s}</a>`;
-    }).join('');
+    // The band's sections; the current one carries the rose mark.
+    const headernav = SECTIONS.map((s) => `<a href="${rootRel}${firstOf(s).path}"${section === s ? ' aria-current="true"' : ''}>${s}</a>`).join('');
+    // The sidebar: the sections (shown in the phone's menu, where the band has no room for them), then the
+    // current section's pages, the page on show under the highlighter.
+    const sectionList = `<nav class="doc-sections" aria-label="Sections"><ul>${SECTIONS.map((s) => `<li><a href="${rootRel}${firstOf(s).path}"${section === s ? ' aria-current="true"' : ''}>${s}</a></li>`).join('')}</ul></nav>`;
+    const pageList = section
+      ? `<nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">${section}</p><ul>${ordered
+        .filter((p) => p.meta.section === section)
+        .map((p) => `<li><a href="${rootRel}${p.path}"${p === page ? ' aria-current="page"' : ''}>${esc(p.meta.nav || p.meta.title)}</a></li>`)
+        .join('')}</ul></nav>`
+      : '';
+    // Under the band, where the sidebar is hidden: the section and the page.
+    const here = isHome
+      ? ''
+      : `<nav class="vc-breadcrumb doc-here" aria-label="You are here"><ol><li><a href="${rootRel}${section ? firstOf(section).path : 'index.html'}">${section || 'Vici'}</a></li><li><span aria-current="page">${esc(page.meta.nav || page.meta.title)}</span></li></ol></nav>`;
 
     const idx = sequence.indexOf(page);
     const prev = idx > 0 ? sequence[idx - 1] : null;
     const next = idx >= 0 && idx < sequence.length - 1 ? sequence[idx + 1] : null;
-    const pager = isHome
+    const pager = plain
       ? ''
-      : `<nav class="doc-pager" aria-label="Previous and next page">${prev ? `<a class="doc-pager__link" href="${rootRel}${prev.path}" rel="prev"><span class="vc-caption">Previous</span><span>${esc(prev.meta.title)}</span></a>` : '<span></span>'}${next ? `<a class="doc-pager__link doc-pager__link--next" href="${rootRel}${next.path}" rel="next"><span class="vc-caption">Next</span><span>${esc(next.meta.title)}</span></a>` : '<span></span>'}</nav>`;
+      : `<nav class="doc-pager" aria-label="Previous and next page">${prev ? `<a class="doc-pager__link" href="${rootRel}${prev.path}" rel="prev"><span class="doc-pager__dir">Previous</span><span>${esc(prev.meta.title)}</span></a>` : '<span></span>'}${next ? `<a class="doc-pager__link doc-pager__link--next" href="${rootRel}${next.path}" rel="next"><span class="doc-pager__dir">Next</span><span>${esc(next.meta.title)}</span></a>` : '<span></span>'}</nav>`;
 
-    const tocHtml = toc.length > 1 && !isHome
-      ? `<nav class="doc-toc" aria-label="On this page"><p class="vc-sidenav__title">On this page</p><ul>${toc.map((t) => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}</ul></nav>`
+    const tocHtml = page.toc.length > 1 && !plain
+      ? `<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul>${page.toc.map((t) => `<li><a href="#${t.id}">${t.text}</a></li>`).join('')}</ul></nav>`
       : '';
 
     const html = layout
+      .replace(/\{\{headExtra\}\}/g, page === notFound ? NOT_FOUND_HEAD : '')
       .replace(/\{\{pageTitle\}\}/g, esc(isHome ? 'Vici Design System' : `${page.meta.title} · Vici Design System`))
-      .replace(/\{\{description\}\}/g, esc(page.meta.description || 'Vici, a personal design system built on hexagons, merlot and pastels.'))
+      .replace(/\{\{description\}\}/g, esc(page.meta.description || 'Vici, the design system of Victor Pflüger\'s prototypes, demos and websites.'))
       .replace(/\{\{logo\}\}/g, logoMarkSvg({ size: 26, title: false }) + viciWordmarkSvg(root, { height: 21, title: 'Vici' }))
       .replace(/\{\{headernav\}\}/g, headernav)
-      .replace(/\{\{sidebar\}\}/g, sidebar)
+      .replace(/\{\{sidebar\}\}/g, sectionList + pageList)
+      .replace(/\{\{here\}\}/g, here)
       .replace(/\{\{toc\}\}/g, tocHtml)
       .replace(/\{\{pager\}\}/g, pager)
-      .replace(/\{\{bodyClass\}\}/g, isHome ? 'doc doc--home' : page.meta.layout === 'wide' ? 'doc doc--wide' : 'doc')
+      .replace(/\{\{bodyClass\}\}/g, isHome ? 'doc doc--home' : plain ? 'doc doc--plain' : page.meta.layout === 'wide' ? 'doc doc--wide' : 'doc')
       .replace(/\{\{version\}\}/g, version)
       .replace(/\{\{byline\}\}/g, () => widgets.byline(''))
-      .replace(/\{\{linkedinMark\}\}/g, () => widgets['platform-mark']('linkedin'))
-      .replace(/\{\{portrait\}\}/g, () => widgets.portrait('96'))
       .replace(/\{\{root\}\}/g, rootRel)
-      .replace(/\{\{content\}\}/g, () => body);
+      .replace(/\{\{content\}\}/g, () => page.html);
     out.push([page.path, html]);
   }
+
+  // The search reads every page but the 404 page, every class with its place and every token.
+  const named = new Set();
+  const tokenEntries = [];
+  for (const [p, tok] of Object.entries(flat)) {
+    const name = cssVarName(p);
+    if (named.has(name)) continue;
+    named.add(name);
+    const value = tokenValue(flat, p, tok);
+    const dark = p.startsWith('theme.light.') && flat[p.replace('theme.light.', 'theme.dark.')];
+    const darkValue = dark ? tokenValue(flat, p.replace('theme.light.', 'theme.dark.'), dark) : null;
+    tokenEntries.push({ name, detail: darkValue && darkValue !== value ? `${value}, dark ${darkValue}` : value });
+  }
+  const index = searchIndex({
+    pages: indexPages.map((p) => ({ path: p.path, title: p.meta.title, section: p.meta.section || '', description: p.meta.description || '', headings: p === classIndex ? [] : p.outline.map((h) => ({ id: h.id, text: h.text })) })),
+    classes,
+    places,
+    tokens: tokenEntries,
+  });
+  out.push(['assets/docs/search-index.js', searchIndexScript(index)]);
 
   // Starters: complete standalone pages; only widgets, {{root}} and {{version}} are filled in.
   const STARTERS = join(root, 'src/starters');

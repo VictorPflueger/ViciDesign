@@ -1,5 +1,5 @@
-/* Documentation-only behaviour: mobile sidebar, copy feedback, "on this page" highlight, and the demo of a key
- * held in memory on Build a prototype. Nothing here touches browser storage (scripts/check-storage.mjs). */
+/* Documentation-only behaviour: the phone's menu, search, copy feedback, "on this page" highlight, and the demo
+ * of a key held in memory on Build a prototype. Nothing here touches browser storage (scripts/check-storage.mjs). */
 (function () {
   'use strict';
   var body = document.body;
@@ -19,6 +19,204 @@
       var current = sidebar.querySelector('[aria-current="page"]') || sidebar.querySelector('a');
       if (current) current.focus();
     }
+  }
+
+  /* ------------------------------------------------------------- search
+   * The band's Search button, the 404 page's button and the / key open the search. The index is a script the
+   * build writes (assets/docs/search-index.js), loaded on first use: a page opened from disk can load a script
+   * but not fetch a file. The field is a combobox over a listbox of results; the first result is the current
+   * one, the arrow keys move it, Enter opens it, and Escape closes the dialog. */
+  var dialog = document.getElementById('doc-search');
+  var field = dialog && dialog.querySelector('input[type="search"]');
+  var list = dialog && dialog.querySelector('[role="listbox"]');
+  var status = dialog && document.getElementById(field.getAttribute('aria-describedby'));
+  var none = dialog && dialog.querySelector('.doc-search__none');
+  var siteRoot = dialog ? dialog.getAttribute('data-doc-root') || '' : '';
+  var KINDS = { p: 'Page', s: 'Section', c: 'Class', t: 'Token' };
+  var index = null;
+  var sections = null;
+  var loading = false;
+  var hits = [];
+  var active = -1;
+  var opener = null;
+
+  function loadIndex() {
+    if (index || loading || !dialog) return;
+    loading = true;
+    var s = document.createElement('script');
+    s.src = dialog.getAttribute('data-doc-index');
+    s.onload = function () {
+      index = window.ViciSearchIndex || null;
+      if (index) {
+        // a section's name by page and id, to say where a class is shown
+        sections = {};
+        index.entries.forEach(function (e) { if (e[0] === 's') sections[e[2] + '#' + e[3]] = e[1]; });
+      }
+      if (dialog.open) search();
+    };
+    s.onerror = function () { loading = false; say('The search index did not load.', ''); };
+    document.head.appendChild(s);
+  }
+
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  // Scores every entry against the query: its name exactly, then its name's start, then every word of the query
+  // in its name, its page's title or its detail. A query that looks like code puts classes and tokens first.
+  function rank(query) {
+    var q = query.trim().toLowerCase();
+    if (!q || !index) return [];
+    var bare = q.replace(/^(\.|--)/, '');
+    var words = q.split(/\s+/);
+    var atWord = words.map(function (w) { return new RegExp('(^|[^a-z0-9])' + escapeRe(w)); });
+    var code = /^(\.|--)?vc-/.test(q);
+    var scored = [];
+    index.entries.forEach(function (e, i) {
+      var name = e[1].toLowerCase();
+      var nameBare = name.replace(/^--/, '');
+      var score;
+      if (name === q || nameBare === bare) score = 100;
+      else if (name.indexOf(q) === 0 || nameBare.indexOf(bare) === 0) score = 70 - Math.min(20, (name.length - q.length) / 2);
+      else {
+        var hay = name + ' ' + index.pages[e[2]][0].toLowerCase() + ' ' + (e[4] || '').toLowerCase();
+        if (!words.every(function (w) { return hay.indexOf(w) !== -1; })) return;
+        if (!words.every(function (w) { return name.indexOf(w) !== -1; })) score = 10;
+        else score = atWord.every(function (re) { return re.test(name); }) ? 50 : 30;
+      }
+      score += (code ? { c: 4, t: 3, s: 1, p: 0 } : { p: 4, s: 3, c: 1, t: 0 })[e[0]];
+      scored.push([score, i]);
+    });
+    scored.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+    return scored.slice(0, 12).map(function (s) { return index.entries[s[1]]; });
+  }
+
+  function say(text, query) {
+    status.textContent = text;
+    status.setAttribute('data-doc-query', query);
+  }
+
+  function where(e) {
+    var page = index.pages[e[2]];
+    if (e[0] === 'p') return page[2] || 'Home';
+    if (e[0] === 't') return e[4];
+    var sec = e[3] && sections[e[2] + '#' + e[3]];
+    return page[0] + (e[0] === 'c' && sec ? ', ' + sec : '');
+  }
+
+  function option(e, i) {
+    var li = document.createElement('li');
+    li.className = 'doc-search__result';
+    li.id = 'doc-search-option-' + i;
+    li.setAttribute('role', 'option');
+    li.setAttribute('aria-selected', 'false');
+    var a = document.createElement('a');
+    a.href = siteRoot + index.pages[e[2]][1] + (e[3] ? '#' + e[3] : '');
+    a.tabIndex = -1;
+    var name = document.createElement(e[0] === 'c' || e[0] === 't' ? 'code' : 'span');
+    name.className = 'doc-search__name';
+    name.textContent = e[1];
+    var meta = document.createElement('span');
+    meta.className = 'doc-search__where';
+    if (e[0] === 't' && /^#[0-9a-f]{6}\b/i.test(e[4])) {
+      var sw = document.createElement('span');
+      sw.className = 'doc-search__swatch';
+      sw.style.setProperty('--sw', e[4].slice(0, 7));
+      meta.appendChild(sw);
+    }
+    meta.appendChild(document.createTextNode(KINDS[e[0]] + ' · ' + where(e)));
+    a.appendChild(name);
+    a.appendChild(meta);
+    li.appendChild(a);
+    return li;
+  }
+
+  function setActive(i) {
+    var options = list.children;
+    if (active >= 0 && options[active]) options[active].setAttribute('aria-selected', 'false');
+    active = i;
+    if (i >= 0 && options[i]) {
+      options[i].setAttribute('aria-selected', 'true');
+      field.setAttribute('aria-activedescendant', options[i].id);
+      options[i].scrollIntoView({ block: 'nearest' });
+    } else field.removeAttribute('aria-activedescendant');
+  }
+
+  function search() {
+    var query = field.value;
+    list.textContent = '';
+    hits = [];
+    active = -1;
+    field.removeAttribute('aria-activedescendant');
+    none.hidden = true;
+    if (!query.trim()) {
+      field.setAttribute('aria-expanded', 'false');
+      say('A page, a section, a class or a token, by its name.', query);
+      return;
+    }
+    if (!index) { say('Loading the index…', ''); loadIndex(); return; }
+    hits = rank(query);
+    hits.forEach(function (e, i) { list.appendChild(option(e, i)); });
+    field.setAttribute('aria-expanded', String(hits.length > 0));
+    if (hits.length) {
+      setActive(0);
+      say(hits.length + (hits.length === 1 ? ' result' : ' results') + ' for “' + query.trim() + '”.', query);
+    } else {
+      none.hidden = false;
+      say('No results for “' + query.trim() + '”.', query);
+    }
+  }
+
+  function openSearch(from) {
+    if (!dialog || dialog.open) return;
+    opener = from || document.querySelector('[data-doc-search-open]');
+    loadIndex();
+    if (body.hasAttribute('data-sidebar-open')) setSidebar(false);
+    dialog.showModal();
+    field.focus();
+    field.select();
+  }
+
+  if (dialog) {
+    field.addEventListener('input', search);
+    field.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        if (!hits.length) return;
+        e.preventDefault();
+        var step = e.key === 'ArrowDown' ? 1 : -1;
+        setActive((active + step + hits.length) % hits.length);
+      } else if (e.key === 'Enter') {
+        var link = active >= 0 && list.children[active] && list.children[active].querySelector('a');
+        if (link) { e.preventDefault(); window.location.href = link.href; }
+      } else if (e.key === 'Escape') {
+        // A search field clears itself on Escape and keeps the dialog open; here Escape closes the search at once.
+        e.preventDefault();
+        dialog.close();
+      }
+    });
+    // A result followed to a place on this same page closes the search there.
+    list.addEventListener('click', function (e) {
+      var link = e.target instanceof Element ? e.target.closest('a') : null;
+      if (link && link.pathname === window.location.pathname) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+      if (opener && opener.isConnected) opener.focus();
+    });
+    document.addEventListener('click', function (e) {
+      var from = e.target instanceof Element ? e.target.closest('[data-doc-search-open]') : null;
+      if (from) openSearch(from);
+    });
+    // Load the index before the first open, while the pointer or the focus rests on the band's button.
+    document.querySelectorAll('[data-doc-search-open]').forEach(function (b) {
+      b.addEventListener('pointerenter', loadIndex, { once: true });
+      b.addEventListener('focus', loadIndex, { once: true });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      var t = e.target instanceof Element ? e.target : null;
+      if (t && (t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])') || t.closest('dialog[open]'))) return;
+      if (document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      openSearch(null);
+    });
   }
   if (toggle) toggle.addEventListener('click', function () { setSidebar(!body.hasAttribute('data-sidebar-open')); });
   if (scrim) scrim.addEventListener('click', function () { setSidebar(false); });

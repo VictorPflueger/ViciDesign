@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Vici build — zero dependencies, Node 18+.
 //
-//   node scripts/build.mjs          build everything (dist/, docs pages, exports)
-//   node scripts/build.mjs --check  build in memory and fail if any generated file is stale
+//   node scripts/build.mjs            build everything (dist/, docs pages, exports)
+//   node scripts/build.mjs --check    build in memory and fail if any generated file is stale
+//   node scripts/build.mjs --outputs  build in memory and list every file the build writes, one per line
 //
 // Sources:  src/tokens/tokens.json · src/css/** · src/js/vici.js · src/js/vici-theme.js · src/icons/*.svg
 //           src/docs/** (page partials + layout) · src/brand/** (logo geometry)
@@ -13,7 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSy
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { loadTokens, flatten, resolve } from './lib/tokens.mjs';
+import { loadTokens, flatten, resolve, cssVarName } from './lib/tokens.mjs';
 import { renderDocs } from './lib/docs.mjs';
 import { buildLogos } from './lib/logos.mjs';
 import { ICON, ICON_ATTR_STRING } from './lib/icons.mjs';
@@ -31,24 +32,7 @@ const tokens = loadTokens();
 const flat = flatten(tokens);
 const val = (path) => resolve(flat, flat[path].value);
 
-function varName(path) {
-  const p = path.split('.');
-  switch (p[0]) {
-    case 'color': return `--vc-${p[1]}-${p[2]}`;
-    case 'font':
-      if (p[1] === 'family') return `--vc-font-${p[2]}`;
-      if (p[1] === 'weight') return `--vc-weight-${p[2]}`;
-      if (p[1] === 'size') return `--vc-font-size-${p[2]}`;
-      if (p[1] === 'leading') return `--vc-leading-${p[2]}`;
-      if (p[1] === 'tracking') return `--vc-tracking-${p[2]}`;
-      break;
-    case 'easing': return `--vc-ease-${p[1]}`;
-    case 'component': return `--vc-${p.slice(1).join('-')}`;
-    case 'theme': return `--vc-${p[2]}`;
-    default: return `--vc-${p.join('-')}`;
-  }
-  throw new Error(`No CSS name for token ${path}`);
-}
+const varName = cssVarName;
 
 function cssValue(tok, path) {
   const v = tok.value;
@@ -569,7 +553,14 @@ emit('integrations/python/vici_palette.py', pythonModule());
 emit('integrations/tailwind/vici-theme.css', tailwindTheme());
 
 for (const [path, content] of buildLogos({ root: ROOT })) emit(path, content);
-for (const [path, content] of renderDocs({ root: ROOT, version: VERSION, tokens, flat, icons, stats: { minCss: Buffer.byteLength(minCss), gzCss: gzipSync(minCss, { level: 9 }).length } })) emit(path, content);
+for (const [path, content] of renderDocs({ root: ROOT, version: VERSION, tokens, flat, icons, css, stats: { minCss: Buffer.byteLength(minCss), gzCss: gzipSync(minCss, { level: 9 }).length } })) emit(path, content);
+
+// ------------------------------------------------------------ outputs list
+// Checks that must tell sources from generated files (check-profile) read this list; nothing is written.
+if (process.argv.includes('--outputs')) {
+  console.log([...outputs.keys()].sort().join('\n'));
+  process.exit(0);
+}
 
 // ------------------------------------------------------------ write / check
 const GENERATED_HTML_MARKER = '<meta name="generator" content="vici-build">';

@@ -1,13 +1,18 @@
-/* Documentation site styles — layered on top of dist/vici.css. Not part of the library. */
+/* Documentation site styles, layered on dist/vici.css. Not part of the library.
+   The shell (Task 12): the band with Vertex, the four sections, search and the theme; the current section's
+   pages on the left; On this page on the right from 1200 px; the byline in the footer. Below 1024 px the
+   sections and the section's pages move behind the band's menu button, and a strip under the band names the
+   section and the page. */
 
 :root {
-  --doc-header-h: var(--vc-band-height); /* the header is the band (Vici 2.0); the shell sits under it */
-  --doc-sidebar-w: 16.5rem;
+  --doc-header-h: var(--vc-band-height); /* the header is the band; the shell sits under it */
+  --doc-sidebar-w: 15.5rem;
   --doc-toc-w: 13rem;
   --doc-article-max: 54rem;
   /* On wide screens the sidebar, the article and On this page form one centred block this wide,
      so the text stays beside the navigation instead of drifting to the right. */
   --doc-page-max: 100rem;
+  --doc-gutter: clamp(1rem, 4vw, 3rem);
   --vc-scroll-offset: 5.5rem;
 }
 
@@ -15,11 +20,46 @@
 .doc { background: var(--vc-bg); }
 .doc-header { --vc-header-max: calc(var(--doc-page-max) - 5rem); } /* plus its 2.5rem gutters: the page block's width */
 .doc-header .vc-header__inner { gap: var(--vc-space-3); }
-.doc-brand { gap: 0.55rem; margin-inline-end: var(--vc-space-6); }
+.doc-brand { gap: 0.55rem; margin-inline-end: var(--vc-space-4); }
 .doc-brand .vc-logo { height: 26px; width: auto; }
-.doc-brand .vc-wordmark { height: 21px; width: auto; color: var(--vc-text); }
-.doc-version { margin-inline-start: 0.15rem; }
-.doc-header__nav { display: none; }
+.doc-brand .vc-wordmark { height: 21px; width: auto; color: var(--vc-on-band); }
+
+/* Search in the band: a field-like button on the merlot, its edge the band's hairline. */
+.doc-search-open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--vc-space-2);
+  min-height: var(--vc-control-md);
+  padding: 0 var(--vc-space-3);
+  border: var(--vc-stroke-thin) solid var(--_band-rule);
+  background: transparent;
+  color: var(--vc-on-band-muted);
+  font: inherit;
+  font-size: var(--vc-font-size-sm);
+  cursor: pointer;
+  transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), color var(--vc-duration-quick) var(--vc-ease-standard);
+}
+.doc-search-open:hover { background: var(--vc-band-hover); color: var(--vc-on-band); }
+.doc-search-open > .vc-icon { color: var(--vc-on-band); }
+.doc-search-open__key {
+  margin-inline-start: auto;
+  border: var(--vc-stroke-thin) solid var(--_band-rule);
+  background: transparent;
+  color: var(--vc-on-band-muted);
+}
+@media (min-width: 1024px) { .doc-search-open { min-width: 13rem; } }
+@media (max-width: 1023px) { .doc-search-open__key { display: none; } }
+@media (scripting: none) { .doc-search-open { display: none; } }
+
+/* Under the band: the section and the page, where no sidebar says so (below 1024 px, and the 404 page). */
+.doc-here {
+  display: none;
+  padding: var(--vc-space-3) var(--doc-gutter);
+  border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+  font-size: var(--vc-font-size-sm);
+}
+.doc--plain .doc-here { display: block; }
+.doc--plain .doc-here ol { max-width: var(--doc-article-max); margin-inline: auto; } /* in line with the article */
 
 .doc-shell {
   display: grid;
@@ -32,21 +72,48 @@
   position: sticky;
   top: var(--doc-header-h);
   height: calc(100dvh - var(--doc-header-h));
-  padding: var(--vc-space-6) var(--vc-space-4) var(--vc-space-10) var(--vc-space-5);
+  padding: var(--vc-space-8) var(--vc-space-4) var(--vc-space-10) var(--vc-space-5);
   overflow-y: auto;
-  border-right: 1px solid var(--vc-border-subtle);
+  border-right: var(--vc-stroke-thin) solid var(--vc-border-subtle);
   scrollbar-width: thin;
+  scrollbar-color: var(--vc-border-strong) transparent;
 }
-.doc-sidebar .vc-sidenav { gap: var(--vc-space-5); }
 .doc-sidebar-toggle-anchor { display: none; }
 .doc-scrim { display: none; }
+.doc-pages { gap: 0; } /* the section's name over its ink rule, its pages straight under it */
+/* The four sections as square cells, the current one filled with ink: shown in the phone's menu only, where the
+   band has no room for them. */
+.doc-sections { display: none; }
+.doc-sections ul {
+  display: grid;
+  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 var(--vc-space-8);
+  padding: 0;
+  border: var(--vc-stroke-thin) solid var(--vc-border);
+}
+.doc-sections li { margin: 0; }
+.doc-sections li:nth-child(odd) a { border-inline-end: var(--vc-stroke-thin) solid var(--vc-border); }
+.doc-sections li:nth-child(-n + 2) a { border-bottom: var(--vc-stroke-thin) solid var(--vc-border); }
+.doc-sections a {
+  display: flex;
+  align-items: center;
+  min-height: var(--vc-control-md);
+  padding: var(--vc-space-2) var(--vc-space-3);
+  color: var(--vc-text);
+  font-weight: var(--vc-weight-semibold);
+  text-decoration: none;
+}
+.doc-sections a:hover { background: var(--vc-surface-hover); text-decoration: none; }
+.doc-sections a[aria-current='true'] { background: var(--vc-accent); color: var(--vc-on-accent); }
+.doc-sections a:focus-visible { outline-offset: calc(-1 * var(--vc-stroke-focus)); }
 
 .doc-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-content: center;
   gap: var(--vc-space-10);
-  padding: var(--vc-space-10) clamp(1rem, 4vw, 3rem) var(--vc-space-16);
+  padding: var(--vc-space-10) var(--doc-gutter) var(--vc-space-16);
   min-width: 0;
 }
 .doc-main:focus { outline: none; }
@@ -58,10 +125,10 @@
 }
 .doc--wide { --doc-article-max: 62rem; }
 
-/* From 1280 px the article and On this page sit side by side as one group, centred in the main
-   column (.doc-main's justify-content). The article's column stops at its reading width, so extra
-   space goes around the group, never between the sidebar and the text. */
-@media (min-width: 1280px) {
+/* From 1200 px the article and On this page sit side by side as one group, centred in the main column
+   (.doc-main's justify-content). The article's column stops at its reading width, so extra space goes around
+   the group, never between the sidebar and the text. */
+@media (min-width: 1200px) {
   .doc-main:has(.doc-toc) { grid-template-columns: minmax(0, var(--doc-article-max)) var(--doc-toc-w); }
   .doc-main:has(.doc-toc) .doc-article { margin-inline: 0; }
 }
@@ -70,10 +137,9 @@
   .doc-main { grid-template-columns: minmax(0, var(--doc-article-max)) var(--doc-toc-w); }
   .doc-main .doc-article { margin-inline: 0; }
 }
-@media (min-width: 900px) {
-  .doc-header__nav { display: flex; }
-}
 @media (max-width: 1023px) {
+  .doc-header__nav { display: none; }
+  .doc-here { display: block; }
   .doc-shell { grid-template-columns: minmax(0, 1fr); }
   .doc-sidebar-toggle-anchor { display: inline-flex; }
   .doc-sidebar {
@@ -82,8 +148,10 @@
     left: 0;
     bottom: 0;
     z-index: var(--vc-z-overlay);
-    width: min(19rem, 86vw);
+    width: min(20rem, 88vw);
     height: auto;
+    padding: var(--vc-space-5) var(--vc-space-4) var(--vc-space-10);
+    border-right: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-bg);
     box-shadow: var(--vc-shadow-xl);
     translate: -105% 0;
@@ -95,6 +163,7 @@
     visibility: visible;
     transition: translate var(--vc-duration-slow) var(--vc-ease-enter), visibility 0s;
   }
+  .doc-sections { display: block; }
   .doc[data-sidebar-open] .doc-scrim {
     display: block;
     position: fixed;
@@ -105,16 +174,16 @@
   .doc-main { padding-top: var(--vc-space-8); }
 }
 
-/* Home: no sidebar, full-bleed sections */
-.doc--home .doc-shell { grid-template-columns: minmax(0, 1fr); max-width: none; } /* home sections run edge to edge with their own containers */
-.doc--home .doc-sidebar { display: none; }
-.doc--home .doc-sidebar-toggle-anchor { display: none; }
+/* The home and 404 pages have no list of pages: full width, the sections in the band. */
+.doc--home .doc-shell,
+.doc--plain .doc-shell { grid-template-columns: minmax(0, 1fr); }
+.doc--home .doc-shell { max-width: none; } /* home sections run edge to edge with their own containers */
+@media (min-width: 1024px) {
+  .doc--home .doc-sidebar,
+  .doc--plain .doc-sidebar { display: none; }
+}
 .doc--home .doc-main { padding: 0; display: block; }
 .doc--home .doc-article { max-width: none; }
-@media (max-width: 1023px) {
-  .doc--home .doc-sidebar { display: block; }
-  .doc--home .doc-sidebar-toggle-anchor { display: inline-flex; }
-}
 
 /* ----------------------------------------------------------- typography */
 .doc-article > h1,
@@ -157,7 +226,6 @@
 .doc-demo {
   margin: var(--vc-space-5) 0 var(--vc-space-8);
   border: 1px solid var(--vc-border-subtle);
-  border-radius: var(--vc-radius-lg);
   background: var(--vc-surface);
   overflow: hidden;
 }
@@ -227,7 +295,6 @@
   margin: 0;
   padding: var(--vc-space-1) var(--vc-space-5) var(--vc-space-5);
   border: 0;
-  border-radius: 0;
   background: transparent;
   font-size: 0.8125rem;
   line-height: 1.65;
@@ -244,7 +311,6 @@
 .doc-brief {
   margin: var(--vc-space-5) 0 var(--vc-space-8);
   border: 1px solid var(--vc-border-subtle);
-  border-radius: var(--vc-radius-lg);
   background: var(--vc-surface);
   overflow: hidden;
 }
@@ -310,7 +376,6 @@
   display: grid;
   grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   overflow: hidden;
-  border-radius: var(--vc-radius-md);
   box-shadow: 0 0 0 1px var(--vc-border-subtle);
 }
 .doc-swatch {
@@ -334,22 +399,15 @@
   .doc-swatch { min-height: 3.75rem; }
 }
 
+/* A colour beside its value: a square with a hairline, so a pale colour still shows its edge. */
 .doc-chip-swatch {
-  position: relative;
   display: inline-block;
-  width: 1.155rem;
+  width: 1rem;
   height: 1rem;
   margin-inline-end: var(--vc-space-2);
   vertical-align: -0.2em;
-  background: var(--vc-border-strong);
-  clip-path: var(--vc-hex);
-}
-.doc-chip-swatch::before {
-  content: '';
-  position: absolute;
-  inset: 1px 1.155px;
   background: var(--sw);
-  clip-path: var(--vc-hex);
+  box-shadow: inset 0 0 0 1px var(--vc-border-strong);
 }
 .doc-token-table code { font-size: var(--vc-font-size-xs); white-space: nowrap; }
 .doc-article .vc-table :is(th, td):first-child code { white-space: nowrap; } /* file and token names stay whole */
@@ -366,7 +424,6 @@
   min-height: 1.75rem;
   padding: 0 0.6rem;
   border: 1px solid transparent;
-  border-radius: var(--vc-radius-sm);
   font-size: var(--vc-font-size-xs);
   font-weight: var(--vc-weight-semibold);
   white-space: nowrap;
@@ -381,7 +438,7 @@
   margin: var(--vc-space-4) 0 var(--vc-space-6);
 }
 .doc-data-grid__title { margin: 0 0 var(--vc-space-3) !important; font-family: var(--vc-font-text); font-size: var(--vc-font-size-sm) !important; font-weight: var(--vc-weight-semibold); letter-spacing: 0; }
-.doc-data-grid > div { padding: var(--vc-space-4); border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-lg); }
+.doc-data-grid > div { padding: var(--vc-space-4); border: 1px solid var(--vc-border-subtle); }
 .doc-dark-panel { background: var(--vc-bg); color: var(--vc-text); }
 @media (max-width: 767px) { .doc-data-grid { grid-template-columns: minmax(0, 1fr); } }
 .doc-data-strip { display: flex; gap: 4px; }
@@ -391,9 +448,8 @@
   place-items: center;
   flex: 0 1 2.5rem;
   min-width: 0;
-  aspect-ratio: 1.1547;
+  aspect-ratio: 1;
   background: var(--sw);
-  clip-path: var(--vc-hex);
   font-size: var(--vc-font-size-xs);
   font-weight: var(--vc-weight-bold);
 }
@@ -423,7 +479,7 @@
   font-size: var(--vc-font-size-sm);
 }
 .doc-scale__row code { font-size: var(--vc-font-size-xs); justify-self: start; }
-.doc-scale__bar { height: 0.85rem; border-radius: var(--vc-radius-xs); background: var(--vc-merlot-300); min-width: 1px; max-width: 100%; }
+.doc-scale__bar { height: 0.85rem; background: var(--vc-merlot-300); min-width: 1px; max-width: 100%; }
 
 .doc-radius-grid,
 .doc-cell-scale {
@@ -444,7 +500,7 @@
   gap: var(--vc-space-6);
   margin: var(--vc-space-4) 0 var(--vc-space-6);
 }
-.doc-shadow { display: grid; place-items: end start; height: 6.5rem; padding: var(--vc-space-3); border-radius: var(--vc-radius-lg); background: var(--vc-surface-raised); }
+.doc-shadow { display: grid; place-items: end start; height: 6.5rem; padding: var(--vc-space-3); background: var(--vc-surface-raised); }
 .doc-shadow code { font-size: var(--vc-font-size-xs); }
 
 .doc-ease-grid {
@@ -458,7 +514,6 @@
   gap: var(--vc-space-1);
   padding: var(--vc-space-4);
   border: 1px solid var(--vc-border-subtle);
-  border-radius: var(--vc-radius-lg);
   background: var(--vc-surface);
   font-size: var(--vc-font-size-xs);
   color: var(--vc-text-muted);
@@ -469,12 +524,13 @@
   position: absolute;
   left: 0;
   top: 0.15rem;
+  width: 1.15rem;
   height: 1.15rem;
   background: var(--vc-accent);
   transition-property: left;
   transition-duration: 900ms;
 }
-.doc-ease-grid[data-playing] .doc-ease__dot { left: calc(100% - 1.33rem); }
+.doc-ease-grid[data-playing] .doc-ease__dot { left: calc(100% - 1.15rem); }
 
 .doc-icon-grid {
   display: grid;
@@ -488,7 +544,6 @@
   gap: var(--vc-space-2);
   padding: var(--vc-space-4) var(--vc-space-2) var(--vc-space-3);
   border: 1px solid var(--vc-border-subtle);
-  border-radius: var(--vc-radius-md);
   background: var(--vc-surface);
   color: var(--vc-text);
   font: inherit;
@@ -515,7 +570,6 @@
   padding: var(--vc-space-5);
   border: 1px solid var(--vc-border-subtle);
   border-top: 3px solid var(--vc-success-solid);
-  border-radius: var(--vc-radius-lg);
   background: var(--vc-surface);
 }
 .doc-dont { border-top-color: var(--vc-danger-solid); }
@@ -538,34 +592,35 @@
   gap: var(--vc-space-3);
   min-height: 7rem;
   padding: var(--vc-space-4);
-  border-radius: var(--vc-radius-md);
   background: var(--vc-bg-subtle);
 }
 .doc-do p,
 .doc-dont p { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 
 /* ------------------------------------------------------------ pager & toc */
+/* Previous and next: two rows under an ink rule, the direction quiet, the page's name in ink. */
 .doc-pager {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--vc-space-4);
+  gap: var(--vc-space-6);
   margin-top: var(--vc-space-16);
-  padding-top: var(--vc-space-6);
-  border-top: 1px solid var(--vc-border-subtle);
+  padding-top: var(--vc-space-4);
+  border-top: var(--vc-exhibit-rule) solid var(--vc-text);
 }
 .doc-pager__link {
   display: grid;
-  gap: 2px;
-  padding: var(--vc-space-4) var(--vc-space-5);
-  border: 1px solid var(--vc-border-subtle);
-  border-radius: var(--vc-radius-lg);
+  gap: var(--vc-space-1);
+  padding-block: var(--vc-space-2);
   color: var(--vc-text);
   font-weight: var(--vc-weight-semibold);
   text-decoration: none;
 }
-.doc-pager__link:hover { border-color: var(--vc-border); background: var(--vc-surface-hover); text-decoration: none; color: var(--vc-text); }
+.doc-pager__link:hover { color: var(--vc-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.doc-pager__dir { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-regular); }
 .doc-pager__link--next { text-align: end; }
 
+/* On this page: the page's sections on a hairline rail; the one in view carries the rose mark on the rail, as
+   the band marks the current section. */
 .doc-toc {
   display: none;
   position: sticky;
@@ -574,15 +629,18 @@
   max-height: calc(100dvh - var(--doc-header-h) - 4rem);
   overflow-y: auto;
   font-size: var(--vc-font-size-sm);
+  scrollbar-width: thin;
 }
-@media (min-width: 1280px) { .doc-toc { display: block; } }
-.doc-toc ul { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--vc-border-subtle); }
+@media (min-width: 1200px) { .doc-toc { display: block; } }
+.doc-toc .vc-sidenav__title { margin-bottom: var(--vc-space-3); padding-inline: 0; font-size: var(--vc-font-size-md); }
+.doc-toc ul { margin: 0; padding: 0; list-style: none; border-inline-start: var(--vc-stroke-thin) solid var(--vc-border); }
 .doc-toc li + li { margin-top: 0; }
 .doc-toc a {
   position: relative;
   display: block;
   padding: 0.3rem 0 0.3rem var(--vc-space-4);
   color: var(--vc-text-muted);
+  line-height: var(--vc-leading-snug);
   text-decoration: none;
 }
 .doc-toc a:hover { color: var(--vc-text); }
@@ -590,18 +648,132 @@
 .doc-toc a[aria-current='true']::before {
   content: '';
   position: absolute;
-  left: -4.5px;
-  top: calc(50% - 3.9px);
-  width: 9px;
-  height: 7.8px;
-  background: var(--vc-accent-text);
-  clip-path: var(--vc-hex);
+  inset-block: 0;
+  inset-inline-start: calc(-1 * var(--vc-stroke-thin));
+  width: var(--vc-tracker-mark);
+  background: var(--vc-marker);
 }
-.doc-toc .vc-sidenav__title { padding-inline: 0; }
+
+/* A section reached from search or a link: its heading or row carries the highlighter, as the current row does. */
+.doc-article :is(h2, h3):target { background: var(--vc-highlight); background-clip: content-box; }
+.doc-article tr:target { background: var(--vc-highlight); }
 
 .doc-footer { padding-block: var(--vc-space-6); }
 .doc-footer .vc-container--wide { --_max: calc(var(--doc-page-max) - 5rem); }
 .doc-footer .vc-footer__bottom { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* ---------------------------------------------------------------- search */
+/* A dialog near the top of the window: the field, a status line, then the results as rows between hairlines,
+   the current one under the highlighter. On a phone it takes the whole width. */
+.doc-search {
+  --vc-dialog-width: 40rem;
+  margin-top: 10vh;
+  max-height: min(80vh, 44rem);
+}
+.doc-search__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vc-space-4);
+  padding: var(--vc-space-3) var(--vc-space-3) 0 var(--vc-space-5);
+}
+.doc-search__label { font-weight: var(--vc-weight-semibold); }
+.doc-search__field {
+  position: relative;
+  margin: var(--vc-space-2) var(--vc-space-5) 0;
+}
+.doc-search__field > .vc-icon {
+  position: absolute;
+  inset-inline-start: var(--vc-space-3);
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--vc-text-muted);
+  pointer-events: none;
+}
+.doc-search__field > .vc-input { padding-inline-start: calc(var(--vc-space-3) * 2 + 1.25rem); font-size: var(--vc-font-size-md); }
+.doc-search__status {
+  margin: 0;
+  padding: var(--vc-space-3) var(--vc-space-5) var(--vc-space-2);
+  color: var(--vc-text-muted);
+  font-size: var(--vc-font-size-sm);
+}
+.doc-search__results {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 var(--vc-space-2);
+  overflow-y: auto;
+  list-style: none;
+  border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+}
+.doc-search__results:empty { display: none; }
+.doc-search__result { margin: 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+.doc-search__result > a {
+  display: grid;
+  gap: 2px;
+  padding: var(--vc-space-2) var(--vc-space-5);
+  color: var(--vc-text);
+  text-decoration: none;
+}
+.doc-search__result > a:hover { background: var(--vc-surface-hover); text-decoration: none; }
+.doc-search__result[aria-selected='true'] > a { background: var(--vc-highlight); }
+.doc-search__name { font-weight: var(--vc-weight-semibold); overflow-wrap: anywhere; }
+code.doc-search__name { display: inline; padding: 0; border: 0; background: none; font-size: var(--vc-font-size-sm); }
+.doc-search__where {
+  display: flex;
+  align-items: center;
+  gap: var(--vc-space-2);
+  color: var(--vc-text-muted);
+  font-size: var(--vc-font-size-sm);
+  overflow-wrap: anywhere;
+}
+.doc-search__result[aria-selected='true'] .doc-search__where { color: var(--vc-text); }
+.doc-search__swatch {
+  flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px var(--vc-border-strong);
+}
+.doc-search__none {
+  margin: 0;
+  padding: 0 var(--vc-space-5) var(--vc-space-5);
+  font-size: var(--vc-font-size-sm);
+}
+@media (max-width: 599px) {
+  .doc-search {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- 404 */
+.doc-404__search { margin: var(--vc-space-8) 0 var(--vc-space-10); }
+.doc-404__sections ul {
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--vc-exhibit-rule) solid var(--vc-text);
+}
+.doc-404__sections li {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: var(--vc-space-3) 0;
+  border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+}
+.doc-404__sections li > a { font-weight: var(--vc-weight-semibold); justify-self: start; }
+.doc-404__sections li > span { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.doc-404__sections h2 { font-size: var(--vc-font-size-xl); }
+
+/* ---------------------------------------------------------------- A–Z */
+.doc-classes { table-layout: fixed; }
+.doc-classes th:first-child { width: 55%; }
 
 /* ---------------------------------------------------------------- home */
 .doc-home-hero {
@@ -618,7 +790,7 @@
 .doc-home-section h2 { margin-top: 0; padding-top: 0; border-top: 0; }
 .doc-home-intro { max-width: 44rem; }
 /* a live slice of the app starter */
-.doc-home-slice { margin-block: var(--vc-space-6) var(--vc-space-4); border: 1px solid var(--vc-border); border-radius: var(--vc-radius-lg); overflow: hidden; background: var(--vc-bg); }
+.doc-home-slice { margin-block: var(--vc-space-6) var(--vc-space-4); border: 1px solid var(--vc-border); overflow: hidden; background: var(--vc-bg); }
 .doc-home-slice iframe { display: block; inline-size: 100%; block-size: clamp(30rem, 72vh, 42rem); border: 0; }
 /* What's new: groups flow into columns of a readable measure */
 .doc-news { columns: 21rem; column-gap: var(--vc-space-12); margin-top: var(--vc-space-8); }
@@ -628,8 +800,8 @@
 .doc-news-wide { margin-block: 0 var(--vc-space-10); }
 .doc-news-wide > p { max-width: 44rem; }
 .doc-ref { white-space: nowrap; }
-.doc-ref-swatch { display: inline-block; inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: var(--vc-space-2); vertical-align: -0.25em; border-radius: var(--vc-radius-sm); box-shadow: inset 0 0 0 1px var(--vc-border); }
-.doc-palette-band { display: flex; height: 3.5rem; overflow: hidden; border-radius: var(--vc-radius-md); margin-top: var(--vc-space-6); box-shadow: 0 0 0 1px var(--vc-border-subtle); /* the merlot end stays visible on the dark canvas */ }
+.doc-ref-swatch { display: inline-block; inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: var(--vc-space-2); vertical-align: -0.25em; box-shadow: inset 0 0 0 1px var(--vc-border); }
+.doc-palette-band { display: flex; height: 3.5rem; overflow: hidden; margin-top: var(--vc-space-6); box-shadow: 0 0 0 1px var(--vc-border-subtle); /* the merlot end stays visible on the dark canvas */ }
 .doc-palette-band > span { flex: 1; }
 .doc-nav-cards .vc-card__body { gap: var(--vc-space-3); }
 
@@ -641,7 +813,6 @@
   margin: var(--vc-space-4) 0;
   overflow: hidden;
   border: 1px solid var(--vc-border-subtle);
-  border-radius: var(--vc-radius-lg);
 }
 .doc-logo-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 767px) { .doc-logo-grid, .doc-logo-grid--3 { grid-template-columns: minmax(0, 1fr); } }
@@ -672,7 +843,7 @@
   .doc-logo-grid--4 .doc-logo-stage { min-height: 8.5rem; padding: var(--vc-space-4) var(--vc-space-2); }
   .doc-logo-grid--4 .doc-logo-stage img { height: 4rem; }
 }
-.doc-avatar-strip { display: grid; grid-template-columns: max-content 1fr; gap: var(--vc-space-3) var(--vc-space-6); align-items: center; margin: var(--vc-space-4) 0; padding: var(--vc-space-6); border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-lg); background: #fbf7f5; color: #250010; }
+.doc-avatar-strip { display: grid; grid-template-columns: max-content 1fr; gap: var(--vc-space-3) var(--vc-space-6); align-items: center; margin: var(--vc-space-4) 0; padding: var(--vc-space-6); border: 1px solid var(--vc-border-subtle); background: #fbf7f5; color: #250010; }
 .doc-avatar-strip > span { font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
 .doc-avatar-strip .doc-logo-sizes { gap: var(--vc-space-4); }
 @media (max-width: 479px) { .doc-avatar-strip { grid-template-columns: minmax(0, 1fr); } }
@@ -693,7 +864,6 @@
   max-width: var(--vc-container-prose);
   padding: var(--vc-space-6);
   border: 1px solid var(--vc-border-subtle);
-  border-radius: var(--vc-radius-lg);
   background: var(--vc-bg-subtle);
   font-size: var(--vc-font-size-sm);
   overflow-wrap: anywhere;

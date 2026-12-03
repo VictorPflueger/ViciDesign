@@ -40,6 +40,8 @@
   },
   "removed": {
     "$description": "Custom properties 2.0 removes without an alias, because nothing in 2.0 reads them; the migration guide names each with its replacement.",
+    "--vc-hex": "a square box; Vici 2.0 has no hexagons (the polygon clip of 1.x cells)",
+    "--vc-hex-ratio": "a square box; Vici 2.0 has no hexagons (the width a hexagon cell took for its height)",
     "--vc-hex-pointy": "a square box; Vici 2.0 has no hexagons",
     "--vc-honeycomb-pattern": "a plain background or vc-surface-subtle",
     "--vc-honeycomb-pattern-size": "a plain background or vc-surface-subtle",

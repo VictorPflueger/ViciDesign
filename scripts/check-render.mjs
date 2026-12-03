@@ -81,6 +81,49 @@ let forcedMarks = 0;
   }
 }
 
+// A search field's clear button is the set's close icon in the muted text colour, not the browser's blue cross: a
+// browser surface carries the design too. Chromium has no computed style for that part, so the test reads the
+// field's pixels (its screenshot decoded in the page) and counts blue ones. A plain input[type=search] beside it is
+// the control that keeps the browser's blue cross, so the test can fail. Only the light theme: in the dark one the
+// browser's cross is grey, so the control could not show the test failing; the rule is the same in both themes.
+let searchClear = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-search-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  writeFileSync(join(dir, 'search.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Search</title><link rel="stylesheet" href="${css}"></head><body><main><h1>Search</h1><p><input class="vc-input" id="field" type="search" value="vc-stat" aria-label="Search" style="width: 16rem"></p><p><input id="control" type="search" value="vc-stat" aria-label="Plain search" style="width: 16rem"></p></main></body></html>`);
+  const blue = (page, png) => page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${b64}`;
+    await img.decode();
+    const c = document.createElement('canvas');
+    c.width = img.width;
+    c.height = img.height;
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 2] > d[i] + 50 && d[i + 2] > d[i + 1] + 30) n++;
+    return n;
+  }, png.toString('base64'));
+  try {
+    for (const colorScheme of ['light']) {
+      const context = await browser.newContext({ viewport: { width: 600, height: 300 }, colorScheme });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(join(dir, 'search.html')).href, { waitUntil: 'load' });
+      await page.locator('#field').hover();
+      const field = await blue(page, await page.locator('#field').screenshot());
+      await page.locator('#control').hover();
+      const control = await blue(page, await page.locator('#control').screenshot());
+      await context.close();
+      if (field > 0) failures.push(`search field (${colorScheme}): ${field} blue pixels, the browser's own clear button, not the set's close icon`);
+      else searchClear++;
+      if (control === 0) failures.push(`search field self-test (${colorScheme}): a plain search field shows no blue clear button, so the test cannot tell`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // The band (Vici 2.0's header and tracker): merlot #250010 and 60 px high in both themes; its words, its
 // keyboard focus and its selection readable on the merlot; the current section and the current step marked
 // with the rose #c77d74 along the band's bottom edge, the others unmarked. A band painted white is the
@@ -791,6 +834,7 @@ if (shapesChecked === 0 || textChecked === 0) {
 console.log(`${renders} renders (${pages.length} pages × light, dark, 375 px, 320 px): no console errors, no failed requests, no phone overflow; opening the numbers widens no risk matrix or horizon strip; fonts loaded.`);
 console.log(`${shapesChecked} rendered boxes and pseudo-elements: square, round only for the radio dot, the switch thumb, the spinner and the ring's orbit; ${textChecked} text elements at 13 px or more.`);
 console.log(`Under forced colours ${forcedMarks} highlighted words keep their mark; a plain highlight loses it.`);
+console.log(`Search fields: the clear button is the set's close icon (${searchClear} render), not the browser's blue cross, which a plain search field keeps.`);
 console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its words, focus ring and selection readable on it; the current section and step marked in rose along its bottom edge, the others not; a band painted white is caught. Under forced colours the marks and the side navigation's current page take the Highlight colour.`);
 console.log(`The run's steps on the band in ${trackerRuns} widths (1280, 390 and 320 px): on a phone they scroll inside the band with the step on show in view, also after the run moves on, and the page stays as wide as the window; on a desk none is scrolled.`);
 console.log(`The guide in ${guideRuns} renders (light, dark, toggled dark, a phone, forced colours): its header the merlot band with its title and focus ring readable on it, chapter rows of 40 px with the one on show under the highlighter, 40 px squares on a phone, Highlight under forced colours.`);

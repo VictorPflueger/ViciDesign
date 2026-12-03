@@ -29,12 +29,10 @@ export const DRAWN_GLYPHS = [
 /**
  * Files that still carry 1.x hexagon geometry, with the restyle that removes it. A file leaves this list
  * in the task that restyles it; check-shape fails when a listed file no longer needs its entry, so the
- * list only shrinks. Empty before 2.0.0.
+ * list only shrinks. Empty since Task 12, which took the docs' last hexagons and the transitional --vc-hex
+ * geometry away: no file may carry a hexagon now.
  */
-export const HEXAGON_PENDING = {
-  'src/css/shape.css': 'the transitional --vc-hex geometry, until the last component below is restyled',
-  'src/docs/docs.css': 'Task 12',
-};
+export const HEXAGON_PENDING = {};
 
 const RADIUS_PROP = /^border(?:-(?:top|bottom|start|end)-(?:left|right|start|end))?-radius$/;
 const ROUND_SHAPE = /\b(?:circle|ellipse)\(|\binset\([^)]*\bround\b|radial-gradient\(/;

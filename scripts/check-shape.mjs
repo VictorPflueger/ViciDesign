@@ -27,6 +27,7 @@ const planted = [
   ['.a { mask-image: radial-gradient(circle, #000 60%, transparent 61%); }', 'src/css/base.css'],
   ['.a { clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); }', 'src/css/base.css'],
   ['.a { clip-path: var(--vc-hex); }', 'src/css/layout.css'],
+  ['.a { clip-path: var(--vc-hex); }', 'src/docs/docs.css'],
   ['.a { aspect-ratio: 1.1547; }', 'src/css/utilities.css'],
   ['.vc-radio > input, .vc-button { border-radius: 50%; }', 'src/css/base.css'],
   // the ring's orbit is named alone: a box riding along with it, or a station's square, stays square
@@ -72,7 +73,6 @@ const clean = [
   ['.vc-radio > input { border-radius: var(--vc-radius-round); }', 'src/css/base.css'],
   [":where(input[type='radio']) { border-radius: 50%; }", 'src/css/base.css'],
   ['.vc-switch::after { border-radius: var(--vc-radius-round); } .vc-spinner { mask-image: radial-gradient(circle, transparent 55%, #000 56%); border-radius: 50%; }', 'src/css/base.css'],
-  ['.a { clip-path: var(--vc-hex); }', 'src/docs/docs.css'],
   ['.vc-ring__cells::before { border-radius: var(--vc-radius-round); }', 'src/css/components/ring.css'],
   ['.a { content: "{"; background: url("data:image/svg+xml,%3Csvg%3E%3C/svg%3E"); }', 'src/css/base.css'],
   // hard stops: the highlighter (D5), a slider's fill, a striped track, a conic fill, a rail whose

@@ -93,10 +93,52 @@ const REQUIRED = {
   'start/theming.html': ['theme-islands', 'override-tokens'],
   'start/integrations.html': ['streamlit', 'power-bi', 'python-matplotlib-and-plotly', 'tailwind-css-v4'],
   'start/tokens.html': ['all-tokens'],
+  // The docs shell: a 404 page that offers search, and the A–Z index of classes that search offers when it finds nothing.
+  '404.html': [],
+  'components/classes.html': [],
 };
 for (const [page, ids] of Object.entries(REQUIRED)) {
   if (!idsOf.has(page)) { failures.push(`missing page ${page}`); continue; }
   for (const id of ids) if (!idsOf.get(page).has(id)) failures.push(`${page}: missing section #${id}`);
+}
+
+// The search's sources. The A–Z index has a row for every class dist/vici.css defines, with an id search can
+// link to; the tokens page names only custom properties dist/vici.css declares; the search index holds every
+// docs page, every class and every token the tokens page lists, and each of its addresses resolves.
+const css = read('dist/vici.css');
+const cssClasses = [...new Set([...css.matchAll(/\.(vc-[a-z0-9_-]+)/g)].map((m) => m[1]))];
+const declared = new Set([...css.matchAll(/(--vc-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+if (idsOf.has('components/classes.html')) {
+  const missing = cssClasses.filter((c) => !idsOf.get('components/classes.html').has(`class-${c}`));
+  if (missing.length) failures.push(`components/classes.html: no row for ${missing.length} of the ${cssClasses.length} classes in dist/vici.css, such as ${missing.slice(0, 5).join(', ')}`);
+}
+const tokenRows = idsOf.has('start/tokens.html') ? [...new Set([...read('start/tokens.html').matchAll(/<th scope="row"><code>(--vc-[a-z0-9-]+)<\/code><\/th>/g)].map((m) => m[1]))] : [];
+const undeclared = tokenRows.filter((t) => !declared.has(t));
+if (undeclared.length) failures.push(`start/tokens.html names ${undeclared.length} custom properties that dist/vici.css does not declare, such as ${undeclared.slice(0, 5).join(', ')}`);
+const INDEX = 'assets/docs/search-index.js';
+let indexed = 0;
+if (!existsSync(join(ROOT, INDEX))) failures.push(`${INDEX} is missing, so the docs search has nothing to read`);
+else {
+  const text = read(INDEX);
+  let index = null;
+  try { index = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); } catch (e) { failures.push(`${INDEX} holds no object the search can read: ${e.message}`); }
+  if (index) {
+    const where = (e) => index.pages[e[2]];
+    for (const e of index.entries) {
+      const page = where(e);
+      if (!page) { failures.push(`${INDEX}: ${e[1]} points to no page`); continue; }
+      if (!idsOf.has(page[1])) failures.push(`${INDEX}: ${e[1]} points into ${page[1]}, which is not a page`);
+      else if (e[3] && !idsOf.get(page[1]).has(e[3])) failures.push(`${INDEX}: ${e[1]} points to ${page[1]}#${e[3]}, which does not exist`);
+    }
+    const named = new Set(index.entries.map((e) => e[1]));
+    const pageEntries = new Set(index.entries.filter((e) => e[0] === 'p').map((e) => where(e)?.[1]));
+    // Every docs page but the 404 page, which documents nothing.
+    const docsPages = pages.filter((p) => p !== '404.html' && !p.startsWith('starters/') && read(p).includes('<meta name="generator" content="vici-build">'));
+    for (const [what, list] of [['docs pages', docsPages.filter((p) => !pageEntries.has(p))], ['classes', cssClasses.filter((c) => !named.has(c))], ['tokens', tokenRows.filter((t) => !named.has(t))]]) {
+      if (list.length) failures.push(`${INDEX}: ${list.length} ${what} are not in it, such as ${list.slice(0, 5).join(', ')}`);
+    }
+    indexed = index.entries.length;
+  }
 }
 
 // Links and anchors.
@@ -126,6 +168,7 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`${pages.length} pages checked: metadata, unique ids, one h1 each, ${Object.keys(REQUIRED).length} required topics present.`);
+console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');

@@ -21,6 +21,24 @@ export function flatten(node, path = [], inheritedType, out = {}) {
   return out;
 }
 
+/** The custom property the build emits for a token path: --vc-merlot-950, --vc-font-size-md, --vc-band-height, … */
+export function cssVarName(path) {
+  const p = path.split('.');
+  switch (p[0]) {
+    case 'color': return `--vc-${p[1]}-${p[2]}`;
+    case 'font': {
+      const prefix = { family: 'font', weight: 'weight', size: 'font-size', leading: 'leading', tracking: 'tracking' }[p[1]];
+      if (prefix) return `--vc-${prefix}-${p[2]}`;
+      break;
+    }
+    case 'easing': return `--vc-ease-${p[1]}`;
+    case 'component': return `--vc-${p.slice(1).join('-')}`;
+    case 'theme': return `--vc-${p[2]}`;
+    default: return `--vc-${p.join('-')}`;
+  }
+  throw new Error(`No CSS name for token ${path}`);
+}
+
 const REF = /^\{([^}]+)\}$/;
 
 export function resolve(flat, value, seen = new Set()) {
