@@ -74,27 +74,27 @@
   <thead><tr><th scope="col">Keep</th><th scope="col">Replace</th></tr></thead>
   <tbody>
     <tr><td>The byline at the end of the page</td><td>The name, the claim, the key figures, the exhibits and their sources</td></tr>
-    <tr><td>The guide's chapters in their order: what it does, how it works, how to present it</td><td>The words of each chapter, for your case</td></tr>
-    <tr><td>SIMULATION or LIVE in the band</td><td>The run's steps and their names</td></tr>
+    <tr><td>In a prototype or a demo, the guide's chapters in their order: what it does, how it works, how to present it</td><td>The words of each chapter, for your case</td></tr>
+    <tr><td>In a prototype or a demo, SIMULATION or LIVE in the band</td><td>The run's steps and their names</td></tr>
     <tr><td>The links into <code>vici/</code></td><td>The favicon and the icon beside the name, as the prototype's card on Victor's website has them</td></tr>
   </tbody>
 </table>
 </div>
-<p>The guide's words follow the standard on <a href="../components/guide.html">How it works guide</a>, and a prototype adds what <a href="../start/prototypes.html">Build a prototype</a> asks for.</p>
+<p>The guide's words follow the standard on <a href="../components/guide.html">How it works guide</a>, and a prototype adds what <a href="../start/prototypes.html">Build a prototype</a> asks for. A German prototype writes every word in German, “Abbildung” and “Quelle” included; each starter is tested in English and in German at 1280&nbsp;×&nbsp;720 and 1024&nbsp;×&nbsp;768, so the band keeps one row and the decision bar and the byline stay in view.</p>
 
 <h2 id="each-starter">What each starter holds</h2>
 
 <h3 id="app">App</h3>
-<p>A prototype screen where an agent works and a person decides. Its band carries SIMULATION, the run's steps and How it works; under it stand the claim with its figure and the key figures, then an exhibit of the agent's decisions, what it compared, what it suggests and how sure it is, and the decision bar. Chips filter the decisions, Review opens a case, and Approve moves it on and can be undone. It opens with How the prototype works. Start here for a prototype.</p>
+<p>A prototype screen where an agent works and a person decides, on <a href="../guidelines/layout.html#screen"><code>vc-screen</code></a>, with Freight audit, a sample on synthetic invoices, as its content. Its band carries SIMULATION, the run's steps and How it works; under it stand the claim with its figure and the key figures, then two exhibits: where the money is, and the agent's flags with what it compared, what it suggests and how sure it is. Chips filter the flags, Review opens a case, and Approve moves it to Disputed and can be undone; the decision bar disputes the claim's figure in one step. Each decision moves the key figures and draws the highlighter across them, and the figures open what they count. It opens with How the prototype works. Start here for a prototype.</p>
 
 <h3 id="dashboard">Dashboard</h3>
-<p>A demo of figures: the claim, the key figures and four exhibits (bars, a line, a table and a sequence), each with one point and its source. It opens with How the demo works.</p>
+<p>A demo of figures on the same sample: the claim, the key figures and four exhibits, a line, bars, a table and a sequence, each with one point and its source. The exhibits scroll while the claim and the byline stay in view. It opens with How the demo works.</p>
 
 <h3 id="blank">Blank</h3>
-<p>The band, one claim, an empty exhibit, the guide's chapters with what to write in each, and the byline. It carries a strict content security policy and no inline script or style, so a prototype built on it runs under the same policy unchanged; keep your own styles and scripts in files. It opens with How the prototype works.</p>
+<p>The band, one claim, an empty exhibit, the guide's chapters with what to write in each, and the byline, on <code>vc-screen</code>. Comments in its markup show where key figures, the run's steps and the decision bar go. It carries a strict content security policy and no inline script or style, so a prototype built on it runs under the same policy unchanged; keep your own styles and scripts in files. It opens with How the prototype works.</p>
 
 <h3 id="landing">Landing</h3>
-<p>A personal website, the template for Victor's own: a cover with the claim and two actions, an exhibit of the work, and the byline. Its example text stays an example to replace. A website doesn't open with a guide.</p>
+<p>A personal website, the template for Victor's own: the merlot cover with the claim and two actions beside Exhibit 1 of the work, then topics, experience and a way to get in touch, and the byline. Its example text stays an example to replace. A website doesn't open with a guide.</p>
 
 <nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../start/getting-started.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Getting started</span></a><a class="doc-pager__link doc-pager__link--next" href="../start/prototypes.html" rel="next"><span class="doc-pager__dir">Next</span><span>Build a prototype</span></a></nav>
       </article>

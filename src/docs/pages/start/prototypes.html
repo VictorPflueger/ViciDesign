@@ -87,8 +87,8 @@ description: The brief for an agent that builds a prototype, demo, challenge or 
 </header>
 <section style="display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:var(--vc-space-6); padding:var(--vc-space-5) var(--vc-space-6); border-bottom:var(--vc-stroke-thin) solid var(--vc-border-subtle)" aria-label="This step">
   <div style="flex:1 1 20rem">
-    <h3 class="vc-claim">Carriers charged <mark>€48,200</mark> more than their contracts allow.</h3>
-    <p class="vc-text-muted" style="margin:var(--vc-space-3) 0 0">An AI agent checked 312 synthetic carrier invoices against their contracts. A person decides which overcharges to dispute.</p>
+    <h3 class="vc-claim">Fuel surcharges make up <mark>€21,300</mark> of the overcharges.</h3>
+    <p class="vc-text-muted" style="margin:var(--vc-space-3) 0 0">An AI agent checked 312 synthetic carrier invoices against their contracts. A person decides what to dispute.</p>
   </div>
   <div class="vc-figures">
     <div class="vc-stat" data-vc-kpi="Money recovered"><span class="vc-stat__label">Money recovered</span><span class="vc-stat__value">€12,400</span><span class="vc-stat__note">of €48,200 flagged</span></div>
@@ -177,7 +177,7 @@ description: The brief for an agent that builds a prototype, demo, challenge or 
   </footer>
 </dialog>
 <!-- /demo -->
-<p class="vc-caption">The first view of a single-screen prototype on its sample data, with its guide behind How it works. It replays a recorded run and calls no model, so it needs no AI notice. In a prototype the claim is the page's <code>h1</code>, the guide also carries <code>data-vc-guide-auto</code> so it opens when the prototype starts, and a decision moves the key figures through <code>Vici.figure()</code>. Outside this site, the byline loads its images from the prototype's own copy: see <a href="{{root}}brand/profile-links.html#byline-anywhere">the byline's markup for other sites</a>.</p>
+<p class="vc-caption">The first view of a single-screen prototype on its sample data, with its guide behind How it works; the <a href="{{root}}starters/app.html">app starter</a> is this prototype in full. It replays a recorded run and calls no model, so it needs no AI notice. In a prototype the claim is the page's <code>h1</code>, the guide also carries <code>data-vc-guide-auto</code> so it opens when the prototype starts, and a decision moves the key figures through <code>Vici.figure()</code>. Outside this site, the byline loads its images from the prototype's own copy: see <a href="{{root}}brand/profile-links.html#byline-anywhere">the byline's markup for other sites</a>.</p>
 
 <h2 id="nothing-kept">Nothing is kept</h2>
 <p>A prototype that runs live takes an API key, and people type or upload their own material into it. All of that, and everything the agents make from it, lives in the page's memory only. It never goes to local storage, session storage, IndexedDB, the Cache API or a cookie, never into a URL, a log or an export, and it is gone when the tab closes or reloads. A result leaves the page only as a download the person starts, and while there is one they haven't downloaded, the browser warns before the page closes.</p>
