@@ -38,7 +38,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G7: npm run check fails when the byline loses "Built by" or rel="author", and check-byline catches a Streamlit helper without the website link
   CHECK: node rework/gates/negative.mjs byline
   EXPECT: BYLINE NEGATIVE CONTROLS OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=85f47947dc506a6dbf4ae5e7535c55e461895f1bd4c99e1ce8df176f79edcd37; exit=0; EXPECT=matched; output-sha256=7a892aad4d38f2e49269462d561a539d50663d53582de4de990372af54d05255; output-bytes=274; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=85f47947dc506a6dbf4ae5e7535c55e461895f1bd4c99e1ce8df176f79edcd37; exit=0; EXPECT=matched; output-sha256=4b30300bbf3f9587994af4ff8dba535cdcb8c09d34b129f7b25947207d85a431; output-bytes=274; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
 
 - [x] G8: every docs page and starter shows a complete byline outside any dialog, in the footer, at the end of a sidebar, after the main content or under the header of a page that does not scroll, and the Streamlit helper's HTML has the same parts
   CHECK: node rework/gates/render.mjs byline
@@ -93,7 +93,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=5bf52f8949035b7fe7f183a8495142f61e384116ed1a59d3988cd81bbeb811a8; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=740ba2ca8a1ef7f58f7a4aed7de95262c246a6da5c9b6d7ee3aa960118ffd159; output-bytes=172; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
@@ -171,10 +171,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [ ] G34: the Design System artifact named Vici is published from the head of rework/ground-up, with its address in REWORK.md
   EVIDENCE: pending
 
-- [ ] G35: the diagram-design profile is committed as integrations/diagram-design/vici.md and every colour in it is a token value
+- [x] G35: the diagram-design profile is committed as integrations/diagram-design/vici.md and every colour in it is a token value
   CHECK: node rework/gates/artefacts.mjs diagram-profile
   EXPECT: DIAGRAM PROFILE MATCHES TOKENS
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=b6112ff33c298f8de4425f9ea7828878576e9a183158eee194a4d14ee356c629; exit=0; EXPECT=matched; output-sha256=4c94a05b226afd542de24abc9a04504ace7abb818ad373e2be83f84340466e00; output-bytes=98; shell=/bin/sh; cwd=/home/claude/vicidesign; path=65d330eb098b/17 entries
 
 - [ ] G36: the frontend-slides test deck of three slides was built from DESIGN.md, and REWORK.md reports what carried over
   EVIDENCE: pending
