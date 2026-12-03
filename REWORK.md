@@ -10,16 +10,18 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 | 1. Diagnose and brief | Done, 3 December 2026 |
 | 2. Direction (Stop 1) | Done, 3 December 2026: Victor chose Exhibit |
 | 3. Plan (Stop 2) | Done, 3 December 2026: Victor approved the plan with all recommendations |
-| 4. Build the system | Next: Task 0, then Tasks 1–11 |
+| 4. Build the system | In progress: Task 0 complete; next Task 1 |
 | 5. Docs and starters | Not started |
 | 6. Make Vici travel | Not started |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Task 0 of the Plan (the oracle modes of G47–G52), then Phase 4 from Task 1. Victor approved the plan and D2–D10 at Stop 2 on 3 December 2026.
+Now: Phase 4, Task 1 (fonts). Victor approved the plan and D2–D10 at Stop 2 on 3 December 2026.
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
 Task lines from superpowers' executing-plans are copied here as they complete (from Phase 4).
+
+- Task 0: complete (3 December 2026). Oracles for G47–G52 written: `negative.mjs shape` and `exhibit`, `render.mjs text-floor` and `app`, `profile.mjs`, `artefacts.mjs addresses`. Each fails today for the reason it exists (no check-shape or check-exhibit in the chain; text under 13 px on all 35 pages and starters; the app starter's decision, chips, Review and Undo; the address in `PRODUCT.md` and the report page), except G52, which passes: all 35 addresses of 1.x resolve.
 
 ## Running the gates
 
@@ -575,7 +577,7 @@ Each task names its files and its test; the test is written first and fails, the
 
 **Phase 5: the docs and the starters**
 
-- **Task 12: The docs shell.** Tests: new `scripts/check-trunk.mjs` (site, page, sections, local navigation, you are here, search, on one page of each type at 1280 and 375 px), `check-docs` (required topics), G52 (every 1.x address resolves). Files: `src/docs/layout.html`, `docs.css`, `docs.js` (search over `search-index.json`), `scripts/lib/docs.mjs`, `scripts/lib/search.mjs`, `src/docs/redirects.json`.
+- **Task 12: The docs shell.** Tests: new `scripts/check-trunk.mjs` (site, page, sections, local navigation, you are here, search, on one page of each type at 1280 and 375 px), `check-docs` (required topics), G52 (every 1.x address resolves), and new `scripts/check-profile.mjs` for R22 (G51; today `PRODUCT.md` and the report page spell the website out). Files: `src/docs/layout.html`, `docs.css`, `docs.js` (search over `search-index.json`), `scripts/lib/docs.mjs`, `scripts/lib/search.mjs`, `src/docs/redirects.json`.
 - **Task 13: Home and changelog.** Files: `src/docs/pages/index.html`, new `changelog.html`.
 - **Task 14: Start.** Getting started becomes copy, open, replace; the prototype brief is rewritten with writing-for-agents; `llms.txt` is generated from the same sources (G37). Files: `src/docs/pages/start/*`, `src/docs/prototype-brief.md`, `scripts/lib/llms.mjs`.
 - **Task 15: Guidelines**, with the new `form.html` and the redirect pages.

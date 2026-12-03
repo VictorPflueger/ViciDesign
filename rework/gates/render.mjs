@@ -14,6 +14,10 @@
 //   trunk        (G27) the trunk test on one page of each type: at 1280 px site, page name, sections, local
 //                      options, you-are-here and search without interaction; at 375 px site, page name and
 //                      location without interaction, sections and search at most one tap away
+//   text-floor   (G49) no visible text under 13 px on any docs page or starter, light and dark, 375 and 1280 px
+//   app          (G50) the app starter behaves: a decision moves a key figure and draws the highlighter (a
+//                      <mark> inside the changed figure, animated; under reduced motion present and still),
+//                      chips filter the table, Review opens the case, and Approve can be undone
 import { cpSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -26,8 +30,8 @@ const problems = [];
 const lines = [];
 const PROTOTYPE_STARTERS = ['starters/app.html', 'starters/dashboard.html', 'starters/blank.html'];
 
-async function open(url, { width = 1280, height = 800, scheme = 'light' } = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: 'reduce' });
+async function open(url, { width = 1280, height = 800, scheme = 'light', motion = 'reduce' } = {}) {
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion: motion });
   const page = await context.newPage();
   const requests = [];
   const failed = [];
@@ -261,8 +265,146 @@ try {
     };
     for (const [url, kind] of targets) await check(url, kind);
     finish(problems, lines, 'TRUNK OK ON EVERY PAGE TYPE');
+  } else if (mode === 'text-floor') {
+    const pages = await sitePages();
+    let measured = 0;
+    for (const rel of pages) {
+      for (const width of [375, 1280]) {
+        for (const scheme of ['light', 'dark']) {
+          const { page, context } = await open(fileUrl(rel), { width, scheme });
+          const small = await page.evaluate(() => {
+            const out = [];
+            for (const el of document.querySelectorAll('body *')) {
+              if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+              if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+              const r = el.getBoundingClientRect();
+              if (r.width <= 1 || r.height <= 1) continue; // visually hidden text is not seen
+              const size = parseFloat(getComputedStyle(el).fontSize);
+              if (size < 13) out.push([size, el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : ''), el.textContent.trim().slice(0, 30)]);
+            }
+            return out;
+          });
+          measured++;
+          if (small.length) {
+            small.sort((a, b) => a[0] - b[0]);
+            const [size, sel, text] = small[0];
+            problems.push(`${rel} at ${width} px, ${scheme}: ${small.length} text element(s) under 13 px, smallest ${size} px (${sel} "${text}")`);
+          }
+          await context.close();
+        }
+      }
+    }
+    finish(problems, `${pages.length} pages and starters, ${measured} renders at 375 and 1280 px in light and dark: no visible text under 13 px.`, 'TEXT FLOOR OK');
+  } else if (mode === 'app') {
+    const url = fileUrl('starters/app.html') + '?guide=0';
+    const figures = (page) => page.$$eval('[data-vc-kpi]', (els) => els.map((e) => e.textContent.replace(/\s+/g, ' ').trim()));
+    const decide = async (page) => {
+      const bar = page.getByRole('region', { name: /your turn|du bist dran|ihre entscheidung/i });
+      if (!(await bar.count())) return 'no region named "Your turn"';
+      const button = bar.first().getByRole('button').first();
+      if (!(await button.count())) return 'the "Your turn" region holds no button';
+      await button.click();
+      await page.waitForTimeout(60);
+      return null;
+    };
+    // 1. With motion allowed: a decision changes a key figure, marks it and animates the mark.
+    {
+      const { page, context } = await open(url, { motion: 'no-preference' });
+      const before = await figures(page);
+      if (!before.length) problems.push('the app starter has no key figures ([data-vc-kpi])');
+      const why = await decide(page);
+      if (why) problems.push(why);
+      else {
+        const after = await figures(page);
+        const changed = after.filter((t, i) => t !== before[i]).length;
+        if (!changed) problems.push('a decision changed no key figure');
+        const mark = await page.evaluate(() => {
+          const el = [...document.querySelectorAll('[data-vc-kpi]')].find((e) => e.querySelector('mark'));
+          if (!el) return null;
+          const m = el.querySelector('mark');
+          return { animated: m.getAnimations().length > 0, flagged: el.hasAttribute('data-vc-changed') };
+        });
+        if (!mark) problems.push('no changed key figure carries a <mark>');
+        else {
+          if (!mark.animated) problems.push('the mark on the changed figure is not animated');
+          if (!mark.flagged) problems.push('the changed figure lacks data-vc-changed');
+          if (changed && mark.animated) lines.push(`A decision changed ${changed} key figure(s) and drew the highlighter.`);
+        }
+      }
+      await context.close();
+    }
+    // 2. Under reduced motion: the mark is there at once and still.
+    {
+      const { page, context } = await open(url, { motion: 'reduce' });
+      const why = await decide(page);
+      if (!why) {
+        const still = await page.evaluate(() => {
+          const m = document.querySelector('[data-vc-kpi] mark');
+          return m ? m.getAnimations().length === 0 : null;
+        });
+        if (still === null) problems.push('under reduced motion no key figure carries a <mark> after a decision');
+        else if (!still) problems.push('under reduced motion the mark still animates');
+        else lines.push('Under reduced motion the mark appears at once.');
+      }
+      await context.close();
+    }
+    // 3. Chips filter the table; 4. Review opens the case; 5. Approve can be undone.
+    {
+      const { page, context } = await open(url, { motion: 'reduce' });
+      const visibleRows = () => page.$$eval('main table tbody tr', (rows) => rows.filter((r) => r.checkVisibility()).map((r) => r.textContent.replace(/\s+/g, ' ').trim()));
+      const chips = page.locator('main [role="group"] [aria-pressed]');
+      if ((await chips.count()) < 2) problems.push('the app starter has no group of filter chips ([role=group] [aria-pressed])');
+      else {
+        const rows0 = await visibleRows();
+        let filtered = false;
+        for (let i = 0; i < (await chips.count()) && !filtered; i++) {
+          const chip = chips.nth(i);
+          const label = (await chip.textContent()).replace(/\s+/g, ' ').trim();
+          await chip.click();
+          await page.waitForTimeout(60);
+          const rows1 = await visibleRows();
+          const pressed = (await chip.getAttribute('aria-pressed')) === 'true';
+          if (pressed && rows1.length && rows1.length < rows0.length && rows1.every((r) => r.toLowerCase().includes(label.toLowerCase()))) filtered = true;
+          await chip.click();
+          await page.waitForTimeout(60);
+        }
+        if (!filtered) problems.push('pressing a chip never narrowed the table to the rows that carry its label');
+        else lines.push('A chip narrows the table to its rows.');
+      }
+      const review = page.locator('main table').getByRole('button', { name: /^review\b|^prüfen\b/i }).first();
+      if (!(await review.count())) problems.push('no Review button in the table');
+      else {
+        await review.click();
+        await page.waitForTimeout(80);
+        const opened = await page.evaluate(() => [...document.querySelectorAll('dialog[open], [role="dialog"]')].some((d) => d.checkVisibility()));
+        if (!opened) problems.push('Review opened nothing');
+        else lines.push('Review opens the case.');
+        await page.keyboard.press('Escape');
+        await page.waitForTimeout(60);
+      }
+      const approve = page.locator('main table').getByRole('button', { name: /^approve\b|^freigeben\b/i }).first();
+      if (!(await approve.count())) problems.push('no Approve button in the table');
+      else {
+        const rowsBefore = await visibleRows();
+        await approve.click();
+        await page.waitForTimeout(80);
+        const rowsAfter = await visibleRows();
+        if (rowsAfter.join('|') === rowsBefore.join('|')) problems.push('Approve left the table as it was');
+        const undo = page.getByRole('button', { name: /^undo\b|rückgängig/i }).first();
+        if (!(await undo.count())) problems.push('Approve offers no Undo');
+        else {
+          await undo.click();
+          await page.waitForTimeout(80);
+          const rowsUndone = await visibleRows();
+          if (rowsUndone.join('|') !== rowsBefore.join('|')) problems.push('Undo did not restore the table');
+          else lines.push('Approve moves the row and Undo restores it.');
+        }
+      }
+      await context.close();
+    }
+    finish(problems, lines, 'APP STARTER BEHAVES');
   } else {
-    fail('usage: node render.mjs vertex|byline|third-party|trunk');
+    fail('usage: node render.mjs vertex|byline|third-party|trunk|text-floor|app');
   }
 } finally {
   await browser.close();

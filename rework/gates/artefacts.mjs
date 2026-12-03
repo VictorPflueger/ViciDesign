@@ -13,6 +13,8 @@
 //   history          (G45) V2_PLAN.md, REWORK.md and rework/ live under history/ and no longer at the root
 //   pr               (G46) the pull request from rework/ground-up is open, ready for review and not merged
 //   relative-links   (G48) no built page links to the docs' own host or to a root-absolute path
+//   addresses        (G52) every page 1.x published (at the branch's base on main) still resolves: the file
+//                          is kept, or it is a redirect page whose refresh target exists
 import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -156,6 +158,22 @@ if (mode === 'design-md') {
   }
   if (!relative) problems.push('no relative links found: wrong pages or pattern');
   finish(problems, `${pages.length} pages: ${relative} relative links, none to the docs' own host or a root-absolute path.`, 'DOCS LINKS RELATIVE');
+} else if (mode === 'addresses') {
+  const base = git(['merge-base', 'HEAD', 'origin/main']);
+  const SKIPPED = /^(src|dist|assets|node_modules|rework|history|\.impeccable|\.hallmark|\.unlazy|\.git)\//;
+  const old = git(['ls-tree', '-r', '--name-only', base]).split('\n').filter((p) => p.endsWith('.html') && !SKIPPED.test(p));
+  if (old.length < 30) fail(`only ${old.length} pages found at ${base.slice(0, 7)}: wrong base or pattern`);
+  let kept = 0, redirected = 0;
+  for (const p of old) {
+    if (!exists(p)) { problems.push(`${p} is gone and has no redirect page`); continue; }
+    const refresh = read(p).match(/<meta\s+http-equiv=["']refresh["']\s+content=["']\s*\d+\s*;\s*url=([^"']+)["']/i);
+    if (!refresh) { kept++; continue; }
+    const target = join(p, '..', refresh[1].split('#')[0]);
+    if (!exists(target)) problems.push(`${p} redirects to ${refresh[1]}, which does not exist`);
+    else if (!read(p).includes(`href="${refresh[1]}"`)) problems.push(`${p} redirects without a link to ${refresh[1]} for readers without refresh`);
+    else redirected++;
+  }
+  finish(problems, `${old.length} addresses from ${base.slice(0, 7)}: ${kept} kept, ${redirected} redirected.`, 'EVERY 1.X ADDRESS RESOLVES');
 } else {
-  fail('usage: node artefacts.mjs design-md|plugin|skill-test|diagram-profile|specimens|history|pr|relative-links');
+  fail('usage: node artefacts.mjs design-md|plugin|skill-test|diagram-profile|specimens|history|pr|relative-links|addresses');
 }

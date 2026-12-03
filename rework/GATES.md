@@ -246,7 +246,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EVIDENCE: pending
 
 - [ ] G51: the website address appears in no source file but src/brand/profile.json
-  CHECK: node rework/gates/assets.mjs profile
+  CHECK: node rework/gates/profile.mjs
   EXPECT: ADDRESS ONLY IN PROFILE
   EVIDENCE: pending
 

@@ -10,6 +10,10 @@
 //   design  (G33)  node scripts/build.mjs --check fails when DESIGN.md's token block drifts
 //   llms    (G41)  node scripts/build.mjs --check fails when llms.txt is edited by hand
 //   skill   (G36)  node scripts/build.mjs --check fails when a generated reference of the Vici skill is edited
+//   shape   (G47)  check-shape replaced check-hex in npm run check, and a box outside the allowlist with
+//                  rounded corners fails npm run check, named by its selector
+//   exhibit (G48)  check-exhibit runs in npm run check, and a starter with an exhibit that lacks its source
+//                  line, or marks two points, fails it
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpCopy, removeTmp, run, fail, finish, profile } from './lib.mjs';
@@ -162,8 +166,43 @@ try {
     else lines.push(`build --check fails and names ${target} when it is edited by hand.`);
     const marker = { design: 'DESIGN.md DRIFT CAUGHT', llms: 'LLMS.TXT GENERATED', skill: 'SKILL REFERENCES GENERATED' }[mode];
     finish(problems, lines, marker);
+  } else if (mode === 'shape') {
+    dir = tmpCopy('vici-neg-shape');
+    const chain = JSON.parse(readT(dir, 'package.json')).scripts?.check || '';
+    if (!chain.includes('scripts/check-shape.mjs')) fail('npm run check does not run scripts/check-shape.mjs');
+    if (chain.includes('scripts/check-hex.mjs')) problems.push('npm run check still runs scripts/check-hex.mjs beside check-shape');
+    const pos = positive(dir, [npm, 'run', '--silent', 'check'], 'npm run check');
+    if (pos) fail(pos);
+    // A plain box, named by a selector no component uses, gets rounded corners in the base stylesheet.
+    const base = 'src/css/base.css';
+    writeT(dir, base, readT(dir, base) + '\n.vici-planted-box { border-radius: 12px; }\n');
+    const why = chainFailsAt(dir, 'a box with 12 px rounded corners', ['vici-planted-box']);
+    if (why) problems.push(why); else lines.push('A rounded box outside the allowlist fails npm run check, named by its selector.');
+    lines.push('check-shape runs in npm run check; check-hex does not.');
+    finish(problems, lines, 'SHAPE NEGATIVE CONTROLS OK');
+  } else if (mode === 'exhibit') {
+    dir = tmpCopy('vici-neg-exhibit');
+    const chain = JSON.parse(readT(dir, 'package.json')).scripts?.check || '';
+    if (!chain.includes('scripts/check-exhibit.mjs')) fail('npm run check does not run scripts/check-exhibit.mjs');
+    const pos = positive(dir, [npm, 'run', '--silent', 'check'], 'npm run check');
+    if (pos) fail(pos);
+    const blank = 'src/starters/blank.html';
+    const plants = [
+      ['an exhibit without a source line', '<figure class="vc-exhibit"><figcaption><span class="vc-exhibit__no">Exhibit 9</span> Planted without a source</figcaption><p>One figure, no source.</p></figure>'],
+      ['an exhibit that marks two points', '<figure class="vc-exhibit"><figcaption><span class="vc-exhibit__no">Exhibit 9</span> Planted with two points</figcaption><div class="vc-bars"><span class="is-point">1</span><span class="is-point">2</span></div><p class="vc-exhibit__source">Source: planted.</p></figure>'],
+    ];
+    for (const [what, html] of plants) {
+      if (dir) removeTmp(dir);
+      dir = tmpCopy('vici-neg-exhibit');
+      const s = readT(dir, blank);
+      if (!s.includes('</main>')) { problems.push(`${blank} has no </main> to plant into`); break; }
+      writeT(dir, blank, s.replace('</main>', `${html}\n</main>`));
+      const why = chainFailsAt(dir, what, ['starters/blank.html']);
+      if (why) problems.push(why); else lines.push(`A starter with ${what} fails npm run check.`);
+    }
+    finish(problems, lines, 'EXHIBIT NEGATIVE CONTROLS OK');
   } else {
-    fail('usage: node negative.mjs byline|guide|design|llms|skill');
+    fail('usage: node negative.mjs byline|guide|design|llms|skill|shape|exhibit');
   }
 } finally {
   if (dir) removeTmp(dir);
