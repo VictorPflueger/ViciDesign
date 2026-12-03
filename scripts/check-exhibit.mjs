@@ -44,8 +44,10 @@ for (const page of sitePages()) {
   exhibits += exhibitsOf(html).length;
   for (const problem of exhibitProblems(html)) failures.push(`${page}: ${problem}`);
 }
-// The Exhibits page (Task 16) shows the component; from then on the pages must hold examples.
-if (existsSync(join(ROOT, 'components/exhibits.html')) && !exhibits) failures.push('components/exhibits.html exists but no page shows an exhibit');
+// The Exhibits page (Task 16) shows the component itself, so the docs always hold a worked example.
+const EXHIBITS_PAGE = 'components/exhibits.html';
+if (!existsSync(join(ROOT, EXHIBITS_PAGE))) failures.push(`${EXHIBITS_PAGE} is missing; it shows the exhibit and its parts`);
+else if (!exhibitsOf(read(EXHIBITS_PAGE)).length) failures.push(`${EXHIBITS_PAGE} shows no exhibit`);
 
 if (failures.length) {
   console.error(failures.map((f) => `✗ ${f}`).join('\n'));

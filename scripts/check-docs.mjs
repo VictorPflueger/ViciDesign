@@ -89,9 +89,16 @@ const REQUIRED = {
   // What every prototype, demo and tech showcase needs, with the agent brief.
   'start/prototypes.html': ['agent-brief', 'audience', 'three-things', 'key-figures', 'page-structure', 'partner-review', 'before-you-share'],
   // The sections the How it works guide is built from.
-  'components/actions.html': ['button'],
-  'components/overlays.html': ['dialog'],
-  'components/navigation.html': ['stepper'],
+  'components/actions.html': ['button', 'icon-button', 'link', 'segmented-control', 'attention'],
+  'components/overlays.html': ['dialog', 'drawer', 'live-run', 'menu', 'popover', 'tooltip'],
+  'components/navigation.html': ['band', 'side-navigation', 'footer', 'tabs', 'breadcrumb', 'pagination', 'stepper', 'carousel'],
+  // The other families (D8: one page per family, code first), and the parts of the exhibit on a page of their own.
+  'components/forms.html': ['field', 'text-input', 'textarea', 'select', 'combobox', 'checkbox', 'radio', 'switch', 'slider', 'chip', 'rating', 'drop-zone'],
+  'components/content.html': ['card', 'accordion', 'list', 'divider', 'tag', 'badge', 'avatar', 'timeline', 'code-block'],
+  'components/feedback.html': ['alert', 'callout', 'toast', 'progress-bar', 'spinner', 'skeleton', 'empty-state'],
+  'components/data.html': ['table', 'count', 'sparkline', 'legend', 'chart-frame', 'risk-matrix', 'horizon'],
+  'components/framework.html': ['areas', 'states', 'ring', 'pointing'],
+  'components/exhibits.html': ['claim', 'mark', 'key-figures', 'exhibit', 'bars', 'decision-bar'],
   'start/getting-started.html': [],
   'start/theming.html': ['theme-islands', 'override-tokens'],
   'start/integrations.html': ['streamlit', 'power-bi', 'python-matplotlib-and-plotly', 'tailwind-css-v4'],
@@ -138,6 +145,10 @@ const declared = new Set([...css.matchAll(/(--vc-[a-z0-9-]+)\s*:/g)].map((m) => 
 if (idsOf.has('components/classes.html')) {
   const missing = cssClasses.filter((c) => !idsOf.get('components/classes.html').has(`class-${c}`));
   if (missing.length) failures.push(`components/classes.html: no row for ${missing.length} of the ${cssClasses.length} classes in dist/vici.css, such as ${missing.slice(0, 5).join(', ')}`);
+  // Every class is shown on a page (D8): a row no page fills is a class nobody can look up, or one the stylesheet
+  // no longer needs.
+  const unshown = [...read('components/classes.html').matchAll(/<tr id="class-([a-z0-9_-]+)">(?:(?!<\/tr>)[\s\S])*?No page shows it yet/g)].map((m) => m[1]);
+  if (unshown.length) failures.push(`components/classes.html: no page shows ${unshown.length} of the classes in dist/vici.css: ${unshown.slice(0, 8).join(', ')}${unshown.length > 8 ? ' …' : ''}`);
 }
 const tokenRows = idsOf.has('start/tokens.html') ? [...new Set([...read('start/tokens.html').matchAll(/<th scope="row"><code>(--vc-[a-z0-9-]+)<\/code><\/th>/g)].map((m) => m[1]))] : [];
 const undeclared = tokenRows.filter((t) => !declared.has(t));
@@ -147,7 +158,7 @@ if (undeclared.length) failures.push(`start/tokens.html names ${undeclared.lengt
 // dist/vici.css defines, and every custom property they read with var() is declared there and is no 1.x name
 // (src/tokens/renamed.json lists them; their aliases go before 2.0.0). The sections still to be rebuilt are
 // listed with the task that rebuilds them; the list only shrinks, and is empty before 2.0.0.
-const REBUILD_PENDING = { 'components/': 'Task 16', 'brand/': 'Task 17', 'starters/': 'Task 19' };
+const REBUILD_PENDING = { 'brand/': 'Task 17', 'starters/': 'Task 19' };
 // Hooks the build writes into every page that dist/vici.css doesn't style: the inline Vertex and wordmark
 // (scripts/lib/logos.mjs; the docs' own stylesheet sizes them) and the byline's "Built by" (it reads as its line).
 const HOOKS = new Set(['vc-logo', 'vc-wordmark', 'vc-byline__label']);
@@ -185,6 +196,50 @@ for (const page of pages) {
   if (Object.keys(REBUILD_PENDING).some((dir) => page.startsWith(dir))) continue;
   rebuilt++;
   for (const problem of namesProblems(read(page))) failures.push(`${page} ${problem}`);
+}
+
+// Component pages lead with their code (Plan, section 4; D8): every demo on them shows its markup first, unfolded,
+// under the classes it uses, and what it renders after it.
+function codeFirstProblems(html) {
+  const out = [];
+  const starts = [...html.matchAll(/<div class="doc-demo[ "]/g)].map((m) => m.index);
+  starts.forEach((at, i) => {
+    const block = html.slice(at, starts[i + 1] ?? html.length);
+    const code = block.indexOf('class="doc-demo__code');
+    const preview = block.indexOf('class="doc-demo__preview');
+    const codePart = code < 0 ? '' : block.slice(code, preview > code ? preview : undefined);
+    if (code < 0) out.push(`demo ${i + 1} shows no code`);
+    else if (preview >= 0 && preview < code) out.push(`demo ${i + 1} shows what it renders before its code`);
+    else if (/<details[\s>]/.test(codePart)) out.push(`demo ${i + 1} folds its code away`);
+    else if (!/class="doc-demo__classes"[\s\S]*?<code>vc-/.test(codePart)) out.push(`demo ${i + 1} doesn't name the classes its code uses`);
+  });
+  return out;
+}
+// The rule's own test: a demo that renders first, one that folds its code, one without code and one that doesn't
+// name its classes are caught; a demo that leads with its code and names its classes passes.
+{
+  const code = '<div class="doc-demo__code"><p class="doc-demo__classes"><code>vc-button</code></p><pre><code>x</code></pre></div>';
+  const preview = '<div class="doc-demo__preview"><button class="vc-button">Go</button></div>';
+  const planted = {
+    'a demo that renders first': `<div class="doc-demo">${preview}${code}</div>`,
+    'folded code': `<div class="doc-demo">${code.replace('<pre>', '<details><summary>HTML</summary><pre>')}${preview}</div>`,
+    'no code': `<div class="doc-demo">${preview}</div>`,
+    'no class string': `<div class="doc-demo">${code.replace('<p class="doc-demo__classes"><code>vc-button</code></p>', '')}${preview}</div>`,
+  };
+  const missed = Object.entries(planted).filter(([, h]) => !codeFirstProblems(h).length).map(([k]) => k);
+  const clean = codeFirstProblems(`<div class="doc-demo doc-demo--stack">${code}${preview}</div>`);
+  if (missed.length || clean.length) {
+    console.error(`self-test failed: the code-first rule ${missed.length ? `missed ${missed.join(', ')}` : ''}${clean.length ? `rejected a demo that leads with its code: ${clean.join('; ')}` : ''}`);
+    process.exit(1);
+  }
+}
+let componentDemos = 0;
+for (const page of pages.filter((p) => p.startsWith('components/') && p !== 'components/classes.html')) {
+  const html = read(page);
+  const demos = (html.match(/<div class="doc-demo[ "]/g) || []).length;
+  componentDemos += demos;
+  if (!demos) failures.push(`${page}: shows no code; a component page leads with its code (D8)`);
+  for (const problem of codeFirstProblems(html)) failures.push(`${page}: ${problem}`);
 }
 
 // Moved pages. A 1.x address whose page moved keeps a redirect page, which the build writes from
@@ -354,6 +409,7 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`${pages.length} pages checked: metadata, unique ids, one h1 each, ${Object.keys(REQUIRED).length} required topics present.`);
+console.log(`${componentDemos} demos on the component pages lead with their code, unfolded, under the classes they use (4 planted mistakes caught first).`);
 console.log(`${rebuilt} pages rebuilt for 2.0 use only classes and custom properties 2.0 ships (3 planted names caught first); still to rebuild: ${Object.entries(REBUILD_PENDING).map(([dir, task]) => `${dir} (${task})`).join(', ')}.`);
 console.log(`${redirects.length} moved addresses keep a redirect page to their successor (3 planted mistakes caught first), and no page links to one.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
