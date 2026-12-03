@@ -1,55 +1,43 @@
 <!--
 title: Starters
 section: Start
-order: 5
+order: 2
 icon: play
-description: Copy-ready pages for an app prototype, a data dashboard, a personal landing page and a blank prototype.
+description: Four whole pages to start from: an app prototype, a demo of figures, a blank prototype under a strict security policy and a personal website. What each holds, and what to keep and what to replace.
 -->
 <header class="doc-hero">
   <h1>Starters</h1>
-  <p class="vc-lead">Four complete pages in <code>starters/</code> that show the components working together. Copy one, delete what you don't need, and you have a prototype that already looks finished.</p>
+  <p class="vc-lead">Four whole pages in <code>starters/</code>, each ending with the byline, and each prototype or demo opening with its How it works guide. Copy one, open it beside your copy of Vici and replace its content, as <a href="{{root}}start/getting-started.html">Getting started</a> shows.</p>
 </header>
 
-<div class="vc-grid vc-grid--2">
-  <article class="vc-card vc-card--interactive">
-    <div class="vc-card__body">
-      <span class="vc-cell vc-cell--lg vc-cell--solid" aria-hidden="true"><span class="vc-icon vc-icon--layout"></span></span>
-      <h2 class="vc-card__title" data-toc="false"><a class="vc-card__link" href="{{root}}starters/app.html">App prototype</a></h2>
-      <p class="vc-card__meta">Header, side navigation, KPI cards, a sortable table, filters, a form in a drawer and toasts. A starting point for internal tools and AI demos.</p>
-    </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">starters/app.html</span></div>
-  </article>
-  <article class="vc-card vc-card--interactive">
-    <div class="vc-card__body">
-      <span class="vc-cell vc-cell--lg vc-cell--fjord" aria-hidden="true"><span class="vc-icon vc-icon--chart-bar"></span></span>
-      <h2 class="vc-card__title" data-toc="false"><a class="vc-card__link" href="{{root}}starters/dashboard.html">Data dashboard</a></h2>
-      <p class="vc-card__meta">KPI row with sparklines, bar and line charts in plain SVG, a hexagon waffle for part-to-whole, a legend and a data table.</p>
-    </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">starters/dashboard.html</span></div>
-  </article>
-  <article class="vc-card vc-card--interactive">
-    <div class="vc-card__body">
-      <span class="vc-cell vc-cell--lg vc-cell--teal" aria-hidden="true"><span class="vc-icon vc-icon--user"></span></span>
-      <h2 class="vc-card__title" data-toc="false"><a class="vc-card__link" href="{{root}}starters/landing.html">Personal landing page</a></h2>
-      <p class="vc-card__meta">Hero with portrait, topics as a honeycomb, project cards, an experience timeline and a contact block. Works from disk and on GitHub Pages.</p>
-    </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">starters/landing.html</span></div>
-  </article>
-  <article class="vc-card vc-card--interactive">
-    <div class="vc-card__body">
-      <span class="vc-cell vc-cell--lg vc-cell--apricot" aria-hidden="true"><span class="vc-icon vc-icon--memo"></span></span>
-      <h2 class="vc-card__title" data-toc="false"><a class="vc-card__link" href="{{root}}starters/blank.html">Blank prototype</a></h2>
-      <p class="vc-card__meta">A header with How it works and the theme toggle, a guide whose chapters say what to write, and the byline, under a strict security policy. The smallest start for a prototype or demo.</p>
-    </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">starters/blank.html</span></div>
-  </article>
-</div>
+<!-- @starters-exhibit 1 -->
 
-<h2>How to use a starter</h2>
-<ol>
-  <li>Copy the HTML file into your project.</li>
-  <li>Point the <code>&lt;link&gt;</code> and <code>&lt;script&gt;</code> tags at your copy of <code>dist/</code> or at the CDN (see <a href="{{root}}start/getting-started.html">Getting started</a>).</li>
-  <li>Replace the sample content. Every section is self-contained, so you can delete whole blocks without breaking the layout.</li>
-</ol>
-<p>The app and blank starters show SIMULATION in their header. A prototype that runs a real model shows LIVE instead, with the AI notice beside the control that starts the run, and every prototype needs a talk track about its own case. <a href="{{root}}start/prototypes.html">Build a prototype</a> lists what to add and has the brief to give an agent.</p>
-<p>The starters use only documented classes. The blank starter carries a strict content security policy and has no inline script or style, so a prototype built on it runs under the same policy unchanged. The other three use a few inline <code>style</code> attributes for page-specific spacing. Nothing in them is required by the system.</p>
+<h2 id="keep-and-replace">What to keep and what to replace</h2>
+<p>A starter's sample content is there to be replaced. Its frame signs the page and lets it explain itself, so it stays:</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>In every starter</caption>
+  <thead><tr><th scope="col">Keep</th><th scope="col">Replace</th></tr></thead>
+  <tbody>
+    <tr><td>The byline at the end of the page</td><td>The name, the claim, the key figures, the exhibits and their sources</td></tr>
+    <tr><td>The guide's chapters in their order: what it does, how it works, how to present it</td><td>The words of each chapter, for your case</td></tr>
+    <tr><td>SIMULATION or LIVE in the band</td><td>The run's steps and their names</td></tr>
+    <tr><td>The links into <code>vici/</code></td><td>The favicon and the icon beside the name, as the prototype's card on Victor's website has them</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The guide's words follow the standard on <a href="{{root}}components/guide.html">How it works guide</a>, and a prototype adds what <a href="{{root}}start/prototypes.html">Build a prototype</a> asks for.</p>
+
+<h2 id="each-starter">What each starter holds</h2>
+
+<h3 id="app">App</h3>
+<p>A prototype screen where an agent works and a person decides. Its band carries SIMULATION, the run's steps and How it works; under it stand the claim with its figure and the key figures, then an exhibit of the agent's decisions, what it compared, what it suggests and how sure it is, and the decision bar. Chips filter the decisions, Review opens a case, and Approve moves it on and can be undone. It opens with How the prototype works. Start here for a prototype.</p>
+
+<h3 id="dashboard">Dashboard</h3>
+<p>A demo of figures: the claim, the key figures and four exhibits (bars, a line, a table and a sequence), each with one point and its source. It opens with How the demo works.</p>
+
+<h3 id="blank">Blank</h3>
+<p>The band, one claim, an empty exhibit, the guide's chapters with what to write in each, and the byline. It carries a strict content security policy and no inline script or style, so a prototype built on it runs under the same policy unchanged; keep your own styles and scripts in files. It opens with How the prototype works.</p>
+
+<h3 id="landing">Landing</h3>
+<p>A personal website, the template for Victor's own: a cover with the claim and two actions, an exhibit of the work, and the byline. Its example text stays an example to replace. A website doesn't open with a guide.</p>

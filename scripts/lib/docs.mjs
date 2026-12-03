@@ -686,6 +686,14 @@ ${rows}
       return Array.isArray(r) ? r.join(', ') : String(r);
     },
 
+    // <!-- @swatch theme.light.bg --> → a colour token's value with a sample of it, for tables of colours
+    swatch: (path) => {
+      if (!has(path.trim())) throw new Error(`@swatch: unknown token ${path}`);
+      const hex = String(v(path.trim()));
+      if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error(`@swatch: ${path} is ${hex}, not a colour`);
+      return `<span class="doc-chip-swatch" style="--sw:${hex}"></span><code>${hex}</code>`;
+    },
+
     // <!-- @ratio text bg light --> → measured contrast ratio, e.g. "17.9:1"
     ratio: (args) => {
       const [fg, bg, th = 'light'] = args.split(/\s+/);
@@ -745,6 +753,14 @@ ${rows}
   </table></div>
   <p class="vc-exhibit__source">Source: <code>dist/vici.css</code>, each block counted on the page that shows it most.</p>
 </figure>`;
+    },
+
+    // <!-- @generated-file integrations/streamlit/config.toml --> → a file the build wrote before the docs, as text for a
+    // <pre><code>, so a page shows what the build ships rather than a copy that can drift.
+    'generated-file': (path) => {
+      const text = ctx.generated(path.trim());
+      if (text == null) throw new Error(`@generated-file: the build writes no ${path.trim()} before the docs`);
+      return esc(String(text).trim());
     },
 
     // <!-- @copy-button id Name of the action --> → a copy button for the code element with that id, for a code block's
@@ -899,7 +915,7 @@ ${[...letters].map(([letter, list]) => `<h2 id="letter-${letter.toLowerCase()}">
 <tbody>${list.map((c) => `<tr id="class-${c}"><th scope="row"><code>${c}</code></th><td>${where(c)}</td></tr>`).join('')}</tbody></table></div>`).join('\n')}`;
 }
 
-export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats, css, dist = [] }) {
+export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats, css, dist = [], generated = () => undefined }) {
   const SRC = join(root, 'src/docs');
   const layout = readFileSync(join(SRC, 'layout.html'), 'utf8');
   const files = walk(join(SRC, 'pages'));
@@ -938,7 +954,7 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
     const guide = raw.match(/<dialog\b[^>]*\bclass="[^"]*\bvc-guide\b[^"]*"[\s\S]*?<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1].trim() || '';
     return { ...row, file, raw, guide };
   });
-  const ctx = { root, tokens, flat, icons, pages, version, profile, banned, brief, starters, dist, stats: stats || { minCss: 0, gzCss: 0 } };
+  const ctx = { root, tokens, flat, icons, pages, version, profile, banned, brief, starters, dist, generated, stats: stats || { minCss: 0, gzCss: 0 } };
   const widgets = makeWidgets(ctx);
   const counter = { n: 0 };
 

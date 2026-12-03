@@ -1,19 +1,19 @@
 <!--
 title: Theming
 section: Start
-order: 3
+order: 4
 icon: drop
-description: Light and dark themes, theme islands, and how to override tokens without fighting the cascade.
+description: Light and dark themes, the theme toggle, theme islands such as the band, and how to override tokens without fighting the cascade.
 -->
 <header class="doc-hero">
   <h1>Theming</h1>
-  <p class="vc-lead">Vici ships a light and a dark theme built from the same tokens. Components never use raw colours. They read semantic custom properties such as <code>--vc-surface</code> or <code>--vc-accent</code>, and switching the theme simply redefines those properties.</p>
+  <p class="vc-lead">Vici has a light and a dark theme, built from the same tokens. Components never use a raw colour: they read semantic custom properties such as <code>--vc-text</code> or <code>--vc-point</code>, and a theme only redefines those.</p>
 </header>
 
-<h2>Light, dark or automatic</h2>
+<h2 id="light-dark-or-automatic">Light, dark or automatic</h2>
 <p>By default the theme follows the operating system (<code>prefers-color-scheme</code>). Set <code>data-theme</code> on <code>&lt;html&gt;</code> to force one:</p>
-<pre><code>&lt;html lang="en" data-theme="dark"&gt;   &lt;!-- or "light"; remove the attribute to follow the OS --&gt;</code></pre>
-<p>With <code>vici.js</code> loaded, any button with <code>data-vc-theme-toggle</code> switches between light and dark and remembers the choice. It is a toggle button for the dark theme: give it a name such as “Dark theme” (as text or <code>aria-label</code>), and the script keeps <code>aria-pressed</code> in sync. Buttons with <code>data-vc-theme-set="light"</code>, <code>"dark"</code> or <code>"system"</code> pick a theme directly; <code>"system"</code> returns control to the operating system.</p>
+<pre><code>&lt;html lang="en-GB" data-theme="dark"&gt;   &lt;!-- or "light"; leave it out to follow the system --&gt;</code></pre>
+<p>With <code>vici.js</code> loaded, any button with <code>data-vc-theme-toggle</code> switches between light and dark and remembers the choice. It is a toggle button for the dark theme: give it a name such as “Dark theme” (as text or <code>aria-label</code>), and the script keeps <code>aria-pressed</code> in step. Buttons with <code>data-vc-theme-set="light"</code>, <code>"dark"</code> or <code>"system"</code> pick a theme directly; <code>"system"</code> hands the choice back to the operating system.</p>
 <!-- demo center -->
 <button type="button" class="vc-button vc-button--outline" data-vc-theme-toggle>
   <span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span>
@@ -26,71 +26,71 @@ description: Light and dark themes, theme islands, and how to override tokens wi
   <button type="button" class="vc-button vc-button--outline vc-button--sm" data-vc-theme-set="system">System</button>
 </div>
 <!-- /demo -->
-<p>To apply a remembered choice before the first paint, load <code>dist/vici-theme.js</code> in <code>&lt;head&gt;</code> as a plain script, without <code>defer</code>. Where nobody has chosen yet, it follows the operating system, or the theme <code>&lt;html&gt;</code> names in <code>data-vc-theme-default</code>: a prototype shown on projectors in lit rooms sets <code>data-vc-theme-default="light"</code>.</p>
+<p>To apply a remembered choice before the first paint, load <code>vici/dist/vici-theme.js</code> in <code>&lt;head&gt;</code> as a plain script, without <code>defer</code>. Where nobody has chosen yet, it follows the operating system, or the theme <code>&lt;html&gt;</code> names in <code>data-vc-theme-default</code>: a prototype shown on projectors in lit rooms sets <code>data-vc-theme-default="light"</code>.</p>
 <p><code>.vc-when-light</code> and <code>.vc-when-dark</code> show an element only in one page theme, which is how the toggle swaps its moon for a sun. From JavaScript: <code>Vici.theme.set('dark')</code>, <code>Vici.theme.get()</code>, and the <code>vc:themechange</code> event on <code>document</code>.</p>
 
-<h2>Theme islands</h2>
-<p><code>data-theme</code> works on any element, so a single section can switch theme on its own: a dark hero on a light page, or a light card inside a dark dashboard.</p>
+<h2 id="theme-islands">Theme islands</h2>
+<p><code>data-theme</code> works on any element, so one part of a page can take the other theme: a dark section on a light page, or a light panel in a dark one. Every component inside follows, and keeps its contrast.</p>
 <!-- demo stack plain -->
-<div data-theme="dark" style="padding: var(--vc-space-6); border-radius: var(--vc-radius-lg)">
-  <p class="vc-caption">Dark island</p>
-  <h3 style="margin: 0 0 var(--vc-space-2)">The base colour becomes the canvas</h3>
-  <p class="vc-text-muted" style="margin: 0 0 var(--vc-space-4)">Pastels glow on #250010. Every component inside follows automatically.</p>
+<div data-theme="dark" style="padding: var(--vc-space-6)">
+  <p class="vc-caption">A dark island</p>
+  <h3 style="margin: 0 0 var(--vc-space-2)">Merlot-black paper, the same components</h3>
+  <p class="vc-text-muted" style="margin: 0 0 var(--vc-space-4)">The text, the <mark>highlighter</mark>, the buttons and the tags keep their contrast.</p>
   <div class="vc-cluster">
-    <button class="vc-button">Primary</button>
-    <button class="vc-button vc-button--secondary">Secondary</button>
+    <button type="button" class="vc-button">Primary</button>
+    <button type="button" class="vc-button vc-button--secondary">Secondary</button>
     <span class="vc-tag vc-tag--success">Live</span>
   </div>
 </div>
 <!-- /demo -->
+<p>Some parts are islands already. The band (<code>vc-header</code> and the bare <code>vc-band</code>), the How it works guide's header and the brand footer (<code>vc-footer--brand</code>) are merlot in both themes, and the build gives them the dark theme's tokens, so every component in them reads on the merlot without a rule of its own. <code>vc-surface-inverse</code> always takes the theme the page doesn't have.</p>
 
-<h3>Pastel sections</h3>
-<p><code>.vc-tint-merlot</code>, <code>-coral</code>, <code>-apricot</code>, <code>-honey</code>, <code>-sage</code>, <code>-teal</code>, <code>-fjord</code> and <code>-lilac</code> paint a section in the palest step of a family. A tinted section is a light island: it stays pastel in both themes, and everything inside it uses the light-theme tokens, so text and components keep their contrast on a dark page.</p>
-<!-- demo stack plain -->
-<div data-theme="dark" style="padding: var(--vc-space-5); border-radius: var(--vc-radius-lg)">
-  <section class="vc-tint-sage" style="padding: var(--vc-space-6); border-radius: var(--vc-radius-md)">
-    <p class="vc-caption">Pastel section</p>
-    <p class="vc-text-muted" style="margin: 0 0 var(--vc-space-4)">Sage wash inside a dark island. Muted text, buttons and tags keep their light-theme contrast.</p>
-    <div class="vc-cluster">
-      <button class="vc-button vc-button--sm">Primary</button>
-      <span class="vc-tag vc-tag--success">Live</span>
-    </div>
-  </section>
+<h2 id="what-changes-between-themes">What changes between themes</h2>
+<p>The light theme reads like paper: white, merlot ink, warm grey rules and one rose highlighter on the point. The dark theme turns to merlot-black paper with light words; the band stays merlot, and the point and the links turn rose. Vertex's goal node, the marker, stays the same rose in both.</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>Six roles in the two themes</caption>
+  <thead><tr><th scope="col">Role</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Paper</th><td><code>--vc-bg</code></td><td><!-- @swatch theme.light.bg --></td><td><!-- @swatch theme.dark.bg --></td></tr>
+    <tr><th scope="row">Ink</th><td><code>--vc-text</code></td><td><!-- @swatch theme.light.text --></td><td><!-- @swatch theme.dark.text --></td></tr>
+    <tr><th scope="row">The band</th><td><code>--vc-band</code></td><td><!-- @swatch theme.light.band --></td><td><!-- @swatch theme.dark.band --></td></tr>
+    <tr><th scope="row">The point</th><td><code>--vc-point</code></td><td><!-- @swatch theme.light.point --></td><td><!-- @swatch theme.dark.point --></td></tr>
+    <tr><th scope="row">The highlighter</th><td><code>--vc-highlight</code></td><td><!-- @swatch theme.light.highlight --></td><td><!-- @swatch theme.dark.highlight --></td></tr>
+    <tr><th scope="row">The marker</th><td><code>--vc-marker</code></td><td><!-- @swatch theme.light.marker --></td><td><!-- @swatch theme.dark.marker --></td></tr>
+  </tbody>
+</table>
 </div>
-<!-- /demo -->
+<p>Every role, with its contrast in both themes, is on <a href="{{root}}guidelines/colour.html#semantic-tokens">Colour, Semantic tokens</a>.</p>
 
-<h2>What changes between themes</h2>
-<p>The light theme reads like paper: linen backgrounds, white cards, merlot ink and near-black merlot buttons. The dark theme turns the base colour into the canvas. Surfaces get lighter as they rise, primary buttons turn pastel blush with merlot text, and status backgrounds become deep shades of their family with pastel text. The full mapping is on <a href="{{root}}guidelines/colour.html#semantic-tokens">Colour → Semantic tokens</a>.</p>
-
-<h2>Override tokens</h2>
-<p>All of Vici lives in CSS cascade layers (<code>vici.tokens</code>, <code>vici.base</code>, <code>vici.layout</code>, <code>vici.components</code>, <code>vici.utilities</code>). Any CSS you write outside a layer wins automatically, so you never need <code>!important</code>.</p>
+<h2 id="override-tokens">Override tokens</h2>
+<p>All of Vici lives in cascade layers (<code>vici.tokens</code>, <code>vici.base</code>, <code>vici.layout</code>, <code>vici.components</code>, <code>vici.utilities</code>). Any CSS you write outside a layer wins, so you never need <code>!important</code>:</p>
 <pre><code>/* Your stylesheet, loaded after vici.css */
 :root {
-  --vc-radius-md: 4px;              /* crisper buttons and inputs */
-  --vc-font-display: 'Fraunces', serif;  /* swap the headline face */
+  --vc-claim-size: 2rem;     /* a smaller claim on a dense screen */
+  --vc-band-height: 3.5rem;  /* a lower band */
 }
-/* a lilac primary in dark mode, whether it comes from the OS or from data-theme */
+/* the dark theme's links, whether the theme comes from the system or from data-theme */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --vc-accent: var(--vc-lilac-200); }
+  :root:not([data-theme='light']) { --vc-text-link: var(--vc-merlot-200); }
 }
-[data-theme='dark'] { --vc-accent: var(--vc-lilac-200); }
-.vc-card { border-radius: 0; }      /* plain overrides just work */</code></pre>
+[data-theme='dark'] { --vc-text-link: var(--vc-merlot-200); }
+.vc-card { border-color: var(--vc-border-strong); }   /* plain overrides work too */</code></pre>
 
-<h3>Prefer semantic tokens</h3>
+<h3 id="prefer-semantic-tokens">Prefer semantic tokens</h3>
 <p>Use semantic tokens (<code>--vc-text-muted</code>, <code>--vc-surface</code>, <code>--vc-danger-text</code>) in your own CSS rather than primitives (<code>--vc-neutral-700</code>). Semantic tokens change with the theme; primitives do not.</p>
-
 <div class="doc-dos">
   <div class="doc-do">
     <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
     <pre><code>.note { color: var(--vc-text-muted); }</code></pre>
-    <p>Follows the theme and keeps its contrast in both themes.</p>
+    <p>Follows the theme and keeps its contrast in both.</p>
   </div>
   <div class="doc-dont">
     <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
     <pre><code>.note { color: #5b4b4e; }</code></pre>
-    <p>Hard-coded colours disappear on the dark canvas and drift away from the palette.</p>
+    <p>A colour written out stays the same on the dark paper, where it reads poorly, and drifts from the palette.</p>
   </div>
 </div>
 
-<h2>Change the palette</h2>
-<p>The colour ramps are generated in OKLCH by <code>scripts/palette.mjs</code>. Edit the hue, chroma or anchor colours there, then run <code>npm run palette</code>. The build regenerates the CSS, the docs swatches and every export, and <code>npm run check</code> tells you straight away if a change breaks a contrast requirement.</p>
+<h2 id="change-the-palette">Change the palette</h2>
+<p>The colour ramps are generated in OKLCH by <code>scripts/palette.mjs</code>: merlot with its anchors, the warm neutral greys, the four status families and the night of the dark theme. Edit a hue, a chroma or an anchor there, then run <code>npm run palette</code>. The build regenerates the CSS, the docs and every export, and <code>npm run check</code> says at once if a change breaks a contrast requirement.</p>

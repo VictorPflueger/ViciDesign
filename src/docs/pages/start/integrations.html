@@ -1,55 +1,50 @@
 <!--
 title: Integrations
 section: Start
-order: 4
+order: 5
 icon: layers
-description: Use the Vici palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, all generated from the same tokens.
+description: Vici's palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, generated from the same tokens: grey with one point, six series where categories need them.
 -->
 <header class="doc-hero">
   <h1>Integrations</h1>
-  <p class="vc-lead">Prototypes don't all live in HTML. The build turns the tokens into ready-made themes for the tools around it, so a Streamlit app, a Power BI report and a matplotlib chart can share one palette. Every file in <code>integrations/</code> is generated, so never edit it by hand.</p>
+  <p class="vc-lead">Prototypes don't all live in HTML. The build turns the tokens into themes for the tools around it, so a Streamlit app, a Power BI report and a matplotlib chart share one palette and one rule: grey, with one point. Every file in <code>integrations/</code> is generated, so change the tokens, never the files.</p>
 </header>
 
-<h2>Streamlit</h2>
-<p>Copy <code>integrations/streamlit/config.toml</code> (or <code>config-dark.toml</code>) to <code>.streamlit/config.toml</code> in your app. It sets the primary colour, the backgrounds and the text colour from the light or dark theme.</p>
-<pre><code>[theme]
-base = "light"
-primaryColor = "#250010"
-backgroundColor = "#fbf7f5"
-secondaryBackgroundColor = "#f3ebe7"
-textColor = "#250010"
-font = "sans serif"</code></pre>
-<p>For custom HTML inside Streamlit (<code>st.html</code> or components), link <code>dist/vici.min.css</code> from the CDN and use the classes as usual.</p>
-<p>The “Built by” byline with Victor's portrait and LinkedIn's logo comes as a small helper that needs no stylesheet. Copy <code>integrations/streamlit/vici_byline.py</code> next to your app (see <a href="{{root}}brand/profile-links.html#byline-anywhere">Profile links</a>):</p>
+<h2 id="streamlit">Streamlit</h2>
+<p>Copy <code>integrations/streamlit/config.toml</code>, or <code>config-dark.toml</code>, to <code>.streamlit/config.toml</code> in your app. It gives Streamlit Vici's paper and ink, square corners, Source Serif headings over Source Sans text, Vici's links and borders, and the six chart series:</p>
+<pre><code><!-- @generated-file integrations/streamlit/config.toml --></code></pre>
+<p>The “Built by” byline, with Victor's portrait and LinkedIn's logo, comes as a helper that needs no stylesheet. Copy <code>integrations/streamlit/vici_byline.py</code> next to your app (see <a href="{{root}}brand/profile-links.html#byline-anywhere">Profile links</a>):</p>
 <pre><code>from vici_byline import vici_byline
 
 st.sidebar.markdown(vici_byline(), unsafe_allow_html=True)   # vici_byline(dark=True) for the dark theme</code></pre>
+<p>For HTML of your own inside Streamlit (<code>st.html</code> or a component), link Vici's stylesheet and use the classes as on any page.</p>
 
-<h2>Power BI</h2>
-<p>Import <code>integrations/powerbi/vici-light.json</code> via <strong>View → Themes → Browse for themes</strong>. The theme sets the eight data colours in the order on <a href="{{root}}guidelines/data-viz.html">Data visualisation</a>, the good/neutral/bad status colours, the sequential scale and the table accent. Text uses Segoe UI, because the Power BI service cannot load web fonts.</p>
+<h2 id="power-bi">Power BI</h2>
+<p>Import <code>integrations/powerbi/vici-light.json</code>, or <code>vici-dark.json</code>, in Power BI Desktop through View, Themes, Browse for themes. The theme sets the six series as the data colours, ink and paper as foreground and background, tables ruled in ink and the status colours, and bar and column charts start grey. Colour the bar that is the point yourself, in the point colour: <!-- @swatch theme.light.data-point --> in the light theme, <!-- @swatch theme.dark.data-point --> in the dark one. It isn't among the colours Power BI offers, which are the six series. Text stays in Segoe UI, because a report can only use fonts installed where it opens.</p>
 
-<h2>Python: matplotlib and plotly</h2>
-<p><code>integrations/python/vici_palette.py</code> is a single file with no required dependencies. Drop it next to your notebook.</p>
-<pre><code>from vici_palette import CATEGORICAL, SEQUENTIAL, use_matplotlib, plotly_template
+<h2 id="python-matplotlib-and-plotly">Python: matplotlib and plotly</h2>
+<p><code>integrations/python/vici_palette.py</code> is one file with no required dependencies. Drop it next to your notebook:</p>
+<pre><code>from vici_palette import POINT, REST, colors, use_matplotlib, plotly_template
 
-use_matplotlib()                          # Vici colours, grid and hexagon markers
-fig.update_layout(template=plotly_template("dark"))
-ax.bar(labels, values, color=CATEGORICAL[0])</code></pre>
-<p>It also exposes <code>COLORS</code> (every ramp), <code>LIGHT</code> and <code>DARK</code> (every semantic token), and the categorical, sequential and diverging lists for both themes.</p>
+use_matplotlib()                                       # grey with one point, square markers, the grid behind
+ax.bar(labels, values, color=colors(len(values), point=2))   # the third bar is the point
+fig.update_layout(template=plotly_template("dark"))</code></pre>
+<p><code>POINT</code> is the point colour and <code>REST</code> the grey, with <code>POINT_DARK</code> and <code>REST_DARK</code> for the dark theme. <code>colors(n, point)</code> gives n bars with the one at <code>point</code> marked. A chart that compares categories takes the six series from <code>cycle(name, categorical=True)</code> or <code>CATEGORICAL</code>; beyond six, use a table. The module also holds every ramp in <code>COLORS</code>, every semantic token in <code>LIGHT</code> and <code>DARK</code>, the <code>SEQUENTIAL</code> and <code>DIVERGING</code> scales, <code>MARKER</code> (a square) and <code>FONT_FAMILY</code>.</p>
 
-<h2>Tailwind CSS v4</h2>
-<p><code>integrations/tailwind/vici-theme.css</code> contains an <code>@theme</code> block with every colour ramp, the three font stacks, radii, easings, breakpoints and the 4&nbsp;px spacing unit.</p>
+<h2 id="tailwind-css-v4">Tailwind CSS v4</h2>
+<p><code>integrations/tailwind/vici-theme.css</code> holds an <code>@theme</code> block with every colour ramp, the roles (<code>ink</code>, <code>paper</code>, <code>band</code>, <code>point</code>, <code>rest</code>, <code>highlight</code>, <code>marker</code>, <code>link</code>, <code>rule</code>), the three font stacks with <code>--font-serif</code> for claims, square radii, the easings, the breakpoints and the 4&nbsp;px spacing unit:</p>
 <pre><code>@import "tailwindcss";
 @import "./vici-theme.css";
 
-/* → bg-merlot-950 text-neutral-50 font-display rounded-md ease-standard … */</code></pre>
-<p>Load the fonts by also linking <code>dist/vici-tokens.css</code>, or the full <code>dist/vici.css</code> if you want the components too.</p>
+/* bg-paper text-ink font-serif border-rule bg-highlight text-point … */</code></pre>
+<p>The fonts come with <code>vici/dist/vici.css</code>; link it beside the theme, and you have the components too.</p>
 
-<h2>Figma and other design tools</h2>
-<p><code>src/tokens/tokens.json</code> follows the structure of the Design Tokens Community Group format (<code>$value</code>, <code>$type</code>, <code>{references}</code>), which token plugins such as Tokens Studio can import. The light and dark themes are separate sets under <code>theme.light</code> and <code>theme.dark</code>. For scripts that just need the values, <code>dist/tokens.json</code> has everything resolved to plain hex codes and lengths.</p>
+<h2 id="figma-and-other-design-tools">Figma and other design tools</h2>
+<p><code>src/tokens/tokens.json</code> follows the format of the Design Tokens Community Group (<code>$value</code>, <code>$type</code>, <code>{references}</code>), which token plugins such as Tokens Studio can import. The themes are sets under <code>theme.light</code> and <code>theme.dark</code>, and the component values sit under <code>component</code>. For scripts that only need the values, <code>dist/tokens.json</code> has every token resolved.</p>
 
-<h2>Plain JSON</h2>
-<pre><code>const tokens = await (await fetch('https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@main/dist/tokens.json')).json();
-tokens.light.accent      // "#250010"
-tokens.dark['data-2']    // first-class chart colours, per theme
-tokens.color.lilac['200']</code></pre>
+<h2 id="plain-json">Plain JSON</h2>
+<p>A page served over http can read the values from its copy of Vici:</p>
+<pre><code>const tokens = await (await fetch('vici/dist/tokens.json')).json();
+tokens.light.point        // "<!-- @token theme.light.point -->"
+tokens.dark['data-1']     // the first series in the dark theme
+tokens.color.merlot['950']</code></pre>

@@ -5,29 +5,31 @@ section: Start
 order: 6
 icon: code
 layout: wide
-description: Every design token as a CSS custom property with its resolved value, generated from src/tokens/tokens.json at build time.
+description: Every design token as a CSS custom property with its value, generated from src/tokens/tokens.json at build time: primitives, the two themes and the component values.
 -->
 <header class="doc-hero">
   <h1>Token reference</h1>
-  <p class="vc-lead">Every value in Vici is a design token. This page is generated from <code>src/tokens/tokens.json</code> on every build, so it always matches the stylesheet. Theme tokens list the primitive they point to; switching the theme only changes those pointers.</p>
+  <p class="vc-lead">Every value in Vici is a design token. This page is generated from <code>src/tokens/tokens.json</code> on every build, so it always matches the stylesheet. A theme's token names the primitive it points to; switching the theme only changes those pointers.</p>
 </header>
 
-<h2>Naming</h2>
+<h2 id="naming">Naming</h2>
+<p>Tokens come in three layers: primitives hold the raw values, semantic tokens give them a role in a theme, and component tokens hold the values that several components and the integrations share.</p>
 <div class="vc-table-wrap">
 <table class="vc-table">
+  <caption>How a token's name says what it is</caption>
   <thead><tr><th scope="col">Pattern</th><th scope="col">Example</th><th scope="col">Kind</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>--vc-{family}-{step}</code></th><td><code>--vc-merlot-950</code>, <code>--vc-sage-200</code></td><td>Primitive colour (same in both themes)</td></tr>
-    <tr><th scope="row"><code>--vc-{role}</code></th><td><code>--vc-surface</code>, <code>--vc-text-muted</code>, <code>--vc-danger-bg</code></td><td>Semantic colour (changes with the theme)</td></tr>
-    <tr><th scope="row"><code>--vc-space-{n}</code></th><td><code>--vc-space-4</code> = 16px</td><td>Spacing, n × 4px</td></tr>
-    <tr><th scope="row"><code>--vc-font-size-{size}</code></th><td><code>--vc-font-size-sm</code></td><td>Type scale</td></tr>
-    <tr><th scope="row"><code>--vc-cell-{size}</code></th><td><code>--vc-cell-lg</code></td><td>Hexagon height</td></tr>
-    <tr><th scope="row"><code>--vc-radius-{size}</code></th><td><code>--vc-radius-md</code></td><td>Corner radius for rectangles</td></tr>
-    <tr><th scope="row"><code>--vc-shadow-{size}</code></th><td><code>--vc-shadow-lg</code></td><td>Elevation (tinted per theme)</td></tr>
+    <tr><th scope="row"><code>--vc-{family}-{step}</code></th><td><code>--vc-merlot-950</code>, <code>--vc-green-200</code></td><td>Primitive colour, the same in both themes</td></tr>
+    <tr><th scope="row"><code>--vc-{role}</code></th><td><code>--vc-text</code>, <code>--vc-point</code>, <code>--vc-danger-bg</code></td><td>Semantic colour, which changes with the theme</td></tr>
+    <tr><th scope="row"><code>--vc-space-{n}</code></th><td><code>--vc-space-4</code> = <!-- @token space.4 --></td><td>Spacing, n × 4&nbsp;px</td></tr>
+    <tr><th scope="row"><code>--vc-font-size-{size}</code></th><td><code>--vc-font-size-xs</code> = <!-- @token font.size.xs --></td><td>Type scale; <code>xs</code> is the 13&nbsp;px floor</td></tr>
+    <tr><th scope="row"><code>--vc-radius-{size}</code></th><td><code>--vc-radius-md</code> = <!-- @token radius.md -->, <code>--vc-radius-round</code></td><td>Corners: square everywhere, round only for the radio dot, the switch thumb and the spinner</td></tr>
+    <tr><th scope="row"><code>--vc-shadow-{size}</code></th><td><code>--vc-shadow-lg</code></td><td>The shadow of what floats over the page: menus, popovers, dialogs</td></tr>
     <tr><th scope="row"><code>--vc-duration-*</code>, <code>--vc-ease-*</code></th><td><code>--vc-ease-enter</code></td><td>Motion</td></tr>
+    <tr><th scope="row"><code>--vc-{component}-{value}</code></th><td><code>--vc-band-height</code>, <code>--vc-claim-size</code></td><td>Component values that several components and the integrations share</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>All tokens</h2>
+<h2 id="all-tokens">All tokens</h2>
 <!-- @token-reference -->

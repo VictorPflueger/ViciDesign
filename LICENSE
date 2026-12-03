@@ -11,8 +11,7 @@ it. Sections 2 to 4 list the exceptions.
 Everything in this repository that is not listed in sections 2, 3 or 4 is
 licensed under the MIT License below. That includes the CSS, the JavaScript,
 the design tokens, the icons, the documentation pages, the starters, the
-integrations, the build and check scripts, and the Vici Mask font
-(assets/fonts/vici-mask.woff2).
+integrations, and the build and check scripts.
 
 MIT License
 

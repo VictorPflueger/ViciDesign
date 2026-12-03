@@ -18,7 +18,7 @@ However lean it gets, every prototype keeps these:
 
 ## Build it
 
-Work in the prototype's folder, with ViciDesign cloned beside it. Each step is done when its last sentence holds.
+Work in the prototype's folder, with ViciDesign cloned beside it. Each step ends with the state that shows it is done.
 
 1. Put Vici in the folder:
 
