@@ -32,9 +32,9 @@ The byline reads “Built by”, then the portrait, the name and LinkedIn's logo
 <p class="vc-byline">
   <span class="vc-byline__label">Built by</span>
   <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
-    <span class="vc-avatar vc-avatar--xs"><img src="{{root}}assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
     <span class="vc-byline__name">Victor Pflüger</span>
-    <img class="vc-platform-mark" src="{{root}}assets/marks/linkedin.png" alt="" width="840" height="779">
+    <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
     <span class="vc-visually-hidden"> on LinkedIn</span>
   </a>
   <span class="vc-tooltip-anchor">
@@ -65,7 +65,7 @@ When the byline links to more than one profile, the name stops being a link and 
 <p class="vc-byline">
   <span class="vc-byline__label">Built by</span>
   <span class="vc-byline__person">
-    <span class="vc-avatar vc-avatar--xs"><img src="{{root}}assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
     <span class="vc-byline__name">Victor Pflüger</span>
   </span>
   <span class="vc-byline__links">
@@ -77,12 +77,12 @@ When the byline links to more than one profile, the name stops being a link and 
 <p class="vc-byline">
   <span class="vc-byline__label">Built by</span>
   <span class="vc-byline__person">
-    <span class="vc-avatar vc-avatar--xs"><img src="{{root}}assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
     <span class="vc-byline__name">Victor Pflüger</span>
   </span>
   <span class="vc-byline__links">
     <span class="vc-tooltip-anchor">
-      <a class="vc-byline__icon" href="https://www.linkedin.com/in/victorpflueger" rel="author" aria-label="Victor Pflüger on LinkedIn"><img class="vc-platform-mark" src="{{root}}assets/marks/linkedin.png" alt="" width="840" height="779"></a>
+      <a class="vc-byline__icon" href="https://www.linkedin.com/in/victorpflueger" rel="author" aria-label="Victor Pflüger on LinkedIn"><img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779"></a>
       <span class="vc-tooltip" aria-hidden="true">LinkedIn</span>
     </span>
     <span class="vc-tooltip-anchor">
@@ -151,9 +151,9 @@ A website's footer lists the profiles by name under a heading, in the same order
       <p class="vc-byline">
   <span class="vc-byline__label">Built by</span>
   <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
-    <span class="vc-avatar vc-avatar--xs"><img src="{{root}}assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
     <span class="vc-byline__name">Victor Pflüger</span>
-    <img class="vc-platform-mark" src="{{root}}assets/marks/linkedin.png" alt="" width="840" height="779">
+    <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
     <span class="vc-visually-hidden"> on LinkedIn</span>
   </a>
   <span class="vc-tooltip-anchor">
@@ -172,7 +172,7 @@ Victor's personal site carries the byline too, at the end of every page like any
 
 ```html
 <div class="vc-cluster">
-  <a class="vc-button vc-button--secondary" href="https://www.linkedin.com/in/victorpflueger" rel="me"><img class="vc-platform-mark" src="{{root}}assets/marks/linkedin.png" alt="" width="840" height="779">LinkedIn</a>
+  <a class="vc-button vc-button--secondary" href="https://www.linkedin.com/in/victorpflueger" rel="me"><img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">LinkedIn</a>
   <a class="vc-button vc-button--secondary" href="https://github.com/VictorPflueger" rel="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="vc-platform-mark" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>GitHub</a>
 </div>
 ```
@@ -243,9 +243,9 @@ On a personal site, also list the profiles in the page's structured data, so sea
 - The portrait belongs to Victor Pflüger's personal brand and isn't covered by the MIT licence of the code.
 
 ```html
-<span class="vc-avatar vc-avatar--2xl"><img src="{{root}}assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
-<span class="vc-avatar vc-avatar--xl"><img src="{{root}}assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
-<span class="vc-avatar vc-avatar--lg"><img src="{{root}}assets/brand/portrait-96.jpg" alt="Portrait of Victor Pflüger" width="96" height="96"></span>
-<span class="vc-avatar vc-avatar--sm"><img src="{{root}}assets/brand/portrait-96.jpg" alt="Portrait of Victor Pflüger" width="96" height="96"></span>
-<span class="vc-avatar vc-avatar--xs"><img src="{{root}}assets/brand/portrait-96.jpg" alt="Portrait of Victor Pflüger" width="96" height="96"></span>
+<span class="vc-avatar vc-avatar--2xl"><img src="vici/assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
+<span class="vc-avatar vc-avatar--xl"><img src="vici/assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
+<span class="vc-avatar vc-avatar--lg"><img src="vici/assets/brand/portrait-96.jpg" alt="Portrait of Victor Pflüger" width="96" height="96"></span>
+<span class="vc-avatar vc-avatar--sm"><img src="vici/assets/brand/portrait-96.jpg" alt="Portrait of Victor Pflüger" width="96" height="96"></span>
+<span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="Portrait of Victor Pflüger" width="96" height="96"></span>
 ```

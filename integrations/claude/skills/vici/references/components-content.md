@@ -160,7 +160,7 @@ A square with a photo or initials, in neutral grey, and the person's name beside
 <span class="vc-avatar">VP</span>
 <span class="vc-avatar vc-avatar--lg">VP</span>
 <span class="vc-avatar vc-avatar--xl vc-avatar--solid">VP</span>
-<span class="vc-avatar vc-avatar--xl"><img src="{{root}}assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
+<span class="vc-avatar vc-avatar--xl"><img src="vici/assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
 ```
 
 For a photo, put an `<img>` inside; it fills the square:

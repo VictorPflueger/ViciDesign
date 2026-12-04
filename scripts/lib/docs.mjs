@@ -1006,7 +1006,7 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
   const repo = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).repository?.url?.replace(/\.git$/, '') || '';
   out.push(['llms.txt', renderLlms({ docsUrl, version, repo, sections: SECTIONS, pages: [...ordered.filter((p) => p !== notFound), changelog], starters, icons: icons.length, vendorDir: VENDOR_DIR })]);
   // The vici plugin for Claude: its skill, and the docs, the brief and the starters as its references (scripts/lib/skill.mjs).
-  out.push(...pluginFiles({ root, version, docsUrl, repo, profile, pages: ordered, starterCopies: copies, briefSource: readFileSync(join(SRC, 'prototype-brief.md'), 'utf8') }));
+  out.push(...pluginFiles({ root, version, docsUrl, repo, profile, pages: ordered, starterCopies: copies, briefSource: readFileSync(join(SRC, 'prototype-brief.md'), 'utf8'), vendorDir: VENDOR_DIR }));
   out.push(['assets/docs/docs.css', readFileSync(join(SRC, 'docs.css'), 'utf8')]);
   out.push(['assets/docs/docs.js', readFileSync(join(SRC, 'docs.js'), 'utf8')]);
   return out;

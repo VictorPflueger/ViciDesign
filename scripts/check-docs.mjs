@@ -14,7 +14,7 @@ import { ROOT, read, sitePages, redirectPages, listFiles } from './lib/files.mjs
 import { writingProblems, BANNED } from './lib/writing.mjs';
 import { classPlaces } from './lib/search.mjs';
 import { markdownHtml } from './lib/markdown.mjs';
-import { PLUGIN_DIR, SKILL_DIR, VERBATIM, pluginProblems, markdownLinkProblems, markdownIds } from './lib/skill.mjs';
+import { PLUGIN_DIR, SKILL_DIR, VERBATIM, pluginProblems, markdownLinkProblems, markdownIds, placeholderProblems } from './lib/skill.mjs';
 
 // ------------------------------------------------------------- writing rules
 // Prototypes import the rule from scripts/lib/writing.mjs; this export stays for older imports.
@@ -436,6 +436,19 @@ failures.push(...pluginProblems(ROOT, pluginVersion));
 const pluginMarkdown = new Map(existsSync(join(ROOT, PLUGIN_DIR)) ? listFiles(PLUGIN_DIR, (r) => r.endsWith('.md') && !VERBATIM.some((v) => r === `${SKILL_DIR}/references/${v}`)).map((r) => [r, read(r)]) : []);
 const pluginLinks = markdownLinkProblems(pluginMarkdown, (rel) => existsSync(join(ROOT, rel)));
 failures.push(...pluginLinks.problems);
+// No build placeholder reaches the plugin: an agent copies a reference's code as it stands, so a {{root}} left in it
+// is an image or a link that leads nowhere. A self-test first plants one in a code block and passes the guide's
+// single-brace words.
+{
+  const planted = new Map([['s/a.md', '# A\n\n```html\n<img src="{{root}}assets/brand/portrait.jpg" alt="">\n```'], ['s/b.md', '# B\n\nThe count reads `{n} of {total}`.']]);
+  const found = placeholderProblems(planted);
+  if (found.length !== 1 || !found[0].startsWith('s/a.md: 1 build placeholder')) {
+    console.error(`self-test failed: the placeholder rule found ${found.length ? found.join('; ') : 'nothing'}, expected one placeholder in s/a.md`);
+    process.exit(1);
+  }
+}
+const pluginTexts = new Map(existsSync(join(ROOT, PLUGIN_DIR)) ? listFiles(PLUGIN_DIR, (r) => /\.(md|html|json|mjs)$/.test(r)).map((r) => [r, read(r)]) : []);
+failures.push(...placeholderProblems(pluginTexts));
 for (const f of [`${SKILL_DIR}/SKILL.md`, `${PLUGIN_DIR}/README.md`].filter((x) => pluginMarkdown.has(x))) {
   const prose = pluginMarkdown.get(f).replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^(```|~~~~)[\s\S]*?^\1/gm, '');
   for (const p of writingProblems(markdownHtml(prose))) failures.push(`${f}: ${p}`);
@@ -476,6 +489,6 @@ console.log(`${redirects.length} moved addresses keep a redirect page to their s
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
 console.log(`llms.txt, the prototype brief and the Vici skill: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
-console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); the skill and its README keep the writing rules.`);
+console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');

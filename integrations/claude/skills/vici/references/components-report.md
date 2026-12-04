@@ -51,9 +51,9 @@ A report names its language with `lang` and carries `data-theme="light"`, so its
     <p class="vc-byline">
   <span class="vc-byline__label">Built by</span>
   <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
-    <span class="vc-avatar vc-avatar--xs"><img src="{{root}}assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
     <span class="vc-byline__name">Victor Pflüger</span>
-    <img class="vc-platform-mark" src="{{root}}assets/marks/linkedin.png" alt="" width="840" height="779">
+    <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
     <span class="vc-visually-hidden"> on LinkedIn</span>
   </a>
   <span class="vc-tooltip-anchor">

@@ -268,7 +268,7 @@ const generatedNote = (source, docsUrl, published) => `<!-- Written by scripts/b
  * its body with every widget filled in and every demo as its code), the starters as a page copies them, the agent
  * brief's source, and the repository's facts.
  */
-export function pluginFiles({ root, version, docsUrl, repo, profile, pages, starterCopies, briefSource }) {
+export function pluginFiles({ root, version, docsUrl, repo, profile, pages, starterCopies, briefSource, vendorDir = 'vici/' }) {
   const read = (rel) => readFileSync(join(root, rel), 'utf8');
   const out = [];
   const included = pages.filter((p) => p.meta.section && !p.redirect && typeof p.plain === 'string');
@@ -318,7 +318,8 @@ export function pluginFiles({ root, version, docsUrl, repo, profile, pages, star
   // The docs, page by page.
   for (const p of included) {
     const file = refName(p.path);
-    let md = htmlMarkdown(skillHtml(p.plain), { link: linkFor(p), asset: assetFor(p), anchors: anchors.get(file) });
+    // What is left of {{root}} after the links and images stands in a demo's code: a page's copy keeps Vici in vici/.
+    let md = htmlMarkdown(skillHtml(p.plain), { link: linkFor(p), asset: assetFor(p), anchors: anchors.get(file) }).replace(/\{\{root\}\}/g, vendorDir);
     const toc = p.toc.filter((t) => t.text).map((t) => `[${t.text}](#${t.id})`);
     if (toc.length > 1) {
       // On this page, after the page's title and its lede.
@@ -394,6 +395,18 @@ export function pluginProblems(root, version) {
     if (!fm || !/^name: \S/m.test(fm[1]) || !/^description: \S/m.test(fm[1])) out.push(`skills/${d}/SKILL.md has no name or no description in its front matter`);
   }
   if (existsSync(join(root, PLUGIN_DIR, 'bin'))) out.push(`${PLUGIN_DIR}/bin exists; the plugin puts nothing on the PATH`);
+  return out;
+}
+
+/** Build placeholders ({{root}}, {{docs}}, {{version}} and the like) left in the plugin's files: `files` maps each path
+ *  to its text. An agent copies a reference's code as it stands, so a placeholder there is a path or an address that
+ *  leads nowhere. The guide's own words, such as "{n} of {total}", take single braces and pass. */
+export function placeholderProblems(files) {
+  const out = [];
+  for (const [path, text] of files) {
+    const hits = [...text.matchAll(/\{\{\s*[\w.-]+\s*\}\}/g)];
+    if (hits.length) out.push(`${path}: ${hits.length} build placeholder(s) left, such as ${hits[0][0]}`);
+  }
   return out;
 }
 
