@@ -13,7 +13,8 @@ import { join, posix } from 'node:path';
 
 export const MARKETPLACE = '.claude-plugin/marketplace.json';
 // Copies kept word for word, so they can be restored where they came from: their links lead from that place.
-export const VERBATIM = ['design.md', 'diagram-design-vici.md'];
+/** The diagram-design profile is copied word for word; DESIGN.md is copied with its links leading into the references. */
+export const VERBATIM = ['diagram-design-vici.md'];
 export const PLUGIN_DIR = 'integrations/claude';
 export const SKILL_DIR = `${PLUGIN_DIR}/skills/vici`;
 const REFS = `${SKILL_DIR}/references`;
@@ -268,7 +269,7 @@ const generatedNote = (source, docsUrl, published) => `<!-- Written by scripts/b
  * its body with every widget filled in and every demo as its code), the starters as a page copies them, the agent
  * brief's source, and the repository's facts.
  */
-export function pluginFiles({ root, version, docsUrl, repo, profile, pages, starterCopies, briefSource, vendorDir = 'vici/' }) {
+export function pluginFiles({ root, version, docsUrl, repo, profile, pages, starterCopies, briefSource, designSource = null, vendorDir = 'vici/' }) {
   const read = (rel) => readFileSync(join(root, rel), 'utf8');
   const out = [];
   const included = pages.filter((p) => p.meta.section && !p.redirect && typeof p.plain === 'string');
@@ -312,6 +313,10 @@ export function pluginFiles({ root, version, docsUrl, repo, profile, pages, star
     }
   }
   for (const m of briefSource.matchAll(/\{\{docs\}\}([\w./-]*\.html)#([\w-]+)/g)) if (byPath.has(m[1])) reach(refName(m[1]), m[2]);
+  // DESIGN.md links the docs pages by their path from the repository's root, as the published site has them.
+  const designText = designSource ?? read('DESIGN.md');
+  const DESIGN_LINK = /\]\(((?:start|guidelines|components|brand)\/[\w-]+\.html)(?:#([\w-]+))?\)/g;
+  for (const m of designText.matchAll(DESIGN_LINK)) if (byPath.has(m[1])) reach(refName(m[1]), m[2]);
   const skillSource = read(`${SOURCE_DIR}/SKILL.md`);
   for (const m of skillSource.matchAll(/references\/([\w.-]+\.md)#([\w-]+)/g)) reach(m[1], m[2]);
 
@@ -342,10 +347,9 @@ export function pluginFiles({ root, version, docsUrl, repo, profile, pages, star
   // The four starters, as a page copies them: their links lead into vici/ beside the page.
   for (const [name, html] of Object.entries(starterCopies)) out.push([`${REFS}/starter-${name}.html`, html]);
 
-  // The design contract and the diagram-design profile, as they are.
-  const [design, profileCopy] = VERBATIM;
-  out.push([`${REFS}/${design}`, read('DESIGN.md')]);
-  out.push([`${REFS}/${profileCopy}`, read('integrations/diagram-design/vici.md')]);
+  // The design contract, its links to the docs leading into these references, and the diagram-design profile as it is.
+  out.push([`${REFS}/design.md`, designText.replace(DESIGN_LINK, (all, path, hash) => `](${target(path, hash)})`)]);
+  out.push([`${REFS}/${VERBATIM[0]}`, read('integrations/diagram-design/vici.md')]);
 
   // What each reference holds.
   const rows = [

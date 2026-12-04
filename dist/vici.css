@@ -1354,8 +1354,9 @@
    Form — square corners, hairline rules, one shadow for overlays.
 
    Every box in Vici is square: the radius tokens are 0, and --vc-radius-round
-   is for the three parts whose shape carries their meaning, the radio dot, the
-   switch thumb and the spinner. Rules are hairlines in the border tokens; depth
+   is for the four parts whose shape carries their meaning: the radio dot, the
+   switch thumb, the spinner and the ring's orbit (DESIGN.md, Shapes). Rules are
+   hairlines in the border tokens; depth
    comes from rules and paper, and only overlays (dialogs, menus, popovers,
    toasts) cast a shadow. scripts/check-shape.mjs checks the sources and
    scripts/check-render.mjs the rendered pages.
@@ -3317,7 +3318,7 @@
     padding: 0;
     list-style: none;
   }
-  /* list links are targets of at least 32 px (Layout → Density) */
+  /* list links are targets of at least 32 px (guidelines/layout.html#density) */
   .vc-footer li > a {
     display: inline-flex;
     align-items: center;
@@ -3509,7 +3510,7 @@
     width: 1.5rem;
     color: var(--vc-text-subtle);
   }
-  /* Phones: the small size (32 px, Layout → Density), so first, last, the current page with its
+  /* Phones: the small size (32 px, guidelines/layout.html#density), so first, last, the current page with its
      neighbours and both steps fit on one line. */
   @media (max-width: 479px) {
     .vc-pagination__page,
@@ -4969,8 +4970,8 @@
   /* An SVG without a width attribute fills the frame. Give charts with text a width and height
      (their drawing size), so the labels are never scaled up or down by more than the frame needs. */
   .vc-chart svg:not([width]) { width: 100%; }
-  /* Wrap a chart with text in .vc-chart__plot: it keeps the size it was drawn at, so 11 px
-     labels stay 11 px, and the plot scrolls sideways when the column is narrower. */
+  /* Wrap a chart with text in .vc-chart__plot: it keeps the size it was drawn at, so its labels
+     (13 px, .vc-chart__axis) keep their size, and the plot scrolls sideways when the column is narrower. */
   .vc-chart__plot {
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -5140,7 +5141,7 @@
    exhibit that proves the claim, bars, and the decision bar ("Your turn").
    One claim per screen, one point per exhibit: the point in the point
    colour or under the highlighter, everything else grey, a source line
-   under every exhibit (rule R23, scripts/check-exhibit.mjs).
+   under every exhibit (DESIGN.md's One Point Rule, scripts/check-exhibit.mjs).
    The highlighter itself (mark, .vc-mark) is in the base, so a <mark> in
    any text draws it too.
    ========================================================================== */
@@ -5654,7 +5655,7 @@
     padding: 0;
     list-style: none;
   }
-  /* The orbit: the one drawn circle in Vici, a hairline rather than a box (Plan, C15). */
+  /* The orbit: the one drawn circle in Vici, a hairline rather than a box (DESIGN.md, Shapes). */
   .vc-ring__cells::before {
     content: '';
     position: absolute;

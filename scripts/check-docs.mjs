@@ -153,6 +153,7 @@ if (pages.includes('changelog.html')) {
 const css = read('dist/vici.css');
 const cssClasses = [...new Set([...css.matchAll(/\.(vc-[a-z0-9_-]+)/g)].map((m) => m[1]))];
 const declared = new Set([...css.matchAll(/(--vc-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+const knobsRead = new Set([...css.matchAll(/var\(\s*(--vc-[a-z0-9-]+)/g)].map((m) => m[1]));
 if (idsOf.has('components/classes.html')) {
   const missing = cssClasses.filter((c) => !idsOf.get('components/classes.html').has(`class-${c}`));
   if (missing.length) failures.push(`components/classes.html: no row for ${missing.length} of the ${cssClasses.length} classes in dist/vici.css, such as ${missing.slice(0, 5).join(', ')}`);
@@ -395,7 +396,7 @@ else {
 // What agents read first: llms.txt and the prototype brief (start/prototype-brief.md). llms.txt opens with Vici's name
 // and a summary and lists every docs page and starter. In both, every address under the docs' own (package.json's
 // homepage) resolves to a file and, where it names one, a section; every vc- class they name is in dist/vici.css,
-// every --vc- property is declared there, every Vici.* call is one dist/vici.js offers; and every check function the
+// every --vc- property is declared there or read there as a knob, every Vici.* call is one dist/vici.js offers; and every check function the
 // brief names is exported by a file it names on the same line. So neither can send an agent to something that isn't there.
 const DOCS = JSON.parse(read('package.json')).homepage || '';
 if (!/^https:\/\/.+\/$/.test(DOCS)) failures.push(`package.json: homepage must be the docs' address, ending in a slash, not "${DOCS}"`);
@@ -418,7 +419,12 @@ function agentTextProblems(f, text, { ids = idsOf, exists = (rel) => existsSync(
   for (const c of new Set([...text.matchAll(/(?<![\w-])vc-[a-z0-9]+(?:(?:--|-|__)[a-z0-9]+)*/g)].map((m) => m[0]))) {
     if (!classSet.has(c) && !STORAGE_KEYS.has(c)) out.push(`${f} names ${c}, which dist/vici.css doesn't define`);
   }
-  for (const p of new Set([...text.matchAll(/--vc-[a-z0-9-]+/g)].map((m) => m[0]))) if (!declared.has(p)) out.push(`${f} names ${p}, which dist/vici.css doesn't declare`);
+  // A knob is a property the stylesheet reads without declaring it (--vc-gutter), so a page sets it; a family written
+  // with a placeholder (--vc-svg-<name>, --vc-leading-*) names the properties that start with it, at least one.
+  for (const p of new Set([...text.matchAll(/--vc-[a-z0-9-]+/g)].map((m) => m[0]))) {
+    const known = p.endsWith('-') ? [...declared, ...knobsRead].some((d) => d.startsWith(p)) : declared.has(p) || knobsRead.has(p);
+    if (!known) out.push(`${f} names ${p}, which dist/vici.css neither declares nor reads`);
+  }
   for (const call of new Set([...text.matchAll(/\bVici\.([a-z]\w*(?:\.[a-z]\w*)*)/g)].map((m) => m[1]))) {
     if (call.split('.').some((part) => !new RegExp(`\\b${part}:`).test(viciApi))) out.push(`${f} names Vici.${call}, which dist/vici.js doesn't offer`);
   }
@@ -437,18 +443,20 @@ function agentTextProblems(f, text, { ids = idsOf, exists = (rel) => existsSync(
     'a dead section': `${DOCS}start/getting-started.html#no-such-section`,
     'an unknown class': 'Wrap it in vc-no-such-box.',
     'an unknown property': 'Set --vc-no-such-token.',
+    'a family that names nothing': 'Each icon is --vc-no-such-<name>.',
     'an unknown call': 'Call Vici.nothing() first.',
     'a function its file lacks': 'noSuchProblems(html) from ../ViciDesign/scripts/lib/guide.mjs returns an empty list.',
   };
   const missed = Object.entries(plant).filter(([, t]) => !agentTextProblems('planted', t).problems.length).map(([k]) => k);
-  const clean = agentTextProblems('clean', `See ${DOCS}start/getting-started.html#get-vici: vc-stat, vc-button--secondary and --vc-highlight; Vici.figure() and Vici.report.print; vc-theme stays; guideProblems(html) from ../ViciDesign/scripts/lib/guide.mjs.`).problems;
+  const clean = agentTextProblems('clean', `See ${DOCS}start/getting-started.html#get-vici: vc-stat, vc-button--secondary and --vc-highlight; set --vc-grid-min; --vc-svg-<name> and --vc-leading-*; Vici.figure() and Vici.report.print; vc-theme stays; guideProblems(html) from ../ViciDesign/scripts/lib/guide.mjs.`).problems;
   if (missed.length || clean.length) {
     console.error(`self-test failed: the agent-text rule ${missed.length ? `missed ${missed.join(', ')}` : ''}${clean.length ? `rejected clean text: ${clean.join('; ')}` : ''}`);
     process.exit(1);
   }
 }
-// The Vici skill (integrations/claude/skills/vici/SKILL.md) is held to the same rule as llms.txt and the brief.
-const agentFiles = ['llms.txt', 'start/prototype-brief.md', `${SKILL_DIR}/SKILL.md`];
+// The Vici skill (integrations/claude/skills/vici/SKILL.md) and DESIGN.md, the design contract agents and tools read,
+// are held to the same rule as llms.txt and the brief.
+const agentFiles = ['llms.txt', 'start/prototype-brief.md', `${SKILL_DIR}/SKILL.md`, 'DESIGN.md'];
 let agentLinks = 0;
 for (const f of agentFiles) {
   if (!existsSync(join(ROOT, f))) { failures.push(`${f} is missing`); continue; }
@@ -483,7 +491,8 @@ if (existsSync(join(ROOT, 'llms.txt'))) {
 }
 const pluginVersion = JSON.parse(read('package.json')).version;
 failures.push(...pluginProblems(ROOT, pluginVersion));
-// The verbatim copies (DESIGN.md, the diagram-design profile) keep the links of the place they came from.
+// The verbatim copy (the diagram-design profile) keeps the links of the place it came from; references/design.md is
+// DESIGN.md with its links led into the references, so it is checked like the rest.
 const pluginMarkdown = new Map(existsSync(join(ROOT, PLUGIN_DIR)) ? listFiles(PLUGIN_DIR, (r) => r.endsWith('.md') && !VERBATIM.some((v) => r === `${SKILL_DIR}/references/${v}`)).map((r) => [r, read(r)]) : []);
 const pluginLinks = markdownLinkProblems(pluginMarkdown, (rel) => existsSync(join(ROOT, rel)));
 failures.push(...pluginLinks.problems);
@@ -602,7 +611,7 @@ console.log(`The move from 1.x: the ${NAMES_1X.classes.length} classes, ${NAMES_
 console.log(`${redirects.length} moved addresses keep a redirect page to their successor (3 planted mistakes caught first), and no page links to one.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
-console.log(`llms.txt, the prototype brief and the Vici skill: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
+console.log(`llms.txt, the prototype brief, the Vici skill and DESIGN.md: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
 console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too), names a class or custom property the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page or a --vici without its path, and says in a line when the clone lacks a check.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');

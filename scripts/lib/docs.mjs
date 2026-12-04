@@ -4,6 +4,7 @@
 // computed from the tokens — so the docs can never drift from the system.
 
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { designReference, designWithReference } from './design-md.mjs';
 import { join, posix } from 'node:path';
 import { resolve, cssVarName } from './tokens.mjs';
 import { cssClasses, classPlaces, searchIndex, searchIndexScript, tokenId } from './search.mjs';
@@ -1102,7 +1103,14 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
   const repo = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).repository?.url?.replace(/\.git$/, '') || '';
   out.push(['llms.txt', renderLlms({ docsUrl, version, repo, sections: SECTIONS, pages: [...ordered.filter((p) => p !== notFound), changelog], starters, icons: icons.length, vendorDir: VENDOR_DIR })]);
   // The vici plugin for Claude: its skill, and the docs, the brief and the starters as its references (scripts/lib/skill.mjs).
-  out.push(...pluginFiles({ root, version, docsUrl, repo, profile, pages: ordered, starterCopies: copies, briefSource: readFileSync(join(SRC, 'prototype-brief.md'), 'utf8'), vendorDir: VENDOR_DIR }));
+  // DESIGN.md: written by hand and by Impeccable's documenter above its reference, which this build writes from the
+  // tokens, the stylesheet, the docs pages' class places and the icons (scripts/lib/design-md.mjs).
+  const design = designWithReference(readFileSync(join(root, 'DESIGN.md'), 'utf8'), designReference({
+    tokensCss: generated('dist/vici-tokens.css'), css, icons: icons.map((i) => i.name), places: ctx.places,
+    pages: ctx.indexPages.map((p) => ({ path: p.path, title: p.meta.title })),
+  }));
+  out.push(['DESIGN.md', design]);
+  out.push(...pluginFiles({ root, version, docsUrl, repo, profile, pages: ordered, starterCopies: copies, briefSource: readFileSync(join(SRC, 'prototype-brief.md'), 'utf8'), designSource: design, vendorDir: VENDOR_DIR }));
   out.push(['assets/docs/docs.css', readFileSync(join(SRC, 'docs.css'), 'utf8')]);
   out.push(['assets/docs/docs.js', readFileSync(join(SRC, 'docs.js'), 'utf8')]);
   return out;

@@ -367,8 +367,8 @@
   /* An SVG without a width attribute fills the frame. Give charts with text a width and height
      (their drawing size), so the labels are never scaled up or down by more than the frame needs. */
   .vc-chart svg:not([width]) { width: 100%; }
-  /* Wrap a chart with text in .vc-chart__plot: it keeps the size it was drawn at, so 11 px
-     labels stay 11 px, and the plot scrolls sideways when the column is narrower. */
+  /* Wrap a chart with text in .vc-chart__plot: it keeps the size it was drawn at, so its labels
+     (13 px, .vc-chart__axis) keep their size, and the plot scrolls sideways when the column is narrower. */
   .vc-chart__plot {
     overflow-x: auto;
     overscroll-behavior-x: contain;

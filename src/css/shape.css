@@ -2,8 +2,9 @@
    Form — square corners, hairline rules, one shadow for overlays.
 
    Every box in Vici is square: the radius tokens are 0, and --vc-radius-round
-   is for the three parts whose shape carries their meaning, the radio dot, the
-   switch thumb and the spinner. Rules are hairlines in the border tokens; depth
+   is for the four parts whose shape carries their meaning: the radio dot, the
+   switch thumb, the spinner and the ring's orbit (DESIGN.md, Shapes). Rules are
+   hairlines in the border tokens; depth
    comes from rules and paper, and only overlays (dialogs, menus, popovers,
    toasts) cast a shadow. scripts/check-shape.mjs checks the sources and
    scripts/check-render.mjs the rendered pages.

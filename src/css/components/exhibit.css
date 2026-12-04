@@ -3,7 +3,7 @@
    exhibit that proves the claim, bars, and the decision bar ("Your turn").
    One claim per screen, one point per exhibit: the point in the point
    colour or under the highlighter, everything else grey, a source line
-   under every exhibit (rule R23, scripts/check-exhibit.mjs).
+   under every exhibit (DESIGN.md's One Point Rule, scripts/check-exhibit.mjs).
    The highlighter itself (mark, .vc-mark) is in the base, so a <mark> in
    any text draws it too.
    ========================================================================== */

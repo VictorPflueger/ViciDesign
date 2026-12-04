@@ -1004,7 +1004,7 @@ for (const run of runs) {
         if (!out.overflow.length) out.overflow.push(`document scrollWidth ${document.documentElement.scrollWidth} > ${vw}`);
       }
       // 2. the form rule, rendered: no element or pseudo-element has a rounded corner or a round clip, except the
-      //    radio dot, the switch thumb and the spinner (decision D4) and the ring's orbit (Plan, C15)
+      //    radio dot, the switch thumb and the spinner (decision D4) and the ring's orbit (DESIGN.md, Shapes)
       const roundAllowed = (el, pseudo) => el.matches('input[type="radio"], .vc-radio > input, .vc-spinner, .vc-switch__thumb')
         || (!!pseudo && el.matches('.vc-radio, .vc-radio > input, .vc-spinner'))
         || (pseudo === '::after' && el.matches('.vc-switch'))

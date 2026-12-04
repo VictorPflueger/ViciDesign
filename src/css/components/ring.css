@@ -51,7 +51,7 @@
     padding: 0;
     list-style: none;
   }
-  /* The orbit: the one drawn circle in Vici, a hairline rather than a box (Plan, C15). */
+  /* The orbit: the one drawn circle in Vici, a hairline rather than a box (DESIGN.md, Shapes). */
   .vc-ring__cells::before {
     content: '';
     position: absolute;

@@ -226,7 +226,7 @@
     padding: 0;
     list-style: none;
   }
-  /* list links are targets of at least 32 px (Layout → Density) */
+  /* list links are targets of at least 32 px (guidelines/layout.html#density) */
   .vc-footer li > a {
     display: inline-flex;
     align-items: center;
@@ -418,7 +418,7 @@
     width: 1.5rem;
     color: var(--vc-text-subtle);
   }
-  /* Phones: the small size (32 px, Layout → Density), so first, last, the current page with its
+  /* Phones: the small size (32 px, guidelines/layout.html#density), so first, last, the current page with its
      neighbours and both steps fit on one line. */
   @media (max-width: 479px) {
     .vc-pagination__page,

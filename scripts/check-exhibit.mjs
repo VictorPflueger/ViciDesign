@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Every exhibit has a numbered caption, a source line and at most one point (rule R23, the Exhibit direction):
+// Every exhibit has a numbered caption, a source line and at most one point (DESIGN.md's One Point Rule, the Exhibit direction):
 // a figure.vc-exhibit names itself with a number in its caption ("Exhibit 1.2", "Abbildung 1.2"), says where its
 // figures come from under it, and marks one thing at most, so the screen makes one claim per exhibit.
 // Prototypes import exhibitProblems() from scripts/lib/exhibit.mjs and run it on each screen. This check proves

@@ -1,4 +1,4 @@
-// Every exhibit has a numbered caption, a source line and at most one point (rule R23) as a pure function, so a
+// Every exhibit has a numbered caption, a source line and at most one point (DESIGN.md's One Point Rule) as a pure function, so a
 // prototype's own tests can import it: import { exhibitProblems } from '<ViciDesign>/scripts/lib/exhibit.mjs'.
 // scripts/check-exhibit.mjs runs it with a self-test over every page and starter.
 //

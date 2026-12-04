@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The form rule: square corners. Fails on any rounded corner, round clip or mask, polygon or hexagon
 // geometry, or round SVG primitive, outside the radio dot, the switch thumb and the spinner (decision D4) and
-// the ring's orbit (Plan, C15), and on a radius token other than 0 (or round, 50 %). Files still waiting for their restyle may keep their
+// the ring's orbit (DESIGN.md, Shapes), and on a radius token other than 0 (or round, 50 %). Files still waiting for their restyle may keep their
 // 1.x hexagon geometry while they are listed in HEXAGON_PENDING (scripts/lib/shape.mjs). Flat grounds (R19):
 // fails on a gradient that blends one colour into another (a hard stop, as the highlighter's band draws it,
 // is allowed: decision D5), on a blur filter and on a glow. A self-test first proves the scanner catches
