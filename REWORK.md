@@ -12,10 +12,10 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 | 3. Plan (Stop 2) | Done, 3 December 2026: Victor approved the plan with all recommendations |
 | 4. Build the system | Done, 3 December 2026: Tasks 0–11 complete |
 | 5. Docs and starters | Done, 4 December 2026: Tasks 12–19 complete |
-| 6. Make Vici travel | In progress: Task 20 complete, next Task 21 |
+| 6. Make Vici travel | In progress: Task 20 complete; Task 21 has the Design System artifact, the slides test next |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Phase 6, Task 21, the Design System artifact and the slides test (Plan, section 6): the Design System artifact named "Vici", built from the head of rework/ground-up by the type's own instructions for building from code, with the tokens, fonts, logos, icons, the docs as its README and components as static previews, its address recorded here (G34); then frontend-slides: a speaking deck of three slides about Vici 2.0 (a title, one slide with a chart, a close) with DESIGN.md as its design recipe and no style previews, kept out of the repository, and what carried over recorded here (G36). Done so far in Phase 6: DESIGN.md refreshed, and the vici plugin with its skill, generated references and the skill test (Task 20).
+Now: Phase 6, Task 21, the slides test (Plan, section 6): frontend-slides, a speaking deck of three slides about Vici 2.0 (a title, one slide with a chart, a close) with DESIGN.md as its design recipe and no style previews, kept out of the repository, and what carried over recorded under Travel (G36). Done so far in Phase 6: DESIGN.md refreshed, and the vici plugin with its skill, generated references and the skill test (Task 20); the Design System artifact named "Vici", built from rework/ground-up@a077aca by the type's instructions for building from code, its address and record under Travel (G34).
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
@@ -924,3 +924,15 @@ Skill bans that give way to a choice Victor approved (fonts, italics, capitals, 
 ## Travel
 
 The Design System artifact, the frontend-slides test and the plugin's validation are recorded here in Phase 6.
+
+### The Design System artifact
+
+Address: <https://claude.ai/artifact/T29TnLHZTD9qnSuk5KskLW>, named Vici, private to Victor until he shares it (version 1796347345-c250, 4 December 2026). Built from rework/ground-up@a077aca by the type's instructions for building from code, with the scripts in [rework/design-system/](rework/design-system/README.md), which say how to run them again.
+
+- Tokens: 168 colours in light and dark (81 primitives, then the 87 roles a page reads), 15 spacing steps, 7 radii, 2 shadows in each theme and 12 further families (control, stroke, duration, easing, z index, breakpoint, container, component, font size, font weight, line height and letter spacing), each with a usage note; the colour roles name their grounds with the contrast measured in both themes. Type: 16 styles in three groups (Headings, Exhibit, Text) over the 8 font files. The colours, and the 51 values of spacing, radius, control, stroke, duration, z index, breakpoint and container, match `dist/tokens.json`.
+- The brand book is the README; the 22 docs pages are its sections. 68 component cards each have a README and a static preview of the docs' own example, with overlays drawn open; the cover sets the name beside a merlot slab, the highlighter's row and the point's bar among grey ones. 123 assets in five groups (11 logos, 20 monograms, 86 icons, the portrait at two sizes, 4 marks), copied unchanged from `assets/logo/`, `assets/brand/`, `assets/marks/` and `src/icons/`.
+- Route: Vici has no component library to run, so the previews are static, and the page says so above the cards ("Previews can't run: components/bundle.js is missing") and under each one. `js/vici.js` ships for pages but runs in no preview.
+- Left out, as the README's "Not synced" note says: the 1.x aliases, the font-stack properties (the system's three type families instead), `--vc-select-chevron` and `--vc-platform-mark-filter`, the icon sprite, and the Power BI, Streamlit, Python and Tailwind integrations.
+- Checks: every preview rendered in light and dark without an error, a failed request or sideways overflow; the brand book passes Vici's writing rules and names only classes and tokens that exist. In the type's own viewer, the overview, Colors, Typography and Components showed two faults, both fixed in the generator and republished: the cover's `cover` class took the `cover` type style's serif, because the page turns every type style into a class (the cover's classes now start with `cv-`, and the text check fails such a clash); and the stylesheet's own `@font-face` rules, loaded after the page's, sent the static previews to font paths that don't exist there (the stylesheet now leaves the faces to `tokens.json`, which the brand book says).
+- Fixed: the store rewrites an uploaded SVG's markup (a self-closing element is written out with its closing tag; geometry and colours stay) and keeps the source's sha256, which matches each file's in the repository; PNG and JPEG files are stored byte for byte. The repository's files are untouched.
+- Open: the artifact shows 2.0 before the release, so the getting-started section still loads `@v1.0.0` from jsDelivr until Task 22; as the brief says, it is re-synced after Victor merges.

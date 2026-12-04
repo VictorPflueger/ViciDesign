@@ -1,0 +1,56 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Vici</title>
+<style>
+  html, body { margin: 0; height: 100%; min-height: 0; }
+  body { background: var(--vc-bg); color: var(--vc-text); font-family: var(--vc-font-text); overflow: hidden; }
+  .cv-cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .cv-art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .cv-art svg { display: block; width: 480px; height: 288px; }
+  .cv-slab { fill: var(--vc-seq-7); }
+  .cv-mark { fill: var(--vc-marker); }
+  .cv-row { fill: var(--vc-highlight); }
+  .cv-point { fill: var(--vc-data-point); }
+  .cv-rest { fill: var(--vc-data-rest); }
+  .cv-tick { stroke: var(--vc-bg); stroke-width: 1px; shape-rendering: crispEdges; }
+  .cv-blk { rx: var(--vc-radius-none); }
+  /* name and tagline in flow, pinned by the block's bottom edge */
+  .cv-words { position: absolute; left: var(--vc-space-6); bottom: var(--vc-space-6); max-width: 440px; }
+  .cv-name { margin: 0; font-family: var(--vc-font-display); font-size: 120px; line-height: .9; font-weight: 600; letter-spacing: -0.028em; color: var(--vc-text); }
+  .cv-tag { margin: var(--vc-space-2) 0 0 4px; font-size: 14px; line-height: 20px; color: var(--vc-text-muted); }
+</style>
+</head>
+<body>
+<div class="cv-cover">
+<div class="cv-art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      vc-seq-7 slab 480×64, the band (merlot 950 by day, merlot 50 at night, so it holds on night paper) · vc-highlight row 480×48 · vc-data-point bar 416×24 · vc-data-rest bars 352, 256 and 128 ×24 · vc-marker 96×3 under the slab — about a third of 960×288
+  arrangement a strip of unequal bands, as an exhibit stands under the band: the slab bleeds off the top and the right edge, the bars run on a 48 px pitch below it, the point's row under the highlighter
+  pattern     four paper hairlines cut through the bars at a 96 px pitch, from "corners are square, structure comes from hairline rules" — the editorial, borders-not-shadows row
+  scales      bar sides in vc-space-8 (32 px) multiples, rows vc-space-12 (48), bars vc-space-6 (24), slab vc-space-16 (64), tick pitch vc-space-24 (96), the mark vc-tracker-mark (3); every corner vc-radius-none
+-->
+<rect class="cv-slab cv-blk" x="0" y="-16" width="480" height="80" rx="0"/>
+<rect class="cv-mark cv-blk" x="192" y="61" width="96" height="3" rx="0"/>
+<rect class="cv-row cv-blk" x="0" y="144" width="480" height="48" rx="0"/>
+<rect class="cv-rest cv-blk" x="0" y="108" width="352" height="24" rx="0"/>
+<rect class="cv-point cv-blk" x="0" y="156" width="416" height="24" rx="0"/>
+<rect class="cv-rest cv-blk" x="0" y="204" width="256" height="24" rx="0"/>
+<rect class="cv-rest cv-blk" x="0" y="252" width="128" height="24" rx="0"/>
+<line class="cv-tick" x1="96.5" y1="96" x2="96.5" y2="288"/>
+<line class="cv-tick" x1="192.5" y1="96" x2="192.5" y2="288"/>
+<line class="cv-tick" x1="288.5" y1="96" x2="288.5" y2="288"/>
+<line class="cv-tick" x1="384.5" y1="96" x2="384.5" y2="288"/>
+</svg>
+</div>
+<div class="cv-words">
+<h1 class="cv-name">Vici</h1>
+<p class="cv-tag">Every screen a consulting exhibit.</p>
+</div>
+</div>
+</body>
+</html>

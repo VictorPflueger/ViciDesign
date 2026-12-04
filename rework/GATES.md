@@ -168,8 +168,8 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: SKILL TEST PAGE PASSES
   EVIDENCE: automatic-evidence=v1; definition-sha256=7cb25924bdda0a8f8af4f83a3a6f0c801bda5a314e1bf74b5b69dfdd52e1ab39; exit=0; EXPECT=matched; output-sha256=9ce5a8a006e093fa54bc5a1e56e285ecdc3419b2c37277e80313c19ade0e13af; output-bytes=116; shell=/bin/sh; cwd=/home/claude/vicidesign; path=cfe32dbaaa78/17 entries
 
-- [ ] G34: the Design System artifact named Vici is published from the head of rework/ground-up, with its address in REWORK.md
-  EVIDENCE: pending
+- [x] G34: the Design System artifact named Vici is published from the head of rework/ground-up, with its address in REWORK.md
+  EVIDENCE: published on 4 December 2026 from rework/ground-up@a077aca, the head when it was built (the commits after it change only rework/ and REWORK.md, which the system does not read): https://claude.ai/artifact/T29TnLHZTD9qnSuk5KskLW, version 1796347345-c250, 183 files and 123 assets, looked at in the type's own viewer in light and dark; REWORK.md records the address and what the system holds (Travel, "The Design System artifact")
 
 - [x] G35: the diagram-design profile is committed as integrations/diagram-design/vici.md and every colour in it is a token value
   CHECK: node rework/gates/artefacts.mjs diagram-profile
