@@ -523,9 +523,9 @@ The front matter at the top of this file follows the DESIGN.md format that Impec
 
 ## Reference
 
-<!-- Written by scripts/build.mjs from dist/vici-tokens.css, dist/vici.css, the docs pages and src/icons; edit those, not this section. -->
+<!-- Written by scripts/build.mjs from what it builds out of src/tokens, src/css, src/docs and src/icons; change those sources, not this section. -->
 
-What Vici ships, name by name, as the build writes it from the files a page links: every custom property, the knobs a page sets, every block with its parts, variants and states and the docs page that shows its markup, and the 86 icons. The sections above say what each is for.
+What Vici ships, name by name, as the build writes it from the files a page links: every custom property, the knobs a page sets, every block with its parts, variants and states and the docs page that shows its markup, every breakpoint, and the 86 icons. The sections above say what each is for.
 
 ### Colours by theme
 
@@ -802,51 +802,55 @@ The 168 custom properties that are the same in both themes: the colour ramps, ty
 
 ### Knobs
 
-The custom properties a component reads that are no token, so a page sets them on the element to change it: the first value is the default, the others are set by the component's variants. `--value` (0 to 100) is the one without the `--vc-` prefix.
+The custom properties a component reads that are no token, so a page sets them on the element to change it. The default is what the component falls back to when nothing sets the knob, by reader where readers differ, or, for a knob read without a fallback, what its block sets on itself; every other value Vici sets is listed with the selector that sets it and the condition it holds under. `--value` takes 0 to 100, `--vc-step-fill` and `--vc-slider-value` 0 to 1, and `--vc-bars-ticks` counts the intervals of the axis; `--value` is the one without the `--vc-` prefix.
 
-| Knob | Values Vici sets or falls back to | Read by |
-| --- | --- | --- |
-| `--value` | `0` | `.vc-bars`, `.vc-progress` |
-| `--vc-avatar-group-size` | `2.5rem` | `.vc-avatar`, `.vc-avatar-group` |
-| `--vc-avatar-ring` | `var(--vc-bg)` | `.vc-avatar`, `.vc-avatar-group` |
-| `--vc-avatar-size` | `var(--vc-control-md)` | `.vc-avatar` |
-| `--vc-badge-ring` | `var(--vc-bg)` | `.vc-badge`, `.vc-badge-anchor` |
-| `--vc-bars-ticks` | `3` | `.vc-bars` |
-| `--vc-carousel-slide` | `100%` | `.vc-carousel` |
-| `--vc-cluster-gap` | `var(--vc-space-3)`, `var(--vc-space-2)`, `var(--vc-space-6)` | `.vc-cluster` |
-| `--vc-dialog-width` | `34rem`, `25rem`, `50rem`, `64rem`, `38rem` | `.vc-dialog`, `.vc-guide` |
-| `--vc-drawer-width` | `26rem` | `.vc-dialog` |
-| `--vc-flow-space` | `1em` | `.vc-flow` |
-| `--vc-framework-cols` | `2`, `3` | `.vc-framework` |
-| `--vc-grid-gap` | `var(--vc-space-6)` | `.vc-grid`, `.vc-grid-12` |
-| `--vc-grid-min` | `16rem` | `.vc-grid` |
-| `--vc-gutter` | `clamp(1rem, 4vw, 2.5rem)` | `.vc-alert`, `.vc-band`, `.vc-container`, `.vc-header`, `.vc-screen`, `.vc-turn` |
-| `--vc-header-max` | `100%`, `var(--vc-container-wide)` | `.vc-header` |
-| `--vc-icon-size` | `1.25rem`, `0.875rem`, `1rem`, `1.5rem`, `2rem` | `.vc-icon` |
-| `--vc-presence-ring` | `var(--vc-bg)` | `.vc-presence` |
-| `--vc-ring-size` | `16rem` | `.vc-ring` |
-| `--vc-screen-split` | `minmax(0, 7fr) minmax(0, 5fr)` | `.vc-screen` |
-| `--vc-scroll-offset` | `5rem` | `html` |
-| `--vc-section-space` | `clamp(3rem, 7vw, 6rem)` | `.vc-section` |
-| `--vc-series` | `var(--vc-data-rest)`, `var(--vc-data-1)`, `var(--vc-data-2)`, `var(--vc-data-3)`, `var(--vc-data-4)`, `var(--vc-data-5)`, `var(--vc-data-6)` | `.vc-legend`, `.vc-sparkline` |
-| `--vc-slider-value` | `0` | `.vc-slider` |
-| `--vc-spinner-color` | `var(--vc-accent-text)`, `currentColor` | `.vc-spinner` |
-| `--vc-spinner-size` | `1em`, `1.5rem`, `1rem`, `2.5rem`, `4rem` | `.vc-spinner` |
-| `--vc-split-gap` | `var(--vc-space-8)` | `.vc-split` |
-| `--vc-split-min` | `55%` | `.vc-split` |
-| `--vc-split-side` | `18rem` | `.vc-split` |
-| `--vc-stack-gap` | `var(--vc-space-4)`, `var(--vc-space-1)`, `var(--vc-space-2)`, `var(--vc-space-8)`, `var(--vc-space-12)` | `.vc-stack` |
-| `--vc-step-fill` | `0` | `.vc-step` |
-| `--vc-sticky-top` | `0px`, `inherit`, `var(--vc-band-height)` | `.vc-table` |
-| `--vc-table-height` | `24rem` | `.vc-table-wrap` |
+| Knob | Default | Set elsewhere | Read by |
+| --- | --- | --- | --- |
+| `--value` | `0` | — | `.vc-bars`, `.vc-progress` |
+| `--vc-avatar-group-size` | `2.5rem` | — | `.vc-avatar`, `.vc-avatar-group` |
+| `--vc-avatar-ring` | `var(--vc-bg)` | — | `.vc-avatar`, `.vc-avatar-group` |
+| `--vc-avatar-size` | `var(--vc-control-md)` | — | `.vc-avatar` |
+| `--vc-badge-ring` | `var(--vc-bg)` | — | `.vc-badge`, `.vc-badge-anchor` |
+| `--vc-bars-ticks` | `3` | — | `.vc-bars` |
+| `--vc-carousel-slide` | `100%` | — | `.vc-carousel` |
+| `--vc-cluster-gap` | `var(--vc-space-3)` | `var(--vc-space-2)` on `.vc-cluster--sm`; `var(--vc-space-6)` on `.vc-cluster--lg` | `.vc-cluster` |
+| `--vc-dialog-width` | `34rem` | `25rem` on `.vc-dialog--sm`; `50rem` on `.vc-dialog--lg`; `64rem` on `.vc-guide`; `38rem` on `.vc-live` | `.vc-dialog`, `.vc-guide` |
+| `--vc-drawer-width` | `26rem` | — | `.vc-dialog` |
+| `--vc-flow-space` | `1em` | — | `.vc-flow` |
+| `--vc-framework-cols` | `2` | `3` on `.vc-framework--3` | `.vc-framework` |
+| `--vc-grid-gap` | `var(--vc-space-6)` | — | `.vc-grid`, `.vc-grid-12` |
+| `--vc-grid-min` | `16rem` | — | `.vc-grid` |
+| `--vc-gutter` | `clamp(1rem, 4vw, 2.5rem)` | — | `.vc-alert`, `.vc-band`, `.vc-container`, `.vc-header`, `.vc-screen`, `.vc-turn` |
+| `--vc-header-max` | `var(--vc-container-wide)` | `100%` on `.vc-screen` | `.vc-header` |
+| `--vc-icon-size` | `1.25rem` | `0.875rem` on `.vc-icon--xs`; `1rem` on `.vc-icon--sm`; `1.5rem` on `.vc-icon--lg`; `2rem` on `.vc-icon--xl` | `.vc-icon` |
+| `--vc-presence-ring` | `var(--vc-bg)` | — | `.vc-presence` |
+| `--vc-report-footer-end` | `""` | — | `@page vc-report` |
+| `--vc-report-footer-of` | `" / "` | — | `@page vc-report` |
+| `--vc-report-footer-start` | `""` | — | `@page vc-report` |
+| `--vc-report-notice` | `""` | — | `@page vc-report` |
+| `--vc-ring-size` | `16rem` | — | `.vc-ring` |
+| `--vc-screen-split` | `minmax(0, 7fr) minmax(0, 5fr)` | — | `.vc-screen` |
+| `--vc-scroll-offset` | `5rem` | — | `html` |
+| `--vc-section-space` | `clamp(3rem, 7vw, 6rem)` | — | `.vc-section` |
+| `--vc-series` | `var(--vc-data-rest)` in `.vc-sparkline`; `var(--vc-data-1)` in `.vc-legend` | `var(--vc-data-1)` on `.vc-legend > li:nth-child(1)`; `var(--vc-data-2)` on `.vc-legend > li:nth-child(2)`; `var(--vc-data-3)` on `.vc-legend > li:nth-child(3)`; `var(--vc-data-4)` on `.vc-legend > li:nth-child(4)`; `var(--vc-data-5)` on `.vc-legend > li:nth-child(5)`; `var(--vc-data-6)` on `.vc-legend > li:nth-child(6)`; `var(--vc-data-rest)` on `.vc-legend > li:nth-child(n + 7)` | `.vc-legend`, `.vc-sparkline` |
+| `--vc-slider-value` | `0` | — | `.vc-slider` |
+| `--vc-spinner-color` | `var(--vc-accent-text)` | `currentColor` on `.vc-button > .vc-spinner` | `.vc-spinner` |
+| `--vc-spinner-size` | `1.5rem` | `1em` on `.vc-button[aria-busy='true'] > .vc-spinner`; `1rem` on `.vc-spinner--sm`; `2.5rem` on `.vc-spinner--lg`; `4rem` on `.vc-spinner--xl` | `.vc-spinner` |
+| `--vc-split-gap` | `var(--vc-space-8)` | — | `.vc-split` |
+| `--vc-split-min` | `55%` | — | `.vc-split` |
+| `--vc-split-side` | `18rem` | — | `.vc-split` |
+| `--vc-stack-gap` | `var(--vc-space-4)` | `var(--vc-space-1)` on `.vc-stack--xs`; `var(--vc-space-2)` on `.vc-stack--sm`; `var(--vc-space-8)` on `.vc-stack--lg`; `var(--vc-space-12)` on `.vc-stack--xl` | `.vc-stack` |
+| `--vc-step-fill` | `0` | — | `.vc-step` |
+| `--vc-sticky-top` | `0px` | `0px` on `.vc-screen__body`; `inherit` on `.vc-screen__body` under `@media (max-width: 999.98px), (max-height: 599.98px)`; `var(--vc-band-height)` on `:root:has(.vc-header)`; `0px` on `.vc-table-wrap` | `.vc-table` |
+| `--vc-table-height` | `24rem` | — | `.vc-table-wrap` |
 
 ### Blocks
 
-Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and variants (`--`), the states written onto them (attributes, `.is-` classes and the states of controls), and a section of the docs that shows its markup. One class is left out: `.vc-js`, which `vici.js` sets on `<html>` while it runs, so its rules apply only with the script.
+Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and variants (`--`), the states written onto them (attributes, `.is-` classes and the states of controls, on the block, on a part or variant, or on an element in it), and a section of the docs that shows its markup. One class is left out: `.vc-js`, which `vici.js` sets on `<html>` while it runs, so its rules apply only with the script.
 
 | Block | Parts | Variants | States | Shown on |
 | --- | --- | --- | --- | --- |
-| `.vc-accordion` | `__content` | `--boxed` | — | [Content](components/content.html#accordion) |
+| `.vc-accordion` | `__content` | `--boxed` | `details[open]` | [Content](components/content.html#accordion) |
 | `.vc-alert` | `__actions`, `__body`, `__title` | `--banner`, `--danger`, `--feature`, `--neutral`, `--success`, `--warning` | — | [Feedback](components/feedback.html#alert) |
 | `.vc-align-center` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
 | `.vc-align-end` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
@@ -858,9 +862,9 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-badge-anchor` | — | — | — | [Content](components/content.html#badge) |
 | `.vc-balance` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
 | `.vc-band` | — | — | — | [Navigation](components/navigation.html#band) |
-| `.vc-bars` | `__axis`, `__bar`, `__label`, `__row`, `__track`, `__value` | — | `.is-point` | [Exhibits](components/exhibits.html#bars) |
+| `.vc-bars` | `__axis`, `__bar`, `__label`, `__row`, `__track`, `__value` | — | `__row.is-point` | [Exhibits](components/exhibits.html#bars) |
 | `.vc-border` | — | — | — | [Form](guidelines/form.html#shadow) |
-| `.vc-breadcrumb` | — | — | — | [Navigation](components/navigation.html#breadcrumb) |
+| `.vc-breadcrumb` | — | — | `[aria-current='page']` | [Navigation](components/navigation.html#breadcrumb) |
 | `.vc-button` | `__check` | `--block`, `--danger`, `--ghost`, `--lg`, `--outline`, `--secondary`, `--sm`, `--toggle` | `:disabled`, `[aria-busy='true']`, `[aria-disabled='true']`, `[aria-pressed='true']` | [Actions](components/actions.html#button) |
 | `.vc-button-group` | — | — | — | [Actions](components/actions.html#full-width-and-groups) |
 | `.vc-byline` | `__icon`, `__links`, `__name`, `__person` | — | — | [Byline and profile links](brand/profile-links.html#byline) |
@@ -870,18 +874,18 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-carousel` | `__controls`, `__dots`, `__slide`, `__track` | — | `button[aria-current='true']` | [Navigation](components/navigation.html#carousel) |
 | `.vc-center` | — | — | — | [Layout & spacing](guidelines/layout.html#grid-responsive-columns) |
 | `.vc-chart` | `__axis`, `__grid`, `__plot`, `__source`, `__subtitle`, `__title` | — | — | [Data display](components/data.html#chart-frame) |
-| `.vc-checkbox` | — | — | `input[aria-invalid='true']` | [Forms](components/forms.html#checkbox) |
-| `.vc-chip` | `__check` | `--sm` | `:disabled`, `[aria-invalid='true']`, `[aria-pressed='true']`, `[aria-selected='true']`, `input[aria-invalid='true']` | [Forms](components/forms.html#chip) |
+| `.vc-checkbox` | — | — | `[aria-invalid='true']`, `input:checked`, `input:disabled`, `input:indeterminate`, `input[aria-invalid='true']` | [Forms](components/forms.html#checkbox) |
+| `.vc-chip` | `__check` | `--sm` | `:disabled`, `[aria-invalid='true']`, `[aria-pressed='true']`, `[aria-selected='true']`, `input:checked`, `input:disabled`, `input[aria-invalid='true']` | [Forms](components/forms.html#chip) |
 | `.vc-chip-group` | — | — | — | [Forms](components/forms.html#chip) |
 | `.vc-claim` | — | — | — | [Exhibits](components/exhibits.html#claim) |
 | `.vc-cluster` | — | `--between`, `--end`, `--lg`, `--sm`, `--start` | — | [Content](components/content.html#tag) |
 | `.vc-code` | `__header` | — | — | [Content](components/content.html#code-block) |
 | `.vc-container` | — | `--narrow`, `--prose`, `--wide` | — | [Navigation](components/navigation.html#footer) |
 | `.vc-count` | — | — | — | [Data display](components/data.html#count) |
-| `.vc-dialog` | `__body`, `__footer`, `__header`, `__title` | `--drawer`, `--lg`, `--sm` | `[open]` | [Overlays](components/overlays.html#dialog) |
+| `.vc-dialog` | `__body`, `__footer`, `__header`, `__title` | `--drawer`, `--lg`, `--sm` | `--drawer[open]`, `[data-vc-close]`, `[open]` | [Overlays](components/overlays.html#dialog) |
 | `.vc-display` | — | — | — | [Typography](guidelines/typography.html#text-styles) |
 | `.vc-divider` | — | `--vertical` | — | [Content](components/content.html#divider) |
-| `.vc-dropzone` | `__body`, `__browse`, `__error`, `__file`, `__files`, `__hint`, `__input`, `__meta`, `__name`, `__notice`, `__target`, `__title` | — | `:empty`, `[aria-disabled='true']`, `[data-dragging]`, `[data-state='refused']`, `[data-state='warning']` | [Forms](components/forms.html#drop-zone) |
+| `.vc-dropzone` | `__body`, `__browse`, `__error`, `__file`, `__files`, `__hint`, `__input`, `__meta`, `__name`, `__notice`, `__target`, `__title` | — | `[aria-disabled='true']`, `[data-dragging]`, `__file[data-state='refused']`, `__file[data-state='warning']`, `__files:empty` | [Forms](components/forms.html#drop-zone) |
 | `.vc-empty` | `__art`, `__text`, `__title` | — | — | [Feedback](components/feedback.html#empty-state) |
 | `.vc-exhibit` | `__no`, `__source` | — | `tr.is-point` | [Exhibits](components/exhibits.html#exhibit) |
 | `.vc-field` | — | — | — | [Forms](components/forms.html#field) |
@@ -889,17 +893,17 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-figures` | — | — | — | [Build a prototype](start/prototypes.html#agent-brief) |
 | `.vc-flow` | — | — | — | [Layout & spacing](guidelines/layout.html#grid-responsive-columns) |
 | `.vc-footer` | `__bottom`, `__grid`, `__title` | `--brand` | — | [Navigation](components/navigation.html#footer) |
-| `.vc-framework` | `__area`, `__empty`, `__head`, `__items`, `__legend`, `__letter`, `__question`, `__state`, `__states`, `__title` | `--3`, `--compact`, `__area--compact`, `__state--source`, `__state--status` | `[aria-current='true']`, `[data-status='addressed']`, `[data-status='pressure']`, `[data-status='watch']`, `[data-status]` | [Framework view](components/framework.html#areas) |
+| `.vc-framework` | `__area`, `__empty`, `__head`, `__items`, `__legend`, `__letter`, `__question`, `__state`, `__states`, `__title` | `--3`, `--compact`, `__area--compact`, `__state--source`, `__state--status` | `[data-mark='added']`, `[data-mark='addressed']`, `[data-mark='ai']`, `[data-mark='challenged']`, `[data-mark='entered']`, `[data-mark='pressure']`, `[data-mark='removed']`, `[data-mark='watch']`, `__area[aria-current='true']`, `__area[data-status='addressed']`, `__area[data-status='pressure']`, `__area[data-status='watch']`, `__area[data-status]` | [Framework view](components/framework.html#areas) |
 | `.vc-grid` | — | `--2`, `--3`, `--4` | — | [Layout & spacing](guidelines/layout.html#containers-and-breakpoints) |
 | `.vc-grid-12` | — | — | — | [Layout & spacing](guidelines/layout.html#grid-responsive-columns) |
-| `.vc-guide` | `__body`, `__chapter`, `__chapters`, `__count`, `__footer`, `__lead`, `__path`, `__rail`, `__say`, `__time` | — | `[data-vc-pointer]`, `[hidden]` | [How it works guide](components/guide.html) |
+| `.vc-guide` | `__body`, `__chapter`, `__chapters`, `__count`, `__footer`, `__lead`, `__path`, `__rail`, `__say`, `__time` | — | `[data-vc-pointer]`, `__chapter[hidden]` | [How it works guide](components/guide.html) |
 | `.vc-h1` | — | — | — | [Typography](guidelines/typography.html#text-styles) |
 | `.vc-h2` | — | — | — | [Typography](guidelines/typography.html#text-styles) |
 | `.vc-h3` | — | — | — | [Typography](guidelines/typography.html#text-styles) |
 | `.vc-h4` | — | — | — | [Typography](guidelines/typography.html#text-styles) |
 | `.vc-h5` | — | — | — | [Typography](guidelines/typography.html#text-styles) |
 | `.vc-h6` | — | — | — | [Writing](guidelines/writing.html#voice) |
-| `.vc-header` | `__actions`, `__brand`, `__inner`, `__nav`, `__toggle` | — | `[data-open]`, `a[aria-current]` | [Navigation](components/navigation.html#band) |
+| `.vc-header` | `__actions`, `__brand`, `__inner`, `__nav`, `__toggle` | — | `[data-open]`, `a[aria-current='page']`, `a[aria-current='true']`, `a[aria-current]` | [Navigation](components/navigation.html#band) |
 | `.vc-help` | — | `--error`, `--success` | — | [Forms](components/forms.html#field) |
 | `.vc-hide` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
 | `.vc-hide-desktop` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
@@ -907,9 +911,9 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-horizon` | `__empty`, `__label`, `__lane`, `__lanes`, `__markers`, `__span` | — | — | [Data display](components/data.html#horizon) |
 | `.vc-icon` | — | `--lg`, `--sm`, `--xl`, `--xs`, and `--<name>` for each icon below | — | [Iconography](guidelines/icons.html#the-set) |
 | `.vc-icon-button` | — | `--floating`, `--lg`, `--outline`, `--sm`, `--soft`, `--solid` | `:disabled`, `[aria-disabled='true']` | [Actions](components/actions.html#icon-button) |
-| `.vc-input` | — | `--lg`, `--sm` | `:disabled`, `:read-only`, `[aria-invalid='true']`, `[list]`, `[type='date']`, `[type='datetime-local']`, `[type='file']`, `[type='month']`, `[type='number']`, `[type='search']`, `[type='time']` | [Forms](components/forms.html#field) |
+| `.vc-input` | — | `--lg`, `--sm` | `:disabled`, `:read-only`, `[aria-invalid='true']`, `[list]` | [Forms](components/forms.html#field) |
 | `.vc-input-group` | `__addon` | — | — | [Forms](components/forms.html#field) |
-| `.vc-item` | `__body`, `__mark`, `__state`, `__states`, `__summary`, `__text`, `__was` | `__state--source`, `__state--status` | `:empty`, `[aria-current='true']`, `[data-source='added']`, `[data-source='ai']`, `[data-status='addressed']`, `[data-status='challenged']`, `[data-status='removed']` | [Framework view](components/framework.html#areas) |
+| `.vc-item` | `__body`, `__mark`, `__state`, `__states`, `__summary`, `__text`, `__was` | `__state--source`, `__state--status` | `[aria-current='true']`, `[data-source='added']`, `[data-source='ai']`, `[data-status='addressed']`, `[data-status='challenged']`, `[data-status='removed']`, `__mark:empty` | [Framework view](components/framework.html#areas) |
 | `.vc-label` | `__hint`, `__required` | — | — | [Forms](components/forms.html#field) |
 | `.vc-lead` | — | — | — | [Typography](guidelines/typography.html) |
 | `.vc-legend` | — | — | — | [Data display](components/data.html#legend) |
@@ -917,33 +921,33 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-list` | — | `--check`, `--plain`, `--ring` | — | [Content](components/content.html#list) |
 | `.vc-list-group` | — | — | — | [Content](components/content.html#list-group) |
 | `.vc-list-item` | `__text` | — | — | [Content](components/content.html#list-group) |
-| `.vc-live` | `__ack`, `__advanced`, `__body`, `__cap`, `__current`, `__estimate`, `__footer`, `__key-row`, `__masked`, `__part`, `__setting`, `__value`, `__warning` | — | `[hidden]`, `[open]` | [Overlays](components/overlays.html#live-run) |
-| `.vc-mark` | — | — | — | [Exhibits](components/exhibits.html#mark) |
+| `.vc-live` | `__ack`, `__advanced`, `__body`, `__cap`, `__current`, `__estimate`, `__footer`, `__key-row`, `__masked`, `__part`, `__setting`, `__value`, `__warning` | — | `__advanced[open]`, `__current[hidden]` | [Overlays](components/overlays.html#live-run) |
+| `.vc-mark` | — | — | `[data-vc-draw]` | [Exhibits](components/exhibits.html#mark) |
 | `.vc-medium` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
-| `.vc-menu` | `__divider`, `__item`, `__label` | `__item--danger` | `:disabled`, `:popover-open`, `[aria-checked='true']`, `[aria-disabled='true']` | [Overlays](components/overlays.html#menu) |
+| `.vc-menu` | `__divider`, `__item`, `__label` | `__item--danger` | `:popover-open`, `__item:disabled`, `__item[aria-checked='true']`, `__item[aria-disabled='true']` | [Overlays](components/overlays.html#menu) |
 | `.vc-mono` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
 | `.vc-nowrap` | — | — | — | [Build a prototype](start/prototypes.html#three-things) |
 | `.vc-num` | — | — | — | [How it works guide](components/guide.html) |
-| `.vc-pagination` | `__gap`, `__page`, `__step` | — | `[aria-current='page']`, `[aria-disabled='true']` | [Navigation](components/navigation.html#pagination) |
+| `.vc-pagination` | `__gap`, `__page`, `__step` | — | `__page[aria-current='page']`, `__step[aria-disabled='true']` | [Navigation](components/navigation.html#pagination) |
 | `.vc-platform-mark` | — | — | — | [Byline and profile links](brand/profile-links.html#byline) |
 | `.vc-popover` | — | — | `:popover-open` | [Overlays](components/overlays.html#popover) |
 | `.vc-presence` | — | `--away`, `--busy`, `--online` | — | [Content](components/content.html#avatar) |
 | `.vc-progress` | `__bar` | `--danger`, `--indeterminate`, `--lg`, `--sm`, `--success`, `--warning` | — | [Feedback](components/feedback.html#progress-bar) |
 | `.vc-progress-field` | `__value` | — | — | [Feedback](components/feedback.html#progress-bar) |
 | `.vc-prose` | — | — | — | [Typography](guidelines/typography.html#line-length-and-rhythm) |
-| `.vc-radio` | — | — | `input[aria-invalid='true']` | [Forms](components/forms.html#radio) |
-| `.vc-rating` | `__cell` | `--readonly`, `--sm`, `__cell--on` | — | [Forms](components/forms.html#rating) |
+| `.vc-radio` | — | — | `[aria-invalid='true']`, `input:checked`, `input:disabled`, `input[aria-invalid='true']` | [Forms](components/forms.html#radio) |
+| `.vc-rating` | `__cell` | `--readonly`, `--sm`, `__cell--on` | `input:checked` | [Forms](components/forms.html#rating) |
 | `.vc-report` | `__brand`, `__cover`, `__footer`, `__heading`, `__keep`, `__meta`, `__page`, `__subtitle`, `__title` | — | — | [Report](components/report.html#pages) |
 | `.vc-report-file` | — | — | — | [Report](components/report.html#file) |
-| `.vc-ring` | `__cell`, `__cells`, `__centre`, `__name`, `__note`, `__state` | — | `[data-status='addressed']`, `[data-status='pressure']`, `[data-status='watch']`, `[data-status]` | [Framework view](components/framework.html#ring) |
-| `.vc-risk` | `__axis`, `__cell`, `__grid`, `__key`, `__marker`, `__numbers`, `__plot`, `__score`, `__tick` | `__axis--impact`, `__axis--likelihood`, `__marker--lg`, `__marker--residual`, `__marker--sm` | `[aria-current='true']`, `[data-band='critical']`, `[data-band='high']`, `[data-band='medium']`, `[open]` | [Data display](components/data.html#risk-matrix) |
+| `.vc-ring` | `__cell`, `__cells`, `__centre`, `__name`, `__note`, `__state` | — | `__cell[aria-current='true']`, `__cell[aria-pressed='true']`, `__cell[data-status='addressed']`, `__cell[data-status='pressure']`, `__cell[data-status='watch']`, `__cell[data-status]` | [Framework view](components/framework.html#ring) |
+| `.vc-risk` | `__axis`, `__cell`, `__grid`, `__key`, `__marker`, `__numbers`, `__plot`, `__score`, `__tick` | `__axis--impact`, `__axis--likelihood`, `__marker--lg`, `__marker--residual`, `__marker--sm` | `[data-band='critical']`, `[data-band='high']`, `[data-band='medium']`, `[data-size='lg']`, `[data-size='sm']`, `[data-size]`, `__cell[data-band='critical']`, `__cell[data-band='high']`, `__cell[data-band='medium']`, `__marker[aria-current='true']`, `__numbers[open]` | [Data display](components/data.html#risk-matrix) |
 | `.vc-screen` | `__body`, `__foot`, `__head`, `__main` | — | — | [Layout & spacing](guidelines/layout.html#screen) |
 | `.vc-section` | — | — | — | [Layout & spacing](guidelines/layout.html#grid-responsive-columns) |
-| `.vc-segmented` | — | — | — | [Actions](components/actions.html#segmented-control) |
+| `.vc-segmented` | — | — | `input:checked`, `input:disabled` | [Actions](components/actions.html#segmented-control) |
 | `.vc-select` | — | `--lg`, `--sm` | `:disabled`, `[aria-invalid='true']`, `[multiple]`, `[size]` | [Forms](components/forms.html#select) |
 | `.vc-semibold` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
 | `.vc-shadow-lg` | — | — | — | [Form](guidelines/form.html#shadow) |
-| `.vc-sidenav` | `__title` | — | `a[aria-current='page']` | [Navigation](components/navigation.html#side-navigation) |
+| `.vc-sidenav` | `__title` | — | `a[aria-current='page']`, `details[open]` | [Navigation](components/navigation.html#side-navigation) |
 | `.vc-skeleton` | — | `--block`, `--title` | — | [Feedback](components/feedback.html#skeleton) |
 | `.vc-skeleton-lines` | — | — | — | [Feedback](components/feedback.html#skeleton) |
 | `.vc-skip-link` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
@@ -971,11 +975,11 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-surface` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
 | `.vc-surface-inverse` | — | — | — | [Theming](start/theming.html#theme-islands) |
 | `.vc-surface-subtle` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
-| `.vc-switch` | — | — | `input[aria-invalid='true']` | [Forms](components/forms.html#switch) |
-| `.vc-table` | `__select`, `__sort` | `--compact`, `--striped` | `tr[aria-selected='true']` | [Data display](components/data.html#table) |
+| `.vc-switch` | — | — | `[aria-invalid='true']`, `input:checked`, `input:disabled`, `input[aria-invalid='true']` | [Forms](components/forms.html#switch) |
+| `.vc-table` | `__select`, `__sort` | `--compact`, `--striped` | `[aria-sort='ascending']`, `[aria-sort='descending']`, `[data-type='number']`, `input[type='checkbox']:checked`, `tr[aria-selected='true']` | [Data display](components/data.html#table) |
 | `.vc-table-toolbar` | — | — | `[hidden]` | [Data display](components/data.html#row-selection-and-bulk-actions) |
 | `.vc-table-wrap` | — | `--scroll` | — | [Data display](components/data.html#table) |
-| `.vc-tabs` | `__list`, `__panel` | `--capsule` | — | [Navigation](components/navigation.html#tabs) |
+| `.vc-tabs` | `__list`, `__panel` | `--capsule` | `[role='tab'][aria-selected='true']` | [Navigation](components/navigation.html#tabs) |
 | `.vc-tabular` | — | — | — | [Colour](guidelines/colour.html#status-separation) |
 | `.vc-tag` | `__remove` | `--accent`, `--danger`, `--feature`, `--info`, `--lg`, `--sm`, `--solid`, `--success`, `--warning` | — | [Content](components/content.html#tag) |
 | `.vc-text-accent` | — | — | — | [Iconography](guidelines/icons.html#as-a-class-recommended) |
@@ -989,13 +993,34 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-timeline` | `__date`, `__text`, `__title` | `__item--current`, `__item--done` | `li.is-point` | [Content](components/content.html#timeline) |
 | `.vc-toast` | `__body`, `__title` | `--danger`, `--feature`, `--info`, `--success`, `--warning` | `[data-leaving]` | [Feedback](components/feedback.html#toast) |
 | `.vc-toast-region` | — | — | — | [Feedback](components/feedback.html#toast-markup) |
-| `.vc-tooltip` | — | `--bottom` | `:popover-open`, `[popover]` | [Overlays](components/overlays.html#tooltip) |
+| `.vc-tooltip` | — | `--bottom` | `[popover]:popover-open` | [Overlays](components/overlays.html#tooltip) |
 | `.vc-tooltip-anchor` | — | — | `[data-dismissed]` | [Overlays](components/overlays.html#tooltip) |
 | `.vc-truncate` | — | — | — | [Layout & spacing](guidelines/layout.html#utility-classes) |
 | `.vc-turn` | `__text`, `__title` | — | — | [Layout & spacing](guidelines/layout.html#the-screen) |
 | `.vc-visually-hidden` | — | — | — | [Forms](components/forms.html#chip) |
 | `.vc-when-dark` | — | — | — | [Theming](start/theming.html#light-dark-or-automatic) |
 | `.vc-when-light` | — | — | — | [Theming](start/theming.html#light-dark-or-automatic) |
+
+### Breakpoints
+
+Every width and height `dist/vici.css` queries, 14 media and container queries, with the blocks whose rules hold under each; Layout says what changes at the main ones.
+
+| Query | Blocks |
+| --- | --- |
+| `@media (max-width: 359px)` | `.vc-header` |
+| `@media (max-width: 479px)` | `.vc-bars`, `.vc-pagination` |
+| `@container (max-width: 33.25rem)` | `.vc-ring` |
+| `@media (max-width: 599px)` | `.vc-report` |
+| `@media (max-width: 600px)` | `.vc-guide` |
+| `@media (max-width: 639px)` | `.vc-grid`, `.vc-toast-region` |
+| `@media (max-width: 767px)` | `.vc-header`, `.vc-hide-mobile`, `.vc-horizon` |
+| `@media (max-width: 47.99em)` | `.vc-figures` |
+| `@media (min-width: 768px)` | `.vc-hide-desktop`, `.vc-span-1`, `.vc-span-10`, `.vc-span-11`, `.vc-span-12`, `.vc-span-2`, `.vc-span-3`, `.vc-span-4`, `.vc-span-5`, `.vc-span-6`, `.vc-span-7`, `.vc-span-8`, `.vc-span-9` |
+| `@media (max-height: 880px)` | `.vc-dialog`, `.vc-live` |
+| `@media (max-width: 899px)` | `.vc-guide`, `.vc-step`, `.vc-stepper` |
+| `@media (max-width: 999.98px), (max-height: 599.98px)` | `.vc-screen` |
+| `@media (max-width: 1023px)` | `.vc-grid` |
+| `@media (min-width: 1200px)` | `.vc-screen` |
 
 ### Icons
 

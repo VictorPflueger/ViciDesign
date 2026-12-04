@@ -41,13 +41,17 @@ const POLYGON = /\bpolygon\(|var\(--vc-hex\b|var\(--vc-hex-ratio\b|aspect-ratio\
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
 /**
- * Rules of a stylesheet as { selector, declarations: [[property, value]] }, at any depth of @media,
- * @layer, @supports or nesting. An at-rule's block is walked, never reported as a selector.
+ * Rules of a stylesheet as { selector, declarations: [[property, value]], context }, at any depth of @media,
+ * @layer, @supports or nesting; `context` lists the preludes of the at-rules around a rule, outermost first. An
+ * at-rule's block is walked, never reported as a selector, unless `atBlocks` asks for the at-rules that hold
+ * declarations themselves (@page and its margin boxes, @font-face), each reported with its prelude as the selector.
  */
-export function cssRules(css) {
+const GROUPING = /^@(?:media|supports|layer|container|starting-style|scope|document)\b/i;
+export function cssRules(css, { atBlocks = false } = {}) {
   const text = stripComments(css);
   const rules = [];
   const stack = [];
+  const context = [];
   let buf = '';
   let current = null;
   const flush = () => {
@@ -71,15 +75,19 @@ export function cssRules(css) {
     if (c === ')') depth--;
     if (depth > 0) { buf += c; continue; }
     if (c === '{') {
-      const prelude = buf.trim();
+      const prelude = buf.trim().replace(/\s+/g, ' ');
       buf = '';
-      const rule = prelude.startsWith('@') ? null : { selector: prelude.replace(/\s+/g, ' '), declarations: [] };
+      const at = prelude.startsWith('@');
+      const rule = !at || (atBlocks && !GROUPING.test(prelude)) ? { selector: prelude, declarations: [], context: [...context] } : null;
       if (rule) rules.push(rule);
-      stack.push(current);
+      stack.push([current, at]);
+      if (at) context.push(prelude);
       current = rule;
     } else if (c === '}') {
       flush();
-      current = stack.pop() ?? null;
+      const [outer, at] = stack.pop() ?? [null, false];
+      if (at) context.pop();
+      current = outer;
     } else if (c === ';') {
       flush();
     } else buf += c;

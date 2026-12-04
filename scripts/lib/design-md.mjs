@@ -2,7 +2,7 @@
 // in the DESIGN.md format, and its frontmatter carries the light theme's colours, each named after its
 // semantic token (bg, text, accent, band, point, highlight, marker …). `node scripts/build.mjs --check` holds
 // that block to src/tokens/tokens.json, so the contract can never describe colours the system doesn't ship.
-import { cssRules as parseRules } from './shape.mjs';
+import { cssRules as parseRules, splitTop } from './shape.mjs';
 
 /** The colours in DESIGN.md's frontmatter as [name, value] pairs, or null without frontmatter or a colors block. */
 export function designColours(md) {
@@ -34,7 +34,7 @@ export function designMdProblems(md, light) {
 // it, the file is written by hand and by Impeccable's documenter. So the contract names every token and class the
 // system ships, and `node scripts/build.mjs --check` fails when either drifts.
 export const REFERENCE_HEADING = '## Reference';
-const MARK = '<!-- Written by scripts/build.mjs from dist/vici-tokens.css, dist/vici.css, the docs pages and src/icons; edit those, not this section. -->';
+const MARK = '<!-- Written by scripts/build.mjs from what it builds out of src/tokens, src/css, src/docs and src/icons; change those sources, not this section. -->';
 
 /** DESIGN.md with its reference written anew: the text above the reference's heading, then the reference. */
 export function designWithReference(md, reference) {
@@ -43,12 +43,64 @@ export function designWithReference(md, reference) {
 }
 
 /**
- * The rules of a stylesheet (scripts/lib/shape.mjs reads them), each { selector, own }: `own` is its declarations
- * as text, without the rules nested in it.
+ * The rules of a stylesheet (scripts/lib/shape.mjs reads them), each { selector, own, context }: `own` is its
+ * declarations as text, without the rules nested in it, and `context` the at-rules around it. The at-rules that hold
+ * declarations themselves (@page and its margin boxes) come as rules too, their prelude as the selector.
  */
 function cssRules(css) {
-  return parseRules(css).map((r) => ({ selector: r.selector, own: r.declarations.map(([p, v]) => `${p}: ${v};`).join('\n') }));
+  return parseRules(css, { atBlocks: true }).map((r) => ({ selector: r.selector, own: r.declarations.map(([p, v]) => `${p}: ${v};`).join('\n'), context: r.context }));
 }
+
+/** A selector with its :is() and :where() lists read as the selectors they stand for. */
+function expandIs(selector) {
+  const at = selector.search(/:(?:is|where)\(/);
+  if (at < 0) return [selector];
+  const open = selector.indexOf('(', at);
+  let end = open;
+  for (let depth = 0; end < selector.length; end++) {
+    if (selector[end] === '(') depth++;
+    else if (selector[end] === ')' && --depth === 0) break;
+  }
+  return splitTop(selector.slice(open + 1, end)).flatMap((alt) => expandIs(selector.slice(0, at) + alt + selector.slice(end + 1)));
+}
+
+/** The compound selectors of a selector, split at its combinators; what a :has() holds follows its compound. */
+function compounds(selector) {
+  const out = [];
+  let buf = '';
+  let depth = 0;
+  let bracket = 0;
+  const push = () => {
+    if (!buf) return;
+    const inner = [];
+    let at = buf.indexOf(':has(');
+    while (at >= 0) {
+      let end = at + 4;
+      for (let d = 0; end < buf.length; end++) {
+        if (buf[end] === '(') d++;
+        else if (buf[end] === ')' && --d === 0) break;
+      }
+      inner.push(...splitTop(buf.slice(at + 5, end)).flatMap(compounds));
+      buf = buf.slice(0, at) + buf.slice(end + 1);
+      at = buf.indexOf(':has(');
+    }
+    out.push(buf, ...inner);
+    buf = '';
+  };
+  for (const ch of selector) {
+    if (ch === '(') depth++;
+    else if (ch === ')') depth--;
+    else if (ch === '[') bracket++;
+    else if (ch === ']') bracket--;
+    if (!depth && !bracket && /[\s>+~]/.test(ch)) { push(); continue; }
+    buf += ch;
+  }
+  push();
+  return out;
+}
+
+/** The at-rule conditions a rule holds under that a page can meet: media, container and support queries. */
+const conditionsOf = (rule) => rule.context.filter((c) => /^@(?:media|container|supports)\b/.test(c));
 
 /** The var() reads in a declaration text: [name, fallback or null], nested parentheses kept whole. */
 function varReads(text) {
@@ -125,26 +177,43 @@ export function designReference({ tokensCss, css, icons, places, pages }) {
   const tokenNames = new Set([...tokensCss.matchAll(/(--vc-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
   const isKnob = (name) => name === '--value' || (name.startsWith('--vc-') && !tokenNames.has(name) && !name.startsWith('--vc-svg-'));
   const knobs = new Map();
-  const knob = (name) => { if (!knobs.has(name)) knobs.set(name, { defaults: new Set(), readers: new Set() }); return knobs.get(name); };
-  const readers = (selector) => {
-    const found = [...selector.matchAll(/\.(vc-[a-z0-9_-]+)/g)].map((m) => `.${blockOf(m[1])}`).filter((c) => c !== `.${SCRIPT_CLASS}`);
-    return found.length ? found : [selector.split(',')[0].trim()];
+  const knob = (name) => { if (!knobs.has(name)) knobs.set(name, { fallbacks: new Map(), sets: [], readers: new Set() }); return knobs.get(name); };
+  // Who reads a knob: the blocks in a rule's selector; for an at-rule's own declarations, the @page they print on.
+  const readers = (rule) => {
+    if (rule.selector.startsWith('@')) return [[...rule.context, rule.selector].find((s) => s.startsWith('@page')) || rule.selector];
+    const found = [...rule.selector.matchAll(/\.(vc-[a-z0-9_-]+)/g)].map((m) => `.${blockOf(m[1])}`).filter((c) => c !== `.${SCRIPT_CLASS}`);
+    return found.length ? found : [rule.selector.split(',')[0].trim()];
   };
+  // Where a value is set: the rule's selector, and the conditions it holds under.
+  const where = (rule) => `${code(rule.selector)}${conditionsOf(rule).length ? ` under ${conditionsOf(rule).map(code).join(' and ')}` : ''}`;
   for (const rule of rules) {
     for (const [name, fallback] of varReads(rule.own)) {
       if (!isKnob(name)) continue;
       const k = knob(name);
-      if (fallback !== null) k.defaults.add(fallback);
-      for (const r of readers(rule.selector)) k.readers.add(r);
+      const by = readers(rule);
+      for (const r of by) k.readers.add(r);
+      if (fallback !== null) { if (!k.fallbacks.has(fallback)) k.fallbacks.set(fallback, new Set()); k.fallbacks.get(fallback).add(by[0]); }
     }
-    for (const m of rule.own.matchAll(/(--vc-[a-z0-9-]+)\s*:\s*([^;]+)/g)) if (isKnob(m[1]) && !/^var\(--_/.test(m[2].trim())) knob(m[1]).defaults.add(m[2].trim());
+    for (const m of rule.own.matchAll(/(--vc-[a-z0-9-]+)\s*:\s*([^;]+)/g)) if (isKnob(m[1]) && !/^var\(--_/.test(m[2].trim())) knob(m[1]).sets.push([m[2].trim(), rule]);
   }
-  const knobRows = [...knobs].sort(([a], [b]) => a.localeCompare(b)).map(([name, k]) =>
-    `| ${code(name)} | ${k.defaults.size ? [...k.defaults].map((d) => code(d)).join(', ') : 'unset'} | ${[...k.readers].sort().map((r) => code(r)).join(', ') || '—'} |`).map(cellRow);
+  // The default is what the readers fall back to when nothing sets the knob, by reader where they differ; a knob
+  // read without a fallback takes the value its own block sets on itself. Every other value is set elsewhere.
+  const knobRows = [...knobs].sort(([a], [b]) => a.localeCompare(b)).map(([name, k]) => {
+    let sets = k.sets;
+    let fallback;
+    if (k.fallbacks.size === 1) fallback = code([...k.fallbacks.keys()][0]);
+    else if (k.fallbacks.size) fallback = [...k.fallbacks].map(([v, by]) => `${code(v)} in ${[...by].map(code).join(', ')}`).join('; ');
+    else {
+      const own = sets.filter(([, rule]) => /^\.vc-[a-z0-9-]+$/.test(rule.selector) && k.readers.has(rule.selector) && !conditionsOf(rule).length);
+      fallback = own.length ? own.map(([v]) => code(v)).join(', ') : 'unset';
+      sets = sets.filter((s) => !own.includes(s));
+    }
+    const elsewhere = [...new Set(sets.map(([v, rule]) => `${code(v)} on ${where(rule)}`))].join('; ') || '—';
+    return cellRow(`| ${code(name)} | ${fallback} | ${elsewhere} | ${[...k.readers].sort().map((r) => code(r)).join(', ') || '—'} |`);
+  });
 
   // Blocks: every class the stylesheet styles, grouped under its block, with the states written onto it.
   const blocks = new Map();
-  const STATE = /\.(vc-[a-z0-9_-]+)((?:\[[^\]]+\]|\.is-[a-z-]+|:(?:disabled|checked|indeterminate|invalid|read-only|placeholder-shown|popover-open|open|modal|empty))+)/g;
   const iconVariants = new Set(icons.map((n) => `--${n}`));
   // A part is listed when the stylesheet styles it bare; one styled only in its variants (vc-timeline__item--done on
   // an li) is no class a page writes on its own.
@@ -160,23 +229,47 @@ export function designReference({ tokensCss, css, icons, places, pages }) {
       if (rest.startsWith('__')) { const [part, variant] = rest.slice(2).split('--'); if (bare.has(`${block}__${part}`)) b.parts.add(`__${part}`); if (variant) b.variants.add(`__${part}--${variant}`); }
       else if (rest.startsWith('--') && !(block === 'vc-icon' && iconVariants.has(rest))) b.variants.add(rest);
     }
-    for (const m of rule.selector.matchAll(STATE)) {
-      const b = blocks.get(blockOf(m[1]));
-      if (!b) continue;
-      // [style*=…] reads a knob's value from the markup (a progress bar at 0), no state a page writes.
-      for (const s of m[2].match(/\[[^\]]+\]|\.is-[a-z-]+|:[a-z-]+/g)) if (!s.startsWith('[style')) b.states.add(s.replace(/"/g, "'"));
-    }
-    // A state an element inside a block carries (tr.is-point, tr[aria-selected='true'] in a .vc-table), outside :not().
-    // It belongs to the nearest block before it in the selector (.vc-js .vc-header__nav a[aria-current]: the header).
-    for (const part of rule.selector.split(',')) {
-      const plain = part.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '');
-      for (const m of plain.matchAll(/(?<![\w-])([a-z][a-z0-9]*)((?:\[(?:aria|data)-[^\]]+\]|\.is-[a-z-]+)+)/g)) {
-        if (/data-(theme|vc-print|vc-margin)/.test(m[2])) continue;
-        const owner = [...plain.slice(0, m.index).matchAll(/\.(vc-[a-z0-9_-]+)/g)].map((c) => blockOf(c[1])).filter((c) => c !== SCRIPT_CLASS).at(-1);
-        if (owner && blocks.has(owner)) blocks.get(owner).states.add(`${m[1]}${m[2].replace(/"/g, "'")}`);
-      }
+  }
+  // States: every attribute, `.is-` class and control state in a selector, outside :not(), on the block itself, on one
+  // of its parts or variants (__cell[aria-pressed='true']) or on an element in it (th[aria-sort], input:checked); a
+  // state on an element belongs to the nearest block before it in the selector, or else the first one after it
+  // ([aria-sort='ascending'] > .vc-table__sort). :is() and :where() lists are read as the selectors they stand for,
+  // and what a :has() holds as part of the selector. Attributes that say what an element is (type, role, popover), not
+  // what state it is in, count only beside a state, and [style*=…] reads a knob from the markup, no state a page writes.
+  const CONTROL = /:(?:checked|disabled|indeterminate|invalid|read-only|placeholder-shown|popover-open|open|modal|empty)\b/g;
+  const STRUCTURE = /^\[(?:type|role|popover|popovertarget|href|id|class|lang|dir|for|style|data-theme|data-vc-print|data-vc-margin-boxes)\b/;
+  for (const rule of rules) {
+    if (rule.selector.startsWith('@')) continue;
+    for (const part of splitTop(rule.selector).flatMap((s) => expandIs(s.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '')))) {
+      const parts = compounds(part).map((c) => {
+        const vc = [...c.matchAll(/\.(vc-[a-z0-9_-]+)/g)].map((m) => m[1]).find((n) => blockOf(n) !== SCRIPT_CLASS);
+        const attrs = c.match(/\[[^\]]+\]/g) || [];
+        const states = [...attrs.filter((a) => !STRUCTURE.test(a)), ...(c.match(/\.is-[a-z-]+/g) || []), ...(c.match(CONTROL) || [])];
+        if (/\[data-theme|\[data-vc-print|\[data-vc-margin/.test(c)) states.length = 0;
+        const subject = vc ? vc.slice(blockOf(vc).length) : (c.match(/^[a-z][a-z0-9]*/) || [''])[0];
+        const label = `${subject}${attrs.filter((a) => !a.startsWith('[style')).join('')}${(c.match(/\.is-[a-z-]+/g) || []).join('')}${(c.match(CONTROL) || []).join('')}`;
+        return { block: vc && blockOf(vc), state: states.length ? label.replace(/"/g, "'") : null };
+      });
+      parts.forEach((p, i) => {
+        if (!p.state) return;
+        const owner = p.block || parts.slice(0, i).map((q) => q.block).filter(Boolean).at(-1) || parts.slice(i + 1).map((q) => q.block).find(Boolean);
+        if (owner && blocks.has(owner)) blocks.get(owner).states.add(p.state);
+      });
     }
   }
+
+  // Breakpoints: every width and height the stylesheet queries, with the blocks the rules under it style.
+  const queries = new Map();
+  for (const rule of rules) {
+    const sizes = rule.context.filter((c) => /^@(?:media|container)\b/.test(c) && /\b(?:min-|max-)?(?:width|height|inline-size|block-size)\b/.test(c));
+    if (!sizes.length) continue;
+    const key = sizes.join(' and ');
+    if (!queries.has(key)) queries.set(key, new Set());
+    for (const m of rule.selector.matchAll(/\.(vc-[a-z0-9_-]+)/g)) if (blockOf(m[1]) !== SCRIPT_CLASS) queries.get(key).add(`.${blockOf(m[1])}`);
+  }
+  const firstSize = (q) => { const m = q.match(/(\d+(?:\.\d+)?)(px|em|rem)/); return m ? Number(m[1]) * (m[2] === 'px' ? 1 : 16) : 0; };
+  const queryRows = [...queries].filter(([, b]) => b.size).sort(([a], [b]) => firstSize(a) - firstSize(b) || a.localeCompare(b))
+    .map(([q, b]) => cellRow(`| ${code(q)} | ${[...b].sort().map(code).join(', ')} |`));
   const pageOf = (block) => {
     const place = places.get(block);
     const page = place && pages[place.page];
@@ -191,7 +284,7 @@ export function designReference({ tokensCss, css, icons, places, pages }) {
     '',
     MARK,
     '',
-    `What Vici ships, name by name, as the build writes it from the files a page links: every custom property, the knobs a page sets, every block with its parts, variants and states and the docs page that shows its markup, and the ${icons.length} icons. The sections above say what each is for.`,
+    `What Vici ships, name by name, as the build writes it from the files a page links: every custom property, the knobs a page sets, every block with its parts, variants and states and the docs page that shows its markup, every breakpoint, and the ${icons.length} icons. The sections above say what each is for.`,
     '',
     '### Colours by theme',
     '',
@@ -211,19 +304,27 @@ export function designReference({ tokensCss, css, icons, places, pages }) {
     '',
     '### Knobs',
     '',
-    'The custom properties a component reads that are no token, so a page sets them on the element to change it: the first value is the default, the others are set by the component\'s variants. `--value` (0 to 100) is the one without the `--vc-` prefix.',
+    'The custom properties a component reads that are no token, so a page sets them on the element to change it. The default is what the component falls back to when nothing sets the knob, by reader where readers differ, or, for a knob read without a fallback, what its block sets on itself; every other value Vici sets is listed with the selector that sets it and the condition it holds under. `--value` takes 0 to 100, `--vc-step-fill` and `--vc-slider-value` 0 to 1, and `--vc-bars-ticks` counts the intervals of the axis; `--value` is the one without the `--vc-` prefix.',
     '',
-    '| Knob | Values Vici sets or falls back to | Read by |',
-    '| --- | --- | --- |',
+    '| Knob | Default | Set elsewhere | Read by |',
+    '| --- | --- | --- | --- |',
     ...knobRows,
     '',
     '### Blocks',
     '',
-    `Every class \`dist/vici.css\` styles, ${blocks.size} blocks with their parts (\`__\`) and variants (\`--\`), the states written onto them (attributes, \`.is-\` classes and the states of controls), and a section of the docs that shows its markup. One class is left out: \`.vc-js\`, which \`vici.js\` sets on \`<html>\` while it runs, so its rules apply only with the script.`,
+    `Every class \`dist/vici.css\` styles, ${blocks.size} blocks with their parts (\`__\`) and variants (\`--\`), the states written onto them (attributes, \`.is-\` classes and the states of controls, on the block, on a part or variant, or on an element in it), and a section of the docs that shows its markup. One class is left out: \`.vc-js\`, which \`vici.js\` sets on \`<html>\` while it runs, so its rules apply only with the script.`,
     '',
     '| Block | Parts | Variants | States | Shown on |',
     '| --- | --- | --- | --- | --- |',
     ...blockRows,
+    '',
+    '### Breakpoints',
+    '',
+    `Every width and height \`dist/vici.css\` queries, ${queryRows.length} media and container queries, with the blocks whose rules hold under each; Layout says what changes at the main ones.`,
+    '',
+    '| Query | Blocks |',
+    '| --- | --- |',
+    ...queryRows,
     '',
     '### Icons',
     '',
