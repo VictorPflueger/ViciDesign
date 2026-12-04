@@ -15,7 +15,7 @@ This file is the working record of Vici's rebuild on the branch `rework/ground-u
 | 6. Make Vici travel | In progress: Tasks 20 and 21 complete, next Task 22 |
 | 7. Verify and deliver (Stop 3) | Not started |
 
-Now: Phase 6, Task 22, the release. Done: the migration guide (G40), the 2.0.0 entry in CHANGELOG.md (G39), version 2.0.0 everywhere (G38), and EGM round 1 on DESIGN.md, the migration guide and the skill, every Blocker and Major fixed (reports in `rework/egm/`, the EGM table under Reviews). Next: EGM round 2 on each of the three documents, with fresh reviewers in the same configuration, and further rounds until each has two clean rounds in a row; then write "- <document>: converged after round N" in the EGM section, which G30's oracle now asks for. Then Task 22's verification (build, `npm run check`, `check:render`, Impeccable's detector on the changed pages, every gate re-run), its "Task 22: complete" line with the rulings below, and Phase 7 (Task 23).
+Now: Phase 6, Task 22, the release. Done: the migration guide (G40), the 2.0.0 entry in CHANGELOG.md (G39), version 2.0.0 everywhere (G38), EGM round 1 on DESIGN.md, the migration guide and the skill with every Blocker and Major fixed, the gates re-approved in a new chat (43 of 53 met), and EGM round 2's reviews: not clean on any of the three documents. Its findings, each with its category and planned fix, are in `rework/egm/*-round-2.md`; DESIGN.md has the most (both reviewers read it as a brief of the look, not a specification to rebuild from). Next: apply round 2's fixes (the skill and `check-page.mjs`, then the migration guide and `renamed.json`, then DESIGN.md with a reference the build writes into it), turning each "Planned" into its resolution and the Blockers and Majors into rows of the EGM table; then round 3 with fresh reviewers in the same configuration, and further rounds until each document has two clean rounds in a row, at most five; then write "- <document>: converged after round N" in the EGM section, which G30's oracle asks for. Then Task 22's verification (build, `npm run check`, `check:render`, Impeccable's detector on the changed pages, every gate re-run), its "Task 22: complete" line with the rulings below, and Phase 7 (Task 23).
 
 To resume in a new chat, paste: `Continue the ViciDesign ground-up rebuild: clone VictorPflueger/ViciDesign, check out rework/ground-up, read REWORK.md (status first) and rework/BRIEF.md, re-approve rework/GATES.md with unlazy, and carry on from "Now".`
 
@@ -931,6 +931,8 @@ ux-design:ux-heuristics' trunk test, Task 19, 4 December 2026, judged from the r
 ### EGM
 
 Round 1 (4 December 2026), with the reports in `rework/egm/`: not clean on any of the three documents, so round 2 runs next on each, with fresh reviewers, until two clean rounds in a row.
+
+Round 2 (4 December 2026, in a new chat), the same configuration with six fresh reviewers, all completed: not clean on any document. DESIGN.md 10 Blockers and 28 Majors, the migration guide 18 Majors, the skill 1 Blocker and 16 Majors, as the two reviewers of each counted them; the reports merge them into one id per subject (`rework/egm/*-round-2.md`), and each Blocker and Major joins the table below once it is resolved.
 
 | Document | Finding | Severity | Status |
 |---|---|---|---|
