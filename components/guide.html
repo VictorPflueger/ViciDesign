@@ -223,7 +223,7 @@
 </ul>
 
 <h2 id="content-format">Content format</h2>
-<p>The guide is HTML in the page: a <code>vc-dialog</code> with one section per chapter. It needs no inline script, works under a strict content security policy, and the build can read it. <code>vici.js</code> builds the rail from the sections.</p>
+<p>The guide is HTML in the page: a <code>vc-dialog</code> with one section per chapter. It needs no inline script, works under a strict content security policy, and the build can read it. <code>vici.js</code> builds the rail from the sections. Its markup comes before the byline, which ends the page; <code>guideProblems()</code> fails a guide that comes after it.</p>
 <pre><code>&lt;button type="button" class="vc-button vc-button--secondary" data-vc-guide-open="guide"&gt;
   &lt;span class="vc-icon vc-icon--info" aria-hidden="true"&gt;&lt;/span&gt;How it works
 &lt;/button&gt;
@@ -438,6 +438,7 @@ try {
   <li>The rail's items are buttons, and the current one has <code>aria-current="step"</code>.</li>
   <li>The footer shows the count in tabular figures, Back, which is disabled on the first chapter, and Next. On the last chapter Next closes the guide.</li>
   <li>Chapters change without animation, and the rail's squares keep their outlines in Windows contrast themes.</li>
+  <li>With scripting off, the guide stands in the page where its markup sits: its title on the band, then every chapter in order, without the close button, the count, Back and Next.</li>
 </ul>
 
 <h2 id="opening">Opening</h2>

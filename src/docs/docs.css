@@ -257,6 +257,9 @@
 }
 .doc-steps p { margin: 0; max-width: 44rem; }
 @media (max-width: 40rem) { .doc-steps > li { grid-template-columns: minmax(0, 1fr); } }
+/* Steps that carry code (Move from 1.x): the name over what to do, so a command keeps the column's whole width. */
+.doc-steps--stacked > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-3); }
+.doc-steps--stacked .vc-code { margin-bottom: 0; }
 
 /* ---------------------------------------------------------------- demos */
 .doc-demo {

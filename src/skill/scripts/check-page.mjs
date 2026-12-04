@@ -5,7 +5,8 @@
 //
 // The checks live in the clone's scripts/lib/. Without --vici the clone is ../ViciDesign beside the page's folder,
 // where the agent brief puts it. --website leaves out the How it works guide, which websites don't have. Every check
-// that applies prints a line; the page passes when the last line reads PAGE OK.
+// that applies prints a line; the page passes when the last line reads PAGE OK. The first lists every name from Vici 1.x
+// the page still uses, with what replaces it, for a page that moves to 2.0.
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -28,6 +29,7 @@ const lib = (file) => import(pathToFileURL(join(clone, 'scripts/lib', file)).hre
 
 // [name, file, function, applies to this page?]
 const CHECKS = [
+  ['names from Vici 1.x', 'migration.mjs', 'legacyNameProblems', true],
   ['byline', 'byline.mjs', 'bylineProblems', true],
   ['writing', 'writing.mjs', 'writingProblems', true],
   ['How it works guide', 'guide.mjs', 'guideProblems', !flag('--website')],

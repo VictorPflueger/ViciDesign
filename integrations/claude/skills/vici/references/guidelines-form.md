@@ -143,4 +143,4 @@ Vici 1.x was built on the hexagon, with hex capsules for pills, honeycomb layout
 | `vc-progress-hex` | `vc-progress` |
 | `vc-shadow-sm`, `vc-shadow-md` | `vc-border` |
 
-For custom properties, `src/tokens/renamed.json` in the repository names each one that 2.0 renames or removes, with its replacement.
+[Move from 1.x](start-migration.md#names) names every class and custom property 2.0 renames or removes, with what takes its place, and says how a page moves.

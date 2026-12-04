@@ -112,7 +112,7 @@ A guide has three to eight chapters, and four to six read best. The first two an
 
 ## Content format
 
-The guide is HTML in the page: a `vc-dialog` with one section per chapter. It needs no inline script, works under a strict content security policy, and the build can read it. `vici.js` builds the rail from the sections.
+The guide is HTML in the page: a `vc-dialog` with one section per chapter. It needs no inline script, works under a strict content security policy, and the build can read it. `vici.js` builds the rail from the sections. Its markup comes before the byline, which ends the page; `guideProblems()` fails a guide that comes after it.
 
 ```html
 <button type="button" class="vc-button vc-button--secondary" data-vc-guide-open="guide">
@@ -275,6 +275,7 @@ The switch itself shows the other button and leaves the open state alone. Duty R
 - The rail's items are buttons, and the current one has `aria-current="step"`.
 - The footer shows the count in tabular figures, Back, which is disabled on the first chapter, and Next. On the last chapter Next closes the guide.
 - Chapters change without animation, and the rail's squares keep their outlines in Windows contrast themes.
+- With scripting off, the guide stands in the page where its markup sits: its title on the band, then every chapter in order, without the close button, the count, Back and Next.
 
 ## Opening
 

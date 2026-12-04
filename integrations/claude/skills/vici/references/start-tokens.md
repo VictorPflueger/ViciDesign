@@ -142,7 +142,6 @@ Tokens come in three layers: primitives hold the raw values, semantic tokens giv
 | `--vc-tracking-display` | `-0.028em` |  |
 | `--vc-tracking-heading` | `-0.016em` |  |
 | `--vc-tracking-normal` | `0em` |  |
-| `--vc-tracking-caps` | `0.09em` |  |
 
 ### Space
 

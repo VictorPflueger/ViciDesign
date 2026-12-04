@@ -76,20 +76,13 @@ function themeAssets(theme) {
   ];
 }
 
-// 1.x names that 2.0 renames or removes (src/tokens/renamed.json), emitted as aliases while the rebuild runs.
-const renamed = JSON.parse(read('src/tokens/renamed.json'));
-const entries = (o) => Object.entries(o || {}).filter(([k]) => !k.startsWith('$'));
-const STEP_NAMES = Object.keys(tokens.color.merlot).filter((k) => !k.startsWith('$'));
-const familyAliases = () => [...entries(renamed.families), ...entries(renamed.removedFamilies)]
-  .flatMap(([from, to]) => STEP_NAMES.map((s) => `  --vc-${from}-${s}: var(--vc-${to}-${s});`));
-const propertyAliases = () => entries(renamed.properties).map(([from, to]) => `  ${from}: var(${to});`);
-
+// 2.0.0 emits no 1.x name: src/tokens/renamed.json says what replaces each, and the migration guide lists them.
 function themeBlock(theme) {
   const lines = [`  color-scheme: ${theme};`];
   for (const [path, tok] of Object.entries(flat)) {
     if (path.startsWith(`theme.${theme}.`)) lines.push(`  ${varName(path)}: ${cssValue(tok, path)};`);
   }
-  return [...lines, ...shadowCss(theme), ...themeAssets(theme), '  /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */', ...propertyAliases()];
+  return [...lines, ...shadowCss(theme), ...themeAssets(theme)];
 }
 
 function tokensCss() {
@@ -98,7 +91,6 @@ function tokensCss() {
     if (path.startsWith('theme.') || path.startsWith('shadow.')) continue;
     prim.push(`  ${varName(path)}: ${cssValue(tok, path)};`);
   }
-  prim.push('  /* 1.x ramps, aliased until 2.0.0 (src/tokens/renamed.json) */', ...familyAliases());
   const light = themeBlock('light');
   const dark = themeBlock('dark');
   const indent = (arr) => arr.map((l) => '  ' + l).join('\n');

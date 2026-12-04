@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="vici-build">
+  <title>Move from 1.x · Vici Design System</title>
+  <meta name="description" content="Move a page built on Vici 1.x to 2.0: replace its copy of Vici, then the 1.x names the checks find, each with what takes its place. Every class and custom property 2.0 renames or removes is listed here.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#250010">
+  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/vici.css">
+  <link rel="stylesheet" href="../assets/docs/docs.css">
+  <script>try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="../dist/vici.js" defer></script>
+  <script src="../assets/docs/docs.js" defer></script>
+</head>
+<body class="doc">
+  <a class="vc-skip-link" href="#main">Skip to content</a>
+  <header class="vc-header doc-header">
+    <div class="vc-header__inner">
+      <span class="vc-tooltip-anchor doc-sidebar-toggle-anchor">
+        <button type="button" class="vc-icon-button doc-sidebar-toggle" aria-controls="doc-sidebar" aria-expanded="false" aria-labelledby="doc-tip-nav">
+          <span class="vc-icon vc-icon--menu" aria-hidden="true"></span>
+        </button>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-nav">Open navigation</span>
+      </span>
+      <a class="vc-header__brand doc-brand" href="../index.html" aria-label="Vici, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24.55 15.48 73.84 69.63" width="27.57" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M35.86 32.71 L56.58 68.59" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><path d="M63.42 68.59 L79 41.6" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><polygon points="41.45,33.78 34,38.08 26.55,33.78 26.55,25.18 34,20.88 41.45,25.18" style="fill:var(--vc-text)"/><path d="M67.45 78.82 L60 83.12 L52.55 78.82 L52.55 70.22 L60 65.92 L67.45 70.22 Z M63.45 76.51 L60 78.5 L56.55 76.51 L56.55 72.53 L60 70.54 L63.45 72.53 Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M96.39 35.48 L86 41.48 L75.61 35.48 L75.61 23.48 L86 17.48 L96.39 23.48 Z M92.39 33.17 L86 36.86 L79.61 33.17 L79.61 25.79 L86 22.1 L92.39 25.79 Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -712 1560 720" width="45.5" height="21" role="img" class="vc-wordmark"><title>Vici</title><path d="M222.25 0.0H397.0L613.0 -660.0H465.5L312.25 -113.75H309.25L153.75 -660.0H6.0ZM1100.0 13.75Q1162.75 13.75 1207.875 -3.875Q1253.0 -21.5 1281.375 -52.75Q1309.75 -84.0 1321.125 -124.375Q1332.5 -164.75 1328.25 -209.5L1202.75 -216.5Q1205.75 -185.75 1197.0 -156.375Q1188.25 -127.0 1165.5 -108.375Q1142.75 -89.75 1102.25 -89.75Q1063.75 -89.75 1035.75 -109.125Q1007.75 -128.5 992.5 -167.375Q977.25 -206.25 977.25 -263.75Q977.25 -308.5 986.125 -339.625Q995.0 -370.75 1011.0 -390.75Q1027.0 -410.75 1048.5 -420.0Q1070.0 -429.25 1095.25 -429.25Q1125.5 -429.25 1147.75 -416.625Q1170.0 -404.0 1182.0 -378.875Q1194.0 -353.75 1192.75 -315.75L1311.5 -326.5Q1318.0 -382.0 1296.75 -429.75Q1275.5 -477.5 1225.875 -507.5Q1176.25 -537.5 1097.0 -537.5Q1030.5 -537.5 982.0 -515.5Q933.5 -493.5 902.375 -454.125Q871.25 -414.75 856.0 -364.5Q840.75 -314.25 840.75 -257.25Q840.75 -200.5 856.0 -151.375Q871.25 -102.25 903.0 -65.0Q934.75 -27.75 983.875 -7.0Q1033.0 13.75 1100.0 13.75ZM649.0 0.0H784.5V-523.5H649.0ZM1376.0 0.0H1511.5V-523.5H1376.0ZM807.8148803710938 -637.5 762.0324096679688 -716.7974853515625H670.4675903320312L624.6851196289062 -637.5L670.4675903320312 -558.2025146484375H762.0324096679688ZM1534.8148193359375 -637.5 1489.032470703125 -716.7974853515625H1397.467529296875L1351.6851806640625 -637.5L1397.467529296875 -558.2025146484375H1489.032470703125Z" style="fill:currentColor"/></svg></a>
+      <nav class="vc-header__nav doc-header__nav" aria-label="Sections"><a href="../start/getting-started.html" aria-current="true">Start</a><a href="../guidelines/principles.html">Guidelines</a><a href="../components/exhibits.html">Components</a><a href="../brand/logo.html">Brand</a></nav>
+      <div class="vc-header__actions">
+        <button type="button" class="doc-search-open" data-doc-search-open aria-haspopup="dialog" aria-keyshortcuts="/">
+          <span class="vc-icon vc-icon--search" aria-hidden="true"></span><span class="doc-search-open__label">Search<span class="doc-search-open__more"> pages, classes and tokens</span></span><kbd class="doc-search-open__key" aria-hidden="true">/</kbd>
+        </button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="doc-tip-theme">
+            <span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span>
+            <span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span>
+          </button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-theme">Dark theme</span>
+        </span>
+      </div>
+    </div>
+  </header>
+  <nav class="vc-breadcrumb doc-here" aria-label="You are here"><ol><li><a href="../start/getting-started.html">Start</a></li><li><span aria-current="page">Move from 1.x</span></li></ol></nav>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html" aria-current="true">Start</a></li><li><a href="../guidelines/principles.html">Guidelines</a></li><li><a href="../components/exhibits.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Start</p><ul><li><a href="../start/getting-started.html">Getting started</a></li><li><a href="../start/starters.html">Starters</a></li><li><a href="../start/prototypes.html">Build a prototype</a></li><li><a href="../start/theming.html">Theming</a></li><li><a href="../start/integrations.html">Integrations</a></li><li><a href="../start/tokens.html">Tokens</a></li><li><a href="../start/migration.html" aria-current="page">Move from 1.x</a></li><li><a href="../start/licence.html">Licence</a></li></ul></nav>
+    </aside>
+    <div class="doc-scrim" data-doc-close-sidebar hidden></div>
+
+    <main class="doc-main" id="main" tabindex="-1">
+      <article class="doc-article">
+<header class="doc-hero">
+  <h1>Move from 1.x</h1>
+  <p class="vc-lead">2.0 keeps <mark>526 of 1.x’s 603 classes</mark>, so most of a page moves as it is. Replace its copy of Vici, then the 1.x names the checks find, each with what takes its place.</p>
+</header>
+
+<h2 id="before-you-begin">Before you begin</h2>
+<ul>
+  <li>Commit the page, so the move is one change you can read through and undo.</li>
+  <li>Clone the ViciDesign repository next to the page’s folder, as <a href="../start/getting-started.html#get-vici">Get Vici</a> shows, and check that its <code>package.json</code> reads <code>"version": "1.0.0"</code>. The clone holds the new <code>dist/</code> and <code>assets/</code> and the checks the steps run.</li>
+</ul>
+
+<ol class="doc-steps doc-steps--stacked">
+  <li><h2 data-toc="false" id="replace-vici">Replace vici/</h2><div class="vc-flow">
+    <p>From the page’s folder, swap 1.x’s two folders for 2.0’s. A 1.x copy may hold only some of their files; the copy brings them whole.</p>
+    <div class="vc-code">
+      <div class="vc-code__header"><span>Terminal</span><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-copy" data-vc-copy="#replace-vici-commands" aria-label="Copy the commands"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div>
+      <pre><code id="replace-vici-commands">rm -rf vici/dist vici/assets
+cp -R ../ViciDesign/dist ../ViciDesign/assets vici/</code></pre>
+    </div>
+  </div></li>
+  <li><h2 data-toc="false" id="list-the-1-x-names">List the 1.x names</h2><div class="vc-flow">
+    <p>Run Vici’s checks on the page. Add <code>--website</code> for a page without a How it works guide, such as a personal site.</p>
+    <div class="vc-code">
+      <div class="vc-code__header"><span>Terminal</span><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-copy" data-vc-copy="#check-page-command" aria-label="Copy the command"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div>
+      <pre><code id="check-page-command">node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs index.html</code></pre>
+    </div>
+    <p>The first check lists every 1.x name the page still uses, in its markup, its styles and its scripts, with what takes its place:</p>
+    <pre><code>✗ names from Vici 1.x:
+    uses .vc-tile from 1.x: 2.0 removes it; use a vc-card in a vc-grid
+    uses --vc-coral-700 from 1.x: 2.0 renames it --vc-red-700</code></pre>
+  </div></li>
+  <li><h2 data-toc="false" id="replace-each-name">Replace each name</h2><div class="vc-flow">
+    <p>Change each name as the check says. <a href="#names">Every name 2.0 renames or removes</a> lists them all.</p>
+  </div></li>
+  <li><h2 data-toc="false" id="put-the-guide-before-the-byline">Put the guide before the byline</h2><div class="vc-flow">
+    <p>In a prototype, demo, challenge or showcase, move the How it works guide’s <code>&lt;dialog&gt;</code> in front of the byline. With scripting off, 2.0 shows the guide’s chapters where its markup stands, so the byline still ends the page. The check names a guide that comes after it.</p>
+  </div></li>
+  <li><h2 data-toc="false" id="take-faces-and-colours-from-the-tokens">Take faces and colours from the tokens</h2><div class="vc-flow">
+    <p>Inter, Bricolage Grotesque and JetBrains Mono are gone. Where the page’s own CSS names one of them, use <code>var(--vc-font-text)</code> for Inter, <code>var(--vc-font-display)</code> for Bricolage Grotesque and <code>var(--vc-font-mono)</code> for JetBrains Mono. A colour it writes out as a 1.x value takes its token instead.</p>
+  </div></li>
+  <li><h2 data-toc="false" id="check-the-page">Check the page</h2><div class="vc-flow">
+    <p>Run the checks again until the last line reads <code>PAGE OK</code>. Then open the page at 1280 × 720 in light and dark, and look at the parts in <a href="#what-looks-different">What looks different</a>.</p>
+  </div></li>
+</ol>
+
+<h2 id="roll-back">Go back to 1.x</h2>
+<p>Until you commit the move, <code>git restore .</code> in the page’s folder puts back every file you changed, and <code>git clean -d -f vici</code> deletes the files 2.0 added. After the commit, <code>git revert</code> undoes it. The page uses only its own copy of Vici, so nothing outside its folder changes.</p>
+
+<h2 id="what-looks-different">What looks different</h2>
+<p>These parts keep their names and markup and look different in 2.0:</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>Parts that change their look and keep their names</caption>
+  <thead><tr><th scope="col">Part</th><th scope="col">In 2.0</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Typefaces</th><td>Source Serif 4 for headings, claims and key figures, Source Sans 3 for text and controls, Source Code Pro for code, in place of Bricolage Grotesque, Inter and JetBrains Mono. See <a href="../guidelines/typography.html">Typography</a>.</td></tr>
+    <tr><th scope="row">Corners</th><td>Square, without hexagons. Only the radio dot, the switch’s knob, the spinner and the ring’s orbit are round. See <a href="../guidelines/form.html">Form</a>.</td></tr>
+    <tr><th scope="row">Colour</th><td>White paper, merlot ink and warm greys, with the rose highlighter on the point. The status colours are red, amber, green and blue. See <a href="../guidelines/colour.html">Colour</a>.</td></tr>
+    <tr><th scope="row"><code>vc-header</code></th><td>The merlot band, 60&nbsp;px high. A <code>vc-stepper</code> on it is the run’s tracker, the current step marked in rose.</td></tr>
+    <tr><th scope="row"><code>vc-stat</code></th><td>A key figure without a box: its label, the number in the serif and a note.</td></tr>
+    <tr><th scope="row"><code>vc-card</code></th><td>A ruled panel without a shadow.</td></tr>
+    <tr><th scope="row"><code>vc-callout</code>, <code>vc-alert</code></th><td>Ruled in the colour of their status, on the page’s own ground.</td></tr>
+    <tr><th scope="row"><code>vc-tooltip</code></th><td>A square label without a pointer.</td></tr>
+    <tr><th scope="row"><code>vc-tag--feature</code> and the other <code>--feature</code> modifiers</th><td>The AI’s mark keeps its name and draws in the info colours, with the sparkle.</td></tr>
+    <tr><th scope="row">Charts</th><td>Grey, with one point in its own colour; six series at most, then a table. See <a href="../guidelines/data-viz.html">Exhibits and charts</a>.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>2.0 also adds the parts of an exhibit: a claim with its figure marked, key figures, numbered exhibits with their sources, bars and the decision bar. <a href="../start/prototypes.html">Build a prototype</a> shows a screen made of them, and the <a href="../changelog.html">changelog</a> lists every change.</p>
+
+<h2 id="names">Every name 2.0 renames or removes</h2>
+<p>Every other class and custom property keeps its name. A class is written with its dot, and a ramp’s <code>*</code> stands for its steps from 50 to 950. A knob is a custom property that Vici reads and a page sets, such as <code>--vc-ring-cell</code> on a ring.</p>
+<figure class="vc-exhibit">
+  <figcaption><span class="vc-exhibit__no">Exhibit 1</span> 526 of 1.x’s 603 classes keep their names</figcaption>
+  <div class="vc-table-wrap"><table class="vc-table">
+    <thead><tr><th scope="col">Names</th><th scope="col" class="vc-num">In 1.x</th><th scope="col" class="vc-num">Kept</th><th scope="col" class="vc-num">Renamed</th><th scope="col" class="vc-num">Removed</th></tr></thead>
+    <tbody><tr class="is-point"><th scope="row">Classes</th><td class="vc-num">603</td><td class="vc-num">526</td><td class="vc-num">3</td><td class="vc-num">74</td></tr><tr><th scope="row">Custom properties</th><td class="vc-num">409</td><td class="vc-num">289</td><td class="vc-num">59</td><td class="vc-num">61</td></tr><tr><th scope="row">Knobs, which a page sets</th><td class="vc-num">34</td><td class="vc-num">23</td><td class="vc-num">0</td><td class="vc-num">11</td></tr></tbody>
+  </table></div>
+  <p class="vc-exhibit__source">Source: <code>src/tokens/names-1x.json</code>, the names in 1.x’s last <code>dist/vici.css</code>, and <code>src/tokens/renamed.json</code>, against the stylesheet 2.0 ships.</p>
+</figure>
+<h3 id="classes">Classes</h3>
+<div class="vc-table-wrap"><table class="vc-table">
+  <caption>Classes 2.0 removes</caption>
+  <thead><tr><th scope="col">1.x</th><th scope="col">Use instead</th></tr></thead>
+  <tbody><tr><th scope="row"><code>.vc-avatar--apricot</code>, <code>.vc-avatar--coral</code>, <code>.vc-avatar--fjord</code>, <code>.vc-avatar--honey</code>, <code>.vc-avatar--lilac</code>, <code>.vc-avatar--sage</code>, <code>.vc-avatar--teal</code></th><td>Vc-avatar, with the person’s name beside it</td></tr><tr><th scope="row"><code>.vc-bg-honeycomb</code></th><td>A plain background, or <code>.vc-surface-subtle</code> for a grey ground</td></tr><tr><th scope="row"><code>.vc-capsule</code></th><td>The component itself, such as <code>.vc-tag</code> or <code>.vc-badge</code>, or a plain box</td></tr><tr><th scope="row"><code>.vc-card--elevated</code></th><td>Vc-card, a ruled panel; only what floats over the page has a shadow</td></tr><tr><th scope="row"><code>.vc-card--tinted</code></th><td>Vc-card--flat for a grey ground, and <code>.vc-mark</code> on the figure that is the point</td></tr><tr><th scope="row"><code>.vc-cell</code></th><td>The icon on its own (<code>.vc-icon</code>), sized with <code>.vc-icon--xs</code> to <code>.vc-icon--xl</code>; 2.0 sets no icon in a coloured shape</td></tr><tr><th scope="row"><code>.vc-cell--xs</code></th><td>Vc-icon--xs on the icon</td></tr><tr><th scope="row"><code>.vc-cell--sm</code></th><td>Vc-icon--sm on the icon</td></tr><tr><th scope="row"><code>.vc-cell--lg</code></th><td>Vc-icon--lg on the icon</td></tr><tr><th scope="row"><code>.vc-cell--xl</code>, <code>.vc-cell--2xl</code></th><td>Vc-icon--xl on the icon</td></tr><tr><th scope="row"><code>.vc-cell--solid</code></th><td>Nothing: the icon stands on its own, in the colour of its text</td></tr><tr><th scope="row"><code>.vc-cell--danger</code></th><td>Vc-badge--danger or <code>.vc-tag--danger</code>, which say the status in words as well</td></tr><tr><th scope="row"><code>.vc-cell--warning</code></th><td>Vc-badge--warning or <code>.vc-tag--warning</code>, which say the status in words as well</td></tr><tr><th scope="row"><code>.vc-cell--success</code></th><td>Vc-badge--success or <code>.vc-tag--success</code>, which say the status in words as well</td></tr><tr><th scope="row"><code>.vc-cell--info</code></th><td>Vc-badge--info or <code>.vc-tag--info</code>, which say the status in words as well</td></tr><tr><th scope="row"><code>.vc-cell--feature</code></th><td>Vc-badge--feature or <code>.vc-tag--feature</code>, the AI’s mark</td></tr><tr><th scope="row"><code>.vc-cell--merlot</code>, <code>.vc-cell--coral</code>, <code>.vc-cell--apricot</code>, <code>.vc-cell--honey</code>, <code>.vc-cell--sage</code>, <code>.vc-cell--teal</code>, <code>.vc-cell--fjord</code>, <code>.vc-cell--lilac</code></th><td>The icon on its own, in the colour of its text, with the category named in words</td></tr><tr><th scope="row"><code>.vc-divider--hex</code></th><td>Vc-divider</td></tr><tr><th scope="row"><code>.vc-hex</code>, <code>.vc-hex--pointy</code></th><td>A plain box, or the component itself, such as <code>.vc-badge</code> or <code>.vc-avatar</code></td></tr><tr><th scope="row"><code>.vc-hex-img</code></th><td>The image as it is, or <code>.vc-avatar</code> for a person’s portrait</td></tr><tr><th scope="row"><code>.vc-hex-ring</code></th><td>A plain box with a border</td></tr><tr><th scope="row"><code>.vc-honeycomb</code></th><td>Vc-grid</td></tr><tr><th scope="row"><code>.vc-progress-hex</code></th><td>Vc-progress, a bar: a <code>.vc-progress__bar</code> inside it, the same role and --value, and the number beside it in a <code>.vc-progress-field</code></td></tr><tr><th scope="row"><code>.vc-progress-hex--sm</code></th><td>Vc-progress--sm on a <code>.vc-progress</code> bar</td></tr><tr><th scope="row"><code>.vc-progress-hex--lg</code></th><td>Vc-progress--lg on a <code>.vc-progress</code> bar</td></tr><tr><th scope="row"><code>.vc-progress-hex--success</code></th><td>Vc-progress--success on a <code>.vc-progress</code> bar</td></tr><tr><th scope="row"><code>.vc-progress-hex--warning</code></th><td>Vc-progress--warning on a <code>.vc-progress</code> bar</td></tr><tr><th scope="row"><code>.vc-progress-hex--danger</code></th><td>Vc-progress--danger on a <code>.vc-progress</code> bar</td></tr><tr><th scope="row"><code>.vc-rounded</code></th><td>Nothing: every box in 2.0 is square</td></tr><tr><th scope="row"><code>.vc-shadow-sm</code>, <code>.vc-shadow-md</code></th><td>Vc-border, a ruled edge; only what floats over the page has a shadow</td></tr><tr><th scope="row"><code>.vc-skeleton--hex</code></th><td>Vc-skeleton, given a width and a height</td></tr><tr><th scope="row"><code>.vc-tag--merlot</code>, <code>.vc-tag--coral</code>, <code>.vc-tag--apricot</code>, <code>.vc-tag--honey</code>, <code>.vc-tag--sage</code>, <code>.vc-tag--teal</code>, <code>.vc-tag--fjord</code>, <code>.vc-tag--lilac</code></th><td>Vc-tag named by its word for a category, a status modifier such as <code>.vc-tag--danger</code> for a status, or <code>.vc-tag--accent</code> for a mark the screen carries</td></tr><tr><th scope="row"><code>.vc-tile</code>, <code>.vc-tile--solid</code>, <code>.vc-tile--ghost</code>, <code>.vc-tile--merlot</code>, <code>.vc-tile--coral</code>, <code>.vc-tile--apricot</code>, <code>.vc-tile--honey</code>, <code>.vc-tile--sage</code>, <code>.vc-tile--teal</code>, <code>.vc-tile--fjord</code>, <code>.vc-tile--lilac</code></th><td>A <code>.vc-card</code> in a <code>.vc-grid</code></td></tr><tr><th scope="row"><code>.vc-tint-merlot</code>, <code>.vc-tint-coral</code>, <code>.vc-tint-apricot</code>, <code>.vc-tint-honey</code>, <code>.vc-tint-sage</code>, <code>.vc-tint-teal</code>, <code>.vc-tint-fjord</code>, <code>.vc-tint-lilac</code></th><td>Vc-surface-subtle for a grey ground, or <code>.vc-mark</code> on the words that carry the point</td></tr></tbody>
+</table></div>
+<h3 id="custom-properties">Custom properties and knobs</h3>
+<div class="vc-table-wrap"><table class="vc-table">
+  <caption>Custom properties 2.0 renames</caption>
+  <thead><tr><th scope="col">1.x</th><th scope="col">2.0</th></tr></thead>
+  <tbody><tr><th scope="row"><code>--vc-feature-bg</code></th><td><code>--vc-info-bg</code></td></tr><tr><th scope="row"><code>--vc-feature-border</code></th><td><code>--vc-info-border</code></td></tr><tr><th scope="row"><code>--vc-feature-text</code></th><td><code>--vc-info-text</code></td></tr><tr><th scope="row"><code>--vc-feature-solid</code></th><td><code>--vc-info-solid</code></td></tr><tr><th scope="row"><code>--vc-feature-on-solid</code></th><td><code>--vc-info-on-solid</code></td></tr><tr><th scope="row"><code>--vc-accent-soft</code></th><td><code>--vc-highlight</code></td></tr><tr><th scope="row"><code>--vc-accent-soft-hover</code></th><td><code>--vc-surface-hover</code></td></tr><tr><th scope="row"><code>--vc-on-accent-soft</code></th><td><code>--vc-text</code></td></tr><tr><th scope="row"><code>--vc-night-accent</code></th><td><code>--vc-night-highlight</code></td></tr><tr><th scope="row"><code>--vc-night-feature</code></th><td><code>--vc-night-info</code></td></tr><tr><th scope="row"><code>--vc-font-size-2xs</code></th><td><code>--vc-font-size-xs</code></td></tr><tr><th scope="row"><code>--vc-ease-bounce</code></th><td><code>--vc-ease-standard</code></td></tr></tbody>
+</table></div>
+<div class="vc-table-wrap"><table class="vc-table">
+  <caption>Custom properties and knobs 2.0 removes</caption>
+  <thead><tr><th scope="col">1.x</th><th scope="col">Use instead</th></tr></thead>
+  <tbody><tr><th scope="row"><code>--vc-data-7</code>, <code>--vc-data-8</code></th><td>Six series at most, <code>--vc-data-1</code> to <code>--vc-data-6</code>, then a table or small multiples; <code>--vc-data-rest</code> for what is not the point</td></tr><tr><th scope="row"><code>--vc-data-pastel-1</code>, <code>--vc-data-pastel-2</code>, <code>--vc-data-pastel-3</code>, <code>--vc-data-pastel-4</code>, <code>--vc-data-pastel-5</code>, <code>--vc-data-pastel-6</code>, <code>--vc-data-pastel-7</code>, <code>--vc-data-pastel-8</code></th><td><code>--vc-bg-subtle</code> for a quiet ground; a chart is grey with one point</td></tr><tr><th scope="row"><code>--vc-hex</code>, <code>--vc-hex-ratio</code>, <code>--vc-hex-pointy</code></th><td>Nothing: 2.0 has no hexagons, so a box keeps its own width and height</td></tr><tr><th scope="row"><code>--vc-honeycomb-pattern</code>, <code>--vc-honeycomb-pattern-size</code></th><td>A plain background, or <code>.vc-surface-subtle</code> for a grey ground</td></tr><tr><th scope="row"><code>--vc-cell-2xs</code>, <code>--vc-cell-xs</code>, <code>--vc-cell-sm</code>, <code>--vc-cell-md</code>, <code>--vc-cell-lg</code>, <code>--vc-cell-xl</code>, <code>--vc-cell-2xl</code>, <code>--vc-cell-3xl</code></th><td><code>--vc-control-*</code> or <code>--vc-space-*</code> to size a square box</td></tr><tr><th scope="row"><code>--vc-shadow-sm</code>, <code>--vc-shadow-md</code></th><td><code>--vc-border</code> for a ruled edge; what floats over the page takes <code>--vc-shadow-lg</code></td></tr><tr><th scope="row"><code>--vc-progress-hex-size</code></th><td>Vc-progress--sm or <code>.vc-progress--lg</code> for a thinner or a thicker bar</td></tr><tr><th scope="row"><code>--vc-spin</code></th><td>Nothing: the spinner turns with rotate</td></tr><tr><th scope="row"><code>--vc-tracking-caps</code></th><td><code>--vc-tracking-normal</code>: labels are in sentence case, and a word written in capitals stays untracked</td></tr><tr><th scope="row"><code>--vc-capsule-height</code></th><td>Nothing: 2.0 has no capsules</td></tr><tr><th scope="row"><code>--vc-honeycomb-cell</code>, <code>--vc-honeycomb-cell-sm</code></th><td><code>--vc-grid-min</code> on a <code>.vc-grid</code></td></tr><tr><th scope="row"><code>--vc-honeycomb-cols</code>, <code>--vc-honeycomb-cols-sm</code></th><td><code>--vc-grid-min</code> on a <code>.vc-grid</code>, which fits as many columns as the width allows</td></tr><tr><th scope="row"><code>--vc-honeycomb-gap</code></th><td><code>--vc-grid-gap</code> on a <code>.vc-grid</code></td></tr><tr><th scope="row"><code>--vc-ring</code></th><td>Nothing: the hexagon ring is gone, and a plain box takes a border</td></tr><tr><th scope="row"><code>--vc-ring-cell</code>, <code>--vc-ring-cell-sm</code>, <code>--vc-ring-gap</code></th><td><code>--vc-ring-size</code>, the widest the ring’s orbit grows</td></tr><tr><th scope="row"><code>--vc-skeleton-hex</code></th><td>A width and a height on <code>.vc-skeleton</code></td></tr></tbody>
+</table></div>
+<h3 id="colour-ramps">Colour ramps</h3>
+<div class="vc-table-wrap"><table class="vc-table">
+  <caption>Colour ramps 2.0 renames or removes</caption>
+  <thead><tr><th scope="col">1.x</th><th scope="col">2.0</th></tr></thead>
+  <tbody><tr><th scope="row"><code>--vc-coral-*</code></th><td><code>--vc-red-*</code>, the same steps from 50 to 950</td></tr><tr><th scope="row"><code>--vc-honey-*</code></th><td><code>--vc-amber-*</code>, the same steps from 50 to 950</td></tr><tr><th scope="row"><code>--vc-sage-*</code></th><td><code>--vc-green-*</code>, the same steps from 50 to 950</td></tr><tr><th scope="row"><code>--vc-fjord-*</code></th><td><code>--vc-blue-*</code>, the same steps from 50 to 950</td></tr><tr><th scope="row"><code>--vc-apricot-*</code>, <code>--vc-teal-*</code>, <code>--vc-lilac-*</code></th><td><code>--vc-data-1</code> to <code>--vc-data-6</code> for a chart’s series, and a neutral <code>.vc-tag</code> named by its word for a category</td></tr></tbody>
+</table></div>
+<h3 id="icons">Icons</h3>
+<div class="vc-table-wrap"><table class="vc-table">
+  <caption>Icons 2.0 redraws under new names</caption>
+  <thead><tr><th scope="col">1.x</th><th scope="col">2.0</th></tr></thead>
+  <tbody><tr><th scope="row"><code>.vc-icon--hexagon</code><br><code>--vc-svg-hexagon</code><br><code>#vc-hexagon</code></th><td><span class="vc-icon vc-icon--square" aria-hidden="true"></span> <code>.vc-icon--square</code><br><code>--vc-svg-square</code><br><code>#vc-square</code></td></tr><tr><th scope="row"><code>.vc-icon--honeycomb</code><br><code>--vc-svg-honeycomb</code><br><code>#vc-honeycomb</code></th><td><span class="vc-icon vc-icon--grid" aria-hidden="true"></span> <code>.vc-icon--grid</code><br><code>--vc-svg-grid</code><br><code>#vc-grid</code></td></tr><tr><th scope="row"><code>.vc-icon--globe-hex</code><br><code>--vc-svg-globe-hex</code><br><code>#vc-globe-hex</code></th><td><span class="vc-icon vc-icon--globe" aria-hidden="true"></span> <code>.vc-icon--globe</code><br><code>--vc-svg-globe</code><br><code>#vc-globe</code></td></tr></tbody>
+</table></div>
+
+<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../start/tokens.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Token reference</span></a><a class="doc-pager__link doc-pager__link--next" href="../start/licence.html" rel="next"><span class="doc-pager__dir">Next</span><span>Licence</span></a></nav>
+      </article>
+<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#before-you-begin">Before you begin</a></li><li><a href="#roll-back">Go back to 1.x</a></li><li><a href="#what-looks-different">What looks different</a></li><li><a href="#names">Every name 2.0 renames or removes</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="vc-footer doc-footer">
+    <div class="vc-container vc-container--wide">
+      <div class="vc-footer__bottom">
+        <p class="vc-byline">
+  <span class="vc-byline__label">Built by</span>
+  <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+    <span class="vc-avatar vc-avatar--xs"><img src="../assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-byline__name">Victor Pflüger</span>
+    <img class="vc-platform-mark" src="../assets/marks/linkedin.png" alt="" width="840" height="779">
+    <span class="vc-visually-hidden"> on LinkedIn</span>
+  </a>
+  <span class="vc-tooltip-anchor">
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+    <span class="vc-tooltip" aria-hidden="true">Website</span>
+  </span>
+</p>
+        <span>Vici Design System v1.0.0 · code under the <a href="../start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="vc-dialog doc-search" id="doc-search" aria-labelledby="doc-search-label" data-doc-index="../assets/docs/search-index.js" data-doc-root="../">
+    <div class="doc-search__head">
+      <label class="doc-search__label" id="doc-search-label" for="doc-search-field">Search the docs</label>
+      <span class="vc-tooltip-anchor">
+        <button type="button" class="vc-icon-button" data-vc-close aria-labelledby="doc-tip-search-close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-search-close">Close</span>
+      </span>
+    </div>
+    <div class="doc-search__field">
+      <span class="vc-icon vc-icon--search" aria-hidden="true"></span>
+      <input class="vc-input" id="doc-search-field" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="doc-search-results" aria-describedby="doc-search-status" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="vc-stat, --vc-highlight or colour">
+    </div>
+    <p class="doc-search__status" id="doc-search-status" role="status">A page, a section, a class or a token, by its name.</p>
+    <ul class="doc-search__results" id="doc-search-results" role="listbox" aria-label="Results"></ul>
+    <p class="doc-search__none" hidden>Every class is listed on <a href="../components/classes.html">Classes A–Z</a>, and every token on <a href="../start/tokens.html#all-tokens">Tokens</a>.</p>
+  </dialog>
+</body>
+</html>

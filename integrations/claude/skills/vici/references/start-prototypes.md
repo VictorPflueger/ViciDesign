@@ -282,6 +282,7 @@ A prototype runs Vici's own checks over its pages, from the clone of the [ViciDe
 | A [live-run dialog](components-overlays.md#live-run) has its parts in order, a key field that forms and password managers leave alone, one setting chosen, a cap in view, the box unticked and a disabled start button with the AI notice beside it | `liveDialogProblems(html)` from `scripts/lib/live.mjs` |
 | A [drop zone](components-forms.md#drop-zone) keeps its file input in the tab order with the zone as its label, names what it accepts, carries its notice and names every file and why one is refused | `dropzoneProblems(html)` from `scripts/lib/dropzone.mjs` |
 | A [report](components-report.md) names its language, keeps the light theme, opens with its cover, ranks every page one level below the title, holds nothing a printed page can't use, and carries its fixed footer and the byline | `reportProblems(html)` from `scripts/lib/report.mjs` |
+| The page uses no class or custom property of Vici 1.x, and each one it still uses comes with what takes its place, as [Move from 1.x](start-migration.md) lists them | `legacyNameProblems(html)` from `scripts/lib/migration.mjs` |
 | The guide opens, moves and closes as it should in a browser | `node scripts/check-guide-render.mjs <folder> <page>`, or the address where the prototype is served |
 
 check-vici.mjs, in the prototype's folder

@@ -61,7 +61,7 @@ A page that already exists gets the three lines of [references/start-getting-sta
    node <skill>/scripts/check-page.mjs index.html
    ```
 
-   It runs the byline, writing, guide, AI notice, exhibit and count checks, and the check of each part the page uses, from the clone in `../ViciDesign`; `--vici <path>` points at another clone and `--website` leaves out the guide. Then test the guide in a browser with `node ../ViciDesign/scripts/check-guide-render.mjs . index.html`, and look at the page at 1920 × 1080 and 1280 × 720 in both themes. Done when the last line reads PAGE OK and nothing on screen is cut off or overlaps.
+   It lists any name from Vici 1.x the page still uses and runs the byline, writing, guide, AI notice, exhibit and count checks, and the check of each part the page uses, from the clone in `../ViciDesign`; `--vici <path>` points at another clone and `--website` leaves out the guide. Then test the guide in a browser with `node ../ViciDesign/scripts/check-guide-render.mjs . index.html`, and look at the page at 1920 × 1080 and 1280 × 720 in both themes. Done when the last line reads PAGE OK and nothing on screen is cut off or overlaps.
 7. Review it cold, as the partner who presents it tomorrow, the way [references/brief.md](references/brief.md) ends: the One Thing, every step walked as the dumbest user possible, then a verdict with cut, fix and keep lists. Done when the verdict reads ready.
 
 ## What every page keeps
@@ -76,7 +76,7 @@ Vici's classes already keep its look; a page's own rules keep it too when they t
 
 ## Upgrade a page to a newer Vici
 
-Replace `vici/dist/` and `vici/assets/` with the folders of the newer release, then run step 6 again. Across a major version, read the release's migration guide and `CHANGELOG.md` in its clone first, because classes and tokens change names.
+Replace `vici/dist/` and `vici/assets/` with the folders of the newer release, then run step 6 again. A page built on 1.x moves as [references/start-migration.md](references/start-migration.md) sets out: step 6's first check lists every 1.x name the page still uses with what takes its place, and the guide lists them all. Across a later major version, read that release's migration guide and `CHANGELOG.md` in its clone first, because classes and tokens change names.
 
 ## Charts, themes and diagrams
 

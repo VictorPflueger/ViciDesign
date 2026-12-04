@@ -28,6 +28,7 @@ Each starter is a whole page. From a clone of the repository beside your page, t
 - [Theming](https://victorpflueger.github.io/ViciDesign/start/theming.html): Light and dark themes, the theme toggle, theme islands such as the band, and how to override tokens without fighting the cascade.
 - [Integrations](https://victorpflueger.github.io/ViciDesign/start/integrations.html): Vici's palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, generated from the same tokens, grey with one point; and the vici plugin, which teaches Claude to build with Vici.
 - [Token reference](https://victorpflueger.github.io/ViciDesign/start/tokens.html): Every design token as a CSS custom property with its value, generated from src/tokens/tokens.json at build time: primitives, the two themes and the component values.
+- [Move from 1.x](https://victorpflueger.github.io/ViciDesign/start/migration.html): Move a page built on Vici 1.x to 2.0: replace its copy of Vici, then the 1.x names the checks find, each with what takes its place. Every class and custom property 2.0 renames or removes is listed here.
 - [Licence](https://victorpflueger.github.io/ViciDesign/start/licence.html): What you may do with Vici: MIT for the code, tokens, icons and docs; Victor Pflüger's name, portrait, logo and monogram reserved; the fonts under the SIL Open Font License; other brands' logos belong to them.
 
 ## Guidelines

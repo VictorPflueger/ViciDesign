@@ -15,6 +15,7 @@ import { writingProblems, BANNED } from './lib/writing.mjs';
 import { classPlaces } from './lib/search.mjs';
 import { markdownHtml } from './lib/markdown.mjs';
 import { PLUGIN_DIR, SKILL_DIR, VERBATIM, pluginProblems, markdownLinkProblems, markdownIds, placeholderProblems } from './lib/skill.mjs';
+import { NAMES_1X, migrationEntries, migrationProblems, legacyNameProblems, shippedNames } from './lib/migration.mjs';
 
 // ------------------------------------------------------------- writing rules
 // Prototypes import the rule from scripts/lib/writing.mjs; this export stays for older imports.
@@ -106,6 +107,8 @@ const REQUIRED = {
   'start/theming.html': ['theme-islands', 'override-tokens'],
   'start/integrations.html': ['streamlit', 'power-bi', 'python-matplotlib-and-plotly', 'tailwind-css-v4'],
   'start/tokens.html': ['all-tokens'],
+  // The migration guide: how a 1.x page moves, and every name 2.0 renames or removes (G40).
+  'start/migration.html': ['before-you-begin', 'roll-back', 'what-looks-different', 'names', 'classes', 'custom-properties', 'colour-ramps', 'icons'],
   // The docs shell: a 404 page that offers search, and the A–Z index of classes that search offers when it finds nothing.
   '404.html': [],
   'components/classes.html': [],
@@ -228,6 +231,49 @@ for (const page of pages) {
   rebuilt++;
   for (const problem of namesProblems(read(page))) failures.push(`${page} ${problem}`);
 }
+
+// The move from 1.x (scripts/lib/migration.mjs). Every name 1.x shipped (src/tokens/names-1x.json) that 2.0 no longer
+// ships has an entry in src/tokens/renamed.json with what replaces it; an entry names only 1.x names that 2.0 has
+// dropped, and a rename points at a name 2.0 ships; the migration guide names every entry. legacyNameProblems() finds
+// the 1.x names a page still uses, for a prototype that moves to 2.0 (the vici skill's check-page.mjs runs it).
+const MIGRATION_GUIDE = 'start/migration.html';
+{
+  const names = { classes: ['vc-a', 'vc-a--x', 'vc-b', 'vc-c'], properties: ['--vc-p', '--vc-q', '--vc-old-50', '--vc-old-100'], knobs: ['--vc-k'] };
+  const renamed = { families: { old: 'new' }, properties: { '--vc-p': '--vc-p2' }, removed: { '--vc-k': 'nothing' }, classes: { 'vc-a': 'vc-a2' }, removedClasses: { 'vc-a--x': 'a plain box' } };
+  const shipped = { classes: new Set(['vc-a2', 'vc-b', 'vc-c']), properties: new Set(['--vc-p2', '--vc-q', '--vc-new-50', '--vc-new-100']) };
+  const guide = '<code>.vc-a</code> <code>.vc-a--x</code> <code>--vc-p</code> <code>--vc-k</code> <code>--vc-old-*</code>';
+  const run = (over = {}) => migrationProblems({ renamed, names, ...shipped, guide, ...over });
+  const planted = {
+    'a 1.x class gone without an entry': run({ classes: new Set(['vc-a2', 'vc-b']) }),
+    'a 1.x name 2.0 still ships': run({ properties: new Set([...shipped.properties, '--vc-p']) }),
+    'a rename to a name 2.0 lacks': run({ properties: new Set(['--vc-q', '--vc-new-50', '--vc-new-100']) }),
+    'a ramp renamed to steps 2.0 lacks': run({ properties: new Set(['--vc-p2', '--vc-q', '--vc-new-50']) }),
+    'an entry for a name 1.x never shipped': run({ renamed: { ...renamed, removedClasses: { ...renamed.removedClasses, 'vc-z': 'a plain box' } } }),
+    'a name the guide leaves out': run({ guide: guide.replace('<code>.vc-a--x</code>', '') }),
+    'a ramp the guide leaves out': run({ guide: guide.replace('<code>--vc-old-*</code>', '') }),
+    'a replacement 2.0 lacks': run({ renamed: { ...renamed, removedClasses: { 'vc-a--x': 'vc-zz, a plain box' } } }),
+    'a replacement property 2.0 lacks': run({ renamed: { ...renamed, removed: { '--vc-k': '--vc-zz to size it' } } }),
+  };
+  const missed = Object.entries(planted).filter(([, found]) => !found.length).map(([k]) => k);
+  const clean = run();
+  const page1x = '<div class="vc-tile vc-tile--coral"><p style="color: var(--vc-coral-500)">x</p></div><style>.vc-hex { width: 2rem } :root { --vc-feature-bg: #fff; --vc-ring-cell: 6rem }</style><script>el.classList.add("vc-capsule"); getComputedStyle(el).getPropertyValue("--vc-data-7");</script>';
+  const legacy = legacyNameProblems(page1x).join('\n');
+  const legacyMissed = ['.vc-tile', '.vc-tile--coral', '--vc-coral-500', '.vc-hex', '--vc-feature-bg', '--vc-ring-cell', '.vc-capsule', '--vc-data-7'].filter((n) => !legacy.includes(`${n} `));
+  const legacyClean = legacyNameProblems('<p class="vc-lead">A <span class="vc-mark">mark</span></p><style>.vc-card { border-color: var(--vc-red-500) }</style><p>1.x had <code>.vc-hex</code> and <code>--vc-coral-500</code>.</p>');
+  if (missed.length || clean.length || legacyMissed.length || legacyClean.length) {
+    console.error(`self-test failed: the rule for the move from 1.x ${[
+      missed.length && `missed ${missed.join(', ')}`,
+      clean.length && `rejected a clean record: ${clean.join('; ')}`,
+      legacyMissed.length && `did not find ${legacyMissed.join(', ')} on a 1.x page`,
+      legacyClean.length && `found 1.x names on a 2.0 page: ${legacyClean.join('; ')}`,
+    ].filter(Boolean).join('; ')}`);
+    process.exit(1);
+  }
+}
+const shipped = shippedNames(css);
+for (const problem of migrationProblems({ ...shipped, guide: pages.includes(MIGRATION_GUIDE) ? read(MIGRATION_GUIDE) : null })) failures.push(`the move from 1.x: ${problem}`);
+if (!pages.includes(MIGRATION_GUIDE)) failures.push(`the move from 1.x: no migration guide at ${MIGRATION_GUIDE}`);
+for (const page of pages) for (const problem of legacyNameProblems(read(page))) failures.push(`${page} still ${problem}`);
 
 // Component pages lead with their code (Plan, section 4; D8): every demo on them shows its markup first, unfolded,
 // under the classes it uses, and what it renders after it.
@@ -485,6 +531,7 @@ console.log(`${pages.length} pages checked: metadata, unique ids, one h1 each, $
 console.log(`${componentDemos} demos on the component pages lead with their code, unfolded, under the classes they use (4 planted mistakes caught first).`);
 const pending = Object.entries(REBUILD_PENDING).map(([dir, task]) => `${dir} (${task})`);
 console.log(`${rebuilt} pages and starters rebuilt for 2.0 use only classes and custom properties 2.0 ships (3 planted names caught first); ${pending.length ? `still to rebuild: ${pending.join(', ')}` : 'none is left to rebuild'}.`);
+console.log(`The move from 1.x: the ${NAMES_1X.classes.length} classes, ${NAMES_1X.properties.length} custom properties and ${NAMES_1X.knobs.length} knobs of 1.x ship in 2.0 or have an entry in src/tokens/renamed.json; its ${migrationEntries().length} entries name only 1.x names 2.0 dropped, and replacements 2.0 ships; ${MIGRATION_GUIDE} names every one, and no page uses a 1.x name (9 planted mistakes in a record, and a page with 8 names from 1.x, caught first).`);
 console.log(`${redirects.length} moved addresses keep a redirect page to their successor (3 planted mistakes caught first), and no page links to one.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);

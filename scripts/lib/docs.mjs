@@ -13,6 +13,7 @@ import { pluginFiles } from './skill.mjs';
 import { contrast, hexToOklch, deltaOk, simulate } from './color.mjs';
 import { logoMarkSvg, viciWordmarkSvg } from './logos.mjs';
 import { SEPARATION, DANGER_SUCCESS_LIGHTNESS_GAP } from './separation.mjs';
+import { NAMES_1X, migrationEntries, entryFor, shippedNames, display, label } from './migration.mjs';
 
 const SECTIONS = ['Start', 'Guidelines', 'Components', 'Brand'];
 
@@ -268,6 +269,25 @@ function makeWidgets(ctx) {
   ${table}
   <p class="vc-exhibit__source">Source: ${source}</p>
 </figure>`;
+
+  // The move from 1.x, counted once: what became of each name 1.x shipped, by the stylesheet this build writes.
+  let moved;
+  const migration = () => {
+    if (moved) return moved;
+    const entries = migrationEntries();
+    const shipped = shippedNames(ctx.css || '');
+    const count = (kind, names) => {
+      const c = { all: names.length, kept: 0, renamed: 0, removed: 0 };
+      for (const n of names) {
+        if ((kind === 'class' ? shipped.classes : shipped.properties).has(n)) c.kept++;
+        else if (entryFor(kind, n, entries)?.to) c.renamed++;
+        else c.removed++;
+      }
+      return c;
+    };
+    moved = { entries, counts: { classes: count('class', NAMES_1X.classes), properties: count('property', NAMES_1X.properties), knobs: count('property', NAMES_1X.knobs) } };
+    return moved;
+  };
 
   const ratioBadge = (r) => {
     const level = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large / UI' : 'fail';
@@ -681,6 +701,75 @@ ${rows}
 </table></div>`;
     },
 
+    // The move from 1.x (scripts/lib/migration.mjs): every count and every name comes from src/tokens/names-1x.json and
+    // src/tokens/renamed.json, measured against the stylesheet this build writes, so the guide can't drift from them.
+    // <!-- @migration-count classes-kept --> → one count for a sentence: classes, properties or knobs, alone or with
+    // -kept, -renamed or -removed.
+    'migration-count': (key) => {
+      const [group, part = 'all'] = key.trim().split('-');
+      const n = migration().counts[group]?.[part];
+      if (n == null) throw new Error(`@migration-count: no count "${key.trim()}"; use classes, properties or knobs, alone or with -kept, -renamed or -removed`);
+      return String(n);
+    },
+
+    // <!-- @migration-figures n --> → Exhibit n: how many of 1.x's classes, custom properties and knobs 2.0 keeps,
+    // renames and removes, the classes as the point.
+    'migration-figures': (n) => {
+      const { counts } = migration();
+      const row = (name, c, point) => `<tr${point ? ' class="is-point"' : ''}><th scope="row">${name}</th>${['all', 'kept', 'renamed', 'removed'].map((k) => `<td class="vc-num">${c[k]}</td>`).join('')}</tr>`;
+      return exhibit(n.trim() || '1', ` ${counts.classes.kept} of 1.x’s ${counts.classes.all} classes keep their names`, `<div class="vc-table-wrap"><table class="vc-table">
+    <thead><tr><th scope="col">Names</th><th scope="col" class="vc-num">In 1.x</th><th scope="col" class="vc-num">Kept</th><th scope="col" class="vc-num">Renamed</th><th scope="col" class="vc-num">Removed</th></tr></thead>
+    <tbody>${row('Classes', counts.classes, true)}${row('Custom properties', counts.properties)}${row('Knobs, which a page sets', counts.knobs)}</tbody>
+  </table></div>`, '<code>src/tokens/names-1x.json</code>, the names in 1.x’s last <code>dist/vici.css</code>, and <code>src/tokens/renamed.json</code>, against the stylesheet 2.0 ships.');
+    },
+
+    // <!-- @migration-names --> → every name 2.0 renames or removes and what takes its place, as tables under their own
+    // headings: classes, custom properties and knobs, colour ramps and icons. Names that share their replacement share
+    // a row.
+    'migration-names': () => {
+      const { entries } = migration();
+      const by = (group) => entries.filter((e) => e.group === group);
+      const name = (e) => `<code>${esc(label(e))}</code>`;
+      // A replacement in words, as a cell starts: its first letter a capital, its classes as selectors, every name as code.
+      const words = (text) => esc(text.replace(/^[a-z]/, (c) => c.toUpperCase())).replace(/(?<![\w-])(--vc-[a-z0-9-]+\*?|vc-[a-z0-9_-]+)/g, (m) => `<code>${m.startsWith('--') ? m : `.${m}`}</code>`);
+      const rows = (list, cell) => {
+        const groups = [];
+        for (const e of list) {
+          const key = e.to ? `to:${e.to}` : `use:${e.use}`;
+          const g = groups.find((x) => x.key === key);
+          if (g) g.list.push(e); else groups.push({ key, list: [e] });
+        }
+        return groups.map((g) => `<tr><th scope="row">${g.list.map(name).join(', ')}</th><td>${cell(g.list[0])}</td></tr>`).join('');
+      };
+      const tableOf = (caption, head, body) => `<div class="vc-table-wrap"><table class="vc-table">
+  <caption>${caption}</caption>
+  <thead><tr><th scope="col">1.x</th><th scope="col">${head}</th></tr></thead>
+  <tbody>${body}</tbody>
+</table></div>`;
+      const replaced = (e) => (e.to ? `<code>${esc(display(e.kind, e.to))}</code>` : words(e.use));
+      const classes = by('classes');
+      const props = by('properties');
+      const ramps = by('ramps');
+      const icons = by('icons').filter((e) => e.kind === 'class');
+      const iconCell = (from) => [`.vc-icon--${from}`, `--vc-svg-${from}`, `#vc-${from}`].map((x) => `<code>${esc(x)}</code>`).join('<br>');
+      return [
+        `<h3 id="classes">Classes</h3>`,
+        classes.some((e) => e.to) ? tableOf('Classes 2.0 renames', '2.0', rows(classes.filter((e) => e.to), replaced)) : '',
+        tableOf('Classes 2.0 removes', 'Use instead', rows(classes.filter((e) => !e.to), replaced)),
+        `<h3 id="custom-properties">Custom properties and knobs</h3>`,
+        tableOf('Custom properties 2.0 renames', '2.0', rows(props.filter((e) => e.to), replaced)),
+        tableOf('Custom properties and knobs 2.0 removes', 'Use instead', rows(props.filter((e) => !e.to), replaced)),
+        `<h3 id="colour-ramps">Colour ramps</h3>`,
+        tableOf('Colour ramps 2.0 renames or removes', '2.0', rows(ramps, (e) => (e.to ? `<code>${esc(e.to)}*</code>, the same steps from 50 to 950` : words(e.use)))),
+        `<h3 id="icons">Icons</h3>`,
+        `<div class="vc-table-wrap"><table class="vc-table">
+  <caption>Icons 2.0 redraws under new names</caption>
+  <thead><tr><th scope="col">1.x</th><th scope="col">2.0</th></tr></thead>
+  <tbody>${icons.map((e) => { const to = e.to.replace('vc-icon--', ''); return `<tr><th scope="row">${iconCell(e.icon)}</th><td><span class="vc-icon vc-icon--${esc(to)}" aria-hidden="true"></span> ${iconCell(to)}</td></tr>`; }).join('')}</tbody>
+</table></div>`,
+      ].filter(Boolean).join('\n');
+    },
+
     // <!-- @starters-exhibit n --> → Exhibit n: the four starters, what each is for, the guide it opens with, and Copy,
     // which puts the starter on the clipboard with its links into vici/ (assets/docs/starters.js, written by the build
     // from the same files). The home page and Getting started both show it, so both hand over the same copies.
@@ -890,7 +979,7 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
     const guide = raw.match(/<dialog\b[^>]*\bclass="[^"]*\bvc-guide\b[^"]*"[\s\S]*?<h2\b[^>]*>([\s\S]*?)<\/h2>/)?.[1].trim() || '';
     return { ...row, file, raw, guide };
   });
-  const ctx = { root, tokens, flat, icons, pages, version, profile, banned, brief, starters, dist, generated, stats: stats || { minCss: 0, gzCss: 0 } };
+  const ctx = { root, tokens, flat, icons, pages, version, profile, banned, brief, starters, dist, css, generated, stats: stats || { minCss: 0, gzCss: 0 } };
   const widgets = makeWidgets(ctx);
   const counter = { n: 0 };
 
@@ -901,12 +990,14 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
   }).join('')}</ul>`);
 
   // Bodies first, so the A–Z index, the home page's exhibit of parts and the search can read what every page shows.
-  // The home page, the changelog and the A–Z index name classes without showing them, so they place none.
+  // The home page, the changelog, the A–Z index and the migration guide name classes without showing them, so they
+  // place none.
   const later = new Set([home, classIndex].filter(Boolean));
+  const migrationGuide = pages.find((p) => p.path === 'start/migration.html');
   for (const page of pages) if (!later.has(page)) renderBody(page, widgets, counter);
   const classes = cssClasses(css);
   const indexPages = [home, ...ordered, changelog].filter(Boolean);
-  const places = classPlaces(classes, indexPages.map((p) => ([home, classIndex, changelog].includes(p)
+  const places = classPlaces(classes, indexPages.map((p) => ([home, classIndex, changelog, migrationGuide].includes(p)
     ? { html: '', headings: [] }
     : { html: p.html, headings: p.outline.map((h) => ({ id: h.id, at: p.html.indexOf(`id="${h.id}"`) })) })));
   ctx.places = places;

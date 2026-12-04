@@ -68,6 +68,7 @@ From the prototype's folder, each of these returns an empty list for every page.
 - aiNoticeProblems(html) from ../ViciDesign/scripts/lib/ai.mjs: a page that can run a model says so.
 - exhibitProblems(html) from ../ViciDesign/scripts/lib/exhibit.mjs: every exhibit has its number, its source and one point at most.
 - countProblems(html) from ../ViciDesign/scripts/lib/counts.mjs: every count opens what it counts.
+- legacyNameProblems(html) from ../ViciDesign/scripts/lib/migration.mjs: no class or custom property of Vici 1.x is left, each one found named with what takes its place.
 - policyProblems(html) from ../ViciDesign/scripts/lib/policy.mjs, for a page under a strict security policy.
 - storageProblems(sources, { allow }) and storedKeyProblems(keys, { prefix }) from ../ViciDesign/scripts/lib/storage.mjs, for the scripts and for what a full run leaves in a fresh browser. sources maps each file's path to its text, { 'index.html': html, 'app.js': js }, and allow names the paths that may use local or session storage; keys is { local, session, databases, caches, cookie }, read after the run from localStorage, sessionStorage, indexedDB.databases(), caches.keys() and document.cookie. Either given another shape returns nothing, so check that a planted storage call is caught.
 - recordIdProblems(text, ids) from ../ViciDesign/scripts/lib/ids.mjs, for each screen's text, given the ids in the prototype's data.

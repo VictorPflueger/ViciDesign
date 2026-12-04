@@ -136,7 +136,7 @@ Figures that line up use **tabular figures**: every digit is equally wide, so co
 
 - Keep reading text between 55 and 75 characters a line. `.vc-prose` and `--vc-container-prose` (50ch) do it for you. A claim is at most 30ch wide, a source line 90ch and the ask in the decision bar 75ch, so the bar stays one line high on a projector.
 - Body text sits on a line height of 1.5, leads and long prose on 1.65, headings on 1.08 to 1.18 and the claim on 1.12. Larger text needs less leading.
-- Headings tighten their letter-spacing as they grow (`--vc-tracking-display`, `--vc-tracking-heading`); capitals get wider spacing (`--vc-tracking-caps`).
+- Headings tighten their letter-spacing as they grow (`--vc-tracking-display`, `--vc-tracking-heading`); all other text keeps `--vc-tracking-normal`, a status word in capitals included.
 - Headings and claims use `text-wrap: balance` and paragraphs `text-wrap: pretty`, so lines break evenly without manual line breaks.
 
 ## Typesetting German

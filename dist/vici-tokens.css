@@ -109,7 +109,6 @@
     --vc-tracking-display: -0.028em;
     --vc-tracking-heading: -0.016em;
     --vc-tracking-normal: 0em;
-    --vc-tracking-caps: 0.09em;
     --vc-space-0: 0px;
     --vc-space-1: 4px;
     --vc-space-2: 8px;
@@ -170,84 +169,6 @@
     --vc-claim-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
     --vc-figure-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
     --vc-highlight-duration: 400ms;
-    /* 1.x ramps, aliased until 2.0.0 (src/tokens/renamed.json) */
-    --vc-coral-50: var(--vc-red-50);
-    --vc-coral-100: var(--vc-red-100);
-    --vc-coral-200: var(--vc-red-200);
-    --vc-coral-300: var(--vc-red-300);
-    --vc-coral-400: var(--vc-red-400);
-    --vc-coral-500: var(--vc-red-500);
-    --vc-coral-600: var(--vc-red-600);
-    --vc-coral-700: var(--vc-red-700);
-    --vc-coral-800: var(--vc-red-800);
-    --vc-coral-900: var(--vc-red-900);
-    --vc-coral-950: var(--vc-red-950);
-    --vc-honey-50: var(--vc-amber-50);
-    --vc-honey-100: var(--vc-amber-100);
-    --vc-honey-200: var(--vc-amber-200);
-    --vc-honey-300: var(--vc-amber-300);
-    --vc-honey-400: var(--vc-amber-400);
-    --vc-honey-500: var(--vc-amber-500);
-    --vc-honey-600: var(--vc-amber-600);
-    --vc-honey-700: var(--vc-amber-700);
-    --vc-honey-800: var(--vc-amber-800);
-    --vc-honey-900: var(--vc-amber-900);
-    --vc-honey-950: var(--vc-amber-950);
-    --vc-sage-50: var(--vc-green-50);
-    --vc-sage-100: var(--vc-green-100);
-    --vc-sage-200: var(--vc-green-200);
-    --vc-sage-300: var(--vc-green-300);
-    --vc-sage-400: var(--vc-green-400);
-    --vc-sage-500: var(--vc-green-500);
-    --vc-sage-600: var(--vc-green-600);
-    --vc-sage-700: var(--vc-green-700);
-    --vc-sage-800: var(--vc-green-800);
-    --vc-sage-900: var(--vc-green-900);
-    --vc-sage-950: var(--vc-green-950);
-    --vc-fjord-50: var(--vc-blue-50);
-    --vc-fjord-100: var(--vc-blue-100);
-    --vc-fjord-200: var(--vc-blue-200);
-    --vc-fjord-300: var(--vc-blue-300);
-    --vc-fjord-400: var(--vc-blue-400);
-    --vc-fjord-500: var(--vc-blue-500);
-    --vc-fjord-600: var(--vc-blue-600);
-    --vc-fjord-700: var(--vc-blue-700);
-    --vc-fjord-800: var(--vc-blue-800);
-    --vc-fjord-900: var(--vc-blue-900);
-    --vc-fjord-950: var(--vc-blue-950);
-    --vc-apricot-50: var(--vc-amber-50);
-    --vc-apricot-100: var(--vc-amber-100);
-    --vc-apricot-200: var(--vc-amber-200);
-    --vc-apricot-300: var(--vc-amber-300);
-    --vc-apricot-400: var(--vc-amber-400);
-    --vc-apricot-500: var(--vc-amber-500);
-    --vc-apricot-600: var(--vc-amber-600);
-    --vc-apricot-700: var(--vc-amber-700);
-    --vc-apricot-800: var(--vc-amber-800);
-    --vc-apricot-900: var(--vc-amber-900);
-    --vc-apricot-950: var(--vc-amber-950);
-    --vc-teal-50: var(--vc-green-50);
-    --vc-teal-100: var(--vc-green-100);
-    --vc-teal-200: var(--vc-green-200);
-    --vc-teal-300: var(--vc-green-300);
-    --vc-teal-400: var(--vc-green-400);
-    --vc-teal-500: var(--vc-green-500);
-    --vc-teal-600: var(--vc-green-600);
-    --vc-teal-700: var(--vc-green-700);
-    --vc-teal-800: var(--vc-green-800);
-    --vc-teal-900: var(--vc-green-900);
-    --vc-teal-950: var(--vc-green-950);
-    --vc-lilac-50: var(--vc-blue-50);
-    --vc-lilac-100: var(--vc-blue-100);
-    --vc-lilac-200: var(--vc-blue-200);
-    --vc-lilac-300: var(--vc-blue-300);
-    --vc-lilac-400: var(--vc-blue-400);
-    --vc-lilac-500: var(--vc-blue-500);
-    --vc-lilac-600: var(--vc-blue-600);
-    --vc-lilac-700: var(--vc-blue-700);
-    --vc-lilac-800: var(--vc-blue-800);
-    --vc-lilac-900: var(--vc-blue-900);
-    --vc-lilac-950: var(--vc-blue-950);
   }
 
   /* Light theme (default) */
@@ -345,29 +266,6 @@
     --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='1.6' stroke-linecap='butt' stroke-linejoin='miter'%3E %3Cpath d='M6 9 L12 15 L18 9'/%3E %3C/svg%3E");
     --vc-platform-mark-filter: none;
-    /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
-    --vc-feature-bg: var(--vc-info-bg);
-    --vc-feature-border: var(--vc-info-border);
-    --vc-feature-text: var(--vc-info-text);
-    --vc-feature-solid: var(--vc-info-solid);
-    --vc-feature-on-solid: var(--vc-info-on-solid);
-    --vc-accent-soft: var(--vc-highlight);
-    --vc-accent-soft-hover: var(--vc-surface-hover);
-    --vc-on-accent-soft: var(--vc-text);
-    --vc-data-7: var(--vc-data-rest);
-    --vc-data-8: var(--vc-data-6);
-    --vc-data-pastel-1: var(--vc-bg-subtle);
-    --vc-data-pastel-2: var(--vc-bg-subtle);
-    --vc-data-pastel-3: var(--vc-bg-subtle);
-    --vc-data-pastel-4: var(--vc-bg-subtle);
-    --vc-data-pastel-5: var(--vc-bg-subtle);
-    --vc-data-pastel-6: var(--vc-bg-subtle);
-    --vc-data-pastel-7: var(--vc-bg-subtle);
-    --vc-data-pastel-8: var(--vc-bg-subtle);
-    --vc-night-accent: var(--vc-night-highlight);
-    --vc-night-feature: var(--vc-night-info);
-    --vc-font-size-2xs: var(--vc-font-size-xs);
-    --vc-ease-bounce: var(--vc-ease-standard);
   }
 
   /* Dark theme: follows the OS unless a light theme is forced… */
@@ -465,29 +363,6 @@
       --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
       --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='1.6' stroke-linecap='butt' stroke-linejoin='miter'%3E %3Cpath d='M6 9 L12 15 L18 9'/%3E %3C/svg%3E");
       --vc-platform-mark-filter: brightness(0) invert(1);
-      /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
-      --vc-feature-bg: var(--vc-info-bg);
-      --vc-feature-border: var(--vc-info-border);
-      --vc-feature-text: var(--vc-info-text);
-      --vc-feature-solid: var(--vc-info-solid);
-      --vc-feature-on-solid: var(--vc-info-on-solid);
-      --vc-accent-soft: var(--vc-highlight);
-      --vc-accent-soft-hover: var(--vc-surface-hover);
-      --vc-on-accent-soft: var(--vc-text);
-      --vc-data-7: var(--vc-data-rest);
-      --vc-data-8: var(--vc-data-6);
-      --vc-data-pastel-1: var(--vc-bg-subtle);
-      --vc-data-pastel-2: var(--vc-bg-subtle);
-      --vc-data-pastel-3: var(--vc-bg-subtle);
-      --vc-data-pastel-4: var(--vc-bg-subtle);
-      --vc-data-pastel-5: var(--vc-bg-subtle);
-      --vc-data-pastel-6: var(--vc-bg-subtle);
-      --vc-data-pastel-7: var(--vc-bg-subtle);
-      --vc-data-pastel-8: var(--vc-bg-subtle);
-      --vc-night-accent: var(--vc-night-highlight);
-      --vc-night-feature: var(--vc-night-info);
-      --vc-font-size-2xs: var(--vc-font-size-xs);
-      --vc-ease-bounce: var(--vc-ease-standard);
     }
   }
 
@@ -590,29 +465,6 @@
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='1.6' stroke-linecap='butt' stroke-linejoin='miter'%3E %3Cpath d='M6 9 L12 15 L18 9'/%3E %3C/svg%3E");
     --vc-platform-mark-filter: brightness(0) invert(1);
-    /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
-    --vc-feature-bg: var(--vc-info-bg);
-    --vc-feature-border: var(--vc-info-border);
-    --vc-feature-text: var(--vc-info-text);
-    --vc-feature-solid: var(--vc-info-solid);
-    --vc-feature-on-solid: var(--vc-info-on-solid);
-    --vc-accent-soft: var(--vc-highlight);
-    --vc-accent-soft-hover: var(--vc-surface-hover);
-    --vc-on-accent-soft: var(--vc-text);
-    --vc-data-7: var(--vc-data-rest);
-    --vc-data-8: var(--vc-data-6);
-    --vc-data-pastel-1: var(--vc-bg-subtle);
-    --vc-data-pastel-2: var(--vc-bg-subtle);
-    --vc-data-pastel-3: var(--vc-bg-subtle);
-    --vc-data-pastel-4: var(--vc-bg-subtle);
-    --vc-data-pastel-5: var(--vc-bg-subtle);
-    --vc-data-pastel-6: var(--vc-bg-subtle);
-    --vc-data-pastel-7: var(--vc-bg-subtle);
-    --vc-data-pastel-8: var(--vc-bg-subtle);
-    --vc-night-accent: var(--vc-night-highlight);
-    --vc-night-feature: var(--vc-night-info);
-    --vc-font-size-2xs: var(--vc-font-size-xs);
-    --vc-ease-bounce: var(--vc-ease-standard);
   }
 
   /* Inverse surfaces take the opposite theme: dark on a light page, light on a dark one. */
@@ -709,29 +561,6 @@
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='1.6' stroke-linecap='butt' stroke-linejoin='miter'%3E %3Cpath d='M6 9 L12 15 L18 9'/%3E %3C/svg%3E");
     --vc-platform-mark-filter: brightness(0) invert(1);
-    /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
-    --vc-feature-bg: var(--vc-info-bg);
-    --vc-feature-border: var(--vc-info-border);
-    --vc-feature-text: var(--vc-info-text);
-    --vc-feature-solid: var(--vc-info-solid);
-    --vc-feature-on-solid: var(--vc-info-on-solid);
-    --vc-accent-soft: var(--vc-highlight);
-    --vc-accent-soft-hover: var(--vc-surface-hover);
-    --vc-on-accent-soft: var(--vc-text);
-    --vc-data-7: var(--vc-data-rest);
-    --vc-data-8: var(--vc-data-6);
-    --vc-data-pastel-1: var(--vc-bg-subtle);
-    --vc-data-pastel-2: var(--vc-bg-subtle);
-    --vc-data-pastel-3: var(--vc-bg-subtle);
-    --vc-data-pastel-4: var(--vc-bg-subtle);
-    --vc-data-pastel-5: var(--vc-bg-subtle);
-    --vc-data-pastel-6: var(--vc-bg-subtle);
-    --vc-data-pastel-7: var(--vc-bg-subtle);
-    --vc-data-pastel-8: var(--vc-bg-subtle);
-    --vc-night-accent: var(--vc-night-highlight);
-    --vc-night-feature: var(--vc-night-info);
-    --vc-font-size-2xs: var(--vc-font-size-xs);
-    --vc-ease-bounce: var(--vc-ease-standard);
   }
   @media (prefers-color-scheme: dark) {
     :where(:root:not([data-theme='light'])) .vc-surface-inverse {
@@ -827,29 +656,6 @@
       --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
       --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='1.6' stroke-linecap='butt' stroke-linejoin='miter'%3E %3Cpath d='M6 9 L12 15 L18 9'/%3E %3C/svg%3E");
       --vc-platform-mark-filter: none;
-      /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
-      --vc-feature-bg: var(--vc-info-bg);
-      --vc-feature-border: var(--vc-info-border);
-      --vc-feature-text: var(--vc-info-text);
-      --vc-feature-solid: var(--vc-info-solid);
-      --vc-feature-on-solid: var(--vc-info-on-solid);
-      --vc-accent-soft: var(--vc-highlight);
-      --vc-accent-soft-hover: var(--vc-surface-hover);
-      --vc-on-accent-soft: var(--vc-text);
-      --vc-data-7: var(--vc-data-rest);
-      --vc-data-8: var(--vc-data-6);
-      --vc-data-pastel-1: var(--vc-bg-subtle);
-      --vc-data-pastel-2: var(--vc-bg-subtle);
-      --vc-data-pastel-3: var(--vc-bg-subtle);
-      --vc-data-pastel-4: var(--vc-bg-subtle);
-      --vc-data-pastel-5: var(--vc-bg-subtle);
-      --vc-data-pastel-6: var(--vc-bg-subtle);
-      --vc-data-pastel-7: var(--vc-bg-subtle);
-      --vc-data-pastel-8: var(--vc-bg-subtle);
-      --vc-night-accent: var(--vc-night-highlight);
-      --vc-night-feature: var(--vc-night-info);
-      --vc-font-size-2xs: var(--vc-font-size-xs);
-      --vc-ease-bounce: var(--vc-ease-standard);
     }
   }
   [data-theme='dark'] .vc-surface-inverse {
@@ -945,29 +751,6 @@
     --vc-shadow-xl: 0px 28px 60px -12px rgb(37 0 16 / 0.3), 0px 8px 18px -8px rgb(37 0 16 / 0.12);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b4b4e' stroke-width='1.6' stroke-linecap='butt' stroke-linejoin='miter'%3E %3Cpath d='M6 9 L12 15 L18 9'/%3E %3C/svg%3E");
     --vc-platform-mark-filter: none;
-    /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
-    --vc-feature-bg: var(--vc-info-bg);
-    --vc-feature-border: var(--vc-info-border);
-    --vc-feature-text: var(--vc-info-text);
-    --vc-feature-solid: var(--vc-info-solid);
-    --vc-feature-on-solid: var(--vc-info-on-solid);
-    --vc-accent-soft: var(--vc-highlight);
-    --vc-accent-soft-hover: var(--vc-surface-hover);
-    --vc-on-accent-soft: var(--vc-text);
-    --vc-data-7: var(--vc-data-rest);
-    --vc-data-8: var(--vc-data-6);
-    --vc-data-pastel-1: var(--vc-bg-subtle);
-    --vc-data-pastel-2: var(--vc-bg-subtle);
-    --vc-data-pastel-3: var(--vc-bg-subtle);
-    --vc-data-pastel-4: var(--vc-bg-subtle);
-    --vc-data-pastel-5: var(--vc-bg-subtle);
-    --vc-data-pastel-6: var(--vc-bg-subtle);
-    --vc-data-pastel-7: var(--vc-bg-subtle);
-    --vc-data-pastel-8: var(--vc-bg-subtle);
-    --vc-night-accent: var(--vc-night-highlight);
-    --vc-night-feature: var(--vc-night-info);
-    --vc-font-size-2xs: var(--vc-font-size-xs);
-    --vc-ease-bounce: var(--vc-ease-standard);
   }
   [data-theme='light'] .vc-surface-inverse {
     color-scheme: dark;
@@ -1062,28 +845,5 @@
     --vc-shadow-xl: 0px 28px 60px -12px rgb(9 1 3 / 0.7), 0px 8px 18px -8px rgb(9 1 3 / 0.312);
     --vc-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d6c9c6' stroke-width='1.6' stroke-linecap='butt' stroke-linejoin='miter'%3E %3Cpath d='M6 9 L12 15 L18 9'/%3E %3C/svg%3E");
     --vc-platform-mark-filter: brightness(0) invert(1);
-    /* 1.x names, aliased until 2.0.0 (src/tokens/renamed.json) */
-    --vc-feature-bg: var(--vc-info-bg);
-    --vc-feature-border: var(--vc-info-border);
-    --vc-feature-text: var(--vc-info-text);
-    --vc-feature-solid: var(--vc-info-solid);
-    --vc-feature-on-solid: var(--vc-info-on-solid);
-    --vc-accent-soft: var(--vc-highlight);
-    --vc-accent-soft-hover: var(--vc-surface-hover);
-    --vc-on-accent-soft: var(--vc-text);
-    --vc-data-7: var(--vc-data-rest);
-    --vc-data-8: var(--vc-data-6);
-    --vc-data-pastel-1: var(--vc-bg-subtle);
-    --vc-data-pastel-2: var(--vc-bg-subtle);
-    --vc-data-pastel-3: var(--vc-bg-subtle);
-    --vc-data-pastel-4: var(--vc-bg-subtle);
-    --vc-data-pastel-5: var(--vc-bg-subtle);
-    --vc-data-pastel-6: var(--vc-bg-subtle);
-    --vc-data-pastel-7: var(--vc-bg-subtle);
-    --vc-data-pastel-8: var(--vc-bg-subtle);
-    --vc-night-accent: var(--vc-night-highlight);
-    --vc-night-feature: var(--vc-night-info);
-    --vc-font-size-2xs: var(--vc-font-size-xs);
-    --vc-ease-bounce: var(--vc-ease-standard);
   }
 }
