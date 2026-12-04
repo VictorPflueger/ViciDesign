@@ -6,18 +6,16 @@
 //   changelog  (G43) CHANGELOG.md has a 2.0.0 entry that lists its breaking changes and links the migration guide
 //   migration  (G44) the migration guide names every class and custom property of 1.x that 2.0 no longer ships,
 //                    one by one or through a prefix written with a trailing * (".vc-tint-*", "--vc-merlot-*")
-import { readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
-import { ROOT, read, exists, git, baseCommit, finish, fail, sitePages } from './lib.mjs';
+import { read, exists, git, baseCommit, finish, fail, sitePages } from './lib.mjs';
 
 const mode = process.argv[2];
 const problems = [];
 const V = '2.0.0';
 
-function walk(rel) {
+/** The files under rel that the repository ships: tracked, or new and not ignored, so a local cache (__pycache__/) is left out. */
+function shipped(rel) {
   if (!exists(rel)) return [];
-  if (!statSync(join(ROOT, rel)).isDirectory()) return [rel];
-  return readdirSync(join(ROOT, rel)).flatMap((e) => walk(`${rel}/${e}`));
+  return git(['ls-files', '-co', '--exclude-standard', '--', rel]).split('\n').filter((f) => f && exists(f));
 }
 function migrationGuide(pages) {
   return ['MIGRATION.md', ...pages.filter((p) => /migrat/i.test(p))].find((p) => exists(p));
@@ -32,7 +30,7 @@ if (mode === 'version') {
   if (!exists(pj)) problems.push(`${pj} is missing`); else if (JSON.parse(read(pj)).version !== V) problems.push(`${pj} reads ${JSON.parse(read(pj)).version}`);
   const pages = await sitePages();
   const guide = migrationGuide(pages);
-  const files = [...pages, 'README.md', 'llms.txt', 'DESIGN.md', ...walk('integrations'), ...walk('dist').filter((f) => /\.(css|js|json)$/.test(f))]
+  const files = [...pages, 'README.md', 'llms.txt', 'DESIGN.md', ...shipped('integrations'), ...shipped('dist').filter((f) => /\.(css|js|json)$/.test(f))]
     .filter((f) => exists(f) && f !== guide && !/\.(png|jpe?g|woff2?)$/.test(f));
   let pins = 0;
   for (const f of new Set(files)) {

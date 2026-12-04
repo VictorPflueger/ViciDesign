@@ -115,7 +115,8 @@ try {
       if (why.length) problems.push(`${rel}: ${why.join('; ')}`);
     }
     // The Streamlit helper, rendered from its own Python.
-    const py = run('python3', ['-c', 'import sys; sys.path.insert(0, "integrations/streamlit"); from vici_byline import vici_byline; print(vici_byline()); print("<hr>"); print(vici_byline(dark=True))'], ROOT);
+    // -B writes no bytecode, so the oracle leaves no __pycache__/ in the tree (as check-integrations runs Python).
+    const py = run('python3', ['-I', '-B', '-c', 'import sys; sys.path.insert(0, "integrations/streamlit"); from vici_byline import vici_byline; print(vici_byline()); print("<hr>"); print(vici_byline(dark=True))'], ROOT);
     if (py.status !== 0) problems.push(`integrations/streamlit/vici_byline.py did not run: ${py.out.trim().split('\n').pop()}`);
     else {
       const context = await browser.newContext();
