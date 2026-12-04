@@ -579,6 +579,49 @@ let stickyRuns = 0;
   }
 }
 
+// A list laid out as a grid (Task 22, EGM round 3): 1.x's honeycomb was a list, and the migration guide moves it to a
+// vc-grid on that list, so a list that is a vc-grid or vc-grid-12 has no indent, no markers and no gap above its
+// items, and a grid of three stands in one row. A list with a class of its own keeps the base's indent, markers and
+// gap: it is the control, which shows the measures can see what the reset takes away.
+let listGridRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-list-grid-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  const items = '<li>Duty Radar</li><li>Rebate Hunter</li><li>Repack Pilot</li>';
+  writeFileSync(join(dir, 'lists.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Lists</title><link rel="stylesheet" href="${css}"></head><body><main class="vc-container">
+<ul class="vc-grid vc-grid--3" id="grid">${items}</ul><ol class="vc-grid-12" id="grid12">${items}</ol><ul class="x-list" id="control">${items}</ul></main></body></html>`);
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const page = await context.newPage();
+    await page.goto(pathToFileURL(join(dir, 'lists.html')).href);
+    const r = await page.evaluate(() => Object.fromEntries(['grid', 'grid12', 'control'].map((id) => {
+      const list = document.getElementById(id);
+      const items = [...list.children];
+      return [id, {
+        indent: items[0].getBoundingClientRect().left - list.getBoundingClientRect().left,
+        marker: getComputedStyle(items[0]).listStyleType,
+        tops: items.map((li) => Math.round(li.getBoundingClientRect().top)),
+        gaps: items.map((li) => parseFloat(getComputedStyle(li).marginTop)),
+      }];
+    })));
+    await context.close();
+    const problems = [];
+    if (!(r.control.indent > 1) || r.control.marker === 'none' || !r.control.gaps.slice(1).every((g) => g > 0)) {
+      problems.push(`self-test: a list with a class of its own should keep the base's indent, markers and gap (${JSON.stringify(r.control)})`);
+    }
+    for (const [id, name] of [['grid', 'vc-grid'], ['grid12', 'vc-grid-12']]) {
+      if (r[id].indent > 0.5) problems.push(`a list that is a ${name} indents its first item by ${r[id].indent.toFixed(1)} px`);
+      if (r[id].marker !== 'none') problems.push(`a list that is a ${name} keeps the browser's ${r[id].marker} markers`);
+      if (r[id].gaps.some((g) => g !== 0)) problems.push(`a list that is a ${name} keeps a gap above its items (${r[id].gaps.join(', ')} px)`);
+    }
+    if (new Set(r.grid.tops).size !== 1) problems.push(`a list that is a vc-grid of three stands its items at ${r.grid.tops.join(', ')} px, not in one row`);
+    listGridRuns++;
+    for (const p of problems) failures.push(`lists as grids: ${p}`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 // The How it works guide's look (Task 7): its header is the merlot band in every theme, its title and its close
 // button's focus ring readable on it; the rail lists the chapters as rows of at least 40 px, and the chapter on
 // show carries the highlighter across its row while the others don't; on a phone the rail is a strip of numbered
@@ -1096,5 +1139,6 @@ console.log(`Printed without background graphics, the exhibit keeps ${printParts
 console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, a sequence's point step with its square and its time in the point colour, key figures in a row kept apart by hairlines while one that starts a row has none and no inset, no overflow, nothing under 13 px; notes and axis numbers at 14 px or more, notes 1.35 apart, captions and bar labels 1.3; every axis number centred on its tick and the track painting all of its ticks, the last at its end; a pressed button's check shown and one not pressed hidden.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log(`Sticky heads and tooltips in ${stickyRuns} render: under a sticky band a table's head sticks at the band's foot, inside a scrolling wrapper at the wrapper's top; a tooltip opens at once for the keyboard and after a moment for the pointer.`);
+console.log(`Lists as grids in ${listGridRuns} render: a list that is a vc-grid or vc-grid-12 has no indent, markers or gap above its items, and three stand in one row; a list with a class of its own keeps them (the control).`);
 console.log(`Words vici.js writes, in ${wordRuns} cases: a carousel's dots and a copy button's name after a copy come from the page's own data-vc-carousel-dot, data-vc-copy-done and data-vc-copy-failed, and read in English without them; a drop zone writes a file's size in the page's language; an aria-disabled toggle stays as it is when pressed.`);
 console.log('RENDER OK');

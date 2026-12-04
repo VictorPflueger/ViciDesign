@@ -19,6 +19,8 @@ const planted = {
   'a second policy': page(strict + strict, '<main></main>'),
   "'unsafe-inline' for scripts": page(`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'">`, '<main></main>'),
   'styles from anywhere': page(`<meta http-equiv="Content-Security-Policy" content="script-src 'self'; style-src *">`, '<main></main>'),
+  // Every directive the page leaves unset falls back to default-src, so a loose one lets in fetches and frames.
+  'a default-src that lets in anything': page(`<meta http-equiv="Content-Security-Policy" content="default-src *; script-src 'self'; style-src 'self'">`, '<main></main>'),
   'an inline theme line': page(`${strict}<script>try{document.documentElement.dataset.theme='dark'}catch(e){}</script>`, '<main></main>'),
   'a style attribute': page(strict, '<main><h1 style="margin:0">Title</h1></main>'),
   'a style element': page(`${strict}<style>h1{margin:0}</style>`, '<main></main>'),

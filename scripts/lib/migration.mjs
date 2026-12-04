@@ -65,6 +65,20 @@ export function classTokens(html) {
 /** The text of a page's style attributes, written in double or single quotes. */
 const styleAttributes = (html) => [...html.matchAll(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((m) => m[1] ?? m[2]);
 
+/** A sprite reference in a stylesheet or a script: the sprite file's name, then # and the icon's id. */
+const SPRITE_REF = /\.svg#(vc-[a-z0-9-]+)/g;
+
+/**
+ * The ids of the sprite's icons a page names: in a <use> element's href or xlink:href, and after ".svg#" in its
+ * styles and scripts (url("vici/dist/vici-icons.svg#vc-check")). An id a script puts together isn't seen.
+ */
+export function spriteIds(html) {
+  const ids = new Set();
+  for (const tag of html.matchAll(/<use\b[^>]*>/gi)) for (const m of tag[0].matchAll(/(?:xlink:)?href\s*=\s*["']?[^"'\s>]*#(vc-[a-z0-9-]+)/gi)) ids.add(m[1]);
+  for (const m of html.matchAll(SPRITE_REF)) ids.add(m[1]);
+  return ids;
+}
+
 /**
  * Classes Vici reads that its stylesheet doesn't style: the inline Vertex and wordmark the build writes into a page
  * (scripts/lib/logos.mjs), the byline's "Built by", and the live-run dialog's parts that check-live finds by class.
@@ -74,9 +88,10 @@ export const HOOKS = new Set(['vc-logo', 'vc-wordmark', 'vc-byline__label', 'vc-
 /**
  * The vc- names a page uses that the Vici whose stylesheet is `css` doesn't have, so a replacement that made a name
  * neither version has (vc-bg-grid from vc-bg-honeycomb) or a typo shows up: the classes in its class attributes and in
- * the selectors of its styles, the custom properties its styles declare, and every custom property it reads with
- * var(). A 1.x name is left to legacyNameProblems(), which says what replaces it. A name a script builds while it
- * runs isn't seen, nor a class a script adds by name.
+ * the selectors of its styles, the custom properties its styles declare, every custom property it reads with
+ * var(), and the sprite ids it names (spriteIds()) that the stylesheet draws no icon for. A 1.x name is left to
+ * legacyNameProblems(), which says what replaces it. A name a script builds while it runs isn't seen, nor a class a
+ * script adds by name.
  */
 export function unknownNameProblems(html, css, renamed = RENAMED) {
   const known = shippedNames(css);
@@ -90,9 +105,12 @@ export function unknownNameProblems(html, css, renamed = RENAMED) {
   for (const m of styles.matchAll(/\.(vc-[a-z0-9_-]+)/g)) classes.add(m[1]);
   const properties = new Set([...styles.matchAll(/(--vc-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
   for (const m of html.matchAll(/var\(\s*(--vc-[a-z0-9-]+)/g)) properties.add(m[1]);
+  // An icon is in the sprite when the stylesheet draws it too: #vc-check beside --vc-svg-check.
+  const sprites = [...spriteIds(html)].filter((id) => !known.properties.has(`--vc-svg-${id.slice(3)}`) && !own(renamed.icons).some(([from]) => `vc-${from}` === id));
   return [
     ...[...classes].filter((c) => !known.classes.has(c) && !HOOKS.has(c) && !legacy('class', c)).map((c) => `uses .${c}, which this Vici doesn't have`),
     ...[...properties].filter((p) => !known.properties.has(p) && !legacy('property', p)).map((p) => `uses ${p}, which this Vici doesn't have`),
+    ...sprites.map((id) => `uses the sprite id #${id}, which this Vici doesn't have`),
   ];
 }
 
@@ -133,7 +151,8 @@ export function migrationProblems({ renamed = RENAMED, names = NAMES_1X, classes
 
 /**
  * The 1.x names a page still uses, each with what replaces it: classes in its markup, its styles and its scripts,
- * and custom properties its styles and scripts read or set. Names in its prose and in code shown as text don't count.
+ * custom properties its styles and scripts read or set, and the sprite's icon ids (spriteIds()). Names in its prose
+ * and in code shown as text don't count.
  */
 export function legacyNameProblems(html, renamed = RENAMED) {
   const entries = migrationEntries(renamed);
@@ -143,17 +162,21 @@ export function legacyNameProblems(html, renamed = RENAMED) {
     if (e && !used.has(display(kind, name))) used.set(display(kind, name), { e, name });
   };
   for (const c of classTokens(html)) note('class', c);
+  // A sprite reference names an icon, not a class: it is read as an id and taken out before the classes are.
   const code = [
     ...[...html.matchAll(/<(style|script)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) => m[2]),
     ...styleAttributes(html),
-  ].join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  ].join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(SPRITE_REF, '.svg#');
   for (const m of code.matchAll(/(?<![\w-])(vc-[a-z0-9_-]+)/g)) note('class', m[1]);
   for (const m of code.matchAll(/--vc-[a-z0-9-]+/g)) note('property', m[0]);
   for (const m of html.matchAll(/var\(\s*(--vc-[a-z0-9-]+)/g)) note('property', m[1]);
-  return [...used.values()].map(({ e, name }) => {
+  const icons = new Map(own(renamed.icons));
+  const sprites = [...spriteIds(html)].filter((id) => icons.has(id.slice(3)))
+    .map((id) => `uses the sprite id #${id} from 1.x: 2.0 renames it #vc-${icons.get(id.slice(3))}`);
+  return [...[...used.values()].map(({ e, name }) => {
     const to = renamedTo(e, name);
     // An entry that says what to do ("remove the class: …") is printed as it is; one that names a replacement is used.
     const instead = /^(?:remove|nothing)\b/.test(e.use || '') ? e.use : `use ${e.use}`;
     return `uses ${display(e.kind, name)} from 1.x: ${to ? `2.0 renames it ${display(e.kind, to)}` : `2.0 removes it; ${instead}`}`;
-  });
+  }), ...sprites];
 }

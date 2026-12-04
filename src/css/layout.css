@@ -74,6 +74,15 @@
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
   .vc-grid-12 > * { grid-column: span 12; }
+
+  /* A list laid out as a grid, such as a grid of cards that was 1.x's honeycomb, drops the base's indent, its
+     markers and the gap above its items, so its first cell lines up with the others. */
+  :is(ul, ol):is(.vc-grid, .vc-grid-12) {
+    padding-inline-start: 0;
+    list-style: none;
+  }
+  :is(ul, ol):is(.vc-grid, .vc-grid-12) > li + li { margin-top: 0; }
+
   @media (min-width: 768px) {
     .vc-span-1 { grid-column: span 1; }
     .vc-span-2 { grid-column: span 2; }

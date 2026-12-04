@@ -521,7 +521,10 @@ for (const f of [`${SKILL_DIR}/SKILL.md`, `${PLUGIN_DIR}/README.md`].filter((x) 
 // A prototype's own script that uses web storage fails unless --storage-allow names its file. A part's check runs
 // only where the page holds the part. A security policy written with single quotes gets the policy check and one in
 // a comment doesn't; a missing page or a --vici without its path stops with status 2; and a clone without one of the
-// checks says so in a line instead of stopping with a stack trace.
+// checks says so in a line instead of stopping with a stack trace. A sprite id is a name too, 1.x's or one this Vici
+// lacks; a stylesheet reached by @import and a module reached by import are the page's own files; --storage-allow
+// matches a file with or without a leading ./; and a page in a subfolder leaves ../vici/ and commented-out links
+// unread and names a missing linked file on a line of its own.
 let checkPageRuns = 0;
 {
   const script = join(ROOT, SKILL_DIR, 'scripts/check-page.mjs');
@@ -573,6 +576,44 @@ let checkPageRuns = 0;
     expect('a commented-out policy gets the policy check', run([join(dir, 'quiet.html'), '--vici', ROOT, '--website']), (r) => !/security policy/.test(r.out));
     expect('a missing page does not stop with status 2', run([join(dir, 'missing.html'), '--vici', ROOT]), (r) => r.status === 2 && /no such file|not found|doesn't exist/i.test(r.err));
     expect('--vici without its path does not stop with status 2', run([page, '--vici']), (r) => r.status === 2);
+    // An icon from the sprite is named by its id, in the markup's <use> and in a stylesheet's url(): a 1.x id draws
+    // nothing in 2.0, and nothing else shows it.
+    writeFileSync(join(dir, 'sprite.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sprite</title>
+<link rel="stylesheet" href="sprite.css"></head><body><main><p>A page.<svg aria-hidden="true"><use href="vici/dist/vici-icons.svg#vc-hexagon"></use></svg>
+<svg aria-hidden="true"><use xlink:href="vici/dist/vici-icons.svg#vc-sparkles"></use></svg></p></main></body></html>`);
+    writeFileSync(join(dir, 'sprite.css'), '.mark { background: url("vici/dist/vici-icons.svg#vc-honeycomb"); }\n');
+    expect('a 1.x sprite id, or one this Vici lacks, goes unnamed', run([join(dir, 'sprite.html'), '--vici', ROOT, '--website']),
+      (r) => /^ {4}uses the sprite id #vc-hexagon from 1\.x: 2\.0 renames it #vc-square$/m.test(r.out)
+        && /^ {4}sprite\.css: uses the sprite id #vc-honeycomb from 1\.x: 2\.0 renames it #vc-grid$/m.test(r.out)
+        && /^ {4}uses the sprite id #vc-sparkles, which this Vici doesn't have$/m.test(r.out) && !/\.vc-honeycomb/.test(r.out));
+    // A stylesheet reached by @import and a module reached by import, from a linked file or an inline module, are
+    // read as the page's own files, for the names and the storage rule.
+    mkdirSync(join(dir, 'js/lib'), { recursive: true });
+    writeFileSync(join(dir, 'mod.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Modules</title>
+<link rel="stylesheet" href="mod.css"><script type="module" src="js/app.js"></script>
+<script type="module">import './js/inline.js';</script></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'mod.css'), '@import url("more.css");\n.x { color: var(--vc-text); }\n');
+    writeFileSync(join(dir, 'more.css'), '.y { color: var(--vc-coral-500); }\n');
+    writeFileSync(join(dir, 'js/app.js'), "import { tile } from './lib/tile.js';\nexport { tile };\n");
+    writeFileSync(join(dir, 'js/lib/tile.js'), "export const tile = 'vc-tile';\nlocalStorage.setItem('mod.key', 'x');\n");
+    writeFileSync(join(dir, 'js/inline.js'), "document.body.classList.add('vc-honeycomb');\n");
+    expect('a stylesheet reached by @import or a module reached by import goes unread', run([join(dir, 'mod.html'), '--vici', ROOT]),
+      (r) => /^ {4}more\.css: uses --vc-coral-500 from 1\.x/m.test(r.out) && /^ {4}js\/lib\/tile\.js: uses \.vc-tile from 1\.x/m.test(r.out)
+        && /^ {4}js\/inline\.js: uses \.vc-honeycomb from 1\.x/m.test(r.out) && /^ {4}js\/lib\/tile\.js uses localStorage/m.test(r.out));
+    // --storage-allow names a file as the page's src does, with or without a leading ./ on either side.
+    writeFileSync(join(dir, 'lang.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lang</title>
+<script src="./js/lang.js" defer></script></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'js/lang.js'), "localStorage.setItem('lang.lang', 'de');\n");
+    expect('--storage-allow js/lang.js does not match src="./js/lang.js"', run([join(dir, 'lang.html'), '--vici', ROOT, '--storage-allow', 'js/lang.js']), (r) => /^✓ storage$/m.test(r.out));
+    expect('--storage-allow ./js/lang.js does not match src="./js/lang.js"', run([join(dir, 'lang.html'), '--vici', ROOT, '--storage-allow', './js/lang.js']), (r) => /^✓ storage$/m.test(r.out));
+    // A page in a subfolder: ../vici/ is Vici's own, a link in a comment is no link, and a linked file that is
+    // missing gets a line of its own.
+    mkdirSync(join(dir, 'sub'), { recursive: true });
+    writeFileSync(join(dir, 'sub/deep.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Deep</title>
+<link rel="stylesheet" href="../vici/dist/vici.min.css"><script src="../vici/dist/vici.js" defer></script>
+<!-- <script src="old.js"></script> --><script src="gone.js" defer></script></head><body><main><p>A page.</p></main></body></html>`);
+    expect('a page in a subfolder reads ../vici/ or a link in a comment, or names a missing file under another check', run([join(dir, 'sub/deep.html'), '--vici', ROOT, '--website']),
+      (r) => /^✗ linked files:\n {4}gone\.js: the page links it, but there is no such file$/m.test(r.out) && !/old\.js|vici\.js|vici\.min\.css/.test(r.out) && /^✓ names from Vici 1\.x$/m.test(r.out));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -612,6 +653,6 @@ console.log(`${redirects.length} moved addresses keep a redirect page to their s
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
 console.log(`llms.txt, the prototype brief, the Vici skill and DESIGN.md: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
-console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too), names a class or custom property the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page or a --vici without its path, and says in a line when the clone lacks a check.`);
+console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too) and in what they @import and import, names a class, custom property or sprite id the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file (a leading ./ either way), leaves ../vici/ and commented-out links unread and names a missing linked file on its own line, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page or a --vici without its path, and says in a line when the clone lacks a check.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');

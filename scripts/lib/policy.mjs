@@ -37,8 +37,11 @@ export function policyProblems(html) {
     const sources = d[kind] || d['default-src'];
     if (!sources) { problems.push(`the policy sets neither ${kind} nor default-src`); continue; }
     const loose = sources.filter((s) => LOOSE.includes(s.toLowerCase()));
-    if (loose.length) problems.push(`${kind} lets in ${loose.join(' ')}`);
+    if (loose.length && d[kind]) problems.push(`${kind} lets in ${loose.join(' ')}`);
   }
+  // Every directive the policy leaves unset (connect-src, frame-src, img-src …) falls back to default-src.
+  const looseDefault = (d['default-src'] || []).filter((s) => LOOSE.includes(s.toLowerCase()));
+  if (looseDefault.length) problems.push(`default-src lets in ${looseDefault.join(' ')}`);
   const markup = html.replace(/<!--[\s\S]*?-->/g, ' ');
   for (const m of markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const attrs = m[1];
