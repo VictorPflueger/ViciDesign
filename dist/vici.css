@@ -2570,7 +2570,6 @@
 
   /* ---------- Accordion (native details/summary) ---------- */
   .vc-accordion {
-    interpolate-size: allow-keywords;
     border-top: var(--vc-stroke-thin) solid var(--vc-border);
   }
   .vc-accordion > details {
@@ -2608,15 +2607,13 @@
     color: var(--vc-text-muted);
   }
   .vc-accordion__content > :last-child { margin-bottom: 0; }
-  .vc-accordion details::details-content {
-    block-size: 0;
-    overflow: hidden;
-    transition: block-size var(--vc-duration-slow) var(--vc-ease-standard), content-visibility var(--vc-duration-slow) allow-discrete;
+  /* An item opens at once, at its full height, and its words fade in as they rise 4 px: opacity and translate,
+     never its height, which would lay the page out on every frame. */
+  .vc-accordion details[open] > .vc-accordion__content {
+    animation: vc-pop-in var(--vc-duration-base) var(--vc-ease-enter);
   }
-  .vc-accordion details[open]::details-content { block-size: auto; }
-  /* its own rule: a selector list containing an unknown pseudo-element would be dropped whole */
   @media (prefers-reduced-motion: reduce) {
-    .vc-accordion details::details-content { transition: none; }
+    .vc-accordion details[open] > .vc-accordion__content { animation: none; }
   }
   .vc-accordion--boxed {
     display: grid;

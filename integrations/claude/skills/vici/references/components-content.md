@@ -204,7 +204,7 @@ A rail with square markers for phases, runs and audit trails: a done step's mark
 
 ## Code block
 
-`.vc-code` frames a command or a file with a header that names it and a copy button; `data-vc-copy` copies the element it points at. Inline `<code>` and `<kbd>` need no class.
+`.vc-code` frames a command or a file with a header that names it and a copy button; `data-vc-copy` copies the element it points at. For a moment the button is named “Copied” or “Copy failed”; for another language, set those names with `data-vc-copy-done` and `data-vc-copy-failed`. Inline `<code>` and `<kbd>` need no class.
 
 ```html
 <div class="vc-code">

@@ -12,47 +12,70 @@ description: Move a page built on Vici 1.x to 2.0: replace its copy of Vici, the
 </header>
 
 <h2 id="before-you-begin">Before you begin</h2>
+<p>The steps run in a terminal, with git and Node.js 18 or later. They move one page whose folder holds its own copy of Vici in <code>vici/</code>, as <a href="{{root}}start/getting-started.html#get-vici">Get Vici</a> sets it up.</p>
 <ul>
-  <li>Commit the page, so the move is one change you can read through and undo.</li>
-  <li>Clone the ViciDesign repository next to the page’s folder, as <a href="{{root}}start/getting-started.html#get-vici">Get Vici</a> shows, and check that its <code>package.json</code> reads <code>"version": "<!-- @version -->"</code>. The clone holds the new <code>dist/</code> and <code>assets/</code> and the checks the steps run.</li>
+  <li>Commit the page with its <code>vici/</code> folder, so the move is one change you can read through and undo. <code>git status</code> should list no file under <code>vici/</code> as untracked. Without git, copy the whole folder first.</li>
+  <li>Put 2.0 in <code>../ViciDesign</code>, next to the page’s folder. It holds the new <code>dist/</code> and <code>assets/</code>, and the checks the steps run.</li>
 </ul>
+<p>Without a clone there, make one at the release:</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>Terminal</span><!-- @copy-button clone-release-command Copy the command --></div>
+  <pre><code id="clone-release-command">git clone --depth 1 --branch v<!-- @version --> https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign</code></pre>
+</div>
+<p>With a clone of 1.x there, fetch the release into it:</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>Terminal</span><!-- @copy-button fetch-release-commands Copy the commands --></div>
+  <pre><code id="fetch-release-commands">git -C ../ViciDesign fetch --depth 1 origin tag v<!-- @version -->
+git -C ../ViciDesign checkout v<!-- @version --></code></pre>
+</div>
+<p>The clone’s <code>package.json</code> then reads <code>"version": "<!-- @version -->"</code>. A page that links Vici from jsDelivr has no <code>vici/</code> to replace: change the release in its three lines to <code>@v<!-- @version --></code>, as <a href="{{root}}start/getting-started.html#jsdelivr">From jsDelivr</a> shows, and start at step 2.</p>
 
+<h2 id="move-the-page">Move the page</h2>
 <ol class="doc-steps doc-steps--stacked">
-  <li><h2 data-toc="false">Replace vici/</h2><div class="vc-flow">
+  <li><h3 data-toc="false">Replace vici/</h3><div class="vc-flow">
     <p>From the page’s folder, swap 1.x’s two folders for 2.0’s. A 1.x copy may hold only some of their files; the copy brings them whole.</p>
     <div class="vc-code">
       <div class="vc-code__header"><span>Terminal</span><!-- @copy-button replace-vici-commands Copy the commands --></div>
       <pre><code id="replace-vici-commands">rm -rf vici/dist vici/assets
 cp -R ../ViciDesign/dist ../ViciDesign/assets vici/</code></pre>
     </div>
+    <p>The three lines in the page’s head stay as they are, as 2.0’s files keep their names. A line that preloads a font from <code>vici/assets/fonts/</code> goes: 2.0 ships none of 1.x’s font files, and its stylesheet loads its own.</p>
   </div></li>
-  <li><h2 data-toc="false">List the 1.x names</h2><div class="vc-flow">
-    <p>Run Vici’s checks on the page. Add <code>--website</code> for a page without a How it works guide, such as a personal site.</p>
+  <li><h3 data-toc="false">List the 1.x names</h3><div class="vc-flow">
+    <p>Run Vici’s checks from the page’s folder, once for each HTML file. Add <code>--website</code> for a page without a How it works guide, such as a personal site, never for a prototype, demo, challenge or showcase, which keeps its guide.</p>
     <div class="vc-code">
       <div class="vc-code__header"><span>Terminal</span><!-- @copy-button check-page-command Copy the command --></div>
       <pre><code id="check-page-command">node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs index.html</code></pre>
     </div>
-    <p>The first check lists every 1.x name the page still uses, in its markup, its styles and its scripts, with what takes its place:</p>
+    <p>The first check lists every 1.x name the page still uses, in its markup and in the stylesheets and scripts it links beside it, with what takes its place:</p>
     <pre><code>✗ names from Vici 1.x:
-    uses .vc-tile from 1.x: 2.0 removes it; use a vc-card in a vc-grid
-    uses --vc-coral-700 from 1.x: 2.0 renames it --vc-red-700</code></pre>
+    uses .vc-tile from 1.x: 2.0 removes it; use a vc-card in a vc-grid: the tile’s words in a vc-card__body, its heading as a vc-card__title
+    page.css: uses --vc-coral-700 from 1.x: 2.0 renames it --vc-red-700</code></pre>
+    <p>The check reads names as they are written. A script that puts a class together while it runs, such as <code>'vc-tag--' + colour</code>, hides it, so search the page’s scripts for <code>'vc-</code> and <code>"vc-</code> as well.</p>
   </div></li>
-  <li><h2 data-toc="false">Replace each name</h2><div class="vc-flow">
-    <p>Change each name as the check says. <a href="#names">Every name 2.0 renames or removes</a> lists them all.</p>
+  <li><h3 data-toc="false">Replace each name</h3><div class="vc-flow">
+    <p>Change each name as the check says. <a href="#names">Every name 2.0 renames or removes</a> lists them all, the icons under their own heading.</p>
   </div></li>
-  <li><h2 data-toc="false">Put the guide before the byline</h2><div class="vc-flow">
-    <p>In a prototype, demo, challenge or showcase, move the How it works guide’s <code>&lt;dialog&gt;</code> in front of the byline. With scripting off, 2.0 shows the guide’s chapters where its markup stands, so the byline still ends the page. The check names a guide that comes after it.</p>
+  <li><h3 data-toc="false">Put the guide before the byline</h3><div class="vc-flow">
+    <p>In a prototype, demo, challenge or showcase, the How it works guide, <code>&lt;dialog class="vc-dialog vc-guide" data-vc-guide&gt;</code>, comes before the byline, <code>.vc-byline</code>, in the markup: move the whole dialog in front of it. With scripting off, 2.0 shows the guide’s chapters where its markup stands, so the byline still ends the page. The check names a guide that comes after it.</p>
   </div></li>
-  <li><h2 data-toc="false">Take faces and colours from the tokens</h2><div class="vc-flow">
-    <p>Inter, Bricolage Grotesque and JetBrains Mono are gone. Where the page’s own CSS names one of them, use <code>var(--vc-font-text)</code> for Inter, <code>var(--vc-font-display)</code> for Bricolage Grotesque and <code>var(--vc-font-mono)</code> for JetBrains Mono. A colour it writes out as a 1.x value takes its token instead.</p>
+  <li><h3 data-toc="false">Take faces and colours from the tokens</h3><div class="vc-flow">
+    <p>Inter, Bricolage Grotesque and JetBrains Mono are gone. Where the page’s own CSS names one of them, use <code>var(--vc-font-text)</code> for Inter, <code>var(--vc-font-display)</code> for Bricolage Grotesque and <code>var(--vc-font-mono)</code> for JetBrains Mono.</p>
+    <p>Search the same CSS for <code>#</code> and <code>rgb(</code>. A colour written out takes the token for its role, so it follows both themes: <code>--vc-text</code> for words, <code>--vc-text-muted</code> for quieter words, <code>--vc-border</code> for a rule and <code>--vc-bg-subtle</code> for a quiet ground. <a href="{{root}}guidelines/colour.html">Colour</a> names the rest.</p>
   </div></li>
-  <li><h2 data-toc="false">Check the page</h2><div class="vc-flow">
-    <p>Run the checks again until the last line reads <code>PAGE OK</code>. Then open the page at 1280 × 720 in light and dark, and look at the parts in <a href="#what-looks-different">What looks different</a>.</p>
+  <li><h3 data-toc="false">Check the page</h3><div class="vc-flow">
+    <p>Run the checks again until the last line reads <code>PAGE OK</code>, then go through <a href="{{root}}start/prototypes.html#before-you-share">Before you share it</a>. Open the page at 1280 × 720 in light and in dark: the headings are in Source Serif 4, the text in Source Sans 3, every corner is square, and no text runs out of its box. Then look at the parts in <a href="#what-looks-different">What looks different</a>.</p>
   </div></li>
 </ol>
 
 <h2 id="roll-back">Go back to 1.x</h2>
-<p>Until you commit the move, <code>git restore .</code> in the page’s folder puts back every file you changed, and <code>git clean -d -f vici</code> deletes the files 2.0 added. After the commit, <code>git revert</code> undoes it. The page uses only its own copy of Vici, so nothing outside its folder changes.</p>
+<p>Until you commit the move, two commands from the page’s folder put it back: the first restores every file you changed, the second deletes the files 2.0 added to <code>vici/</code>.</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>Terminal</span><!-- @copy-button roll-back-commands Copy the commands --></div>
+  <pre><code id="roll-back-commands">git restore --source=HEAD --staged --worktree .
+git clean -d -f vici</code></pre>
+</div>
+<p>After the commit, <code>git revert COMMIT</code> undoes it, where <code>COMMIT</code> is the move’s commit. Without git, put back the copy of the folder you made. The page uses only its own copy of Vici, so nothing outside its folder changes.</p>
 
 <h2 id="what-looks-different">What looks different</h2>
 <p>These parts keep their names and markup and look different in 2.0:</p>
@@ -62,14 +85,15 @@ cp -R ../ViciDesign/dist ../ViciDesign/assets vici/</code></pre>
   <thead><tr><th scope="col">Part</th><th scope="col">In 2.0</th></tr></thead>
   <tbody>
     <tr><th scope="row">Typefaces</th><td>Source Serif 4 for headings, claims and key figures, Source Sans 3 for text and controls, Source Code Pro for code, in place of Bricolage Grotesque, Inter and JetBrains Mono. See <a href="{{root}}guidelines/typography.html">Typography</a>.</td></tr>
-    <tr><th scope="row">Corners</th><td>Square, without hexagons. Only the radio dot, the switch’s knob, the spinner and the ring’s orbit are round. See <a href="{{root}}guidelines/form.html">Form</a>.</td></tr>
+    <tr><th scope="row">Corners</th><td>Square, without hexagons, <code>vc-tabs--capsule</code> too, which keeps its name. Only the radio dot, the switch’s knob, the spinner and the ring’s orbit are round. See <a href="{{root}}guidelines/form.html">Form</a>.</td></tr>
     <tr><th scope="row">Colour</th><td>White paper, merlot ink and warm greys, with the rose highlighter on the point. The status colours are red, amber, green and blue. See <a href="{{root}}guidelines/colour.html">Colour</a>.</td></tr>
     <tr><th scope="row"><code>vc-header</code></th><td>The merlot band, 60&nbsp;px high. A <code>vc-stepper</code> on it is the run’s tracker, the current step marked in rose.</td></tr>
     <tr><th scope="row"><code>vc-stat</code></th><td>A key figure without a box: its label, the number in the serif and a note.</td></tr>
     <tr><th scope="row"><code>vc-card</code></th><td>A ruled panel without a shadow.</td></tr>
     <tr><th scope="row"><code>vc-callout</code>, <code>vc-alert</code></th><td>Ruled in the colour of their status, on the page’s own ground.</td></tr>
     <tr><th scope="row"><code>vc-tooltip</code></th><td>A square label without a pointer.</td></tr>
-    <tr><th scope="row"><code>vc-tag--feature</code> and the other <code>--feature</code> modifiers</th><td>The AI’s mark keeps its name and draws in the info colours, with the sparkle.</td></tr>
+    <tr><th scope="row"><code>vc-tag--feature</code> and the other <code>--feature</code> modifiers</th><td>The AI’s mark keeps its name and draws in the info colours. The sparkle is an icon in the markup, in front of the word, as <a href="{{root}}components/content.html#tag">Tag</a> shows.</td></tr>
+    <tr><th scope="row"><code>vici.js</code></th><td>Every 1.x call and <code>data-vc-</code> attribute works as before. <code>Vici.figure()</code>, which sets a key figure and draws its highlighter, is new.</td></tr>
     <tr><th scope="row">Charts</th><td>Grey, with one point in its own colour; six series at most, then a table. See <a href="{{root}}guidelines/data-viz.html">Exhibits and charts</a>.</td></tr>
   </tbody>
 </table>
@@ -77,6 +101,6 @@ cp -R ../ViciDesign/dist ../ViciDesign/assets vici/</code></pre>
 <p>2.0 also adds the parts of an exhibit: a claim with its figure marked, key figures, numbered exhibits with their sources, bars and the decision bar. <a href="{{root}}start/prototypes.html">Build a prototype</a> shows a screen made of them, and the <a href="{{root}}changelog.html">changelog</a> lists every change.</p>
 
 <h2 id="names">Every name 2.0 renames or removes</h2>
-<p>Every other class and custom property keeps its name. A class is written with its dot, and a ramp’s <code>*</code> stands for its steps from 50 to 950. A knob is a custom property that Vici reads and a page sets, such as <code>--vc-ring-cell</code> on a ring.</p>
+<p>Every other class and custom property keeps its name. A class is written with its dot, and a ramp’s <code>*</code> stands for its steps from 50 to 950. A knob is a custom property that a page sets and Vici reads, such as <code>--vc-grid-min</code> on a <code>vc-grid</code>; the tables mark 1.x’s knobs. The point is the one figure, row or chapter that proves the screen’s claim.</p>
 <!-- @migration-figures 1 -->
 <!-- @migration-names -->

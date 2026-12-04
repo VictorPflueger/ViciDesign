@@ -13,8 +13,9 @@
 //   finish          (G29) Impeccable's finish reviewer said ship on every surface, or its open items are listed
 //   unslop          (G30) every unslop item on the starters and the home page passes or has an approved answer
 //   hallmark        (G31) every Hallmark finding on the landing starter is fixed or has an approved answer
-//   egm             (G34) egm-review-loop left no blocker or major finding open on its three documents
-import { read, exists, git, baseCommit, reworkTable, finish, fail } from './lib.mjs';
+//   egm             (G30) egm-review-loop left no blocker or major finding open on its three documents, and
+//                   converged on each: REWORK.md's EGM section says "- <document>: converged after round N"
+import { read, exists, git, baseCommit, reworkTable, finish, fail, section, reworkPath } from './lib.mjs';
 
 const mode = process.argv[2];
 const problems = [];
@@ -155,6 +156,9 @@ if (mode === 'decisions') {
   const { rows } = reworkTable('EGM');
   for (const d of ['design.md', 'migration', 'skill']) if (!rows.some((r) => low(r.document).includes(d))) problems.push(`no EGM rows for ${d}`);
   for (const r of rows) if (/blocker|major/i.test(r.severity) && !/^(fixed|closed|resolved)/i.test(r.status)) problems.push(`${r.document}: ${r.severity} finding still ${r.status}: ${r.finding}`);
+  // Fixing a round's findings doesn't end the loop: it converges after two clean rounds in a row, and the record says so.
+  const egmText = section(read(reworkPath()), 'EGM') || '';
+  for (const d of ['DESIGN.md', 'the migration guide', 'the Vici skill']) if (!new RegExp(`^- ${d.replace('.', '\\.')}: converged after round \\d+`, 'mi').test(egmText)) problems.push(`the EGM section doesn't say that the loop converged on ${d} ("- ${d}: converged after round N")`);
   finish(problems, `${rows.length} EGM rows across DESIGN.md, the migration guide and the Vici skill; no blocker or major open.`, 'EGM NO BLOCKER OR MAJOR OPEN');
 } else {
   fail('usage: node records.mjs decisions|inventory|requirements|changed-checks|health|jobs|heuristics|finish|unslop|hallmark|egm');

@@ -85,6 +85,8 @@ export function migrationProblems({ renamed = RENAMED, names = NAMES_1X, classes
     for (const m of (e.use || '').matchAll(/--vc-[a-z0-9-]+(?![\w*-])/g)) if (!properties.has(m[0])) out.push(`${label(e)}: its replacement names ${m[0]}, which 2.0 doesn't ship`);
   }
   if (guide != null) for (const e of entries) if (!guide.includes(label(e))) out.push(`the migration guide doesn't name ${label(e)}`);
+  // A class name is case-sensitive: a capitalised one (Vc-card) in the guide matches nothing a reader copies it into.
+  if (guide != null) for (const m of guide.matchAll(/(?<![\w-])Vc-[a-z0-9_-]+/g)) out.push(`the migration guide capitalises the class ${m[0]}, which matches nothing`);
   return out;
 }
 

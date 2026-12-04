@@ -208,7 +208,7 @@ export function liveDialogProblems(html) {
       const box = footer ? footer.inner : '';
       const notice = elementsWithClass(box, 'vc-tag--feature').map((t) => textOf(t.inner));
       if (!footer) problems.push(`${label}'s start button is not in the dialog's footer, where it stays in view`);
-      else if (!notice.some((n) => n.includes(AI_NOTICE.en) || n.includes(AI_NOTICE.de))) problems.push(`${label} has no lilac AI notice ("${AI_NOTICE.en}") beside the start button`);
+      else if (!notice.some((n) => n.includes(AI_NOTICE.en) || n.includes(AI_NOTICE.de))) problems.push(`${label} has no AI notice ("${AI_NOTICE.en}") beside the start button`);
     }
   });
   return problems;

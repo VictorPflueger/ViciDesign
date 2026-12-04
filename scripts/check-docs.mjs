@@ -8,8 +8,10 @@
 // no em dashes as punctuation, no stock words from src/docs/banned-words.json, no escaped quotes
 // left in the text by a script and no text that shows on hover alone (a title on anything but a control, or a tooltip on an element that takes no focus). A self-test first proves that each of those rules catches a planted
 // example and passes a clean one.
-import { existsSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
+import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { ROOT, read, sitePages, redirectPages, listFiles } from './lib/files.mjs';
 import { writingProblems, BANNED } from './lib/writing.mjs';
 import { classPlaces } from './lib/search.mjs';
@@ -256,6 +258,7 @@ const MIGRATION_GUIDE = 'start/migration.html';
     'a ramp the guide leaves out': run({ guide: guide.replace('<code>--vc-old-*</code>', '') }),
     'a replacement 2.0 lacks': run({ renamed: { ...renamed, removedClasses: { 'vc-a--x': 'vc-zz, a plain box' } } }),
     'a replacement property 2.0 lacks': run({ renamed: { ...renamed, removed: { '--vc-k': '--vc-zz to size it' } } }),
+    'a class capitalised in the guide': run({ guide: `${guide} <td>Vc-a2, a plain box</td>` }),
   };
   const missed = Object.entries(planted).filter(([, found]) => !found.length).map(([k]) => k);
   const clean = run();
@@ -503,6 +506,40 @@ for (const f of [`${SKILL_DIR}/SKILL.md`, `${PLUGIN_DIR}/README.md`].filter((x) 
   for (const p of writingProblems(markdownHtml(prose))) failures.push(`${f}: ${p}`);
 }
 
+// The skill's check-page.mjs, run as an agent runs it, on a planted page in a folder of its own. A 1.x name in the
+// page's own linked stylesheet or script is listed under that file's name, as one in the page is: a page that moves
+// to 2.0 keeps most of its own CSS and script beside it. Links to other sites and into vici/ are not read. A security
+// policy written with single quotes still gets the policy check, and a clone without one of the checks says so in a
+// line instead of stopping with a stack trace.
+let checkPageRuns = 0;
+{
+  const script = join(ROOT, SKILL_DIR, 'scripts/check-page.mjs');
+  const dir = mkdtempSync(join(tmpdir(), 'vici-check-page-'));
+  const run = (args) => {
+    checkPageRuns++;
+    try { return { out: execFileSync(process.execPath, [script, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }), err: '' }; }
+    catch (e) { return { out: e.stdout || '', err: e.stderr || '' }; }
+  };
+  try {
+    writeFileSync(join(dir, 'page.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv='Content-Security-Policy' content="default-src 'self'">
+<title>Planted</title><link rel="stylesheet" href="vici/vici.css"><link rel="stylesheet" href="https://example.com/x.css">
+<link rel="stylesheet" href="page.css"><script src="page.js" defer></script></head><body><p>A page.</p></body></html>`);
+    writeFileSync(join(dir, 'page.css'), '.total { color: var(--vc-coral-500); }\n');
+    writeFileSync(join(dir, 'page.js'), "document.querySelector('main').classList.add('vc-tile');\n");
+    const page = join(dir, 'page.html');
+    const full = run([page, '--vici', ROOT, '--website']);
+    const want = [/^ {4}page\.css: uses --vc-coral-500 from 1\.x: 2\.0 renames it --vc-red-500$/m, /^ {4}page\.js: uses \.vc-tile from 1\.x: 2\.0 removes it/m, /^[✓✗] security policy/m];
+    const missed = want.filter((w) => !w.test(full.out));
+    if (missed.length || /example\.com|vici\.css/.test(full.out) || full.err) failures.push(`${SKILL_DIR}/scripts/check-page.mjs on a planted page: ${missed.length ? `no line matching ${missed.join(', ')}` : ''}${full.err ? ` stderr: ${full.err.trim().split('\n')[0]}` : ''}${/example\.com|vici\.css/.test(full.out) ? ' it read a link to another site or into vici/' : ''}\n${full.out}`);
+    const thin = join(dir, 'thin-clone');
+    mkdirSync(join(thin, 'scripts/lib'), { recursive: true });
+    copyFileSync(join(ROOT, 'scripts/lib/byline.mjs'), join(thin, 'scripts/lib/byline.mjs'));
+    const old = run([page, '--vici', thin, '--website']);
+    if (!/^\? names from Vici 1\.x: /m.test(old.out) || old.err) failures.push(`${SKILL_DIR}/scripts/check-page.mjs with a clone that lacks a check: ${old.err ? `stopped with ${old.err.trim().split('\n')[0]}` : `no "? names from Vici 1.x:" line\n${old.out}`}`);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 // Links and anchors.
 let links = 0;
 for (const page of pages) {
@@ -534,11 +571,11 @@ console.log(`${pages.length} pages checked: metadata, unique ids, one h1 each, $
 console.log(`${componentDemos} demos on the component pages lead with their code, unfolded, under the classes they use (4 planted mistakes caught first).`);
 const pending = Object.entries(REBUILD_PENDING).map(([dir, task]) => `${dir} (${task})`);
 console.log(`${rebuilt} pages and starters rebuilt for 2.0 use only classes and custom properties 2.0 ships (3 planted names caught first); ${pending.length ? `still to rebuild: ${pending.join(', ')}` : 'none is left to rebuild'}.`);
-console.log(`The move from 1.x: the ${NAMES_1X.classes.length} classes, ${NAMES_1X.properties.length} custom properties and ${NAMES_1X.knobs.length} knobs of 1.x ship in 2.0 or have an entry in src/tokens/renamed.json; its ${migrationEntries().length} entries name only 1.x names 2.0 dropped, and replacements 2.0 ships; ${MIGRATION_GUIDE} names every one, and no page uses a 1.x name (9 planted mistakes in a record, and a page with 8 names from 1.x, caught first).`);
+console.log(`The move from 1.x: the ${NAMES_1X.classes.length} classes, ${NAMES_1X.properties.length} custom properties and ${NAMES_1X.knobs.length} knobs of 1.x ship in 2.0 or have an entry in src/tokens/renamed.json; its ${migrationEntries().length} entries name only 1.x names 2.0 dropped, and replacements 2.0 ships; ${MIGRATION_GUIDE} names every one, and no page uses a 1.x name (10 planted mistakes in a record and its guide, and a page with 8 names from 1.x, caught first).`);
 console.log(`${redirects.length} moved addresses keep a redirect page to their successor (3 planted mistakes caught first), and no page links to one.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
 console.log(`llms.txt, the prototype brief and the Vici skill: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
-console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules.`);
+console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page's own linked stylesheet and script, checks a security policy written in single quotes, and says in a line when the clone lacks a check.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');

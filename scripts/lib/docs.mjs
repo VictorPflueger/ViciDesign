@@ -729,9 +729,14 @@ ${rows}
     'migration-names': () => {
       const { entries } = migration();
       const by = (group) => entries.filter((e) => e.group === group);
-      const name = (e) => `<code>${esc(label(e))}</code>`;
-      // A replacement in words, as a cell starts: its first letter a capital, its classes as selectors, every name as code.
-      const words = (text) => esc(text.replace(/^[a-z]/, (c) => c.toUpperCase())).replace(/(?<![\w-])(--vc-[a-z0-9-]+\*?|vc-[a-z0-9_-]+)/g, (m) => `<code>${m.startsWith('--') ? m : `.${m}`}</code>`);
+      // A knob, a property 1.x left to a page to set, says so beside its name.
+      const name = (e) => `<code>${esc(label(e))}</code>${e.kind === 'property' && NAMES_1X.knobs.includes(e.name) ? ' (knob)' : ''}`;
+      // A replacement in words, as a cell starts: its first letter a capital unless it starts with a name or code,
+      // which keep their case; its classes as selectors; every class and custom property (--value too) as code, and
+      // a declaration in backticks as code as it stands.
+      const words = (text) => (/^(?:vc-|--|`)/.test(text) ? text : text.replace(/^[a-z]/, (c) => c.toUpperCase()))
+        .split(/(`[^`]+`)/).map((part) => (/^`[^`]+`$/.test(part) ? `<code>${esc(part.slice(1, -1))}</code>`
+          : esc(part).replace(/(?<![\w-])(--[a-z][a-z0-9-]*\*?|vc-[a-z0-9_-]+)/g, (m) => `<code>${m.startsWith('--') ? m : `.${m}`}</code>`))).join('');
       const rows = (list, cell) => {
         const groups = [];
         for (const e of list) {

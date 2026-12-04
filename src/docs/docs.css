@@ -240,14 +240,14 @@
   border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
   counter-increment: doc-step;
 }
-.doc-steps h2 {
+.doc-steps :is(h2, h3) {
   display: flex;
   align-items: baseline;
   gap: var(--vc-space-3);
   margin: 0;
   font-size: var(--vc-font-size-xl);
 }
-.doc-steps h2::before {
+.doc-steps :is(h2, h3)::before {
   content: counter(doc-step);
   min-width: 1ch;
   color: var(--vc-text-subtle);

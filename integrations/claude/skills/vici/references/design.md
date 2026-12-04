@@ -26,6 +26,9 @@ colors:
   data-rest: "#8e7f80"
   chart-grid: "#e7ddda"
   chart-axis: "#716163"
+  surface-hover: "#faf5f5"
+  neutral-bg: "#f3eceb"
+  neutral-text: "#453438"
 typography:
   display:
     fontFamily: "Source Serif 4, Georgia, Cambria, Times New Roman, serif"
@@ -118,17 +121,17 @@ components:
     backgroundColor: "{colors.accent-hover}"
     textColor: "{colors.on-accent}"
   button-secondary:
-    backgroundColor: "{colors.bg}"
+    backgroundColor: "transparent"
     textColor: "{colors.text}"
     typography: "{typography.label}"
     rounded: "{rounded.none}"
     padding: "4px 16px"
     height: "40px"
   button-secondary-hover:
-    backgroundColor: "{colors.bg-subtle}"
+    backgroundColor: "{colors.surface-hover}"
     textColor: "{colors.text}"
   button-ghost:
-    backgroundColor: "{colors.bg}"
+    backgroundColor: "transparent"
     textColor: "{colors.text}"
     rounded: "{rounded.none}"
     padding: "4px 16px"
@@ -140,7 +143,7 @@ components:
     padding: "0 12px"
     height: "40px"
   chip:
-    backgroundColor: "{colors.bg}"
+    backgroundColor: "transparent"
     textColor: "{colors.text}"
     rounded: "{rounded.none}"
     padding: "0 12px"
@@ -177,8 +180,8 @@ components:
     textColor: "{colors.text-muted}"
     padding: "16px clamp(1rem, 4vw, 2.5rem)"
   tag:
-    backgroundColor: "{colors.bg-sunken}"
-    textColor: "{colors.text}"
+    backgroundColor: "{colors.neutral-bg}"
+    textColor: "{colors.neutral-text}"
     rounded: "{rounded.none}"
     padding: "2px 8px"
 ---
@@ -194,6 +197,8 @@ Every Vici screen is a consulting exhibit: one claim as its title, one exhibit t
 The world is white paper and merlot ink. Vertex's merlot is the ink of every word and the band across the top of every surface; a pale rose highlighter marks the one figure, row or chapter that is the point; warm, merlot-tinted greys carry everything that is not. Claims and figures are set in Source Serif 4, interface and exhibits in Source Sans 3, code in Source Code Pro. Corners are square, rules are hairlines, and an exhibit stands under a numbered caption over an ink rule. Density is that of a deck page, not a dashboard: one claim, two to four key figures, two exhibits at most in a first viewport, then the decision.
 
 Night is merlot-black paper with the band still merlot and the point turned rose. Both themes pass WCAG 2.2 AA on every rendered pair, and the build checks it.
+
+This file describes Vici 2.0.0. [Using Vici](#using-vici), at the end, says which files a page takes and what its script does; the markup of each component is on its page in the docs.
 
 **Key Characteristics:**
 - One claim per screen, in the serif, with the words that carry its number under the highlighter.
@@ -241,7 +246,7 @@ An exhibit is grey with one point (`data-rest`, `data-point`). Where a chart tru
 - Sequential (light, low to high): `#fbe8e5`, `#f3cfc9`, `#f2bdb8`, `#c77d74`, `#8f2f42`, `#5c1230`, `#250010`. Diverging (light): `#2f6197`, `#90bdee`, `#cae4ff`, `#f3eceb`, `#f3cfc9`, `#c77d74`, `#5c1230`.
 
 ### Night theme (prose only)
-Paper `#13060b`, subtle paper `#250010`, sunken `#090103`, raised surface `#2d0617`, hover `#350f1f`, pressed `#3f1927`, selected and highlighter `#573333`. Text `#faf5f5`, muted `#d6c9c6`, subtle `#b2a4a3`; links `#f3cfc9`; focus `#f2bdb8`. Hairline `#3f1927`, rule `#4d2834`, strong rule `#937178`. The primary action inverts: fill `#faf5f5` with words `#250010`, hover `#f3cfc9`. The point and data point are rose `#f2bdb8`, the rest `#716163`. The band and the marker keep their light values.
+Paper `#13060b`, subtle paper `#250010`, sunken `#090103`, raised surface `#2d0617`, hover `#350f1f`, pressed `#3f1927`, selected and highlighter `#573333`. Text `#faf5f5`, muted `#d6c9c6`, subtle `#b2a4a3`; links `#f3cfc9`; focus `#f2bdb8`. Hairline `#3f1927`, rule `#4d2834`, strong rule `#937178`. The primary action inverts: fill `#faf5f5` with words `#250010`, hover `#f3cfc9`, pressed `#f2bdb8`. Disabled words `#716163`; the inverse surface `#f3eceb` with words `#250010`; the band's hover `#350f1f`. The point and data point are rose `#f2bdb8`, the rest `#716163`. The band and the marker keep their light values.
 
 ### Primitives (prose only)
 - **Merlot:** 50 `#fef4f3`, 100 `#fbe8e5`, 200 `#f3cfc9`, 300 `#f2bdb8`, 400 `#dd9d96`, 500 `#c77d74`, 600 `#ab5558`, 700 `#8f2f42`, 800 `#5c1230`, 900 `#3d051e`, 950 `#250010`.
@@ -265,7 +270,7 @@ Paper `#13060b`, subtle paper `#250010`, sunken `#090103`, raised surface `#2d06
 
 **Display Font:** Source Serif 4 (with Georgia, Cambria, Times New Roman, serif)
 **Body Font:** Source Sans 3 (with ui-sans-serif, system-ui, Segoe UI, Helvetica Neue, Arial, sans-serif)
-**Label/Mono Font:** Source Code Pro (with ui-monospace, SFMono-Regular, Menlo, Consolas, monospace)
+**Mono Font:** Source Code Pro (with ui-monospace, SFMono-Regular, Menlo, Consolas, monospace), for code only; labels are the body font.
 
 **Character:** A deck's pairing: the serif states the claim and the numbers that prove it, the sans carries everything a person reads to operate the screen. All three faces are self-hosted under the SIL Open Font Licence.
 
@@ -277,7 +282,7 @@ Paper `#13060b`, subtle paper `#250010`, sunken `#090103`, raised surface `#2d06
 - **Key figure** (600, `clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem)`, 1.05, tabular lining figures): the serif numeral of a key figure; its unit in the sans at 1 rem, muted; label above at 0.875 rem 600, qualifier below.
 - **Body** (400, 1 rem, 1.5): Source Sans 3, running text at 75 characters a line at most (a lede, the ask in the decision bar, a printed report's paragraphs); `h4`–`h6` are the sans at 600 (1.5625, 1.3125, 1.125 rem).
 - **Caption** (600, 1 rem, 1.3): an exhibit's caption, its number muted and tabular.
-- **Label** (600, 0.875 rem): buttons, key-figure labels, table cells; a table's header words at 0.8125 rem 600, muted, in sentence case.
+- **Label** (600, 0.875 rem): buttons and key-figure labels; a table's header words at 0.8125 rem 600, muted, in sentence case. Table cells are body text at 400.
 - **Source** (400, 0.8125 rem, 1.45, `text-subtle`, up to 90ch): the source line under an exhibit; the one line of text allowed past 75 characters, because it is one line of small type.
 - **Note** (400, 0.875 rem, 1.4): a key figure's qualifier, a bar's note under its label, the axis numbers under the bars and a timeline's dates and text, in `text-subtle` or `text-muted`.
 
@@ -308,7 +313,7 @@ A screen reads top to bottom as a deck page: the 60 px band; the claim and its o
 - **Key figures** sit in a row kept apart by hairlines, each at least 9 rem wide. On a phone (below 48 em) they stand two to a row, and the first of each row has no hairline before it, so it lines up with the claim.
 - **Widths:** a box is never `100vw` wide (on a desk the scrollbar is part of the viewport, so it makes the page scroll sideways); a fixed or top-layer box takes 100 % instead.
 - **Docs** use a left side navigation, the page column, and an "On this page" list; a page opens with its title, a lede and numbered exhibits.
-- **Targets:** every control and link a person acts on is at least 40 px (`control-md`); small controls are 32 px, large 48 px.
+- **Targets:** a control is 40 px high by default (`control-md`), 48 px large (`control-lg`) and 32 px small (`control-sm`), and the small size is for dense, data-heavy screens only. A link in running text is as tall as its line. The close buttons of alerts, toasts and dialogs, a tag's remove button, the rating's stars and the footer's links are smaller than 40 px: an open item for a later release.
 
 ## Elevation & Depth
 
@@ -337,11 +342,11 @@ Controls are square and quiet; state shows in light as well as hue, by filling w
 ### Buttons
 - **Shape:** square (0 px), 40 px high (32 small, 48 large), 1 px border.
 - **Primary:** ink fill (`accent`), paper words, 0.875 rem 600, padding 4 px 16 px; hover deep merlot (`accent-hover`), active merlot 900 and a 1 px press.
-- **Secondary:** transparent with a 1 px ink border; **Outline:** the strong rule's border; **Ghost:** nothing until hovered. Their hover is the blush ground.
+- **Secondary:** transparent with a 1 px ink border; **Outline:** the strong rule's border; **Ghost:** nothing until hovered. Their hover is the blush ground (`surface-hover`), and pressed they sit on `surface-pressed`. `.vc-button--toggle` makes a button that `vici.js` presses and releases on each click, through its `aria-pressed`.
 - **Pressed / toggle:** a pressed button fills with ink; in a choice among buttons it also shows a check (`.vc-button__check`), and the page says in words what was chosen.
 - **Danger:** the danger solid with its own words.
 - **Focus:** 2 px `focus` outline, 2 px offset. Background, border and word colour change in 150 ms (`quick`); the 1 px press moves in 70 ms (`instant`).
-- **Disabled:** a control that fades when disabled also turns the pointer away (`cursor: not-allowed`, or no pointer events at all).
+- **Disabled:** a disabled control fades to 45 % and turns the pointer away (`cursor: not-allowed`, or no pointer events at all).
 - **One filled action:** a screen has one filled (primary) button, and it lives in the decision bar. Decisions on a row of a table use secondary (ink outline) and ghost buttons at the small size, so the bar's action stays the one filled shape on the screen.
 - **On the band:** edges drawn in a hairline mixed from the band's words into the merlot.
 
@@ -371,14 +376,14 @@ Controls are square and quiet; state shows in light as well as hue, by filling w
 - Rows of 12 px × 16 px between hairlines, 0.875 rem; the header in muted 0.8125 rem 600 words over an ink rule, in sentence case, sticky on the paper at the band's foot (Layout, Sticky heads); hover the blush ground; a selected row in `surface-selected`; an exhibit's point row under the highlighter. On a phone a table scrolls in its wrapper.
 
 ### Tags and badges
-- **Tags:** square, 24 px minimum, 0.8125 rem semibold (600); neutral by default (sunken ground), an ink outline for a mark the screen carries, ink solid for one that must stand out, and the four status tints. The word carries the meaning, never the colour.
+- **Tags:** square, 24 px minimum, 0.8125 rem semibold (600); neutral by default (`neutral-bg`, its words in `neutral-text`), an ink outline for a mark the screen carries, ink solid for one that must stand out, and the four status tints. The word carries the meaning, never the colour.
 - **Badges:** square counts and dots, 20 px high, 0.8125 rem semibold (600), tabular; ink by default, a soft neutral and the four status solids.
 
 ### Divider
 - A 1 px `border` rule; a labelled divider carries its label between two rules in 0.8125 rem semibold `text-subtle`, in sentence case.
 
 ### Tooltip
-- A square label in ink (`surface-inverse`, paper words at 0.8125 rem), up to 16 rem wide; it opens at once on keyboard focus, and after 120 ms on hover, so passing the pointer over a row of buttons does not flash their labels.
+- A square label in ink (`surface-inverse`, paper words at 0.8125 rem), up to 16 rem wide; it opens at once on keyboard focus and after a moment on hover, so passing the pointer over a row of buttons does not flash their labels: 100 ms with `vici.js`, which lifts it into the top layer, 120 ms with the stylesheet alone. With the script it stays open while the pointer moves onto it, closes 150 ms after the pointer leaves, and closes at once on Escape or when the control is used.
 
 ### Callouts
 - No box: a 2 px rule in the callout's colour above, a hairline below, an icon in a narrow cell, a serif title. Tip green, note blue, caution amber, AI blue.
@@ -395,13 +400,13 @@ Controls are square and quiet; state shows in light as well as hue, by filling w
 A hard-edged band from 40 % to 88 % of the line behind `mark` or `.vc-mark`, drawn as a background gradient (decision D5: the only gradient that colours words; no soft gradients or glows). It replaces the browser's own mark colour, so no yellow shows round it, and reaches 0.08 em past its words on each side. It prints, and under forced colours it becomes a Mark background. When a decision changes a figure, `Vici.figure()` draws it left to right in 400 ms on the enter easing; under reduced motion it is simply there.
 
 ### How it works guide
-A dialog 64 rem wide and `min(85vh, 46rem)` high: its header is the merlot band at 60 px with the title at 1.3125 rem, a 15 rem rail of chapters as 40 px rows between hairlines with the chapter on show under the highlighter, and one chapter at a time (up to 46 rem wide) with Back and Next. It opens once per tab; `?guide=0` keeps it closed and `?guide=present` opens the presenting chapter.
+A dialog 64 rem wide and `min(85vh, 46rem)` high: its header is the merlot band at 60 px with the title at 1.3125 rem, a 15 rem rail of chapters as 40 px rows between hairlines with the chapter on show under the highlighter, and one chapter at a time (up to 46 rem wide) with Back and Next. With `data-vc-guide-auto` it opens by itself once per browser tab, remembered in session storage under `vc-guide:` and the page's path; a reload doesn't reopen it. `?guide=0` or `?guide=off` keeps it closed; `?guide=present`, or any chapter's id or number, opens it at that chapter.
 
 ### Byline
-"Built by" with Victor's 24 px square portrait, his name (a 40 px target) and the profile links, at 0.875 rem in muted words; at the end of a page or in the strip under a single-screen app.
+"Built by" with Victor's 24 px square portrait, his name (a 40 px target) and the profile links, at 0.875 rem in muted words; at the end of a page, or in a single-screen app's foot (`.vc-screen__foot`).
 
 ### Motion
-Interface transitions show state only: 70 ms (`instant`: a button's press, a table row's hover), 150 ms (`quick`), 200 ms (`base`) and 250 ms (`slow`) on `cubic-bezier(0.32, 0.08, 0.24, 1)`, entrances on `cubic-bezier(0.12, 0.76, 0.32, 1)`, exits on `cubic-bezier(0.52, 0, 0.84, 0.36)`. Under reduced motion every change appears at once.
+Interface transitions show state only: 70 ms (`instant`: a button's press, a table row's hover), 150 ms (`quick`), 200 ms (`base`) and 250 ms (`slow`) on `cubic-bezier(0.32, 0.08, 0.24, 1)`, entrances on `cubic-bezier(0.12, 0.76, 0.32, 1)`, exits on `cubic-bezier(0.52, 0, 0.84, 0.36)`. Under reduced motion every change appears at once, with two exceptions: a spinner keeps turning, slowly (2.4 s a turn), as the one sign that work goes on, and the attention outline (`.vc-attention`), which closes in on a control in 600 ms, is shown settled. An accordion opens at once at its full height while its words fade in.
 
 **The Paint Only Rule.** A transition moves paint and transform only: colour, background, border colour, opacity, shadow, `translate`, `scale`. Never width, height, an offset (`top`, `inset`) or `all`, which lay the page out again on every frame. `check-craft` enforces it.
 
@@ -434,3 +439,14 @@ Interface transitions show state only: 70 ms (`instant`: a button's press, a tab
 - **Don't** transition width, height, an offset or `all`; don't size a box with `100vw`.
 - **Don't** set running text wider than 75 characters; only an exhibit's one-line source runs longer.
 - **Don't** fade a disabled control and leave the pointer inviting a click, or make a keyboard user wait for a tooltip.
+
+## Using Vici
+
+A page keeps its own copy of a release in `vici/` beside it: the release's `dist/` and `assets/` folders, unchanged.
+
+- **Files:** `dist/vici.css`, or `vici.min.css`, holds the whole system: fonts, tokens, both themes, base styles, layout, components, icons and utilities. `dist/vici-theme.js` sets the reader's theme before the first paint. `dist/vici.js` is optional and runs the components. `dist/vici-tokens.css` holds the custom properties alone, `dist/vici-icons.svg` every icon in one sprite, and `dist/tokens.json` every token's resolved value in both themes, for tools outside the page. `assets/fonts/` holds the three faces with their licences; `assets/logo/`, `assets/brand/` and `assets/marks/` hold Vertex and the byline's images.
+- **The head:** `<link rel="stylesheet" href="vici/dist/vici.min.css">`, then `<script src="vici/dist/vici-theme.js"></script>` without `defer`, then `<script src="vici/dist/vici.js" defer></script>`.
+- **Names:** a class starts with `vc-`, a part adds `__` and a variant `--` (`vc-stat__value`, `vc-button--secondary`); a custom property starts with `--vc-` and is named after its role (`--vc-text-muted`), never its value. A knob is a custom property a page sets on a component, such as `--vc-grid-min` on a `vc-grid`.
+- **Themes:** without a choice a page follows the operating system, or the theme `data-vc-theme-default` names on `<html>` (`light` for a prototype shown on projectors). A button with `data-vc-theme-toggle` switches the theme, and the choice is kept under `vc-theme`. `data-theme="dark"` or `"light"` on any element makes it a theme island: what is inside takes that theme and keeps its contrast.
+- **The script:** `vici.js` wires up the components it finds when the page loads; after a script inserts markup, `Vici.init(container)` wires up what it inserted. Its calls are `Vici.toast()`, `Vici.figure()`, `Vici.copy()`, `Vici.theme.get()` and `.set()`, `Vici.guide.open()` and `.show()`, and `Vici.report.prepare()`, `.print()` and `.html()`; `Vici.version` names the release. It fires `vc:themechange`, `vc:tabchange`, `vc:copy`, `vc:files`, `vc:guidechange` and `vc:guideclose`. The words it writes itself, such as a count or a button's name after a copy, come from `data-vc-` attributes on the page, so a German page has none of its English.
+- **Without the script:** the stylesheet alone draws every component; native `<details>` accordions and tooltips on hover and focus still work, key figures and marks show, and the guide's chapters stand in the page where its markup is. Dialogs, tabs, menus, toasts, sorting, copying and the theme toggle need the script.

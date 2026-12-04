@@ -17,7 +17,7 @@ import { join } from 'node:path';
 import { listFiles, read } from './lib/files.mjs';
 import { cssRules, splitTop } from './lib/shape.mjs';
 
-const LAYOUT_PROPS = /^(?:all|width|height|min-width|max-width|min-height|max-height|top|right|bottom|left|inset(?:-[a-z-]+)?)$/;
+const LAYOUT_PROPS = /^(?:all|(?:(?:min|max)-)?(?:width|height|block-size|inline-size)|top|right|bottom|left|inset(?:-[a-z-]+)?)$/;
 const TRACKED_ALLOWED = ['.vc-avatar'];             // initials: two capitals, never a label
 const MEASURE_ALLOWED = ['.vc-exhibit__source'];   // one line of small type under an exhibit
 const MEASURE_MAX = 75;
@@ -97,6 +97,8 @@ const planted = [
   ['.a { transition: opacity 200ms, height 200ms; }', /transitions height/],
   ['.a { transition: all 0.2s; }', /transitions all/],
   ['.a { transition-property: top; }', /transitions top/],
+  ['.a::details-content { transition: block-size 300ms, content-visibility 300ms allow-discrete; }', /transitions block-size/],
+  ['.a { transition: max-inline-size 200ms; }', /transitions max-inline-size/],
   ['.a { width: calc(100vw - 2rem); }', /100vw/],
   ['.a { text-transform: uppercase; }', /capitals/],
   ['.a { font-variant-caps: all-small-caps; }', /small capitals/],

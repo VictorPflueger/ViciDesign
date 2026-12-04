@@ -900,6 +900,45 @@ let printParts = 0;
   }
 }
 
+// Words vici.js writes itself come from the page, so a page in another language has none of Vici's English (Plan, Q12):
+// a carousel's dots are named from data-vc-carousel-dot on the carousel ("Folie {n} von {total}"), and a copy button,
+// for the 1.6 s it says how the copy went, from data-vc-copy-done and data-vc-copy-failed. Without them the dots read
+// "Show slide 1 of 2" and the button "Copied" or "Copy failed".
+let wordRuns = 0;
+{
+  const dir = mkdtempSync(join(tmpdir(), 'vici-words-'));
+  const css = pathToFileURL(join(ROOT, 'dist/vici.css')).href;
+  const js = pathToFileURL(join(ROOT, 'dist/vici.js')).href;
+  const carousel = (id, attr) => `<section class="vc-carousel" id="${id}" aria-roledescription="carousel" aria-label="Slides" data-vc-carousel${attr}><div class="vc-carousel__track" tabindex="0"><article class="vc-carousel__slide" aria-roledescription="slide">A</article><article class="vc-carousel__slide" aria-roledescription="slide">B</article></div><div class="vc-carousel__controls"><div class="vc-carousel__dots"></div></div></section>`;
+  const copy = (id, attr) => `<button type="button" class="vc-icon-button" id="${id}" aria-label="Kopieren"${attr}><span class="vc-icon vc-icon--copy" aria-hidden="true"></span></button>`;
+  writeFileSync(join(dir, 'words.html'), `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Wörter</title><link rel="stylesheet" href="${css}"><script src="${js}" defer></script></head><body><main class="vc-container">
+${carousel('de', ' data-vc-carousel-dot="Folie {n} von {total}"')}${carousel('en', '')}
+${copy('done', ' data-vc-copy-done="Kopiert" data-vc-copy-failed="Nicht kopiert"')}${copy('failed', ' data-vc-copy-done="Kopiert" data-vc-copy-failed="Nicht kopiert"')}${copy('plain', '')}${copy('plain-failed', '')}
+</main></body></html>`);
+  try {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await context.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => (t === 'fail' ? Promise.reject(new Error('refused')) : Promise.resolve()) } });
+      document.execCommand = () => false;
+    });
+    const page = await context.newPage();
+    await page.goto(pathToFileURL(join(dir, 'words.html')).href, { waitUntil: 'load' });
+    const r = await page.evaluate(async () => {
+      const dots = (id) => [...document.querySelectorAll(`#${id} .vc-carousel__dots button`)].map((b) => b.getAttribute('aria-label'));
+      const name = async (id, text) => { const b = document.getElementById(id); await window.Vici.copy(text, b); return b.getAttribute('aria-label'); };
+      return { de: dots('de'), en: dots('en'), done: await name('done', 'x'), failed: await name('failed', 'fail'), plain: await name('plain', 'x'), plainFailed: await name('plain-failed', 'fail') };
+    });
+    const want = { de: ['Folie 1 von 2', 'Folie 2 von 2'], en: ['Show slide 1 of 2', 'Show slide 2 of 2'], done: 'Kopiert', failed: 'Nicht kopiert', plain: 'Copied', plainFailed: 'Copy failed' };
+    for (const [k, v] of Object.entries(want)) {
+      wordRuns++;
+      if (JSON.stringify(r[k]) !== JSON.stringify(v)) failures.push(`words vici.js writes: ${k} reads ${JSON.stringify(r[k])}, not ${JSON.stringify(v)}`);
+    }
+    await context.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 const runs = [
   { width: 1280, scheme: 'light' },
   { width: 1280, scheme: 'dark' },
@@ -1042,4 +1081,5 @@ console.log(`Printed without background graphics, the exhibit keeps ${printParts
 console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, a sequence's point step with its square and its time in the point colour, key figures in a row kept apart by hairlines while one that starts a row has none and no inset, no overflow, nothing under 13 px; notes and axis numbers at 14 px or more, notes 1.35 apart, captions and bar labels 1.3; every axis number centred on its tick and the track painting all of its ticks, the last at its end; a pressed button's check shown and one not pressed hidden.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log(`Sticky heads and tooltips in ${stickyRuns} render: under a sticky band a table's head sticks at the band's foot, inside a scrolling wrapper at the wrapper's top; a tooltip opens at once for the keyboard and after a moment for the pointer.`);
+console.log(`Words vici.js writes, in ${wordRuns} cases: a carousel's dots and a copy button's name after a copy come from the page's own data-vc-carousel-dot, data-vc-copy-done and data-vc-copy-failed, and read in English without them.`);
 console.log('RENDER OK');

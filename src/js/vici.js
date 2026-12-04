@@ -496,10 +496,12 @@
       var dots = [];
       if (dotsWrap) {
         dotsWrap.innerHTML = '';
+        // Each dot's name, in the page's language: data-vc-carousel-dot="Folie {n} von {total}" on the carousel.
+        var dotName = car.getAttribute('data-vc-carousel-dot') || 'Show slide {n} of {total}';
         slides.forEach(function (slide, i) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.setAttribute('aria-label', 'Show slide ' + (i + 1) + ' of ' + slides.length);
+          b.setAttribute('aria-label', dotName.replace('{n}', String(i + 1)).replace('{total}', String(slides.length)));
           b.addEventListener('click', function () { go(i); });
           dotsWrap.appendChild(b);
           dots.push(b);
@@ -642,7 +644,9 @@
   }
   /**
    * Vici.copy(text, button?) copies text and resolves to true or false. A given button gets
-   * data-vc-copied for two seconds and fires a `vc:copy` event ({ text, ok }) when done.
+   * data-vc-copied for two seconds and fires a `vc:copy` event ({ text, ok }) when done. A button with
+   * a name says how it went meanwhile, in the page's language from data-vc-copy-done and
+   * data-vc-copy-failed ("Copied" and "Copy failed" without them).
    */
   function copyText(text, button) {
     var value = text == null ? '' : String(text);
@@ -650,7 +654,7 @@
       if (button) {
         var original = button.getAttribute('data-vc-label') || button.getAttribute('aria-label') || '';
         button.setAttribute('data-vc-copied', ok ? 'true' : 'false');
-        if (original) button.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
+        if (original) button.setAttribute('aria-label', ok ? (button.getAttribute('data-vc-copy-done') || 'Copied') : (button.getAttribute('data-vc-copy-failed') || 'Copy failed'));
         window.setTimeout(function () {
           button.removeAttribute('data-vc-copied');
           if (original) button.setAttribute('aria-label', original);

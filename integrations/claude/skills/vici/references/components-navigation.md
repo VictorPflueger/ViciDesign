@@ -190,7 +190,7 @@ Progress through a fixed sequence, in square markers: a done step is filled with
 
 ## Carousel
 
-A scroll-snap track with previous and next buttons and a bar for each slide. It moves by touch, by trackpad and with the arrow keys on the focused track; `vici.js` draws the bars and keeps them in step. Slides out of view become inert, so the focus can't land in a hidden slide.
+A scroll-snap track with previous and next buttons and a bar for each slide. It moves by touch, by trackpad and with the arrow keys on the focused track; `vici.js` draws the bars and keeps them in step. Slides out of view become inert, so the focus can't land in a hidden slide. Each bar is a button named “Show slide 1 of 3”; for another language, set the name on the carousel in `data-vc-carousel-dot`, such as “Folie {n} von {total} zeigen”.
 
 ```html
 <section class="vc-carousel" aria-roledescription="carousel" aria-label="Principles" data-vc-carousel>
