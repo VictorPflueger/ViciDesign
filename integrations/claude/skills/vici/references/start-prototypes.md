@@ -29,7 +29,7 @@ However lean a prototype gets, it keeps these three. They are on the keep list o
 
 | What | Rule |
 | --- | --- |
-| [Byline](brand-profile-links.md) | “Built by”, with Victor's portrait and name linking to LinkedIn and a globe linking to his website, both with `rel="author"`. It ends the page, or sits in the strip under the band of a single-screen app. |
+| [Byline](brand-profile-links.md) | “Built by”, with Victor's portrait and name linking to LinkedIn and a globe linking to his website, both with `rel="author"`. It ends the page; a single screen that doesn't scroll carries it in the screen's foot, `vc-screen__foot`. |
 | [Talk track](components-guide.md) | A How it works guide that says what the prototype does and how it works, gives every key figure a table row in its How it works chapter, and ends with the presenter's script of three to seven timed steps. The How it works button in the band reopens it. |
 | [Key figures](components-guide.md#key-figures) | Two to four `vc-stat` figures in a `vc-figures` row, each marked with `data-vc-kpi`, at the top right beside the claim, that show what the case is worth. |
 
@@ -68,7 +68,7 @@ A prototype's screen is a consulting exhibit: one claim as its title, the exhibi
 4. The exhibits, in the order of the story. Each has its number and caption over an ink rule, one point and the rest grey, and its source line. What the AI generated, suggested or summarised carries the AI's mark, the info colour and the sparkle, and nothing the agent prepares leaves the page until a person approves it. Records appear by name, never by the ids of the data, as [Names, not record ids](guidelines-writing.md#names-not-ids) sets out, and short forms and names the room doesn't know get their words, as [Short forms and unfamiliar names](guidelines-writing.md#short-forms) sets out. Where a live run with a model can start, “You are interacting with an AI system” stands beside the control and stays while the run lasts, as [Every live run says it is an AI](guidelines-principles.md#ai) sets out. Where the run starts by itself when the guide closes, that control says live in its name, such as “Run it live”, and stands after the steps, where nobody takes it for the way to start.
 5. The decision bar, wherever the story waits for a person: “Your turn”, what to decide in words and what that changes, and the one primary action. It stays in view however long the exhibits grow, and never covers what it asks about: at a decision, every option, doing nothing included, shows in full above it at 1280 × 720. A story whose steps show at once can play them by itself and stop where a person acts, as [Presenting step by step](components-guide.md#steps) sets out.
 6. Where a run ends in a document, a [report](components-report.md) to download: it prints as a deck on A4 landscape with the prototype's footer on every page, and leaves as an HTML file of its own.
-7. The byline at the end of the page. A single-screen app that doesn't scroll carries it in the strip under the band instead.
+7. The byline at the end of the page. A single screen that doesn't scroll carries it in its foot, `vc-screen__foot`, instead.
 
 ```html
 <header class="vc-header" style="position:relative">

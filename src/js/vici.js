@@ -644,7 +644,7 @@
   }
   /**
    * Vici.copy(text, button?) copies text and resolves to true or false. A given button gets
-   * data-vc-copied for two seconds and fires a `vc:copy` event ({ text, ok }) when done. A button with
+   * data-vc-copied for 1.6 seconds and fires a `vc:copy` event ({ text, ok }) when done. A button with
    * a name says how it went meanwhile, in the page's language from data-vc-copy-done and
    * data-vc-copy-failed ("Copied" and "Copy failed" without them).
    */
@@ -684,9 +684,15 @@
   function zoneOf(target) {
     return target instanceof Element ? target.closest('[data-vc-dropzone]') : null;
   }
-  function fileSize(bytes) {
-    if (bytes >= 1048576) return (Math.round(bytes / 104857.6) / 10) + ' MB';
-    return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+  // A file's size, its number written in the language of the zone or the page ("1,5 MB" in German).
+  function fileSize(bytes, zone) {
+    var host = zone.closest('[lang]');
+    var lang = (host && host.getAttribute('lang')) || undefined;
+    var number = function (n) {
+      try { return new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n); } catch (e) { return String(n); }
+    };
+    if (bytes >= 1048576) return number(Math.round(bytes / 104857.6) / 10) + ' MB';
+    return number(Math.max(1, Math.round(bytes / 1024))) + ' KB';
   }
   function listFiles(zone, files) {
     var list = zone.querySelector('.vc-dropzone__files');
@@ -705,7 +711,7 @@
       name.textContent = file.name;
       var meta = document.createElement('span');
       meta.className = 'vc-dropzone__meta';
-      meta.textContent = fileSize(file.size);
+      meta.textContent = fileSize(file.size, zone);
       body.appendChild(name);
       body.appendChild(meta);
       var remove = document.createElement('button');
@@ -1246,8 +1252,9 @@
       return;
     }
 
+    // A chip or toggle button that is disabled, or aria-disabled, stays as it is, from the keyboard too.
     var pressable = t.closest('.vc-chip[aria-pressed], .vc-button--toggle[aria-pressed]');
-    if (pressable && !pressable.disabled) {
+    if (pressable && !pressable.disabled && pressable.getAttribute('aria-disabled') !== 'true') {
       pressable.setAttribute('aria-pressed', String(pressable.getAttribute('aria-pressed') !== 'true'));
     }
   });

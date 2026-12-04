@@ -17,7 +17,7 @@ Whatever it looks like, a byline keeps these on every surface:
 | Words | “Built by”, or “Erstellt von” on a German surface, then the name Victor Pflüger |
 | Links | His LinkedIn profile and his website, both with `rel="author"` |
 | Addresses | From `src/brand/profile.json` only. The build writes them into these docs, the starters and the Streamlit helper, so when the website moves to its own domain, one line changes |
-| Place | The end of the page: the footer, or the bottom of an app's sidebar. A single-screen app that doesn't scroll carries it in a strip under its band instead, as Dispatch Lab does. Never inside the How it works guide or a dialog |
+| Place | The end of the page: the footer, the bottom of an app's sidebar, or the foot of a single screen that doesn't scroll (`vc-screen__foot`), as the app starter has it. A prototype from 1.x, such as Dispatch Lab, keeps it in a strip under its band, which the rule allows too. Never inside the How it works guide or a dialog |
 | The website link | A globe, named “Victor Pflüger's website”, with the tooltip “Website” |
 | Targets | Both links at least 40 px high and wide |
 | Without links | A surface that can't hold links, such as a Power BI report, reads “Built by Victor Pflüger” followed by the website address |

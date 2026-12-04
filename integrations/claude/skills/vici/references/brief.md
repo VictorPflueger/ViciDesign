@@ -14,31 +14,31 @@ Build for the dumbest user possible: someone with no knowledge of the subject, n
 
 However lean it gets, every prototype keeps these:
 
-1. The byline: "Built by", Victor's portrait and name linking to LinkedIn, and a globe linking to his website, both links with rel="author". It ends the page, or sits in the strip under the band of a single-screen app. Markup: brand-profile-links.md#byline-anywhere
+1. The byline: "Built by", Victor's portrait and name linking to LinkedIn, and a globe linking to his website, both links with rel="author". It ends the page; a single screen that doesn't scroll carries it in the screen's foot (vc-screen__foot). Markup: brand-profile-links.md#byline-anywhere
 2. The talk track: a How it works guide, a dialog with data-vc-guide and data-vc-guide-auto, that opens when the prototype starts and again from the How it works button in the band. Its chapters say what it does, then how it works, then how to present it. The How it works chapter gives every key figure a table row: its name as on the screen, what it measures and its value. The last chapter is the presenter's script, three to seven timed steps. Rules: components-guide.md
 3. The key figures: two to four vc-stat figures in a vc-figures row at the top right, each marked data-vc-kpi="<name>". Before anything runs they show what the case puts at stake, such as "€10,293 at stake a year". A figure that counts what the run does starts from a value that reads, such as "0 of 23". Rules: components-guide.md#key-figures
 
 ## Build it
 
-Work in the prototype's folder, with ViciDesign cloned beside it. Each step ends with the state that shows it is done.
+Work in the prototype's folder, with ViciDesign cloned beside it, in a POSIX shell (on Windows, the Git Bash that comes with Git for Windows). Each step ends with the state that shows it is done.
 
 1. Put Vici in the folder:
 
-       git clone --depth 1 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
-       mkdir vici && cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
+       git clone --depth 1 --branch v2.0.0 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
+       mkdir -p vici && cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
 
-   The prototype loads Vici from vici/ and nothing from another host, apart from the AI service a live run calls. Done when vici/dist/vici.css and vici/assets/fonts/ are there.
+   Where ../ViciDesign is already a clone, fetch the release into it instead: git -C ../ViciDesign fetch --depth 1 origin tag v2.0.0 && git -C ../ViciDesign checkout v2.0.0. If git finds no tag v2.0.0, the release isn't tagged yet: clone without --branch. The prototype loads Vici from vici/ and nothing from another host, apart from the AI service a live run calls. Done when vici/dist/vici.css and vici/assets/fonts/ are there and ../ViciDesign/package.json reads "version": "2.0.0".
 2. Start from a starter, its links pointing into vici/:
 
        sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html > index.html
 
-   The app starter fits a screen where an agent works and a person decides; the blank starter fits anything else. The blank starter runs under a strict content security policy, so your styles and scripts go in files of their own. Done when index.html opens from disk with its guide and its byline.
+   The app starter fits a screen where an agent works and a person decides, the dashboard starter a demo of figures and charts, and the blank starter anything else you lay out yourself. The blank starter runs under a strict content security policy, so your styles and scripts go in files of their own. Done when index.html opens from disk with its guide and its byline.
 3. Lay the screen out as an exhibit, top to bottom, as start-prototypes.md#page-structure shows:
    - The band (vc-header): the name with its icon, SIMULATION or LIVE in a vc-tag, the run's steps in a vc-stepper with the current one marked aria-current="step", How it works and the theme toggle.
    - The claim (h1 with vc-claim): one sentence that says what the screen shows, its figure in a mark. Under it, one sentence on what the prototype does and whether its data is real. The key figures sit beside it.
    - The exhibits (figure with vc-exhibit): a caption that starts with its number in vc-exhibit__no, "Exhibit 4.1" or in German "Abbildung 4.1"; one point marked is-point and everything else grey; a vc-exhibit__source line under it. Bars are a vc-bars.
    - The decision bar (vc-turn, role="region", aria-label="Your turn"), wherever the story waits for a person: it says in words what to decide and what that changes, and holds the one primary action. Every option, doing nothing included, shows in full above it.
-   - The byline, at the end of the page or in the strip under the band.
+   - The byline, at the end of the page; on a single screen that doesn't scroll, in the screen's foot (vc-screen__foot).
 
    Done when the first view at 1280 × 720 shows the band, the claim with its figure, the key figures, the first exhibit and the decision bar.
 4. Let the decisions move the figures. A decision changes a key figure through Vici.figure(el, text), which draws the highlighter across the figure it changed, and the presenter's script points at the figure as it moves. Done when every decision moves a key figure and the guide explains every figure.
@@ -57,12 +57,12 @@ Work in the prototype's folder, with ViciDesign cloned beside it. Each step ends
    - The API key, everything a person enters or uploads and everything the agents make stay in the page's memory and leave only as a download the person starts. Three keys may persist: vc-theme, <prefix>.lang and Vici's vc-guide: note. start-prototypes.md#nothing-kept
 
    Done when every rule that applies holds on every screen.
-6. Write British English or German throughout, as guidelines-writing.md sets out. Give the prototype the icon its card has on Victor's website. Its README says what is real and what is simulated, and it runs on GitHub Pages with links to its sources, never to its own repository.
+6. Write British English or German throughout, as guidelines-writing.md sets out. Give the prototype the icon its card has on Victor's website. Its README says what is real and what is simulated, and it runs on GitHub Pages with links to its sources, never to its own repository unless Victor asks for it.
 7. Test it at 1920 × 1080 and 1280 × 720, in both themes, with text at Vici's sizes, 13 px at least: the room reads it from a distance.
 
 ## Check it
 
-From the prototype's folder, each of these returns an empty list for every page. A page passes when all of them do.
+From the prototype's folder, each of these returns an empty list for every page. A page passes when all of them do. node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs index.html runs every check below that reads the page and its own files, once for each HTML file; the two that need a run, storedKeyProblems and recordIdProblems, are yours to call.
 
 - guideProblems(html) from ../ViciDesign/scripts/lib/guide.mjs: the guide follows the standard and explains every key figure.
 - bylineProblems(html) from ../ViciDesign/scripts/lib/byline.mjs: the byline is complete.
@@ -72,8 +72,9 @@ From the prototype's folder, each of these returns an empty list for every page.
 - countProblems(html) from ../ViciDesign/scripts/lib/counts.mjs: every count opens what it counts.
 - legacyNameProblems(html) from ../ViciDesign/scripts/lib/migration.mjs: no class or custom property of Vici 1.x is left, each one found named with what takes its place.
 - policyProblems(html) from ../ViciDesign/scripts/lib/policy.mjs, for a page under a strict security policy.
-- storageProblems(sources, { allow }) and storedKeyProblems(keys, { prefix }) from ../ViciDesign/scripts/lib/storage.mjs, for the scripts and for what a full run leaves in a fresh browser. sources maps each file's path to its text, { 'index.html': html, 'app.js': js }, and allow names the paths that may use local or session storage; keys is { local, session, databases, caches, cookie }, read after the run from localStorage, sessionStorage, indexedDB.databases(), caches.keys() and document.cookie. Either given another shape returns nothing, so check that a planted storage call is caught.
-- recordIdProblems(text, ids) from ../ViciDesign/scripts/lib/ids.mjs, for each screen's text, given the ids in the prototype's data.
+- storageProblems(sources, { allow }) from ../ViciDesign/scripts/lib/storage.mjs, for the page's own files: sources maps each one's path to its text, its HTML and its scripts, not vici/ ({ 'index.html': html, 'app.js': js }), and allow lists the one file that keeps the language choice under <prefix>.lang, or nothing.
+- storedKeyProblems(keys, { prefix }) from ../ViciDesign/scripts/lib/storage.mjs, for what a full run leaves: open the page in a fresh browser, walk every step, then read keys as { local: Object.keys(localStorage), session: Object.keys(sessionStorage), databases: (await indexedDB.databases()).map((d) => d.name), caches: await caches.keys(), cookie: document.cookie }. prefix is the lower-case name the prototype's language key starts with, pestel for pestel.lang. Either function given another shape returns nothing, so check that a planted storage call is caught.
+- recordIdProblems(text, ids) from ../ViciDesign/scripts/lib/ids.mjs, at each step of that run: text is document.body.innerText, and ids is every value of the data's id and code fields, such as vendor numbers and agreement codes.
 - For the parts a screen shows: riskMatrixProblems(html) from ../ViciDesign/scripts/lib/risk.mjs, horizonProblems(html) from ../ViciDesign/scripts/lib/horizon.mjs, frameworkProblems(html) from ../ViciDesign/scripts/lib/framework.mjs, ringProblems(html) from ../ViciDesign/scripts/lib/ring.mjs, liveDialogProblems(html) from ../ViciDesign/scripts/lib/live.mjs, dropzoneProblems(html) from ../ViciDesign/scripts/lib/dropzone.mjs and reportProblems(html) from ../ViciDesign/scripts/lib/report.mjs.
 - node ../ViciDesign/scripts/check-guide-render.mjs . index.html tests the guide in a browser; a prototype served over http passes its address instead.
 

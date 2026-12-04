@@ -55,6 +55,47 @@ export function shippedNames(css) {
   };
 }
 
+/** The vc- classes in a page's class attributes, written in double or single quotes. */
+export function classTokens(html) {
+  const out = new Set();
+  for (const m of html.matchAll(/(?<![\w-])class\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) for (const c of (m[1] ?? m[2]).split(/\s+/)) if (c.startsWith('vc-')) out.add(c);
+  return out;
+}
+
+/** The text of a page's style attributes, written in double or single quotes. */
+const styleAttributes = (html) => [...html.matchAll(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map((m) => m[1] ?? m[2]);
+
+/**
+ * Classes Vici reads that its stylesheet doesn't style: the inline Vertex and wordmark the build writes into a page
+ * (scripts/lib/logos.mjs), the byline's "Built by", and the live-run dialog's parts that check-live finds by class.
+ */
+export const HOOKS = new Set(['vc-logo', 'vc-wordmark', 'vc-byline__label', 'vc-live__key', 'vc-live__research', 'vc-live__forget', 'vc-live__start']);
+
+/**
+ * The vc- names a page uses that the Vici whose stylesheet is `css` doesn't have, so a replacement that made a name
+ * neither version has (vc-bg-grid from vc-bg-honeycomb) or a typo shows up: the classes in its class attributes and in
+ * the selectors of its styles, the custom properties its styles declare, and every custom property it reads with
+ * var(). A 1.x name is left to legacyNameProblems(), which says what replaces it. A name a script builds while it
+ * runs isn't seen, nor a class a script adds by name.
+ */
+export function unknownNameProblems(html, css, renamed = RENAMED) {
+  const known = shippedNames(css);
+  const entries = migrationEntries(renamed);
+  const legacy = (kind, name) => entries.some((e) => covers(e, kind, name));
+  const styles = [
+    ...[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]),
+    ...styleAttributes(html),
+  ].join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  const classes = classTokens(html);
+  for (const m of styles.matchAll(/\.(vc-[a-z0-9_-]+)/g)) classes.add(m[1]);
+  const properties = new Set([...styles.matchAll(/(--vc-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+  for (const m of html.matchAll(/var\(\s*(--vc-[a-z0-9-]+)/g)) properties.add(m[1]);
+  return [
+    ...[...classes].filter((c) => !known.classes.has(c) && !HOOKS.has(c) && !legacy('class', c)).map((c) => `uses .${c}, which this Vici doesn't have`),
+    ...[...properties].filter((p) => !known.properties.has(p) && !legacy('property', p)).map((p) => `uses ${p}, which this Vici doesn't have`),
+  ];
+}
+
 /**
  * Problems with the record of the move: a 1.x name that 2.0 doesn't ship and renamed.json leaves out; an entry for a
  * name 1.x never shipped, or for one 2.0 still ships (an alias left in); a rename to a name 2.0 doesn't ship; and,
@@ -101,17 +142,18 @@ export function legacyNameProblems(html, renamed = RENAMED) {
     const e = entries.find((x) => covers(x, kind, name));
     if (e && !used.has(display(kind, name))) used.set(display(kind, name), { e, name });
   };
-  for (const m of html.matchAll(/(?<![\w-])class="([^"]*)"/g)) for (const c of m[1].split(/\s+/)) if (c.startsWith('vc-')) note('class', c);
+  for (const c of classTokens(html)) note('class', c);
   const code = [
     ...[...html.matchAll(/<(style|script)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) => m[2]),
-    ...[...html.matchAll(/\sstyle="([^"]*)"/g)].map((m) => m[1]),
+    ...styleAttributes(html),
   ].join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
   for (const m of code.matchAll(/(?<![\w-])(vc-[a-z0-9_-]+)/g)) note('class', m[1]);
   for (const m of code.matchAll(/--vc-[a-z0-9-]+/g)) note('property', m[0]);
   for (const m of html.matchAll(/var\(\s*(--vc-[a-z0-9-]+)/g)) note('property', m[1]);
   return [...used.values()].map(({ e, name }) => {
     const to = renamedTo(e, name);
-    const instead = e.use && e.use.startsWith('nothing') ? e.use.replace(/^nothing/, 'nothing replaces it') : `use ${e.use}`;
+    // An entry that says what to do ("remove the class: …") is printed as it is; one that names a replacement is used.
+    const instead = /^(?:remove|nothing)\b/.test(e.use || '') ? e.use : `use ${e.use}`;
     return `uses ${display(e.kind, name)} from 1.x: ${to ? `2.0 renames it ${display(e.kind, to)}` : `2.0 removes it; ${instead}`}`;
   });
 }

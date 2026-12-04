@@ -8,12 +8,12 @@ On this page: [Before you begin](#before-you-begin) · [Move the page](#move-the
 
 ## Before you begin
 
-The steps run in a terminal, with git and Node.js 18 or later. They move one page whose folder holds its own copy of Vici in `vici/`, as [Get Vici](start-getting-started.md#get-vici) sets it up.
+The move ends when the page passes 2.0’s checks: its 1.x names replaced and the page held to 2.0’s rules, the same page in 2.0’s look. The steps run in a POSIX shell, such as bash or zsh, or on Windows the Git Bash that comes with Git for Windows, with git 2.23 or later and Node.js 18 or later. They move a page, an HTML file, in a folder that holds its own copy of Vici in `vici/`, as [Get Vici](start-getting-started.md#get-vici) sets it up. Every HTML file in that folder shares its `vici/`, so they all move together: check each of them before you commit.
 
-- Commit the page with its `vici/` folder, so the move is one change you can read through and undo. `git status` should list no file under `vici/` as untracked. Without git, copy the whole folder first.
+- From the page’s folder, `git status --porcelain .` prints nothing, so the move is one change you can read through and undo, and `git ls-files vici/dist vici/assets` lists 1.x’s files, so git holds the copy step 1 replaces. If either fails, or without git, copy the folder first: `cp -R . "../$(basename "$PWD")-1x"`.
 - Put 2.0 in `../ViciDesign`, next to the page’s folder. It holds the new `dist/` and `assets/`, and the checks the steps run.
 
-Without a clone there, make one at the release:
+Without a folder there, clone the release:
 
 Terminal
 
@@ -21,7 +21,7 @@ Terminal
 git clone --depth 1 --branch v2.0.0 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
 ```
 
-With a clone of 1.x there, fetch the release into it:
+With a clone of 1.x there whose `git -C ../ViciDesign status --porcelain` prints nothing, fetch the release into it:
 
 Terminal
 
@@ -30,7 +30,17 @@ git -C ../ViciDesign fetch --depth 1 origin tag v2.0.0
 git -C ../ViciDesign checkout v2.0.0
 ```
 
-The clone’s `package.json` then reads `"version": "2.0.0"`. A page that links Vici from jsDelivr has no `vici/` to replace: change the release in its three lines to `@v2.0.0`, as [From jsDelivr](start-getting-started.md#jsdelivr) shows, and start at step 2.
+A clone with changes of its own, or a `../ViciDesign` without a `.git` folder, such as an unpacked download, is renamed `../ViciDesign-old` first; then clone. Either way the clone’s `package.json` reads `"version": "2.0.0"`. Another page that still needs 1.x’s clone gets it back with `git -C ../ViciDesign checkout -`.
+
+The page links Vici in three lines in its head, and 2.0’s files keep their names, so the lines stay:
+
+```html
+<link rel="stylesheet" href="vici/dist/vici.min.css">
+<script src="vici/dist/vici-theme.js"></script>
+<script src="vici/dist/vici.js" defer></script>
+```
+
+A 1.x page that links `vici.css` instead, or sets its theme in a line of script of its own, works as it is; `vici-theme.js` in place of that line also reads the theme the page names in `data-vc-theme-default`. A page that links Vici from jsDelivr has no `vici/` to replace: change the release in its three lines to `@v2.0.0`, as [From jsDelivr](start-getting-started.md#jsdelivr) shows, remove its font preloads and font rules as step 1 says, and go on at [step 2](#list-names).
 
 ## Move the page
 
@@ -45,10 +55,11 @@ The clone’s `package.json` then reads `"version": "2.0.0"`. A page that links 
    cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
    ```
 
-   The three lines in the page’s head stay as they are, as 2.0’s files keep their names. A line that preloads a font from `vici/assets/fonts/` goes: 2.0 ships none of 1.x’s font files, and its stylesheet loads its own.
+   A line in the page’s head that preloads a font from `vici/assets/fonts/` goes: 2.0 ships none of 1.x’s font files, and its stylesheet loads its own. So do the page’s own `@font-face` rules for Inter, Bricolage Grotesque or JetBrains Mono, and a `<link>` or `@import` that loads one of them from a font service. Until step 3 the page shows 1.x’s names without their styles.
+<a id="list-names"></a>
 2. **List the 1.x names**
 
-   Run Vici’s checks from the page’s folder, once for each HTML file. Add `--website` for a page without a How it works guide, such as a personal site, never for a prototype, demo, challenge or showcase, which keeps its guide.
+   Run Vici’s checks from the page’s folder, once for each HTML file:
 
    Terminal
 
@@ -56,34 +67,84 @@ The clone’s `package.json` then reads `"version": "2.0.0"`. A page that links 
    node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs index.html
    ```
 
-   The first check lists every 1.x name the page still uses, in its markup and in the stylesheets and scripts it links beside it, with what takes its place:
+   A website, which has no How it works guide and keeps nothing in storage, adds `--website` after the file’s name. A prototype, demo, challenge or showcase never does: one without a guide adds it, as [How it works guide](components-guide.md) shows. For every HTML file in the folder at once: `for f in *.html; do node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs "$f"; done`.
+
+   The check reads the page and the stylesheets and scripts it links by a relative path, outside `vici/`: class attributes, `<style>` and `<script>` elements, style attributes, and every name written out in those files. Its first line lists each 1.x name they use, with what takes its place, and its second each `vc-` name that 2.0 doesn’t have:
 
    ```
    ✗ names from Vici 1.x:
-       uses .vc-tile from 1.x: 2.0 removes it; use a vc-card in a vc-grid: the tile’s words in a vc-card__body, its heading as a vc-card__title
+       uses .vc-tile from 1.x: 2.0 removes it; use a vc-card in a vc-grid, one card for each tile: …
        page.css: uses --vc-coral-700 from 1.x: 2.0 renames it --vc-red-700
    ```
 
-   The check reads names as they are written. A script that puts a class together while it runs, such as `'vc-tag--' + colour`, hides it, so search the page’s scripts for `'vc-` and `"vc-` as well.
+   It doesn’t follow a stylesheet’s `@import` or a script’s `import`, and it can’t see a name a script puts together while it runs, such as `'vc-tag--' + colour` or `` `--vc-${ramp}-500` ``. Search the page’s scripts and data for them:
+
+   Terminal
+
+   ```
+   grep -rnE "[\"'\`]-*vc-|#vc-|coral|honey|sage|fjord|apricot|teal|lilac|hexagon|honeycomb" --include='*.js' --include='*.json' --include='*.html' --exclude-dir=vici .
+   ```
+
+   For each match that builds a name, list every name it can make from the values it takes, and look each one up in [Every name 2.0 renames or removes](#names).
 3. **Replace each name**
 
-   Change each name as the check says. [Every name 2.0 renames or removes](#names) lists them all, the icons under their own heading.
+   Change each name as the check says, by whole names and the longest first, `vc-honeycomb-cols` before `vc-honeycomb`. A class is a whole word in a class attribute or a selector; a custom property runs to its last letter or digit. Never replace part of a name, such as `coral` or `hex`, which also stand in other names. When you run the check again, its second line names any `vc-` name a replacement made up, such as `vc-bg-grid`. [Every name 2.0 renames or removes](#names) lists them all, the icons under their own heading.
 4. **Put the guide before the byline**
 
-   In a prototype, demo, challenge or showcase, the How it works guide, `<dialog class="vc-dialog vc-guide" data-vc-guide>`, comes before the byline, `.vc-byline`, in the markup: move the whole dialog in front of it. With scripting off, 2.0 shows the guide’s chapters where its markup stands, so the byline still ends the page. The check names a guide that comes after it.
+   In a prototype, demo, challenge or showcase, the How it works guide, `<dialog class="vc-dialog vc-guide" data-vc-guide>`, is the last element of the page’s `<main>`, and the byline, `.vc-byline`, comes after `<main>`: on a single screen in its foot, `<footer class="vc-screen__foot">`, on a longer page in its footer. Move the whole dialog there. With scripting off, 2.0 shows the guide’s chapters where its markup stands, so they end the main content and the byline still ends the page. The check names a guide that comes after the byline.
 5. **Take faces and colours from the tokens**
 
-   Inter, Bricolage Grotesque and JetBrains Mono are gone. Where the page’s own CSS names one of them, use `var(--vc-font-text)` for Inter, `var(--vc-font-display)` for Bricolage Grotesque and `var(--vc-font-mono)` for JetBrains Mono.
+   Inter, Bricolage Grotesque and JetBrains Mono are gone. Where the page’s own CSS names one of them in a `font-family`, use `var(--vc-font-text)` for Inter, `var(--vc-font-display)` for Bricolage Grotesque and `var(--vc-font-mono)` for JetBrains Mono.
 
-   Search the same CSS for `#` and `rgb(`. A colour written out takes the token for its role, so it follows both themes: `--vc-text` for words, `--vc-text-muted` for quieter words, `--vc-border` for a rule and `--vc-bg-subtle` for a quiet ground. [Colour](guidelines-colour.md) names the rest.
+   Then find the colours the page writes out, in its CSS, in style attributes, in an SVG’s `fill` and `stroke`, and in its scripts, such as a chart’s settings:
+
+   Terminal
+
+   ```
+   grep -rnEi "#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|color-mix\(|\b(white|black)\b" --include='*.css' --include='*.html' --include='*.js' --exclude-dir=vici .
+   ```
+
+   Each colour takes the token for its role, so it follows both themes:
+
+   **The token for each role a colour plays**
+
+   | Role | Token |
+   | --- | --- |
+   | Words, quieter words, a source line or placeholder | `--vc-text`, `--vc-text-muted`, `--vc-text-subtle` |
+   | A link, the focus ring | `--vc-text-link`, `--vc-focus` |
+   | A rule, a hairline, a strong rule | `--vc-border`, `--vc-border-subtle`, `--vc-border-strong` |
+   | The page’s ground (its white), a quiet ground | `--vc-bg`, `--vc-bg-subtle` |
+   | A status: its ground, edge, words and solid | `--vc-danger-bg`, `--vc-danger-border`, `--vc-danger-text`, `--vc-danger-solid`, and the same for warning, success and info |
+   | A chart: its point, the rest, its series | `--vc-data-point`, `--vc-data-rest`, `--vc-data-1` to `--vc-data-6` |
+
+   [Colour](guidelines-colour.md) names the rest. A script reads a token with `getComputedStyle(document.documentElement).getPropertyValue('--vc-data-1')`, and reads it again on the `vc:themechange` event, as the value changes with the theme.
 6. **Check the page**
 
-   Run the checks again until the last line reads `PAGE OK`, then go through [Before you share it](start-prototypes.md#before-you-share). Open the page at 1280 × 720 in light and in dark: the headings are in Source Serif 4, the text in Source Sans 3, every corner is square, and no text runs out of its box. Then look at the parts in [What looks different](#what-looks-different).
+   Run the checks again, for every HTML file, until each ends on `PAGE OK`. Beside the 1.x names, they hold the page to 2.0’s rules, and each failure names its rule: the byline ([Profile links](brand-profile-links.md)), the writing ([Writing](guidelines-writing.md)), the guide ([How it works guide](components-guide.md)), the AI notice ([Principles](guidelines-principles.md#ai)), exhibits ([Exhibits](components-exhibits.md)), counts ([Data display](components-data.md#count)), storage ([Nothing is kept](start-prototypes.md#nothing-kept)), a security policy ([Starters](start-starters.md)) and each part the page holds (its page under Components). A rule the page broke in 1.x too is part of the move.
+
+   Then look at it, from disk:
+
+   1. At 1280 × 720 in light, then in dark: switch with the page’s theme button, or, on a page without one, run `localStorage.setItem('vc-theme', 'dark')` in the browser’s console and reload (`localStorage.removeItem('vc-theme')` puts it back).
+   2. In both themes the headings are in Source Serif 4 and the text in Source Sans 3, every box has square corners (only the radio’s dot, the switch’s knob, the spinner and the ring’s orbit are round) and no text runs out of its box.
+   3. The browser’s console shows no error, and its network panel no failed request, where a leftover font preload or a 1.x file shows.
+   4. At 375 px wide, nothing scrolls sideways but a table inside its wrapper.
+   5. With scripting off (in Chrome’s developer tools, Disable JavaScript), the guide’s chapters end the main content and the byline ends the page.
+   6. Each dialog, the guide, a menu and a toast open as they did, in both themes.
+   7. Each part in [What looks different](#what-looks-different) looks as its row says. Where the page’s own CSS rounds a corner, sets capitals or letter spacing, puts a shadow on a box that doesn’t float or transitions a width, a height or an offset, it keeps 1.x’s look against 2.0’s rules: change it as [Form](guidelines-form.md), [Typography](guidelines-typography.md) and [Motion](guidelines-motion.md) say.
+7. **Commit the move**
+
+   Once every HTML file in the folder passes, commit the move as one change:
+
+   Terminal
+
+   ```sh
+   git add -A . && git commit -m "Move to Vici 2.0"
+   ```
 
 <a id="roll-back"></a>
 ## Go back to 1.x
 
-Until you commit the move, two commands from the page’s folder put it back: the first restores every file you changed, the second deletes the files 2.0 added to `vici/`.
+Until you commit the move, two commands from the page’s folder put it back, when git held 1.x’s `vici/` ([Before you begin](#before-you-begin)): the first restores every file you changed, the second deletes the files 2.0 added to `vici/`.
 
 Terminal
 
@@ -92,7 +153,7 @@ git restore --source=HEAD --staged --worktree .
 git clean -d -f vici
 ```
 
-After the commit, `git revert COMMIT` undoes it, where `COMMIT` is the move’s commit. Without git, put back the copy of the folder you made. The page uses only its own copy of Vici, so nothing outside its folder changes.
+After the commit, `git revert COMMIT` undoes it, where `COMMIT` is the move’s commit. Without git, or when git didn’t hold 1.x’s `vici/`, put the copy you made back in place of the folder. The page uses only its own copy of Vici, so no other page changes.
 
 ## What looks different
 
@@ -104,13 +165,13 @@ These parts keep their names and markup and look different in 2.0:
 | --- | --- |
 | Typefaces | Source Serif 4 for headings, claims and key figures, Source Sans 3 for text and controls, Source Code Pro for code, in place of Bricolage Grotesque, Inter and JetBrains Mono. See [Typography](guidelines-typography.md). |
 | Corners | Square, without hexagons, `vc-tabs--capsule` too, which keeps its name. Only the radio dot, the switch’s knob, the spinner and the ring’s orbit are round. See [Form](guidelines-form.md). |
-| Colour | White paper, merlot ink and warm greys, with the rose highlighter on the point. The status colours are red, amber, green and blue. See [Colour](guidelines-colour.md). |
+| Colour | White paper, merlot ink and warm greys, with the rose highlighter on the point, the one figure, row or chapter that proves what the screen says. The status colours are red, amber, green and blue. See [Colour](guidelines-colour.md). |
 | `vc-header` | The merlot band, 60 px high. A `vc-stepper` on it is the run’s tracker, the current step marked in rose. |
 | `vc-stat` | A key figure without a box: its label, the number in the serif and a note. |
 | `vc-card` | A ruled panel without a shadow. |
 | `vc-callout`, `vc-alert` | Ruled in the colour of their status, on the page’s own ground. |
 | `vc-tooltip` | A square label without a pointer. |
-| `vc-tag--feature` and the other `--feature` modifiers | The AI’s mark keeps its name and draws in the info colours. The sparkle is an icon in the markup, in front of the word, as [Tag](components-content.md#tag) shows. |
+| `vc-tag--feature`, `vc-badge--feature`, `vc-alert--feature`, `vc-toast--feature` | The AI’s mark keeps its name and draws in the info colours. As in 1.x, its sparkle is an icon in the markup, `<span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>` in front of the word, as [Tag](components-content.md#tag) shows, so a page’s markup stays as it is. The AI callout is `vc-callout--ai`. |
 | `vici.js` | Every 1.x call and `data-vc-` attribute works as before. `Vici.figure()`, which sets a key figure and draws its highlighter, is new. |
 | Charts | Grey, with one point in its own colour; six series at most, then a table. See [Exhibits and charts](guidelines-data-viz.md). |
 
@@ -119,7 +180,7 @@ These parts keep their names and markup and look different in 2.0:
 <a id="names"></a>
 ## Every name 2.0 renames or removes
 
-Every other class and custom property keeps its name. A class is written with its dot, and a ramp’s `*` stands for its steps from 50 to 950. A knob is a custom property that a page sets and Vici reads, such as `--vc-grid-min` on a `vc-grid`; the tables mark 1.x’s knobs. The point is the one figure, row or chapter that proves the screen’s claim.
+Every other class and custom property keeps its name. The tables are made from 1.x’s last stylesheet, the one on `main` before 2.0; a name that an earlier 1.x release had and its last one dropped isn’t in them. Names are written as a stylesheet writes them: a class with its dot (`.vc-card`, written `class="vc-card"` in the markup), a custom property with its two dashes, an icon in the sprite by its id (`#vc-square`). A ramp’s `*` stands for its steps from 50 to 950. A knob is a custom property that a page sets and Vici reads, such as `--vc-grid-min` on a `vc-grid`; the tables mark 1.x’s knobs, which Exhibit 1 counts apart from the other custom properties. The three classes 2.0 renames are icons, listed under Icons. The point, where an entry names it, is the one figure, row or chapter that proves what the screen says.
 
 **Exhibit 1: 526 of 1.x’s 603 classes keep their names**
 
@@ -139,15 +200,16 @@ Source: `src/tokens/names-1x.json`, the names in 1.x’s last `dist/vici.css`, a
 | --- | --- |
 | `.vc-avatar--apricot`, `.vc-avatar--coral`, `.vc-avatar--fjord`, `.vc-avatar--honey`, `.vc-avatar--lilac`, `.vc-avatar--sage`, `.vc-avatar--teal` | `.vc-avatar`, with the person’s name beside it |
 | `.vc-bg-honeycomb` | A plain background, or `.vc-surface-subtle` for a grey ground |
-| `.vc-capsule` | Nothing: remove the class, as every box in 2.0 is square; a word it held becomes a `.vc-tag`, a count a `.vc-badge` |
+| `.vc-capsule` | Remove the class, as every box in 2.0 is square; a word it held becomes a `.vc-tag`, a count a `.vc-badge` |
 | `.vc-card--elevated` | `.vc-card`, a ruled panel; only what floats over the page has a shadow |
-| `.vc-card--tinted` | `.vc-card--flat` for a grey ground, and `.vc-mark` on the figure that is the point |
-| `.vc-cell` | The icon on its own (`.vc-icon`), sized with `.vc-icon--xs` to `.vc-icon--xl`; 2.0 sets no icon in a coloured shape |
+| `.vc-card--tinted` | `.vc-card--flat` for a grey ground; where the card held the screen’s point, `.vc-mark` on that figure |
+| `.vc-cell` | The icon on its own: remove the element that carried the class and keep the `.vc-icon` inside it, sized with `.vc-icon--xs` to `.vc-icon--xl`; 2.0 sets no icon in a coloured shape |
 | `.vc-cell--xs` | `.vc-icon--xs` on the icon |
 | `.vc-cell--sm` | `.vc-icon--sm` on the icon |
 | `.vc-cell--lg` | `.vc-icon--lg` on the icon |
-| `.vc-cell--xl`, `.vc-cell--2xl` | `.vc-icon--xl` on the icon |
-| `.vc-cell--solid` | Nothing: the icon stands on its own, in the colour of its text |
+| `.vc-cell--xl` | `.vc-icon--xl` on the icon |
+| `.vc-cell--2xl` | `.vc-icon--xl` on the icon, or `--vc-icon-size`: 5rem on it to keep 1.x’s size |
+| `.vc-cell--solid` | Remove it with the cell around the icon: the icon stands on its own, in the colour of its text |
 | `.vc-cell--danger` | The icon on its own, with `.vc-tag--danger` beside it for a status in words, or `.vc-badge--danger` for a count |
 | `.vc-cell--warning` | The icon on its own, with `.vc-tag--warning` beside it for a status in words, or `.vc-badge--warning` for a count |
 | `.vc-cell--success` | The icon on its own, with `.vc-tag--success` beside it for a status in words, or `.vc-badge--success` for a count |
@@ -155,22 +217,23 @@ Source: `src/tokens/names-1x.json`, the names in 1.x’s last `dist/vici.css`, a
 | `.vc-cell--feature` | The icon on its own, with `.vc-tag--feature` beside it, the AI’s mark |
 | `.vc-cell--merlot`, `.vc-cell--coral`, `.vc-cell--apricot`, `.vc-cell--honey`, `.vc-cell--sage`, `.vc-cell--teal`, `.vc-cell--fjord`, `.vc-cell--lilac` | The icon on its own, in the colour of its text, with the category named in words |
 | `.vc-divider--hex` | `.vc-divider` |
-| `.vc-hex`, `.vc-hex--pointy` | Nothing: remove the class, as every box in 2.0 is square; a portrait in it becomes a `.vc-avatar`, a count a `.vc-badge` |
-| `.vc-hex-img` | Nothing: remove the class and show the image as it is; a person’s portrait goes in a `.vc-avatar` |
+| `.vc-hex`, `.vc-hex--pointy` | Remove the class, as every box in 2.0 is square; a portrait in it becomes a `.vc-avatar`, a count a `.vc-badge` |
+| `.vc-hex-img` | Remove the class and show the image as it is; a person’s portrait goes in a `.vc-avatar` |
 | `.vc-hex-ring` | `.vc-border` on the same box, a ruled edge |
-| `.vc-honeycomb` | `.vc-grid`, which fits as many columns as the width allows; `.vc-grid--2`, `.vc-grid--3` or `.vc-grid--4` for a fixed number |
-| `.vc-progress-hex` | A `.vc-progress-field`: a label, the number in a `.vc-progress-field__value`, and a `.vc-progress` bar holding a `.vc-progress__bar`, with the same role, aria values and `--value` from 0 to 100 |
+| `.vc-honeycomb` | `.vc-grid`, which fits as many columns as the width allows; `.vc-grid` `.vc-grid--2`, `.vc-grid--3` or `.vc-grid--4` for that many columns |
+| `.vc-progress-hex` | A `.vc-progress-field`, the same role, aria values and `--value` (0 to 100) on its `.vc-progress`: `<div class="vc-progress-field"><span id="p1">Reading the laws</span><span class="vc-progress-field__value">21 of 31</span><div class="vc-progress" role="progressbar" aria-labelledby="p1" aria-valuenow="21" aria-valuemin="0" aria-valuemax="31" style="--value: 67.7"><span class="vc-progress__bar"></span></div></div>` |
 | `.vc-progress-hex--sm` | `.vc-progress--sm` on a `.vc-progress` bar |
 | `.vc-progress-hex--lg` | `.vc-progress--lg` on a `.vc-progress` bar |
 | `.vc-progress-hex--success` | `.vc-progress--success` on a `.vc-progress` bar |
 | `.vc-progress-hex--warning` | `.vc-progress--warning` on a `.vc-progress` bar |
 | `.vc-progress-hex--danger` | `.vc-progress--danger` on a `.vc-progress` bar |
-| `.vc-rounded` | Nothing: every box in 2.0 is square |
-| `.vc-shadow-sm`, `.vc-shadow-md` | `.vc-border`, a ruled edge in place of the shadow; only what floats over the page has a shadow |
+| `.vc-rounded` | Remove the class: every box in 2.0 is square |
+| `.vc-shadow-sm`, `.vc-shadow-md` | `.vc-border`, a ruled edge in place of the shadow; a box that floats over the page, such as a menu, takes `.vc-shadow-lg` instead |
 | `.vc-skeleton--hex` | `.vc-skeleton`, given a width and a height |
-| `.vc-tag--merlot`, `.vc-tag--coral`, `.vc-tag--apricot`, `.vc-tag--honey`, `.vc-tag--sage`, `.vc-tag--teal`, `.vc-tag--fjord`, `.vc-tag--lilac` | A `.vc-tag` named by its word for a category, or a status modifier such as `.vc-tag--danger` for a status; `.vc-tag--accent` draws a tag with an ink outline |
-| `.vc-tile`, `.vc-tile--solid`, `.vc-tile--ghost`, `.vc-tile--merlot`, `.vc-tile--coral`, `.vc-tile--apricot`, `.vc-tile--honey`, `.vc-tile--sage`, `.vc-tile--teal`, `.vc-tile--fjord`, `.vc-tile--lilac` | A `.vc-card` in a `.vc-grid`: the tile’s words in a `.vc-card__body`, its heading as a `.vc-card__title` |
-| `.vc-tint-merlot`, `.vc-tint-coral`, `.vc-tint-apricot`, `.vc-tint-honey`, `.vc-tint-sage`, `.vc-tint-teal`, `.vc-tint-fjord`, `.vc-tint-lilac` | `.vc-surface-subtle` for a grey ground, or `.vc-mark` on the words that carry the point |
+| `.vc-tag--merlot` | `.vc-tag--accent`, a tag with an ink outline; for a status, `.vc-tag--danger`, `.vc-tag--warning`, `.vc-tag--success` or `.vc-tag--info` instead |
+| `.vc-tag--coral`, `.vc-tag--apricot`, `.vc-tag--honey`, `.vc-tag--sage`, `.vc-tag--teal`, `.vc-tag--fjord`, `.vc-tag--lilac` | `.vc-tag`, neutral by default, with the category in its word; for a status, `.vc-tag--danger`, `.vc-tag--warning`, `.vc-tag--success` or `.vc-tag--info` instead |
+| `.vc-tile`, `.vc-tile--solid`, `.vc-tile--ghost`, `.vc-tile--merlot`, `.vc-tile--coral`, `.vc-tile--apricot`, `.vc-tile--honey`, `.vc-tile--sage`, `.vc-tile--teal`, `.vc-tile--fjord`, `.vc-tile--lilac` | A `.vc-card` in a `.vc-grid`, one card for each tile, its title inside the body: `<article class="vc-card"><div class="vc-card__body"><h3 class="vc-card__title">Title</h3><p>The tile’s words.</p></div></article>`; tiles that held figures become key figures in a `.vc-figures` row |
+| `.vc-tint-merlot`, `.vc-tint-coral`, `.vc-tint-apricot`, `.vc-tint-honey`, `.vc-tint-sage`, `.vc-tint-teal`, `.vc-tint-fjord`, `.vc-tint-lilac` | `.vc-surface-subtle` for a grey ground; where the tint marked the words that carry the screen’s point, `.vc-mark` on those words instead |
 
 ### Custom properties and knobs
 
@@ -195,21 +258,29 @@ Source: `src/tokens/names-1x.json`, the names in 1.x’s last `dist/vici.css`, a
 
 | 1.x | Use instead |
 | --- | --- |
-| `--vc-data-7`, `--vc-data-8` | Six series at most: fold the seventh and eighth into the six (`--vc-data-1` to `--vc-data-6`), or show them as a table or small multiples; `--vc-data-rest` for what is not the point |
+| `--vc-data-7`, `--vc-data-8` | Six series at most: fold the seventh and eighth into one series named Other in `--vc-data-rest`; where each needs a colour of its own, show the values as a table instead |
 | `--vc-data-pastel-1`, `--vc-data-pastel-2`, `--vc-data-pastel-3`, `--vc-data-pastel-4`, `--vc-data-pastel-5`, `--vc-data-pastel-6`, `--vc-data-pastel-7`, `--vc-data-pastel-8` | `--vc-bg-subtle` for a quiet ground; a chart is grey with one point |
-| `--vc-hex`, `--vc-hex-ratio`, `--vc-hex-pointy` | Nothing: 2.0 has no hexagons, so a box keeps its own width and height |
+| `--vc-hex`, `--vc-hex-ratio`, `--vc-hex-pointy` | Remove it: 2.0 has no hexagons, so a box keeps its own width and height |
 | `--vc-honeycomb-pattern`, `--vc-honeycomb-pattern-size` | A plain background, or `.vc-surface-subtle` for a grey ground |
-| `--vc-cell-2xs`, `--vc-cell-xs`, `--vc-cell-sm`, `--vc-cell-md`, `--vc-cell-lg`, `--vc-cell-xl`, `--vc-cell-2xl`, `--vc-cell-3xl` | `--vc-control-*` or `--vc-space-*` to size a square box |
+| `--vc-cell-2xs` | `--vc-space-2`, 8 px, 1.x’s size, for the width and height of a square box |
+| `--vc-cell-xs` | `--vc-space-4`, 16 px, 1.x’s size, for the width and height of a square box |
+| `--vc-cell-sm` | `--vc-space-6`, 24 px, 1.x’s size, for the width and height of a square box |
+| `--vc-cell-md` | `--vc-control-sm`, 32 px, 1.x’s size, for the width and height of a square box |
+| `--vc-cell-lg` | `--vc-control-md`, 40 px, 1.x’s size, for the width and height of a square box |
+| `--vc-cell-xl` | `--vc-space-12`, 48 px, the nearest to 1.x’s 56 px, for the width and height of a square box |
+| `--vc-cell-2xl` | `--vc-space-20`, 80 px, 1.x’s size, for the width and height of a square box |
+| `--vc-cell-3xl` | `--vc-space-32`, 128 px, the nearest to 1.x’s 120 px, for the width and height of a square box |
 | `--vc-shadow-sm`, `--vc-shadow-md` | A ruled edge in place of the box-shadow that read it, `border: var(--vc-stroke-thin) solid var(--vc-border)`; what floats over the page takes `--vc-shadow-lg` |
 | `--vc-progress-hex-size` | `.vc-progress--sm` or `.vc-progress--lg` for a thinner or a thicker bar |
-| `--vc-spin` | Nothing: the spinner turns with rotate |
+| `--vc-spin` | Remove it: the spinner turns with rotate |
 | `--vc-tracking-caps` | `--vc-tracking-normal`: labels are in sentence case, and a word written in capitals stays untracked |
-| `--vc-capsule-height` (knob) | Nothing: 2.0 has no capsules |
+| `--vc-capsule-height` (knob) | Remove it: 2.0 has no capsules |
 | `--vc-honeycomb-cell` (knob), `--vc-honeycomb-cell-sm` (knob) | `--vc-grid-min` on a `.vc-grid` |
-| `--vc-honeycomb-cols` (knob), `--vc-honeycomb-cols-sm` (knob) | `.vc-grid--2`, `.vc-grid--3` or `.vc-grid--4` for a fixed number of columns, or `--vc-grid-min` on a `.vc-grid`, which fits as many as the width allows |
+| `--vc-honeycomb-cols` (knob) | `.vc-grid--2`, `.vc-grid--3` or `.vc-grid--4` beside `.vc-grid` for that many columns; a single column is a `.vc-stack`; five or more, `--vc-grid-min` on the `.vc-grid`, which fits as many as the width allows |
+| `--vc-honeycomb-cols-sm` (knob) | Remove it: `.vc-grid--2` to `.vc-grid--4` fold to two columns below 1024 px and to one below 640 px by themselves |
 | `--vc-honeycomb-gap` (knob) | `--vc-grid-gap` on a `.vc-grid` |
-| `--vc-ring` (knob) | Nothing: the hexagon ring is gone, and a plain box takes a border |
-| `--vc-ring-cell` (knob), `--vc-ring-cell-sm` (knob), `--vc-ring-gap` (knob) | Nothing: remove it, as the ring sizes itself; set `--vc-ring-size` on the ring for its widest orbit, 16rem unless set |
+| `--vc-ring` (knob) | Remove it: the hexagon ring is gone, and a box it framed takes `.vc-border`, a ruled edge |
+| `--vc-ring-cell` (knob), `--vc-ring-cell-sm` (knob), `--vc-ring-gap` (knob) | Remove it: the ring (`.vc-ring`) sizes itself; set `--vc-ring-size` on it for its widest orbit, 16rem unless set |
 | `--vc-skeleton-hex` (knob) | A width and a height on `.vc-skeleton` |
 
 ### Colour ramps
@@ -222,7 +293,7 @@ Source: `src/tokens/names-1x.json`, the names in 1.x’s last `dist/vici.css`, a
 | `--vc-honey-*` | `--vc-amber-*`, the same steps from 50 to 950 |
 | `--vc-sage-*` | `--vc-green-*`, the same steps from 50 to 950 |
 | `--vc-fjord-*` | `--vc-blue-*`, the same steps from 50 to 950 |
-| `--vc-apricot-*`, `--vc-teal-*`, `--vc-lilac-*` | `--vc-data-1` to `--vc-data-6` for a chart’s series; for a category, a neutral `.vc-tag` named by its word; for a quiet ground, `--vc-bg-subtle`, with text in `--vc-text-muted` |
+| `--vc-apricot-*`, `--vc-teal-*`, `--vc-lilac-*` | `--vc-data-1` to `--vc-data-6` for a chart’s series; for a category, a plain `.vc-tag`, neutral by default, named by its word; for a quiet ground, `--vc-bg-subtle`, with text in `--vc-text-muted` |
 
 ### Icons
 

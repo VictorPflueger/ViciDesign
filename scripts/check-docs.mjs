@@ -17,7 +17,7 @@ import { writingProblems, BANNED } from './lib/writing.mjs';
 import { classPlaces } from './lib/search.mjs';
 import { markdownHtml } from './lib/markdown.mjs';
 import { PLUGIN_DIR, SKILL_DIR, VERBATIM, pluginProblems, markdownLinkProblems, markdownIds, placeholderProblems } from './lib/skill.mjs';
-import { NAMES_1X, migrationEntries, migrationProblems, legacyNameProblems, shippedNames } from './lib/migration.mjs';
+import { NAMES_1X, HOOKS, migrationEntries, migrationProblems, legacyNameProblems, shippedNames } from './lib/migration.mjs';
 
 // ------------------------------------------------------------- writing rules
 // Prototypes import the rule from scripts/lib/writing.mjs; this export stays for older imports.
@@ -197,10 +197,9 @@ if (undeclared.length) failures.push(`start/tokens.html names ${undeclared.lengt
 // listed with the task that rebuilds them; the list only shrinks, and is empty before 2.0.0. Task 19 rebuilt the
 // last of them, the starters, so every page and starter is held to 2.0's names.
 const REBUILD_PENDING = {};
-// Hooks that dist/vici.css doesn't style: the inline Vertex and wordmark the build writes into every page
-// (scripts/lib/logos.mjs; the docs' own stylesheet sizes them), the byline's "Built by" (it reads as its line), and
-// the live-run dialog's parts that check-live finds by class (scripts/lib/live.mjs), shown on the Overlays page.
-const HOOKS = new Set(['vc-logo', 'vc-wordmark', 'vc-byline__label', 'vc-live__key', 'vc-live__research', 'vc-live__forget', 'vc-live__start']);
+// HOOKS (scripts/lib/migration.mjs) are the classes dist/vici.css doesn't style but Vici reads: the inline Vertex and
+// wordmark the build writes into every page (the docs' own stylesheet sizes them), the byline's "Built by", and the
+// live-run dialog's parts that check-live finds by class, shown on the Overlays page. check-page.mjs passes them too.
 const renamed = JSON.parse(read('src/tokens/renamed.json'));
 const own = (o) => Object.keys(o || {}).filter((k) => !k.startsWith('$'));
 const oldProperties = new Set([...own(renamed.properties), ...own(renamed.removed)]);
@@ -506,20 +505,24 @@ for (const f of [`${SKILL_DIR}/SKILL.md`, `${PLUGIN_DIR}/README.md`].filter((x) 
   for (const p of writingProblems(markdownHtml(prose))) failures.push(`${f}: ${p}`);
 }
 
-// The skill's check-page.mjs, run as an agent runs it, on a planted page in a folder of its own. A 1.x name in the
+// The skill's check-page.mjs, run as an agent runs it, on planted pages in a folder of their own. A 1.x name in the
 // page's own linked stylesheet or script is listed under that file's name, as one in the page is: a page that moves
-// to 2.0 keeps most of its own CSS and script beside it. Links to other sites and into vici/ are not read. A security
-// policy written with single quotes still gets the policy check, and a clone without one of the checks says so in a
-// line instead of stopping with a stack trace.
+// to 2.0 keeps most of its own CSS and script beside it. Links to other sites and into vici/ are not read. A class in
+// single quotes is read, and a name neither 1.x nor this Vici has (what a careless find-and-replace makes) is named.
+// A prototype's own script that uses web storage fails unless --storage-allow names its file. A part's check runs
+// only where the page holds the part. A security policy written with single quotes gets the policy check and one in
+// a comment doesn't; a missing page or a --vici without its path stops with status 2; and a clone without one of the
+// checks says so in a line instead of stopping with a stack trace.
 let checkPageRuns = 0;
 {
   const script = join(ROOT, SKILL_DIR, 'scripts/check-page.mjs');
   const dir = mkdtempSync(join(tmpdir(), 'vici-check-page-'));
   const run = (args) => {
     checkPageRuns++;
-    try { return { out: execFileSync(process.execPath, [script, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }), err: '' }; }
-    catch (e) { return { out: e.stdout || '', err: e.stderr || '' }; }
+    try { return { out: execFileSync(process.execPath, [script, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }), err: '', status: 0 }; }
+    catch (e) { return { out: e.stdout || '', err: e.stderr || '', status: e.status }; }
   };
+  const expect = (what, result, test) => { if (!test(result)) failures.push(`${SKILL_DIR}/scripts/check-page.mjs, ${what}:\n${result.out}${result.err ? `\nstderr: ${result.err.trim().split('\n')[0]}` : ''}`); };
   try {
     writeFileSync(join(dir, 'page.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta http-equiv='Content-Security-Policy' content="default-src 'self'">
@@ -537,6 +540,30 @@ let checkPageRuns = 0;
     copyFileSync(join(ROOT, 'scripts/lib/byline.mjs'), join(thin, 'scripts/lib/byline.mjs'));
     const old = run([page, '--vici', thin, '--website']);
     if (!/^\? names from Vici 1\.x: /m.test(old.out) || old.err) failures.push(`${SKILL_DIR}/scripts/check-page.mjs with a clone that lacks a check: ${old.err ? `stopped with ${old.err.trim().split('\n')[0]}` : `no "? names from Vici 1.x:" line\n${old.out}`}`);
+    // A part check speaks only where the page holds the part; the clone can be named as --vici=<path>.
+    expect('a page without a risk matrix still gets its line, or --vici=<path> is not read', run([page, `--vici=${ROOT}`, '--website']),
+      (r) => /^[✓✗] security policy/m.test(r.out) && !/risk matrix|horizon strip|framework view|drop zone|^[✓✗] ring/m.test(r.out));
+    // A class in single quotes is read, and a name neither 1.x nor this Vici has (what a careless replace makes) is named.
+    writeFileSync(join(dir, 'names.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Names</title>
+<link rel="stylesheet" href="names.css"></head><body><main><section class='vc-tile'><p class="vc-bg-grid">A page.</p></section></main></body></html>`);
+    writeFileSync(join(dir, 'names.css'), '.box { gap: var(--vc-grid-cols); }\n');
+    expect('a single-quoted 1.x class or a name this Vici lacks goes unnamed', run([join(dir, 'names.html'), '--vici', ROOT, '--website']),
+      (r) => /^ {4}uses \.vc-tile from 1\.x/m.test(r.out) && /^ {4}uses \.vc-bg-grid, which this Vici doesn't have$/m.test(r.out) && /^ {4}names\.css: uses --vc-grid-cols, which this Vici doesn't have$/m.test(r.out));
+    // A prototype's own script that keeps something in web storage fails, unless --storage-allow names its file.
+    writeFileSync(join(dir, 'kept.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kept</title>
+<script src="kept.js" defer></script></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'kept.js'), "localStorage.setItem('kept.key', 'sk-123');\n");
+    expect('a script that keeps a key in local storage passes', run([join(dir, 'kept.html'), '--vici', ROOT]), (r) => /^ {4}kept\.js uses localStorage/m.test(r.out));
+    expect('--storage-allow does not let the named file through', run([join(dir, 'kept.html'), '--vici', ROOT, '--storage-allow', 'kept.js']), (r) => /^✓ storage$/m.test(r.out));
+    // A prototype without a guide is told to add one, not to call itself a website.
+    expect('a prototype without a guide is pointed at --website', run([join(dir, 'kept.html'), '--vici', ROOT]),
+      (r) => /adds one/.test(r.out) && !/pass --website for one/.test(r.out));
+    // A policy in a comment is no policy; a missing page and a --vici without its path stop with status 2.
+    writeFileSync(join(dir, 'quiet.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Quiet</title>
+<!-- <meta http-equiv="Content-Security-Policy" content="default-src 'self'"> --></head><body><main><p>A page.</p></main></body></html>`);
+    expect('a commented-out policy gets the policy check', run([join(dir, 'quiet.html'), '--vici', ROOT, '--website']), (r) => !/security policy/.test(r.out));
+    expect('a missing page does not stop with status 2', run([join(dir, 'missing.html'), '--vici', ROOT]), (r) => r.status === 2 && /no such file|not found|doesn't exist/i.test(r.err));
+    expect('--vici without its path does not stop with status 2', run([page, '--vici']), (r) => r.status === 2);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -576,6 +603,6 @@ console.log(`${redirects.length} moved addresses keep a redirect page to their s
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
 console.log(`llms.txt, the prototype brief and the Vici skill: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
-console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page's own linked stylesheet and script, checks a security policy written in single quotes, and says in a line when the clone lacks a check.`);
+console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too), names a class or custom property the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page or a --vici without its path, and says in a line when the clone lacks a check.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');

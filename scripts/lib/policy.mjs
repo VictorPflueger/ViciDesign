@@ -7,9 +7,9 @@
 // handler written into the markup. So the page has none of them, because whatever the browser blocks is a
 // feature that silently isn't there.
 
-/** The policy a page's meta tags carry: the content of each Content-Security-Policy meta. */
+/** The policy a page's meta tags carry: the content of each Content-Security-Policy meta, its http-equiv quoted or not. */
 export function policiesOf(html) {
-  return [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<meta\b[^>]*http-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/gi)]
+  return [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<meta\b[^>]*http-equiv\s*=\s*(["']?)Content-Security-Policy\1(?=[\s/>])[^>]*>/gi)]
     .map((m) => (m[0].match(/\bcontent\s*=\s*"([^"]*)"/i) || m[0].match(/\bcontent\s*=\s*'([^']*)'/i) || [])[1] ?? '');
 }
 

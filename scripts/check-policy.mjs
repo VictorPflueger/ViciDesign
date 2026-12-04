@@ -27,6 +27,9 @@ const planted = {
 };
 const selfFailures = [];
 if (policyProblems(good).length) selfFailures.push(`a page that keeps the rule was rejected: ${policyProblems(good).join('; ')}`);
+// HTML lets an attribute's value go unquoted when it has no space, and the browser applies such a policy.
+const unquoted = good.replace('http-equiv="Content-Security-Policy"', 'http-equiv=Content-Security-Policy');
+if (policyProblems(unquoted).length) selfFailures.push(`a policy whose http-equiv is unquoted was missed: ${policyProblems(unquoted).join('; ')}`);
 for (const [name, html] of Object.entries(planted)) if (!policyProblems(html).length) selfFailures.push(`missed: ${name}`);
 if (selfFailures.length) {
   console.error(selfFailures.map((f) => `self-test failed: ${f}`).join('\n'));

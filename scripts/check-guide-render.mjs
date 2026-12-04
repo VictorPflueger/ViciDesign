@@ -18,7 +18,7 @@ function loadPlaywright() {
   const candidates = ['playwright', process.env.PLAYWRIGHT_MODULE].filter(Boolean);
   try { candidates.push(join(execSync('npm root -g', { encoding: 'utf8' }).trim(), 'playwright')); } catch { /* npm not available */ }
   for (const c of candidates) { try { return require(c); } catch { /* try next */ } }
-  console.error('Playwright is not installed. Run: npm i -D playwright && npx playwright install chromium');
+  console.error('Playwright is not installed where this test finds it. Run: npm i -g playwright && npx playwright install chromium, or set PLAYWRIGHT_MODULE to the folder of an installed playwright package.');
   process.exit(2);
 }
 const { chromium } = loadPlaywright();
@@ -43,10 +43,17 @@ const words = await p.evaluate(() => {
   const d = document.querySelector('dialog.vc-guide');
   if (!d) return null;
   const how = d.querySelector('[data-vc-chapter="how"]');
-  return { count: d.getAttribute('data-vc-guide-count') || '{n} of {total}', done: d.querySelector('[data-vc-guide-next]')?.getAttribute('data-vc-guide-done') || 'Start',
+  // The parts the test drives, as components/guide.html gives the markup; a missing one is named instead of crashing.
+  const parts = { '.vc-guide__count': d.querySelector('.vc-guide__count'), '[data-vc-guide-back]': d.querySelector('[data-vc-guide-back]'),
+    '[data-vc-guide-next]': d.querySelector('[data-vc-guide-next]'), 'a [data-vc-guide-open] button': document.querySelector('[data-vc-guide-open]'),
+    'the chapter data-vc-chapter="what"': d.querySelector('[data-vc-chapter="what"]'), 'the chapter data-vc-chapter="how"': how,
+    'the chapter data-vc-chapter="present"': d.querySelector('[data-vc-chapter="present"]') };
+  const missing = Object.entries(parts).filter(([, el]) => !el).map(([name]) => name);
+  return { missing, count: d.getAttribute('data-vc-guide-count') || '{n} of {total}', done: d.querySelector('[data-vc-guide-next]')?.getAttribute('data-vc-guide-done') || 'Start',
     how: how ? how.getAttribute('data-vc-nav') || how.querySelector('h2, h3')?.textContent.trim() : null };
 });
 if (!words) { await Promise.all([ctx.close()]); return ['no How it works guide: the page has no dialog.vc-guide (a website has none: leave this test out for one)']; }
+if (words.missing.length) { await Promise.all([ctx.close()]); return [`the guide lacks ${words.missing.join(', ')} (components/guide.html gives its markup)`]; }
 const state = () => p.evaluate(() => {
   const d = document.querySelector('dialog.vc-guide'); const shown = [...d.querySelectorAll('.vc-guide__chapter')].filter((c) => !c.hidden);
   return { open: d.open, chapters: d.querySelectorAll('.vc-guide__chapter').length, shown: shown.map((c) => c.dataset.vcChapter), count: d.querySelector('.vc-guide__count').textContent,
@@ -109,27 +116,32 @@ await Promise.all([ctx, phone, dark].map((c) => c.close()));
 return fails;
 }
 
-// --self-test: the test reads the guide's own words, so a guide in another language passes, and a page with no guide
-// fails in a line. It drives the app starter in German (its count, its last button and a chapter's name in the rail
-// changed) and the same starter without its guide, from copies that load the starter's files.
+// --self-test: the test reads the guide's own words, so a guide in another language passes, and a page with no guide,
+// or a guide without one of the parts it drives, fails in a line. It drives the app starter in German (its count, its
+// last button and a chapter's name in the rail changed), the same starter without its guide and one without the
+// guide's count, from copies that load the starter's files.
 if (args[0] === '--self-test') {
   const dir = mkdtempSync(join(tmpdir(), 'vici-guide-'));
   const base = read('starters/app.html').replace('<head>', `<head><base href="${pathToFileURL(join(ROOT, 'starters'))}/">`);
   const german = base.replace('data-vc-guide-count="{n} of {total}"', 'data-vc-guide-count="{n} von {total}"')
     .replace('data-vc-guide-done="Start"', 'data-vc-guide-done="Los geht’s"').replace('data-vc-nav="How it works"', 'data-vc-nav="So funktioniert’s"');
   const none = base.replace(/<dialog\b[^>]*\bvc-guide\b[\s\S]*?<\/dialog>/, '').replace(/<button\b[^>]*data-vc-guide-open[^>]*>[\s\S]*?<\/button>/, '');
+  const countless = base.replace('<span class="vc-guide__count"></span>', '');
   const problems = [];
-  if (german === base || !/<dialog\b[^>]*\bvc-guide\b/.test(base) || /<dialog\b[^>]*\bvc-guide\b/.test(none)) problems.push('the app starter no longer has the words or the guide the self-test changes');
-  writeFileSync(join(dir, 'de.html'), german); writeFileSync(join(dir, 'none.html'), none);
+  if (german === base || !/<dialog\b[^>]*\bvc-guide\b/.test(base) || /<dialog\b[^>]*\bvc-guide\b/.test(none) || countless === base) problems.push('the app starter no longer has the words or the guide the self-test changes');
+  writeFileSync(join(dir, 'de.html'), german); writeFileSync(join(dir, 'none.html'), none); writeFileSync(join(dir, 'countless.html'), countless);
   try {
     const de = await drive(pathToFileURL(join(dir, 'de.html')).href);
     if (de.length) problems.push(`the guide in German failed: ${de.join('; ')}`);
     let without;
     try { without = await drive(pathToFileURL(join(dir, 'none.html')).href); } catch (e) { without = [`stopped with ${String(e).split('\n')[0]}`]; }
     if (without.length !== 1 || !/no How it works guide/.test(without[0])) problems.push(`a page without a guide gave ${without.length ? without.join('; ') : 'no failure'}, not one line saying there is no How it works guide`);
+    let partial;
+    try { partial = await drive(pathToFileURL(join(dir, 'countless.html')).href); } catch (e) { partial = [`stopped with ${String(e).split('\n')[0]}`]; }
+    if (partial.length !== 1 || !/\.vc-guide__count/.test(partial[0])) problems.push(`a guide without its count gave ${partial.length ? partial.join('; ') : 'no failure'}, not one line naming the missing part`);
   } finally { rmSync(dir, { recursive: true, force: true }); await browser.close(); }
   if (problems.length) { console.error(problems.map((f) => '✗ self-test: ' + f).join('\n')); process.exit(1); }
-  console.log('The guide test reads the guide\'s own words (a German guide passes) and says in a line when a page has no guide.');
+  console.log('The guide test reads the guide\'s own words (a German guide passes) and says in a line when a page has no guide or the guide lacks a part.');
   console.log('GUIDE BEHAVIOUR OK');
   process.exit(0);
 }

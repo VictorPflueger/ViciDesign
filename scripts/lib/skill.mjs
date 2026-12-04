@@ -335,7 +335,8 @@ export function pluginFiles({ root, version, docsUrl, repo, profile, pages, star
   // The agent brief, its addresses leading into these references.
   const brief = briefSource
     .replace(/\{\{docs\}\}([\w./-]*\.html)(?:#([\w-]+))?/g, (all, path, hash) => target(path, hash))
-    .replace(/\{\{docs\}\}/g, docsUrl);
+    .replace(/\{\{docs\}\}/g, docsUrl)
+    .replace(/\{\{version\}\}/g, version);
   out.push([`${REFS}/brief.md`, `${generatedNote('src/docs/prototype-brief.md', docsUrl, 'start/prototype-brief.md')}\n\n${brief.trim()}\n`]);
 
   // The four starters, as a page copies them: their links lead into vici/ beside the page.

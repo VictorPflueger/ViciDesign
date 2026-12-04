@@ -1,75 +1,135 @@
 #!/usr/bin/env node
-// Runs Vici's checks on a page built with it, the same functions Vici's own build runs on its starters:
+// Runs Vici's checks on a page built with it, the same functions Vici's own build runs on its starters.
 //
-//   node check-page.mjs <page.html> [--vici <path to a ViciDesign clone>] [--website]
+//   node check-page.mjs <page.html> [--vici <clone>] [--website] [--storage-allow <file>[,<file>…]]
 //
-// The checks live in the clone's scripts/lib/. Without --vici the clone is ../ViciDesign beside the page's folder,
-// where the agent brief puts it. --website leaves out the How it works guide, which websites don't have. Every check
-// that applies prints a line; the page passes when the last line reads PAGE OK. The first lists every name from Vici 1.x
-// the page still uses, with what replaces it, for a page that moves to 2.0: in the page and in the stylesheets and
-// scripts it links by a path beside it (not another site's, and not vici/, which is Vici's own), each under its file's
-// name. A name a script puts together while it runs ('vc-' + name) isn't found: search the page's script for those.
-// A clone without one of the checks prints a line starting with ? for it, and the page doesn't pass.
+// The clone. The checks live in a ViciDesign clone's scripts/lib/: the folder --vici names (also written
+// --vici=<clone>), else the one in VICI_DIR, else ../ViciDesign beside the page's own folder, where the agent brief
+// clones it. A folder is a clone when it holds scripts/lib/byline.mjs.
+//
+// What it reads. The page, and the stylesheets (a <link> whose rel names stylesheet) and scripts (<script src>) the
+// page links by a relative path, as files beside it, leaving out vici/, which is Vici's own, and anything after ? or #.
+// It doesn't follow a stylesheet's @import or a script's import, open another page of the site, or see what a script
+// builds while it runs: run it once for each HTML file, and search the scripts for names they put together
+// ('vc-' + name). The checks read attributes in double quotes, as Vici's markup writes them; a class attribute in
+// single quotes is read as well.
+//
+// What it runs, one line each:
+//   names from Vici 1.x            each 1.x class or custom property the page or a file it links uses, with its replacement
+//   names Vici <version> doesn't have  each other vc- class in the page's class attributes or styles, and each --vc- custom
+//                                  property its styles declare or anything reads with var(), that the clone's
+//                                  dist/vici.css lacks: a typo, or a name a replacement made up
+//   byline, writing, AI notice, exhibits, counts   on every page
+//   How it works guide             on every page but a website, which --website marks and which has none
+//   storage                        on every page but a website: no script of the page's own (the page's inline scripts
+//                                  and the scripts it links) uses IndexedDB, the Cache API or cookies, and only the files
+//                                  --storage-allow names use local or session storage (a prototype keeps its language
+//                                  choice there and nothing else)
+//   security policy                when the page carries a Content-Security-Policy meta tag outside a comment
+//   risk matrix, horizon strip, framework view, ring, live-run dialog, drop zone, report
+//                                  when a class attribute names the part (vc-risk, vc-horizon, vc-framework, vc-ring,
+//                                  vc-live, vc-dropzone, vc-report) or one of its elements
+//
+// Output: "✓ <check>" when it passes; "✗ <check>:" followed by each problem on a line of its own, indented four spaces,
+// a problem in a linked file starting with the file's path; "? <check>: …" when the clone can't run the check (it lacks
+// the file or the function, or the file fails to load, with the reason), which fails the page too. The last line reads
+// PAGE OK, or "<n> check(s) failed".
+// Exit status: 0 with PAGE OK; 1 when a check failed or couldn't run; 2, with a line on stderr, when no page is given,
+// the page doesn't exist, --vici or --storage-allow has no value, or no clone is found.
 import { readFileSync, existsSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+const USAGE = 'usage: node check-page.mjs <page.html> [--vici <path to a ViciDesign clone>] [--website] [--storage-allow <file>[,<file>…]]';
+const stop = (message) => { console.error(message); process.exit(2); };
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
-const option = (name) => { const at = args.indexOf(name); return at >= 0 ? args[at + 1] : undefined; };
-const page = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--vici');
-if (!page) {
-  console.error('usage: node check-page.mjs <page.html> [--vici <path to a ViciDesign clone>] [--website]');
-  process.exit(2);
-}
+const VALUED = ['--vici', '--storage-allow'];
+/** The value of an option written "--name value" or "--name=value"; stops when it has none. */
+const option = (name) => {
+  const joined = args.find((a) => a.startsWith(`${name}=`));
+  if (joined) return joined.slice(name.length + 1) || stop(`${name} needs a value. ${USAGE}`);
+  const at = args.indexOf(name);
+  if (at < 0) return undefined;
+  const value = args[at + 1];
+  return value && !value.startsWith('--') ? value : stop(`${name} needs a value. ${USAGE}`);
+};
+const page = args.find((a, i) => !a.startsWith('--') && !VALUED.includes(args[i - 1]));
+if (!page) stop(USAGE);
+if (!existsSync(page)) stop(`${page}: no such file`);
+const website = flag('--website');
+const storageAllow = (option('--storage-allow') || '').split(',').map((s) => s.trim()).filter(Boolean);
 const clone = resolve(option('--vici') || process.env.VICI_DIR || join(dirname(resolve(page)), '..', 'ViciDesign'));
 if (!existsSync(join(clone, 'scripts/lib/byline.mjs'))) {
-  console.error(`No ViciDesign clone at ${clone}. Clone the release beside the page's folder or pass --vici <path>.`);
-  process.exit(2);
+  stop(`No ViciDesign clone at ${clone}. Clone the release beside the page's folder or pass --vici <path>.`);
 }
 const html = readFileSync(page, 'utf8');
-const lib = (file) => import(pathToFileURL(join(clone, 'scripts/lib', file)).href);
-// The page's own stylesheets and scripts: linked by a path beside it, not from another site or from vici/.
+const version = (() => { try { return JSON.parse(readFileSync(join(clone, 'package.json'), 'utf8')).version; } catch { return 'this clone'; } })();
+
+// The page's own stylesheets and scripts: linked by a relative path, not from another site or from vici/.
 const linked = [
-  ...[...html.matchAll(/<link\b[^>]*>/gi)].filter((m) => /\brel\s*=\s*["']?stylesheet\b/i.test(m[0])).map((m) => (m[0].match(/\bhref\s*=\s*["']?([^"'\s>]+)/i) || [])[1]),
+  ...[...html.matchAll(/<link\b[^>]*>/gi)].filter((m) => /\brel\s*=\s*["']?[^"'>]*\bstylesheet\b/i.test(m[0])).map((m) => (m[0].match(/\bhref\s*=\s*["']?([^"'\s>]+)/i) || [])[1]),
   ...[...html.matchAll(/<script\b[^>]*>/gi)].map((m) => (m[0].match(/\bsrc\s*=\s*["']?([^"'\s>]+)/i) || [])[1]),
 ].filter((src) => src && !/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(src) && !/^(?:\.\/)?vici\//.test(src)).map((src) => src.split(/[?#]/)[0]);
 const ownFiles = [...new Set(linked)].map((src) => {
   const path = join(dirname(resolve(page)), src);
   if (!existsSync(path)) return { src, missing: true };
   const text = readFileSync(path, 'utf8');
-  return { src, html: /\.css$/i.test(src) ? `<style>${text}</style>` : `<script>${text}</script>` };
+  return { src, text, css: /\.css$/i.test(src), html: /\.css$/i.test(src) ? `<style>${text}</style>` : `<script>${text}</script>` };
 });
+const missingFiles = ownFiles.filter((f) => f.missing).map((f) => `${f.src}: the page links it, but there is no such file`);
 
-// [name, file, function, applies to this page?]
+// The vc- classes in the page's class attributes, in double or single quotes.
+const classes = [...html.replace(/<!--[\s\S]*?-->/g, ' ').matchAll(/(?<![\w-])class\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].flatMap((m) => (m[1] ?? m[2]).split(/\s+/));
+const holds = (part) => classes.some((c) => c === part || c.startsWith(`${part}__`) || c.startsWith(`${part}--`));
+const hasPolicy = /<meta\b[^>]*http-equiv\s*=\s*["']?Content-Security-Policy["']?(?=[\s/>])/i.test(html.replace(/<!--[\s\S]*?-->/g, ' '));
+
+// Each check reads the page, and some the files it links: [name, file, function, applies?, run(check)].
+const onPage = (check) => check(html);
+const withFiles = (check) => [...check(html), ...missingFiles, ...ownFiles.filter((f) => !f.missing).flatMap((f) => check(f.html).map((p) => `${f.src}: ${p}`))];
+let stylesheet = null;
 const CHECKS = [
-  ['names from Vici 1.x', 'migration.mjs', 'legacyNameProblems', true],
-  ['byline', 'byline.mjs', 'bylineProblems', true],
-  ['writing', 'writing.mjs', 'writingProblems', true],
-  ['How it works guide', 'guide.mjs', 'guideProblems', !flag('--website')],
-  ['AI notice', 'ai.mjs', 'aiNoticeProblems', true],
-  ['exhibits', 'exhibit.mjs', 'exhibitProblems', true],
-  ['counts', 'counts.mjs', 'countProblems', true],
-  ['security policy', 'policy.mjs', 'policyProblems', /<meta\b[^>]*http-equiv\s*=\s*["']?Content-Security-Policy/i.test(html)],
-  ['risk matrix', 'risk.mjs', 'riskMatrixProblems', true],
-  ['horizon strip', 'horizon.mjs', 'horizonProblems', true],
-  ['framework view', 'framework.mjs', 'frameworkProblems', true],
-  ['ring', 'ring.mjs', 'ringProblems', true],
-  ['live-run dialog', 'live.mjs', 'liveDialogProblems', true],
-  ['drop zone', 'dropzone.mjs', 'dropzoneProblems', true],
-  ['report', 'report.mjs', 'reportProblems', /\bclass="[^"]*\bvc-report\b/.test(html)],
+  ['names from Vici 1.x', 'migration.mjs', 'legacyNameProblems', true, withFiles],
+  [`names Vici ${version} doesn't have`, 'migration.mjs', 'unknownNameProblems', true, (check) => {
+    stylesheet ??= existsSync(join(clone, 'dist/vici.css')) ? readFileSync(join(clone, 'dist/vici.css'), 'utf8') : null;
+    if (stylesheet === null) throw new Error('this clone has no dist/vici.css');
+    return [...check(html, stylesheet), ...ownFiles.filter((f) => !f.missing).flatMap((f) => check(f.html, stylesheet).map((p) => `${f.src}: ${p}`))];
+  }],
+  ['byline', 'byline.mjs', 'bylineProblems', true, onPage],
+  ['writing', 'writing.mjs', 'writingProblems', true, onPage],
+  ['How it works guide', 'guide.mjs', 'guideProblems', !website, (check) => [
+    ...check(html),
+    ...(/\bdata-vc-guide\b/.test(html) ? [] : ['the page has no How it works guide (data-vc-guide): a prototype, demo, challenge or showcase adds one; only a website passes --website']),
+  ]],
+  ['AI notice', 'ai.mjs', 'aiNoticeProblems', true, onPage],
+  ['exhibits', 'exhibit.mjs', 'exhibitProblems', true, onPage],
+  ['counts', 'counts.mjs', 'countProblems', true, onPage],
+  ['storage', 'storage.mjs', 'storageProblems', !website, (check) => check(
+    { [basename(page)]: html, ...Object.fromEntries(ownFiles.filter((f) => !f.missing && !f.css).map((f) => [f.src, f.text])) },
+    { allow: storageAllow },
+  )],
+  ['security policy', 'policy.mjs', 'policyProblems', hasPolicy, onPage],
+  ['risk matrix', 'risk.mjs', 'riskMatrixProblems', holds('vc-risk'), onPage],
+  ['horizon strip', 'horizon.mjs', 'horizonProblems', holds('vc-horizon'), onPage],
+  ['framework view', 'framework.mjs', 'frameworkProblems', holds('vc-framework'), onPage],
+  ['ring', 'ring.mjs', 'ringProblems', holds('vc-ring'), onPage],
+  ['live-run dialog', 'live.mjs', 'liveDialogProblems', holds('vc-live'), onPage],
+  ['drop zone', 'dropzone.mjs', 'dropzoneProblems', holds('vc-dropzone'), onPage],
+  ['report', 'report.mjs', 'reportProblems', holds('vc-report'), onPage],
 ];
 
 let failed = 0;
-for (const [name, file, fn, applies] of CHECKS) {
+for (const [name, file, fn, applies, runCheck] of CHECKS) {
   if (!applies) continue;
-  let module;
-  try { module = await lib(file); } catch { console.log(`? ${name}: this clone has no scripts/lib/${file}; clone the release the page uses`); failed++; continue; }
-  const check = module[fn];
+  const path = join(clone, 'scripts/lib', file);
+  if (!existsSync(path)) { console.log(`? ${name}: this clone has no scripts/lib/${file}; clone the release the page uses`); failed++; continue; }
+  let check;
+  try { check = (await import(pathToFileURL(path).href))[fn]; }
+  catch (e) { console.log(`? ${name}: scripts/lib/${file} fails to load in this clone: ${String(e.message || e).split('\n')[0]}`); failed++; continue; }
   if (typeof check !== 'function') { console.log(`? ${name}: ${file} exports no ${fn}() in this clone`); failed++; continue; }
-  const problems = check(html);
-  if (fn === 'legacyNameProblems') for (const f of ownFiles) problems.push(...(f.missing ? [`${f.src}: the page links it, but there is no such file`] : check(f.html).map((p) => `${f.src}: ${p}`)));
-  if (fn === 'guideProblems' && !/\bdata-vc-guide\b/.test(html)) problems.push('a website has no guide: pass --website for one');
+  let problems;
+  try { problems = runCheck(check); }
+  catch (e) { console.log(`? ${name}: ${String(e.message || e).split('\n')[0]}`); failed++; continue; }
   if (problems.length) { failed++; console.log(`✗ ${name}:\n${problems.map((p) => `    ${p}`).join('\n')}`); }
   else console.log(`✓ ${name}`);
 }

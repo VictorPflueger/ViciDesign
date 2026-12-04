@@ -903,7 +903,9 @@ let printParts = 0;
 // Words vici.js writes itself come from the page, so a page in another language has none of Vici's English (Plan, Q12):
 // a carousel's dots are named from data-vc-carousel-dot on the carousel ("Folie {n} von {total}"), and a copy button,
 // for the 1.6 s it says how the copy went, from data-vc-copy-done and data-vc-copy-failed. Without them the dots read
-// "Show slide 1 of 2" and the button "Copied" or "Copy failed".
+// "Show slide 1 of 2" and the button "Copied" or "Copy failed". A drop zone writes a file's size in the language of the
+// page or the zone ("1,5 MB" in German, "1.5 MB" in English). And a toggle button or chip that is aria-disabled stays as
+// it is when a keyboard presses it, as a disabled one does; the plain toggle beside it is the control.
 let wordRuns = 0;
 {
   const dir = mkdtempSync(join(tmpdir(), 'vici-words-'));
@@ -911,9 +913,12 @@ let wordRuns = 0;
   const js = pathToFileURL(join(ROOT, 'dist/vici.js')).href;
   const carousel = (id, attr) => `<section class="vc-carousel" id="${id}" aria-roledescription="carousel" aria-label="Slides" data-vc-carousel${attr}><div class="vc-carousel__track" tabindex="0"><article class="vc-carousel__slide" aria-roledescription="slide">A</article><article class="vc-carousel__slide" aria-roledescription="slide">B</article></div><div class="vc-carousel__controls"><div class="vc-carousel__dots"></div></div></section>`;
   const copy = (id, attr) => `<button type="button" class="vc-icon-button" id="${id}" aria-label="Kopieren"${attr}><span class="vc-icon vc-icon--copy" aria-hidden="true"></span></button>`;
+  const zone = (id, attr) => `<div class="vc-dropzone" id="${id}" data-vc-dropzone${attr}><input class="vc-dropzone__input" id="${id}-input" type="file"><label class="vc-dropzone__target" for="${id}-input"><span class="vc-dropzone__title">Dateien</span></label><ul class="vc-dropzone__files" aria-label="Dateien"></ul></div>`;
+  const toggle = (id, attr) => `<button type="button" class="vc-button vc-button--toggle" id="${id}" aria-pressed="false"${attr}>Filter</button>`;
   writeFileSync(join(dir, 'words.html'), `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Wörter</title><link rel="stylesheet" href="${css}"><script src="${js}" defer></script></head><body><main class="vc-container">
 ${carousel('de', ' data-vc-carousel-dot="Folie {n} von {total}"')}${carousel('en', '')}
 ${copy('done', ' data-vc-copy-done="Kopiert" data-vc-copy-failed="Nicht kopiert"')}${copy('failed', ' data-vc-copy-done="Kopiert" data-vc-copy-failed="Nicht kopiert"')}${copy('plain', '')}${copy('plain-failed', '')}
+${zone('zone-de', '')}${zone('zone-en', ' lang="en-GB"')}${toggle('held', ' aria-disabled="true"')}${toggle('free', '')}
 </main></body></html>`);
   try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
@@ -926,9 +931,19 @@ ${copy('done', ' data-vc-copy-done="Kopiert" data-vc-copy-failed="Nicht kopiert"
     const r = await page.evaluate(async () => {
       const dots = (id) => [...document.querySelectorAll(`#${id} .vc-carousel__dots button`)].map((b) => b.getAttribute('aria-label'));
       const name = async (id, text) => { const b = document.getElementById(id); await window.Vici.copy(text, b); return b.getAttribute('aria-label'); };
-      return { de: dots('de'), en: dots('en'), done: await name('done', 'x'), failed: await name('failed', 'fail'), plain: await name('plain', 'x'), plainFailed: await name('plain-failed', 'fail') };
+      const size = (id) => {
+        const input = document.getElementById(`${id}-input`);
+        const files = new DataTransfer();
+        files.items.add(new File([new Uint8Array(1572864)], 'bericht.pdf'));
+        input.files = files.files;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        return document.querySelector(`#${id} .vc-dropzone__meta`)?.textContent;
+      };
+      return { de: dots('de'), en: dots('en'), done: await name('done', 'x'), failed: await name('failed', 'fail'), plain: await name('plain', 'x'), plainFailed: await name('plain-failed', 'fail'), zoneDe: size('zone-de'), zoneEn: size('zone-en') };
     });
-    const want = { de: ['Folie 1 von 2', 'Folie 2 von 2'], en: ['Show slide 1 of 2', 'Show slide 2 of 2'], done: 'Kopiert', failed: 'Nicht kopiert', plain: 'Copied', plainFailed: 'Copy failed' };
+    for (const id of ['held', 'free']) { await page.focus(`#${id}`); await page.keyboard.press('Enter'); }
+    Object.assign(r, await page.evaluate(() => ({ held: document.getElementById('held').getAttribute('aria-pressed'), free: document.getElementById('free').getAttribute('aria-pressed') })));
+    const want = { de: ['Folie 1 von 2', 'Folie 2 von 2'], en: ['Show slide 1 of 2', 'Show slide 2 of 2'], done: 'Kopiert', failed: 'Nicht kopiert', plain: 'Copied', plainFailed: 'Copy failed', zoneDe: '1,5 MB', zoneEn: '1.5 MB', held: 'false', free: 'true' };
     for (const [k, v] of Object.entries(want)) {
       wordRuns++;
       if (JSON.stringify(r[k]) !== JSON.stringify(v)) failures.push(`words vici.js writes: ${k} reads ${JSON.stringify(r[k])}, not ${JSON.stringify(v)}`);
@@ -1081,5 +1096,5 @@ console.log(`Printed without background graphics, the exhibit keeps ${printParts
 console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, a sequence's point step with its square and its time in the point colour, key figures in a row kept apart by hairlines while one that starts a row has none and no inset, no overflow, nothing under 13 px; notes and axis numbers at 14 px or more, notes 1.35 apart, captions and bar labels 1.3; every axis number centred on its tick and the track painting all of its ticks, the last at its end; a pressed button's check shown and one not pressed hidden.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);
 console.log(`Sticky heads and tooltips in ${stickyRuns} render: under a sticky band a table's head sticks at the band's foot, inside a scrolling wrapper at the wrapper's top; a tooltip opens at once for the keyboard and after a moment for the pointer.`);
-console.log(`Words vici.js writes, in ${wordRuns} cases: a carousel's dots and a copy button's name after a copy come from the page's own data-vc-carousel-dot, data-vc-copy-done and data-vc-copy-failed, and read in English without them.`);
+console.log(`Words vici.js writes, in ${wordRuns} cases: a carousel's dots and a copy button's name after a copy come from the page's own data-vc-carousel-dot, data-vc-copy-done and data-vc-copy-failed, and read in English without them; a drop zone writes a file's size in the page's language; an aria-disabled toggle stays as it is when pressed.`);
 console.log('RENDER OK');

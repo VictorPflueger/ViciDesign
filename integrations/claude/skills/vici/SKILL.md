@@ -5,11 +5,11 @@ description: Vici, Victor Pflüger's design system (VictorPflueger/ViciDesign). 
 
 # Vici
 
-Vici 2.0.0 is the design system of every prototype, demo, challenge, showcase and website Victor Pflüger builds: one stylesheet, an optional script, tokens, 86 icons, four starters and themes for Streamlit, Power BI, Python and Tailwind. It is plain HTML and CSS with nothing to install or build. Each page keeps its own copy of Vici in a `vici/` folder beside it, so it works offline and under a security policy that allows only its own files.
+Vici 2.0.0 is the design system of every prototype, demo, challenge, showcase and website Victor Pflüger builds: one stylesheet, a small script that sets the theme before the page is drawn, an optional script that runs the components, tokens, 86 icons, four starters and themes for Streamlit, Power BI, Python and Tailwind. It is plain HTML and CSS with nothing to install or build. A prototype keeps its own copy of Vici in a `vici/` folder beside it, so it works offline and under a security policy that allows only its own files.
 
 Every screen is a consulting exhibit: one claim as its title with its figure under the highlighter, numbered exhibits that prove it, grey with one point, a source line under each, and a decision bar where a person decides. White paper, merlot ink, a rose highlighter, Source Serif 4 for claims and figures, Source Sans 3 for the interface and exhibits, Source Code Pro for code, square corners and hairline rules.
 
-`<skill>` below is this skill's folder, the base directory named when the skill loads. Everything it points to is in `<skill>/references/`, written from the Vici 2.0.0 sources, so it matches the release below; [references/index.md](references/index.md) lists every file.
+`<skill>` below is this skill's folder, the base directory named when the skill loads. Its pages are in `<skill>/references/` ([references/index.md](references/index.md) lists them), its page check is `<skill>/scripts/check-page.mjs`, and the checks that script runs, the browser test and the themes are in a clone of the release, `../ViciDesign` (step 2). All of it is written from the Vici 2.0.0 sources.
 
 ## Name the surface first
 
@@ -22,23 +22,31 @@ Every screen is a consulting exhibit: one claim as its title with its figure und
 
 A challenge or a showcase takes the starter of what it shows, the app starter when an agent works and a person decides, the dashboard starter for figures and charts, and opens with "How the challenge works" or "How the showcase works". A report isn't a surface of its own: a run that ends in a document ends in one, as [references/components-report.md](references/components-report.md) shows. Below, "prototype" covers prototypes, demos, challenges and showcases. A German page says "So funktioniert der Prototyp" (die Demo, die Challenge, der Showcase), labels its byline "Erstellt von" and captions its exhibits "Abbildung".
 
-A page that already exists keeps its content: it gets the three lines of [references/start-getting-started.md#existing-page](references/start-getting-started.md#existing-page) in its head, the byline at its end and, if it is a prototype, a guide, and skips step 3; the other steps apply as they do to a starter.
+The agent brief, [references/brief.md](references/brief.md), is how a prototype is built: the reader it is for, the three things it keeps, its rules, its checks and the partner review. The steps below follow the brief's steps one for one, with the places this skill keeps its files and the release they are pinned to; both are written from the same release and say the same.
 
-The steps need git and Node.js 18 or later; the guide's browser test in step 6 also needs Playwright with Chromium (`npm i -g playwright && npx playwright install chromium`).
+A page that already exists keeps its content and its layout: it gets the three lines of [references/start-getting-started.md#existing-page](references/start-getting-started.md#existing-page) in its head, the byline at its end and, for a prototype, a guide whose dialog comes before the byline in the markup. It skips steps 3 and 4.
+
+The steps need git and Node.js 18 or later in a POSIX shell (on Windows, the Git Bash that comes with Git for Windows). Step 7's browser test also needs Playwright with Chromium: `npm i -g playwright && npx playwright install chromium`, which the test finds in npm's global folder.
 
 ## Build a page
 
-1. For a prototype, read [references/brief.md](references/brief.md) in full before you write any markup. It is the procedure, step by step, each step ending on the state that shows it is done; the steps here add where this skill keeps what the brief names, and where the two differ, the brief wins. Done when you can name the brief's three things and the reader it builds for.
-2. Put Vici beside the page. In the page's folder, from the release this skill was written from (the brief's step 1, pinned to that release):
+1. For a prototype, read [references/brief.md](references/brief.md) in full before you write any markup. Done when you can name the brief's three things and the reader it builds for. A website skips this step.
+2. Put Vici beside the page (the brief's step 1). In the page's folder:
 
    ```sh
    git clone --depth 1 --branch v2.0.0 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
    mkdir -p vici && cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
    ```
 
-   When `../ViciDesign` already holds a clone, fetch this release into it instead of cloning: `git -C ../ViciDesign fetch --depth 1 origin tag v2.0.0 && git -C ../ViciDesign checkout v2.0.0`. When git finds no tag `v2.0.0`, clone without `--branch`. Either way, check that `../ViciDesign/package.json` reads `"version": "2.0.0"`. The clone also holds the checks of step 6. A page that may load files from another server can link Vici from jsDelivr instead, as [references/start-getting-started.md#jsdelivr](references/start-getting-started.md#jsdelivr) shows; a prototype keeps its own copy. Done when `vici/dist/vici.css` and `vici/assets/fonts/` sit beside the page.
-3. For a new page, copy the surface's starter: `cp <skill>/references/starter-app.html index.html`, never over an `index.html` that is already there. Its links already lead into `vici/`. Done when the page opens from disk with its byline and, for a prototype, its guide.
-4. Lay the screen out top to bottom as [references/start-prototypes.md#page-structure](references/start-prototypes.md#page-structure) shows: the band, the claim with its key figures, the exhibits, the decision bar, the byline. Take each part's markup from the component pages, which give the code first:
+   When the clone stops:
+   - `../ViciDesign` is already a git clone: if `git -C ../ViciDesign status --porcelain` prints nothing, fetch this release into it with `git -C ../ViciDesign fetch --depth 1 origin tag v2.0.0 && git -C ../ViciDesign checkout v2.0.0`. If it lists changes, stop and tell the person: someone has edited that clone.
+   - `../ViciDesign` exists without a `.git` folder: rename it `../ViciDesign-old`, then clone.
+   - git finds no tag `v2.0.0`: the release isn't tagged yet, so clone (or fetch and check out) `main` instead.
+   - There is no network: stop and tell the person, as Vici comes only from the release.
+
+   Then `../ViciDesign/package.json` must read `"version": "2.0.0"`. If it reads another version, stop and tell the person which: this skill's pages and checks describe 2.0.0, and a clone of another release differs. Done when `vici/dist/vici.css` and `vici/assets/fonts/` sit beside the page, from a clone at 2.0.0. A website that may load files from another server can link Vici from jsDelivr instead, as [references/start-getting-started.md#jsdelivr](references/start-getting-started.md#jsdelivr) shows, and still needs the clone for step 7.
+3. For a new page, copy the surface's starter (the brief's step 2), such as `cp <skill>/references/starter-app.html index.html`, never over a file that is already there. Its links already lead into `vici/`. Done when the page opens from disk with its byline and, for a prototype, its guide.
+4. Lay the page out top to bottom (the brief's step 3), a prototype's screen as [references/start-prototypes.md#page-structure](references/start-prototypes.md#page-structure) shows: the band, the claim with its key figures, the exhibits, the decision bar where the story waits for a person, the byline. Take each part's markup from the component pages, which give the code first:
 
    | Part | Reference |
    | --- | --- |
@@ -56,46 +64,53 @@ The steps need git and Node.js 18 or later; the guide's browser test in step 6 a
    | Report, printed as a deck on A4 landscape | [references/components-report.md](references/components-report.md) |
    | The byline's markup for any page | [references/brand-profile-links.md#byline-anywhere](references/brand-profile-links.md#byline-anywhere) |
 
-   Look a class up in [references/components-classes.md](references/components-classes.md), which names the page that shows it, and a token in [references/start-tokens.md](references/start-tokens.md). Done when the first view at 1280 × 720 shows the band, the claim with its figure, the key figures, the first exhibit and the decision bar.
-5. Keep the rules: the brief's step 5 for a prototype, the look in [references/design.md](references/design.md) and the words in [references/guidelines-writing.md](references/guidelines-writing.md) for every surface. Done when every rule that applies holds on every screen.
-6. Check the page from its folder:
+   Look a class up in [references/components-classes.md](references/components-classes.md), which names the page that shows it, and a token in [references/start-tokens.md](references/start-tokens.md). Done when, at 1280 × 720, a prototype's first view shows the band, the claim with its figure, the key figures, the first exhibit and the decision bar if the screen asks for a decision, and a website's first view shows its cover with its claim.
+5. For a prototype, let decisions move the key figures (the brief's step 4): a decision changes a key figure through `Vici.figure(el, text)`, which draws the highlighter on the figure it changed, and the guide explains every figure. Done when every decision moves a key figure.
+6. Keep the rules (the brief's steps 5 to 7): for a prototype, the brief's rules, words, icon, README and sizes; for every surface, the look in [references/design.md](references/design.md) and the words in [references/guidelines-writing.md](references/guidelines-writing.md). Done when every rule that applies holds on every screen.
+7. Check the page (the brief's Check it) from its folder, once for each HTML file:
 
    ```sh
    node <skill>/scripts/check-page.mjs index.html
    ```
 
-   It lists any name from Vici 1.x the page still uses, in the page and in the stylesheets and scripts it links beside it, and runs the byline, writing, guide, AI notice, exhibit and count checks, the security policy check when the page carries a policy, and the check of each part the page uses, from the clone in `../ViciDesign`. `--vici <path>` or `VICI_DIR` points at another clone, and `--website` leaves out the guide, for a website only. It exits with 0 when the last line reads PAGE OK. PAGE OK covers what the page's markup shows: a prototype also passes the brief's storage and record-id checks on its scripts and data, as [references/brief.md#check-it](references/brief.md#check-it) lists.
+   It reads the page and the stylesheets and scripts the page links by a relative path beside it, outside `vici/`, with attributes in double quotes, as Vici writes them, and prints one line for each check: the names from Vici 1.x it uses, each with what replaces it; the `vc-` names Vici 2.0.0 doesn't have; the byline, writing, guide, AI notice, exhibit and count checks; the storage rule on the page's own scripts; the policy check when the page carries a security policy; and the check of each part the page holds. Add `--website` for a website, which has no guide and keeps nothing in storage, and `--storage-allow lang.js` to name the one file that keeps the language choice. It exits with 0 when its last line reads PAGE OK, with 1 when a check failed and with 2 when the page or the clone is missing; the script's header says the rest. It doesn't follow a stylesheet's `@import` or a script's `import` or see what a script builds while it runs, so search the scripts for the names they put together: `'vc-`, `"vc-` and `` `vc- ``.
 
-   Then test the guide in a browser with `node ../ViciDesign/scripts/check-guide-render.mjs . index.html`, which ends on GUIDE BEHAVIOUR OK; it reads the guide's own words, so a German guide passes. A page whose scripts are modules doesn't run from disk: serve the folder and pass its address, such as `http://localhost:8000/`, in place of `. index.html`. Look at the page at 1920 × 1080 and 1280 × 720 in both themes. Done when both checks pass and nothing on screen is cut off or overlaps.
-7. Review it cold, as the partner who presents it tomorrow, the way [references/brief.md](references/brief.md) ends: the One Thing, every step walked as the dumbest user possible, then a verdict with cut, fix and keep lists. Done when the verdict reads ready.
+   A prototype also passes the brief's two checks of a run, storedKeyProblems on what a full run leaves in a fresh browser and recordIdProblems on each screen's words; [references/brief.md#check-it](references/brief.md#check-it) gives their exact inputs.
+
+   Then test the guide in a browser with `node ../ViciDesign/scripts/check-guide-render.mjs . index.html`, which ends on GUIDE BEHAVIOUR OK. It reads the guide's own words, so a German guide passes; it drives the chapters `what`, `how` and `present`, Back, Next, the count and the band's How it works button, as [references/components-guide.md](references/components-guide.md) gives their markup; and any error in the browser's console fails it. A page whose scripts are modules, or that fetches its own files, doesn't run from disk: serve the folder with `python3 -m http.server 8000` and pass `http://localhost:8000/` in place of `. index.html`. Look at the page at 1920 × 1080 and 1280 × 720, in light and in dark, switched with the band's theme button.
+
+   Done when the page check ends on PAGE OK, nothing on screen is cut off or overlaps, and, for a prototype, the run's two checks return nothing and the guide test ends on GUIDE BEHAVIOUR OK.
+8. For a prototype, review it cold, as the partner who presents it tomorrow, the way [references/brief.md](references/brief.md) ends: the One Thing, every step walked as the dumbest user possible, then a verdict with cut, fix and keep lists. Fix what is on the fix list and review again; what you can't fix yourself, such as the icon from Victor's website, goes to the person with the verdict. Done when the verdict reads ready, or the person has a verdict of not ready with its fix list.
 
 ## What every page keeps
 
-Every surface ends with Victor's byline: "Built by", his portrait and name linking to LinkedIn and a globe linking to his website, both links with `rel="author"`. Copy it from a starter or from [references/brand-profile-links.md#byline-anywhere](references/brand-profile-links.md#byline-anywhere), because its addresses come from Vici's profile. A single-screen app that doesn't scroll carries it in the screen's foot, `.vc-screen__foot`, as the app starter does. A prototype, demo, challenge or showcase also opens with its How it works guide and shows two to four key figures at the top right that the guide explains, as the brief's "three things" set out.
+Every surface ends with Victor's byline: "Built by", his portrait and name linking to LinkedIn and a globe linking to his website, both links with `rel="author"`. Copy it from a starter or from [references/brand-profile-links.md#byline-anywhere](references/brand-profile-links.md#byline-anywhere), because its addresses come from Victor's profile, `src/brand/profile.json` in the clone. A single screen that doesn't scroll carries it in the screen's foot, `.vc-screen__foot`, as the app starter does. A prototype, demo, challenge or showcase also opens with its How it works guide and shows two to four key figures at the top right that the guide explains, as the brief's "three things" set out.
 
-The words are British English or German throughout, every number with its unit. Figures come from the page's own data, open source or synthetic and labelled so; a page links to its sources, its byline links to Victor's LinkedIn and website, and its own repository stays unlinked unless people are meant to install from it.
+The words are British English or German throughout, every number with its unit. Figures come from the page's own data, open source or synthetic and labelled so; a page links to its sources, its byline links to Victor's LinkedIn and website, and it never links to its own repository unless Victor asks for it.
 
 ## Your own CSS
 
-Vici's classes already keep its look; a page's own rules keep it too when they take every colour, space and type size from a token (`var(--vc-space-4)`, `var(--vc-text-muted)`), keep corners square, draw rules as 1 px hairlines (the 2 px focus outline and the 3 px rose mark under a current step are Vici's own), give a shadow only to what floats above the page, colour one point per exhibit and leave the rest grey, keep text at 13 px or more and targets at 40 px (32 px for a small control on a dense screen), set labels in sentence case, and transition colour, opacity, shadow and transform, never a size or a position. Each theme sets every colour token, so a colour written out breaks one of them. [references/design.md](references/design.md) holds the whole look, its named rules and its don'ts.
+Vici's classes already keep its look; a page's own rules keep it too when they take every colour, space and type size from a token (`var(--vc-space-4)`, `var(--vc-text-muted)`), keep corners square, draw rules as 1 px hairlines and 2 px for a state (the 2 px focus outline and the 3 px rose mark under a current step are Vici's own), give a shadow only to what floats above the page, colour one point per exhibit and leave the rest grey, keep text at 13 px or more and targets at 40 px (32 px for a small control on a dense screen), set labels in sentence case, and transition colour, opacity, shadow and transform, never a size or a position. Each theme sets every colour token, so a colour written out breaks one of them; space and type tokens are the same in both. [references/design.md](references/design.md) holds the whole look, its named rules and its don'ts.
 
-Under the blank starter's security policy the markup carries no inline script, no style attribute and no event handler, because the browser blocks them. Set a bar's `--value` from the page's script instead: `bar.style.setProperty('--value', '40')`.
+Under the blank starter's strict security policy the browser runs no inline script and applies no `<style>` element, no style attribute and no event handler in the markup, and `connect-src 'none'` blocks every `fetch`, the page's own files included. So styles and scripts go in files of their own, data in a script file or an inline JSON block (`<script type="application/json">`), and a bar's `--value` is set from the page's script: `bar.style.setProperty('--value', '40')`. The policy check runs on any page with a policy and also fails a `javascript:` address, a second policy tag, a policy that sets none of `script-src`, `style-src` and `default-src`, and `'unsafe-inline'`, `'unsafe-eval'`, `'unsafe-hashes'`, `*`, `data:`, `blob:`, `http:` or `https:` in them.
 
 ## Your own script
 
-`vici.js` wires up the components it finds when the page loads. After your script inserts markup with Vici's components, call `Vici.init(container)` on what it inserted. The guide opens by itself once per tab, `?guide=0` keeps it closed, and `data-vc-theme-default="dark"` on `<html>` sets the theme a first visit opens in; a prototype shown on projectors keeps `light`.
+`vici.js` wires up the components it finds when the page loads. After your script inserts markup with Vici's components, call `Vici.init(parent)` on an element that holds it: it sets up what is inside the element it is given, not the element itself. `Vici.init()` scans the whole page, and calling it again is safe. What a click starts needs no call: opening and closing dialogs and the guide, the theme button, copying, dismissing, printing a report, pressing chips and toggle buttons, and the header's menu. A guide with `data-vc-guide` and `data-vc-guide-auto` opens by itself once per tab, and on every load when the browser blocks storage; `?guide=0` or `?guide=off` keeps it closed, and `?guide=present`, or any chapter's `data-vc-chapter` value or its number from 1, opens it at that chapter. The script's other calls and its events are in [references/design.md#using-vici](references/design.md#using-vici).
+
+A first visit's theme: a choice the reader made with the theme button wins, kept in local storage under `vc-theme`; then `data-vc-theme-default="light"` or `"dark"` on `<html>`, which only `vici-theme.js` reads, so it loads in the head without `defer`; then the operating system's. The starters leave the attribute out and follow the system, so set it to `light` on a prototype that will be shown on a projector.
 
 ## Upgrade a page to a newer Vici
 
-Replace `vici/dist/` and `vici/assets/` with the folders of the newer release, then run step 6 again. A page built on 1.x moves as [references/start-migration.md](references/start-migration.md) sets out: step 6's first check lists every 1.x name the page still uses with what takes its place, and the guide lists them all. Across a later major version, read that release's migration guide and `CHANGELOG.md` in its clone first, because classes and tokens change names.
+Replace `vici/dist/` and `vici/assets/` with the folders of the newer release, then run step 7 again. A page built on 1.x moves as the migration guide, [references/start-migration.md](references/start-migration.md), sets out: step 7's first check lists every 1.x name the page writes out, with what takes its place, and the migration guide lists them all. This skill and its script stay at 2.0.0: across a later major version, update the vici plugin, and read that release's migration guide (`start/migration.html` in its clone) and `CHANGELOG.md` first, because classes and tokens change names.
 
 ## Charts, themes and diagrams
 
 The Streamlit, Power BI, Python and Tailwind themes are files in the clone's `integrations/`, generated from the same tokens; [references/start-integrations.md](references/start-integrations.md) says how to use each. A chart starts grey and colours its one point, as [references/guidelines-data-viz.md](references/guidelines-data-viz.md) explains.
 
-The diagram-design skill, a separate skill, draws Vici's diagrams with the profile in [references/diagram-design-vici.md](references/diagram-design-vici.md) when it is installed; without it, show the steps as a sequence exhibit. To restore the profile in a new session, copy it to its library and name it in the project:
+The diagram-design skill, a separate skill, draws Vici's diagrams with the profile in [references/diagram-design-vici.md](references/diagram-design-vici.md) when it is installed; without it, show the steps as a sequence exhibit. That skill keeps its profiles in `~/.diagram-design/profiles/` and reads the one a project names in its `.diagram-design` file, and neither survives a new session here, so restore both before drawing:
 
 ```sh
 mkdir -p ~/.diagram-design/profiles && cp <skill>/references/diagram-design-vici.md ~/.diagram-design/profiles/vici.md
-printf 'profile: vici\n' > .diagram-design
+[ -e .diagram-design ] || printf 'profile: vici\n' > .diagram-design
 ```

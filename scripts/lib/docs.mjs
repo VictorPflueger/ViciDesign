@@ -970,8 +970,8 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
   const profile = JSON.parse(readFileSync(join(root, 'src/brand/profile.json'), 'utf8'));
   const banned = JSON.parse(readFileSync(join(root, 'src/docs/banned-words.json'), 'utf8'));
   // The agent brief on Build a prototype, also published as plain text next to the page. It reaches the pages it
-  // names at the docs' published address, written {{docs}} in its source.
-  const brief = readFileSync(join(SRC, 'prototype-brief.md'), 'utf8').replace(/\{\{docs\}\}/g, docsUrl);
+  // names at the docs' published address, written {{docs}} in its source, and pins its clone to {{version}}.
+  const brief = readFileSync(join(SRC, 'prototype-brief.md'), 'utf8').replace(/\{\{docs\}\}/g, docsUrl).replace(/\{\{version\}\}/g, version);
   // The starters, read once: the docs' exhibit lists them with the title of the guide each opens with; the build
   // publishes them in starters/ and writes their copies for vici/ into assets/docs/starters.js.
   const starterDir = join(root, 'src/starters');
