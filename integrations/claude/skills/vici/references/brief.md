@@ -62,7 +62,7 @@ Work in the prototype's folder, with ViciDesign cloned beside it, in a POSIX she
 
 ## Check it
 
-From the prototype's folder, each of these returns an empty list for every page. A page passes when all of them do. node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs index.html runs every check below that reads the page and its own files, once for each HTML file; the two that need a run, storedKeyProblems and recordIdProblems, are yours to call.
+From the prototype's folder, each function below returns an empty list for every page, and the guide's browser test ends on GUIDE BEHAVIOUR OK. A page passes when all of them do. node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs index.html runs every check below that reads the page and its own files, once for each HTML file; the two that need a run, storedKeyProblems and recordIdProblems, are yours to call.
 
 - guideProblems(html) from ../ViciDesign/scripts/lib/guide.mjs: the guide follows the standard and explains every key figure.
 - bylineProblems(html) from ../ViciDesign/scripts/lib/byline.mjs: the byline is complete.

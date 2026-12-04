@@ -140,6 +140,10 @@ The render linter's default run (`lint-render.py` with network blocked) measures
 
 To keep the editorial faces with no network at all, install Instrument Serif, Geist, and Geist Mono locally (all three are SIL Open Font License) and use `system`: the stacks resolve to the installed faces first.
 
+### Read diagram-design's defaults as Vici's
+
+The rest of this section and the language sections below are diagram-design's own guidance for its default skin. In this profile, read Instrument Serif as Source Serif 4, Geist as Source Sans 3 and Geist Mono as Source Code Pro, all three from the page; leave out every Google Fonts link, as the font source is `system`; and keep Vici's 13 px floor and sentence case (Typography, above) where a section speaks of 7–9 px slots in tracked capitals. A diagram for a page in another script takes a face that covers it in the family's place, after the Source face.
+
 ### Korean labels
 
 Geist and Instrument Serif carry no Hangul. A Korean `<text>` element extends its own family — never swap the skin:
@@ -247,4 +251,4 @@ Four options:
 - **Serif + sans + mono**: three families, not more. If brand typography is all sans, keep Instrument Serif for `title` and `callout` anyway — the contrast is load-bearing.
 - **Paper is white in Vici**: the Exhibit world is white paper, approved by Victor on 3 December 2026, so this skin keeps `#ffffff`. Boxes are square (radius 0) and there are no shadows.
 - **Dot pattern is optional, not default**: the 22×22 dot pattern is an opt-in "dotted paper" variant (good for long-form editorial hero diagrams). The default background is a clean `paper` fill, no pattern. When the pattern is enabled, it should sit at ~10% opacity of `ink` on `paper` — visible but quiet.
-- **Container is clean by default**: the diagram sits directly on the page paper, no secondary container background or border. A framed variant (`paper-2` bg + `rule` border + 8px radius + padding) is available as an opt-in for card-heavy layouts, but don't reach for it by default — the extra chrome fights the figure.
+- **Container is clean by default**: the diagram sits directly on the page paper, no secondary container background or border. A framed variant (`paper-2` bg + `rule` border + square corners, as Vici draws no radius, + padding) is available as an opt-in for card-heavy layouts, but don't reach for it by default — the extra chrome fights the figure.

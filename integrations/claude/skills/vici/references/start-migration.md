@@ -10,7 +10,7 @@ On this page: [Before you begin](#before-you-begin) · [Move the page](#move-the
 
 The move ends when the page passes 2.0’s checks: its 1.x names replaced and the page held to 2.0’s rules, the same page in 2.0’s look. The steps run in a POSIX shell, such as bash or zsh, or on Windows the Git Bash that comes with Git for Windows, with git 2.23 or later and Node.js 18 or later. They move a page, an HTML file, in a folder that holds its own copy of Vici in `vici/`, as [Get Vici](start-getting-started.md#get-vici) sets it up. Every HTML file in that folder shares its `vici/`, so they all move together: check each of them before you commit.
 
-- From the page’s folder, `git status --porcelain .` prints nothing, so the move is one change you can read through and undo, and `git ls-files vici/dist vici/assets` lists 1.x’s files, so git holds the copy step 1 replaces. If either fails, or without git, copy the folder first: `cp -R . "../$(basename "$PWD")-1x"`.
+- From the page’s folder, `git status --porcelain .` prints nothing, so the move is one change you can read through and undo: commit or stash what the folder holds first (`git stash push -u -- .`). And `git ls-files vici/dist vici/assets` lists 1.x’s files, so git holds the copy step 1 replaces. When the second doesn’t, or without git, copy the folder before you start: `cp -R . "../$(basename "$PWD")-1x"`.
 - Put 2.0 in `../ViciDesign`, next to the page’s folder. It holds the new `dist/` and `assets/`, and the checks the steps run.
 
 Without a folder there, clone the release:
@@ -30,7 +30,7 @@ git -C ../ViciDesign fetch --depth 1 origin tag v2.0.0
 git -C ../ViciDesign checkout v2.0.0
 ```
 
-A clone with changes of its own, or a `../ViciDesign` without a `.git` folder, such as an unpacked download, is renamed `../ViciDesign-old` first; then clone. Either way the clone’s `package.json` reads `"version": "2.0.0"`. Another page that still needs 1.x’s clone gets it back with `git -C ../ViciDesign checkout -`.
+A clone that `git -C ../ViciDesign status --porcelain` shows changes in has been edited by someone: stop, and ask whose changes they are before you touch it. A `../ViciDesign` without a `.git` folder, such as an unpacked download, is renamed first (`mv ../ViciDesign ../ViciDesign-old`); then clone. When git finds no tag `v2.0.0`, the release isn’t tagged yet: clone, or fetch and check out, `main` instead. Either way the clone’s `package.json` then reads `"version": "2.0.0"`.
 
 The page links Vici in three lines in its head, and 2.0’s files keep their names, so the lines stay:
 
@@ -40,7 +40,7 @@ The page links Vici in three lines in its head, and 2.0’s files keep their nam
 <script src="vici/dist/vici.js" defer></script>
 ```
 
-A 1.x page that links `vici.css` instead, or sets its theme in a line of script of its own, works as it is; `vici-theme.js` in place of that line also reads the theme the page names in `data-vc-theme-default`. A page that links Vici from jsDelivr has no `vici/` to replace: change the release in its three lines to `@v2.0.0`, as [From jsDelivr](start-getting-started.md#jsdelivr) shows, remove its font preloads and font rules as step 1 says, and go on at [step 2](#list-names).
+A 1.x page that links `vici.css` instead works as it is. A page that sets its theme in a line of script of its own, as 1.x’s app, dashboard and landing starters did, puts `<script src="vici/dist/vici-theme.js"></script>` in that line’s place: in a prototype the line is the page’s own script reading local storage, which the storage check in step 2 fails, and `vici-theme.js` also reads the theme the page names in `data-vc-theme-default` on `<html>` ([Theming](start-theming.md)). A page that links Vici from jsDelivr has no `vici/` to replace: change the release in its three lines to `@v2.0.0`, as [From jsDelivr](start-getting-started.md#jsdelivr) shows, remove its font preloads and font rules as step 1 says, and go on at [step 2](#list-names).
 
 ## Move the page
 
@@ -67,34 +67,46 @@ A 1.x page that links `vici.css` instead, or sets its theme in a line of script 
    node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs index.html
    ```
 
-   A website, which has no How it works guide and keeps nothing in storage, adds `--website` after the file’s name. A prototype, demo, challenge or showcase never does: one without a guide adds it, as [How it works guide](components-guide.md) shows. For every HTML file in the folder at once: `for f in *.html; do node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs "$f"; done`.
-
-   The check reads the page and the stylesheets and scripts it links by a relative path, outside `vici/`: class attributes, `<style>` and `<script>` elements, style attributes, and every name written out in those files. Its first line lists each 1.x name they use, with what takes its place, and its second each `vc-` name that 2.0 doesn’t have:
-
-   ```
-   ✗ names from Vici 1.x:
-       uses .vc-tile from 1.x: 2.0 removes it; use a vc-card in a vc-grid, one card for each tile: …
-       page.css: uses --vc-coral-700 from 1.x: 2.0 renames it --vc-red-700
-   ```
-
-   It doesn’t follow a stylesheet’s `@import` or a script’s `import`, and it can’t see a name a script puts together while it runs, such as `'vc-tag--' + colour` or `` `--vc-${ramp}-500` ``. Search the page’s scripts and data for them:
+   Two options go after the file’s name. A website, which has no How it works guide, adds `--website`: the check then skips the guide and the storage rule. A prototype, demo, challenge or showcase never does; one without a guide adds a guide, as [How it works guide](components-guide.md) shows. A prototype that keeps its language choice in a script of its own names that file with `--storage-allow`, by its path from the page’s folder as its `src` writes it, such as `--storage-allow js/lang.js`: it is the one file of the page’s own that may use local or session storage, and only for that choice ([Nothing is kept](start-prototypes.md#nothing-kept)). For every HTML file in the folder at once, with the options your pages need:
 
    Terminal
 
    ```
-   grep -rnE "[\"'\`]-*vc-|#vc-|coral|honey|sage|fjord|apricot|teal|lilac|hexagon|honeycomb" --include='*.js' --include='*.json' --include='*.html' --exclude-dir=vici .
+   for f in *.html; do node ../ViciDesign/integrations/claude/skills/vici/scripts/check-page.mjs "$f" --storage-allow js/lang.js; done
    ```
 
-   For each match that builds a name, list every name it can make from the values it takes, and look each one up in [Every name 2.0 renames or removes](#names).
+   A folder of websites passes `--website` in place of `--storage-allow js/lang.js`.
+
+   The check reads the page, outside its comments, and the page’s own files: the stylesheets and scripts it links by a relative path, then the stylesheets those reach by `@import` and the modules they import, file after file, leaving out any `vici/` folder and anything on another site. In each it reads class attributes, `<style>` and `<script>` elements, style attributes, every name written out, and the sprite’s icon ids, such as `#vc-hexagon` in a `<use>` element’s `href` or a stylesheet’s `url()`. It prints a heading for each check, `✓` when it passes, `✗` with each problem on a line of its own under it, a problem in one of the page’s own files starting with that file’s path, and `?` when the clone can’t run the check; the last line reads `PAGE OK`, or how many checks failed. The first check names a linked or imported file that is missing. The second lists each 1.x name the page uses, with what takes its place, and the third each `vc-` name that 2.0 doesn’t have:
+
+   ```
+   ✗ names from Vici 1.x:
+       uses .vc-tile from 1.x: 2.0 removes it; use a vc-card in a vc-grid, one card for each tile …
+       uses the sprite id #vc-hexagon from 1.x: 2.0 renames it #vc-square
+       page.css: uses --vc-coral-700 from 1.x: 2.0 renames it --vc-red-700
+   ```
+
+   The check exits with 0 when its last line reads `PAGE OK`, with 1 when a check failed and with 2 when the page or the clone is missing. It can’t see a name a script puts together while it runs, such as `'vc-tag--' + colour`, `` `--vc-${ramp}-500` `` or `'#vc-' + icon`, nor a file the page loads from its site’s root (`/css/…`) or from another site. Search for names built in the page’s scripts and stylesheets, then for 1.x’s colour and shape words as whole words in its scripts and data, which a name can be built from:
+
+   Terminal
+
+   ```
+   grep -rnE "(--vc-|#vc-|(^|[^a-z0-9_-])vc-)[a-z0-9_-]*([\"'\`] *\+|\\$\{)" --include='*.js' --include='*.mjs' --include='*.css' --include='*.html' --exclude-dir=vici .
+   grep -rnwE "coral|honey|sage|fjord|apricot|teal|lilac|hexagon|honeycomb" --include='*.js' --include='*.mjs' --include='*.json' --include='*.html' --exclude-dir=vici .
+   ```
+
+   For each match that builds a name, list every name it can make from the values it takes, and look each one up in [Every name 2.0 renames or removes](#names). A file loaded from the root or another site, check by hand against the same tables.
 3. **Replace each name**
 
-   Change each name as the check says, by whole names and the longest first, `vc-honeycomb-cols` before `vc-honeycomb`. A class is a whole word in a class attribute or a selector; a custom property runs to its last letter or digit. Never replace part of a name, such as `coral` or `hex`, which also stand in other names. When you run the check again, its second line names any `vc-` name a replacement made up, such as `vc-bg-grid`. [Every name 2.0 renames or removes](#names) lists them all, the icons under their own heading.
+   Change each name as the check says, by whole names and the longest first, `vc-hex-ring` before `vc-hex`. A class is a whole word in a class attribute or a selector; a custom property runs to its last letter or digit. Never replace part of a name, such as `coral` or `hex`, which also stand in other names. When you run the check again, its second line names any `vc-` name a replacement made up, such as `vc-bg-grid`. [Every name 2.0 renames or removes](#names) lists them all, the icons under their own heading.
+
+   The third check may name a `vc-` name the tables don’t hold. One the page made up for itself takes a prefix of its own, such as the project’s, since `vc-` is Vici’s. One from an earlier 1.x release, which its last release had already dropped, is looked up in [Classes A–Z](components-classes.md) by the part it styled, and the part is rebuilt from the page that shows it. A failed request for a 1.x file, a font or an image the page names, is pointed at the file 2.0 ships in its place, or removed.
 4. **Put the guide before the byline**
 
-   In a prototype, demo, challenge or showcase, the How it works guide, `<dialog class="vc-dialog vc-guide" data-vc-guide>`, is the last element of the page’s `<main>`, and the byline, `.vc-byline`, comes after `<main>`: on a single screen in its foot, `<footer class="vc-screen__foot">`, on a longer page in its footer. Move the whole dialog there. With scripting off, 2.0 shows the guide’s chapters where its markup stands, so they end the main content and the byline still ends the page. The check names a guide that comes after the byline.
+   In a prototype, demo, challenge or showcase, the How it works guide, `<dialog class="vc-dialog vc-guide" data-vc-guide>`, is the last element of the page’s `<main>`, and the byline, `.vc-byline`, comes after `<main>`: on a single screen in its foot, `<footer class="vc-screen__foot">`, on a longer page in its footer. Move the whole dialog to the end of `<main>`. The screen’s frame, `vc-screen`, is new in 2.0, and a page that moves needn’t take it. With scripting off, 2.0 shows the guide’s chapters where its markup stands, so they end the main content and the byline still ends the page. The check names a guide that comes after the byline.
 5. **Take faces and colours from the tokens**
 
-   Inter, Bricolage Grotesque and JetBrains Mono are gone. Where the page’s own CSS names one of them in a `font-family`, use `var(--vc-font-text)` for Inter, `var(--vc-font-display)` for Bricolage Grotesque and `var(--vc-font-mono)` for JetBrains Mono.
+   Inter, Bricolage Grotesque and JetBrains Mono are gone. Where the page’s own CSS names one of them in a `font-family`, use `var(--vc-font-text)` for Inter, `var(--vc-font-display)` for Bricolage Grotesque and `var(--vc-font-mono)` for JetBrains Mono; Vici Mask, 1.x’s font of bullet shapes, is gone too, and nothing replaces it. A face named in a script or a style attribute, such as a chart’s settings, takes the family’s name in its place: `Source Sans 3`, `Source Serif 4` or `Source Code Pro`. `grep -rnE "Inter|Bricolage|JetBrains|Vici Mask" --exclude-dir=vici .` finds them.
 
    Then find the colours the page writes out, in its CSS, in style attributes, in an SVG’s `fill` and `stroke`, and in its scripts, such as a chart’s settings:
 
@@ -117,15 +129,15 @@ A 1.x page that links `vici.css` instead, or sets its theme in a line of script 
    | A status: its ground, edge, words and solid | `--vc-danger-bg`, `--vc-danger-border`, `--vc-danger-text`, `--vc-danger-solid`, and the same for warning, success and info |
    | A chart: its point, the rest, its series | `--vc-data-point`, `--vc-data-rest`, `--vc-data-1` to `--vc-data-6` |
 
-   [Colour](guidelines-colour.md) names the rest. A script reads a token with `getComputedStyle(document.documentElement).getPropertyValue('--vc-data-1')`, and reads it again on the `vc:themechange` event, as the value changes with the theme.
+   [Colour](guidelines-colour.md) names the rest. A script reads a token with `getComputedStyle(document.documentElement).getPropertyValue('--vc-data-1')`, and reads it again when the theme changes: `vici.js` sends `vc:themechange` to `document` when the page’s theme is set, and a page that follows the system also listens to `matchMedia('(prefers-color-scheme: dark)')`, since a change of the system’s theme sends no event.
 6. **Check the page**
 
    Run the checks again, for every HTML file, until each ends on `PAGE OK`. Beside the 1.x names, they hold the page to 2.0’s rules, and each failure names its rule: the byline ([Profile links](brand-profile-links.md)), the writing ([Writing](guidelines-writing.md)), the guide ([How it works guide](components-guide.md)), the AI notice ([Principles](guidelines-principles.md#ai)), exhibits ([Exhibits](components-exhibits.md)), counts ([Data display](components-data.md#count)), storage ([Nothing is kept](start-prototypes.md#nothing-kept)), a security policy ([Starters](start-starters.md)) and each part the page holds (its page under Components). A rule the page broke in 1.x too is part of the move.
 
    Then look at it, from disk:
 
-   1. At 1280 × 720 in light, then in dark: switch with the page’s theme button, or, on a page without one, run `localStorage.setItem('vc-theme', 'dark')` in the browser’s console and reload (`localStorage.removeItem('vc-theme')` puts it back).
-   2. In both themes the headings are in Source Serif 4 and the text in Source Sans 3, every box has square corners (only the radio’s dot, the switch’s knob, the spinner and the ring’s orbit are round) and no text runs out of its box.
+   1. At 1280 × 720 in light, then in dark: switch with the page’s theme button, or, on a page without one that loads `vici-theme.js`, run `localStorage.setItem('vc-theme', 'dark')` in the browser’s console and reload (`localStorage.removeItem('vc-theme')` puts it back); without `vici-theme.js`, emulate a dark system in the browser’s developer tools (in Chrome, Rendering, `prefers-color-scheme: dark`). A page whose scripts are modules, or that fetches its own files, doesn’t run from disk: serve its folder (`python3 -m http.server 8000`) and open it from there.
+   2. In both themes the claims, key figures and headings `h1` to `h3` are in Source Serif 4, and the text, controls and headings `h4` to `h6` in Source Sans 3, every box has square corners (only the radio’s dot, the switch’s knob, the spinner and the ring’s orbit are round) and no text runs out of its box.
    3. The browser’s console shows no error, and its network panel no failed request, where a leftover font preload or a 1.x file shows.
    4. At 375 px wide, nothing scrolls sideways but a table inside its wrapper.
    5. With scripting off (in Chrome’s developer tools, Disable JavaScript), the guide’s chapters end the main content and the byline ends the page.
@@ -144,16 +156,26 @@ A 1.x page that links `vici.css` instead, or sets its theme in a line of script 
 <a id="roll-back"></a>
 ## Go back to 1.x
 
-Until you commit the move, two commands from the page’s folder put it back, when git held 1.x’s `vici/` ([Before you begin](#before-you-begin)): the first restores every file you changed, the second deletes the files 2.0 added to `vici/`.
+How the page goes back depends on what [Before you begin](#before-you-begin) found. When the folder was clean and git held 1.x’s `vici/`, two commands from the page’s folder put it back until you commit the move: the first restores every file the move changed, the second deletes the files 2.0 added to `vici/`.
 
 Terminal
 
 ```sh
 git restore --source=HEAD --staged --worktree .
-git clean -d -f vici
+git clean -d -f .
 ```
 
-After the commit, `git revert COMMIT` undoes it, where `COMMIT` is the move’s commit. Without git, or when git didn’t hold 1.x’s `vici/`, put the copy you made back in place of the folder. The page uses only its own copy of Vici, so no other page changes.
+After the commit, `git revert COMMIT` undoes it, where `COMMIT` is the move’s commit, which holds the move alone as the folder was clean. Changes you stashed before the move come back with `git stash pop`.
+
+Otherwise, put the copy you made back in place of the folder, from the page’s folder:
+
+Terminal
+
+```
+dir="$(basename "$PWD")" && cd .. && rm -rf "$dir" && mv "$dir-1x" "$dir" && cd "$dir"
+```
+
+The page uses only its own copy of Vici, so no other page changes. `../ViciDesign` holds 2.0 now: if you fetched the release into a clone of 1.x, `git -C ../ViciDesign checkout -` puts that clone back where it was; if you renamed a folder `../ViciDesign-old`, a page that still needs it passes `--vici ../ViciDesign-old` to the check.
 
 ## What looks different
 
@@ -166,7 +188,7 @@ These parts keep their names and markup and look different in 2.0:
 | Typefaces | Source Serif 4 for headings, claims and key figures, Source Sans 3 for text and controls, Source Code Pro for code, in place of Bricolage Grotesque, Inter and JetBrains Mono. See [Typography](guidelines-typography.md). |
 | Corners | Square, without hexagons, `vc-tabs--capsule` too, which keeps its name. Only the radio dot, the switch’s knob, the spinner and the ring’s orbit are round. See [Form](guidelines-form.md). |
 | Colour | White paper, merlot ink and warm greys, with the rose highlighter on the point, the one figure, row or chapter that proves what the screen says. The status colours are red, amber, green and blue. See [Colour](guidelines-colour.md). |
-| `vc-header` | The merlot band, 60 px high. A `vc-stepper` on it is the run’s tracker, the current step marked in rose. |
+| `vc-header` | The merlot band, 60 px high. A `vc-stepper` on it is the run’s tracker, the steps of what the prototype’s agent does, the current one marked in rose, as [Band](components-navigation.md#band) shows. |
 | `vc-stat` | A key figure without a box: its label, the number in the serif and a note. |
 | `vc-card` | A ruled panel without a shadow. |
 | `vc-callout`, `vc-alert` | Ruled in the colour of their status, on the page’s own ground. |
@@ -220,7 +242,7 @@ Source: `src/tokens/names-1x.json`, the names in 1.x’s last `dist/vici.css`, a
 | `.vc-hex`, `.vc-hex--pointy` | Remove the class, as every box in 2.0 is square; a portrait in it becomes a `.vc-avatar`, a count a `.vc-badge` |
 | `.vc-hex-img` | Remove the class and show the image as it is; a person’s portrait goes in a `.vc-avatar` |
 | `.vc-hex-ring` | `.vc-border` on the same box, a ruled edge |
-| `.vc-honeycomb` | `.vc-grid`, which fits as many columns as the width allows; `.vc-grid` `.vc-grid--2`, `.vc-grid--3` or `.vc-grid--4` for that many columns |
+| `.vc-honeycomb` | `.vc-grid`, which fits as many columns as the width allows, or `.vc-grid` with `.vc-grid--2`, `.vc-grid--3` or `.vc-grid--4` for that many columns, on the same list: 2.0 gives a list that is a `.vc-grid` no indent, markers or gap between items |
 | `.vc-progress-hex` | A `.vc-progress-field`, the same role, aria values and `--value` (0 to 100) on its `.vc-progress`: `<div class="vc-progress-field"><span id="p1">Reading the laws</span><span class="vc-progress-field__value">21 of 31</span><div class="vc-progress" role="progressbar" aria-labelledby="p1" aria-valuenow="21" aria-valuemin="0" aria-valuemax="31" style="--value: 67.7"><span class="vc-progress__bar"></span></div></div>` |
 | `.vc-progress-hex--sm` | `.vc-progress--sm` on a `.vc-progress` bar |
 | `.vc-progress-hex--lg` | `.vc-progress--lg` on a `.vc-progress` bar |
@@ -232,7 +254,8 @@ Source: `src/tokens/names-1x.json`, the names in 1.x’s last `dist/vici.css`, a
 | `.vc-skeleton--hex` | `.vc-skeleton`, given a width and a height |
 | `.vc-tag--merlot` | `.vc-tag--accent`, a tag with an ink outline; for a status, `.vc-tag--danger`, `.vc-tag--warning`, `.vc-tag--success` or `.vc-tag--info` instead |
 | `.vc-tag--coral`, `.vc-tag--apricot`, `.vc-tag--honey`, `.vc-tag--sage`, `.vc-tag--teal`, `.vc-tag--fjord`, `.vc-tag--lilac` | `.vc-tag`, neutral by default, with the category in its word; for a status, `.vc-tag--danger`, `.vc-tag--warning`, `.vc-tag--success` or `.vc-tag--info` instead |
-| `.vc-tile`, `.vc-tile--solid`, `.vc-tile--ghost`, `.vc-tile--merlot`, `.vc-tile--coral`, `.vc-tile--apricot`, `.vc-tile--honey`, `.vc-tile--sage`, `.vc-tile--teal`, `.vc-tile--fjord`, `.vc-tile--lilac` | A `.vc-card` in a `.vc-grid`, one card for each tile, its title inside the body: `<article class="vc-card"><div class="vc-card__body"><h3 class="vc-card__title">Title</h3><p>The tile’s words.</p></div></article>`; tiles that held figures become key figures in a `.vc-figures` row |
+| `.vc-tile` | A `.vc-card` in a `.vc-grid`, one card for each tile (a list of tiles keeps its li elements, each holding its card, as 2.0 gives a list that is a `.vc-grid` no indent, markers or gap), its title inside the body: `<article class="vc-card"><div class="vc-card__body"><h3 class="vc-card__title">Title</h3><p>The tile’s words.</p></div></article>`; tiles that held figures become key figures in a `.vc-figures` row |
+| `.vc-tile--solid`, `.vc-tile--ghost`, `.vc-tile--merlot`, `.vc-tile--coral`, `.vc-tile--apricot`, `.vc-tile--honey`, `.vc-tile--sage`, `.vc-tile--teal`, `.vc-tile--fjord`, `.vc-tile--lilac` | A `.vc-card` in a `.vc-grid`, one card for each tile, its title inside the body: `<article class="vc-card"><div class="vc-card__body"><h3 class="vc-card__title">Title</h3><p>The tile’s words.</p></div></article>`; tiles that held figures become key figures in a `.vc-figures` row |
 | `.vc-tint-merlot`, `.vc-tint-coral`, `.vc-tint-apricot`, `.vc-tint-honey`, `.vc-tint-sage`, `.vc-tint-teal`, `.vc-tint-fjord`, `.vc-tint-lilac` | `.vc-surface-subtle` for a grey ground; where the tint marked the words that carry the screen’s point, `.vc-mark` on those words instead |
 
 ### Custom properties and knobs
@@ -267,7 +290,7 @@ Source: `src/tokens/names-1x.json`, the names in 1.x’s last `dist/vici.css`, a
 | `--vc-cell-sm` | `--vc-space-6`, 24 px, 1.x’s size, for the width and height of a square box |
 | `--vc-cell-md` | `--vc-control-sm`, 32 px, 1.x’s size, for the width and height of a square box |
 | `--vc-cell-lg` | `--vc-control-md`, 40 px, 1.x’s size, for the width and height of a square box |
-| `--vc-cell-xl` | `--vc-space-12`, 48 px, the nearest to 1.x’s 56 px, for the width and height of a square box |
+| `--vc-cell-xl` | `--vc-control-lg`, 48 px, the large control’s height, 8 px under 1.x’s 56 px (`--vc-space-16`, 64 px, is as near above it), for the width and height of a square box |
 | `--vc-cell-2xl` | `--vc-space-20`, 80 px, 1.x’s size, for the width and height of a square box |
 | `--vc-cell-3xl` | `--vc-space-32`, 128 px, the nearest to 1.x’s 120 px, for the width and height of a square box |
 | `--vc-shadow-sm`, `--vc-shadow-md` | A ruled edge in place of the box-shadow that read it, `border: var(--vc-stroke-thin) solid var(--vc-border)`; what floats over the page takes `--vc-shadow-lg` |
