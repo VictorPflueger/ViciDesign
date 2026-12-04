@@ -5,7 +5,7 @@
 - **Context:** `src/tokens/tokens.json`, `dist/`, `DESIGN.md`.
 - **Round result:** not clean. Comprehension: no Blocker, 3 Majors, 16 Nits. Codebase details: 2 Blockers, 12 Majors, 9 Nits. Codebase details found every front-matter colour, the colour, night and primitive prose, the status families and series, the shadows with the night boost, the type ramp, spacing, containers, breakpoints, the layer order and the `!important` rules, the counts of `@font-face` and `@keyframes`, almost every component measurement it checked, the Reference's tables and counts, the main path of every `vici.js` call and what `build.mjs --check` checks correct. As merged: 2 Blockers, 13 Majors, 14 Nits. Decision gate: auto accept.
 - **Ids:** one per subject; where both reviewers raised it, both are named (C comprehension, D codebase details, with their own numbers). Line numbers are DESIGN.md's at 934b5a5.
-- **Scope:** most Majors ask DESIGN.md to state more of what `vici.js`, the base styles and the checks do. The plans below fix each under the standard as configured; how far DESIGN.md goes is the question put to Victor at the end of the round.
+- **Scope:** most Majors ask DESIGN.md to state more of what `vici.js`, the base styles and the checks do. The plans below were written under the standard as configured. Victor's answer at the end of the round narrows DESIGN.md to what a page author needs (the round 4 ruling in REWORK.md): each Major is fixed for what a page sees and relies on, and what it asks beyond that falls under the file's scope line.
 
 ## Findings and resolution
 
