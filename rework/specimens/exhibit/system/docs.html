@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting started · Vici 2.0 specimen</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="../../../../dist/vici.css">
+  <script src="../../../../dist/vici-theme.js"></script>
+  <script src="../../../../dist/vici.js" defer></script>
+  <style>
+    /* The docs page's layout only (the docs shell itself is Task 12); every part is a Vici component. */
+    :root { --gutter: clamp(1rem, 3vw, 1.75rem); }
+    body { margin: 0; }
+    .brand { display: inline-flex; align-items: center; gap: var(--vc-space-2); color: inherit; text-decoration: none; }
+    .brand img { display: block; height: 26px; width: auto; }
+    .brand .wordmark { height: 21px; }
+    .search { width: min(22rem, 30vw); }
+    .search .vc-input { background: transparent; color: var(--vc-on-band); border-color: color-mix(in oklab, var(--vc-on-band) 32%, var(--vc-band)); }
+    .shell { display: grid; grid-template-columns: 15rem minmax(0, 46rem) 13rem; gap: var(--vc-space-12); justify-content: center; padding: var(--vc-space-8) var(--gutter) var(--vc-space-16); }
+    .shell .vc-sidenav { position: sticky; top: var(--vc-space-6); align-self: start; }
+    article > h1 { margin: 0 0 var(--vc-space-3); }
+    article > .vc-lead { margin: 0 0 var(--vc-space-10); }
+    article > h2 { margin: var(--vc-space-12) 0 var(--vc-space-3); font-size: var(--vc-font-size-2xl); }
+    .process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vc-space-6); margin: 0 0 var(--vc-space-10); padding: 0; list-style: none; counter-reset: step; }
+    .process > li { margin: 0; counter-increment: step; padding-top: var(--vc-space-3); border-top: var(--vc-exhibit-rule) solid var(--vc-text); }
+    .process h2 { display: flex; align-items: baseline; gap: var(--vc-space-2); margin: 0 0 var(--vc-space-2); font-size: var(--vc-font-size-lg); }
+    .process h2::before { content: counter(step); color: var(--vc-text-subtle); font-family: var(--vc-font-text); font-size: var(--vc-font-size-md); }
+    .process p { margin: 0; color: var(--vc-text-muted); }
+    #starters .vc-table { min-width: 30rem; }
+    .vc-exhibit td:last-child { width: 1%; text-align: end; white-space: nowrap; }
+    .toc { position: sticky; top: var(--vc-space-6); align-self: start; font-size: var(--vc-font-size-sm); }
+    .toc h2 { margin: 0 0 var(--vc-space-2); padding-bottom: var(--vc-space-2); border-bottom: var(--vc-exhibit-rule) solid var(--vc-text); font-size: var(--vc-font-size-md); }
+    .toc ol { margin: 0; padding: 0; list-style: none; }
+    .toc a { display: block; padding: var(--vc-space-2) 0; color: var(--vc-text-muted); text-decoration: none; }
+    .toc a[aria-current] { color: var(--vc-text); font-weight: var(--vc-weight-semibold); }
+    .foot { border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .foot__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vc-space-2) var(--vc-space-6); padding: var(--vc-space-3) var(--gutter); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    @media (max-width: 1200px) { .shell { grid-template-columns: 14rem minmax(0, 1fr); } .toc { display: none; } }
+    @media (max-width: 760px) { .shell { grid-template-columns: minmax(0, 1fr); } .shell .vc-sidenav { position: static; } .process { grid-template-columns: minmax(0, 1fr); } .search { display: none; } }
+</style>
+</head>
+<body>
+  <a class="vc-skip-link" href="#main">Skip to content</a>
+  <header class="vc-header">
+    <div class="vc-header__inner">
+      <a class="vc-header__brand brand" href="#" aria-label="Vici Design System, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24.55 15.48 73.84 69.63" width="27.57" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M35.86 32.71 L56.58 68.59" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><path d="M63.42 68.59 L79 41.6" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><polygon points="41.45,33.78 34,38.08 26.55,33.78 26.55,25.18 34,20.88 41.45,25.18" style="fill:var(--vc-text)"/><path d="M67.45 78.82 L60 83.12 L52.55 78.82 L52.55 70.22 L60 65.92 L67.45 70.22 Z M63.45 76.51 L60 78.5 L56.55 76.51 L56.55 72.53 L60 70.54 L63.45 72.53 Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M96.39 35.48 L86 41.48 L75.61 35.48 L75.61 23.48 L86 17.48 L96.39 23.48 Z M92.39 33.17 L86 36.86 L79.61 33.17 L79.61 25.79 L86 22.1 L92.39 25.79 Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -712 1560 720" width="45.5" height="21" role="img" class="vc-wordmark"><title>Vici</title><path d="M222.25 0.0H397.0L613.0 -660.0H465.5L312.25 -113.75H309.25L153.75 -660.0H6.0ZM1100.0 13.75Q1162.75 13.75 1207.875 -3.875Q1253.0 -21.5 1281.375 -52.75Q1309.75 -84.0 1321.125 -124.375Q1332.5 -164.75 1328.25 -209.5L1202.75 -216.5Q1205.75 -185.75 1197.0 -156.375Q1188.25 -127.0 1165.5 -108.375Q1142.75 -89.75 1102.25 -89.75Q1063.75 -89.75 1035.75 -109.125Q1007.75 -128.5 992.5 -167.375Q977.25 -206.25 977.25 -263.75Q977.25 -308.5 986.125 -339.625Q995.0 -370.75 1011.0 -390.75Q1027.0 -410.75 1048.5 -420.0Q1070.0 -429.25 1095.25 -429.25Q1125.5 -429.25 1147.75 -416.625Q1170.0 -404.0 1182.0 -378.875Q1194.0 -353.75 1192.75 -315.75L1311.5 -326.5Q1318.0 -382.0 1296.75 -429.75Q1275.5 -477.5 1225.875 -507.5Q1176.25 -537.5 1097.0 -537.5Q1030.5 -537.5 982.0 -515.5Q933.5 -493.5 902.375 -454.125Q871.25 -414.75 856.0 -364.5Q840.75 -314.25 840.75 -257.25Q840.75 -200.5 856.0 -151.375Q871.25 -102.25 903.0 -65.0Q934.75 -27.75 983.875 -7.0Q1033.0 13.75 1100.0 13.75ZM649.0 0.0H784.5V-523.5H649.0ZM1376.0 0.0H1511.5V-523.5H1376.0ZM807.8148803710938 -637.5 762.0324096679688 -716.7974853515625H670.4675903320312L624.6851196289062 -637.5L670.4675903320312 -558.2025146484375H762.0324096679688ZM1534.8148193359375 -637.5 1489.032470703125 -716.7974853515625H1397.467529296875L1351.6851806640625 -637.5L1397.467529296875 -558.2025146484375H1489.032470703125Z" style="fill:currentColor"/></svg></a>
+      <nav class="vc-header__nav" aria-label="Sections"><a href="#" aria-current="page">Start</a><a href="#">Guidelines</a><a href="#">Components</a><a href="#">Brand</a></nav>
+      <div class="vc-header__actions">
+        <div class="vc-input-group search" role="search"><span class="vc-icon vc-icon--search" aria-hidden="true"></span><input class="vc-input vc-input--sm" type="search" placeholder="Search pages, classes and tokens" aria-label="Search the docs"></div>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="vc-sidenav" aria-label="Start">
+      <p class="vc-sidenav__title">Start</p>
+      <ul>
+        <li><a href="#" aria-current="page">Getting started</a></li>
+        <li><a href="#">Build a prototype</a></li>
+        <li><a href="#">Tokens and theming</a></li>
+        <li><a href="#">Integrations</a></li>
+        <li><a href="#">Moving from 1.x</a></li>
+      </ul>
+    </nav>
+
+    <article id="main">
+      <h1>Getting started</h1>
+      <p class="vc-lead">Copy a starter, open it, replace its content. The byline and the How it works guide are already in it, so the page is <mark>signed and explains itself</mark> from the first minute.</p>
+
+      <ol class="process" id="steps">
+        <li><h2>Copy a starter</h2><p>Each one is a complete page with Vici in a <code>vici/</code> folder beside it.</p></li>
+        <li><h2>Open it</h2><p>Double-click <code>index.html</code>. It loads nothing from another server, so it works offline and under a strict content security policy.</p></li>
+        <li><h2>Replace the content</h2><p>Keep the byline. Write the guide's chapters: what it does first, how it works second, how to present it last.</p></li>
+      </ol>
+
+      <figure class="vc-exhibit" id="starters">
+        <figcaption><span class="vc-exhibit__no">Exhibit 1</span>Four starters, three of them open with a guide</figcaption>
+        <div class="vc-table-wrap">
+        <table class="vc-table">
+          <thead><tr><th scope="col">Starter</th><th scope="col">For</th><th scope="col">Opens with</th><th scope="col"><span class="vc-visually-hidden">Copy</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">App</th><td>A prototype screen</td><td>How the prototype works</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-vc-copy="starters/app.html" data-vc-label="Copy the app starter"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></td></tr>
+            <tr><th scope="row">Dashboard</th><td>A demo of figures and charts</td><td>How the demo works</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-vc-copy="starters/dashboard.html" data-vc-label="Copy the dashboard starter"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></td></tr>
+            <tr><th scope="row">Blank</th><td>A prototype you lay out yourself</td><td>How the prototype works</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-vc-copy="starters/blank.html" data-vc-label="Copy the blank starter"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></td></tr>
+            <tr class="is-point"><th scope="row">Landing</th><td>A personal website</td><td>No guide: websites don't get one</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-vc-copy="starters/landing.html" data-vc-label="Copy the landing starter"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="vc-exhibit__source">Source: the four starters in <code>starters/</code>; the guide's standard is on Components, How it works guide.</p>
+      </figure>
+
+      <h2 id="existing">Add Vici to an existing page</h2>
+      <p>Two lines in the page's head, from a copy in <code>vici/</code>:</p>
+      <div class="vc-code">
+        <div class="vc-code__header"><span>index.html</span><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-vc-copy="#snippet" data-vc-label="Copy the two lines"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div>
+        <pre><code id="snippet">&lt;link rel="stylesheet" href="vici/dist/vici.min.css"&gt;
+&lt;script src="vici/dist/vici.js" defer&gt;&lt;/script&gt;</code></pre>
+      </div>
+    </article>
+
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#steps" aria-current="true">Copy, open, replace</a></li>
+        <li><a href="#starters">The four starters</a></li>
+        <li><a href="#existing">Add Vici to an existing page</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <footer class="foot">
+    <div class="foot__in">
+      <p class="vc-byline">
+        <span class="vc-byline__label">Built by</span>
+        <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+          <span class="vc-avatar vc-avatar--xs"><img src="../../../../assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+          <span class="vc-byline__name">Victor Pflüger</span>
+          <img class="vc-platform-mark" src="../../../../assets/marks/linkedin.png" alt="" width="840" height="779">
+          <span class="vc-visually-hidden"> on LinkedIn</span>
+        </a>
+        <span class="vc-tooltip-anchor">
+          <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+          <span class="vc-tooltip" aria-hidden="true">Website</span>
+        </span>
+      </p>
+      <span>Vici 2.0 · code under the MIT licence; Victor Pflüger's name, logo and portrait are reserved</span>
+    </div>
+  </footer>
+</body>
+</html>

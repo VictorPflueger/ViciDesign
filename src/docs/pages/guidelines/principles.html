@@ -3,58 +3,60 @@ title: Concept & principles
 nav: Principles
 section: Guidelines
 order: 1
-icon: hexagon
-description: The idea behind Vici: why hexagons, why merlot and pastels, and the principles every component and every prototype follows.
+icon: square
+description: The idea behind Vici, every screen a consulting exhibit, and the principles every component and every prototype follows.
 -->
 <header class="doc-hero">
   <h1>Concept &amp; principles</h1>
-  <p class="vc-lead">Vici is a small system with a strong signature. It has to make a quick prototype look deliberate, keep a data dashboard readable and give a personal website a recognisable face, all without slowing anyone down.</p>
+  <p class="vc-lead">Vici makes every screen read like a page of a consultant's deck: one claim, one exhibit that proves it, <mark>the point marked and everything else grey</mark>, and a source line underneath.</p>
 </header>
 
-<h2>The idea: a honeycomb</h2>
-<p>A honeycomb is nature's most efficient structure. Identical cells tessellate without gaps, carry load in every direction and can grow in any direction. That is a good description of a design system too: a few precise parts that fit together and scale.</p>
-<p>Vici takes this literally. The hexagon is its only signature shape. Wherever an interface would normally use a circle (an avatar, a radio button, a status dot, a loading spinner, a list bullet), Vici uses a flat-top hexagon. Wherever it would use a pill, it uses a <em>hex capsule</em> with pointed ends. Everything else stays a calm rectangle with small radii, so the cells stand out.</p>
-<!-- demo center plain -->
-<span class="vc-avatar vc-avatar--lg">VP</span>
-<label class="vc-radio"><input type="radio" name="concept-radio" checked> Radio</label>
-<label class="vc-switch"><input type="checkbox" role="switch" checked> Switch</label>
-<span class="vc-badge">12</span>
-<span class="vc-tag vc-tag--accent">Capsule</span>
-<span class="vc-spinner" role="status" aria-label="Loading"></span>
-<span class="vc-progress-hex vc-progress-hex--sm" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Progress" style="--value: 70">70</span>
-<!-- /demo -->
-
-<h2>The palette: one deep base, many soft lights</h2>
-<p>The base colour, merlot <code>#250010</code>, is so dark it reads almost as black, with a warm wine undertone. It writes the text, fills the primary buttons and, in dark mode, becomes the canvas itself. Its own ramp lightens into blush pinks, and seven more pastel families sit around it: coral, apricot, honey, sage, teal, fjord and lilac. Every family is light and soft in its pastel steps and deep enough at its dark end to carry readable text.</p>
-<p>The split of responsibilities is the core of the colour system. The base colour gives contrast and seriousness. The pastels give warmth, atmosphere and meaning: lilac marks AI, sage marks success and honey marks attention. See <a href="{{root}}guidelines/colour.html">Colour</a>.</p>
-
-<h2>Personality</h2>
-<div class="vc-grid vc-grid--3">
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title">Precise</h3><p class="vc-card__meta">Exact geometry, a strict 4&nbsp;px grid and tabular numbers. Nothing is approximately aligned.</p></div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title">Warm</h3><p class="vc-card__meta">Wine and pastels instead of cold blue-grey. Linen paper instead of pure white canvases.</p></div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body"><h3 class="vc-card__title">Data-literate</h3><p class="vc-card__meta">Built for dashboards and AI demos: chart colours, KPI cards, dense tables and calm status colours.</p></div></div>
+<h2 id="the-idea">The idea: a consulting exhibit</h2>
+<p>Victor's prototypes are shown in meetings. A partner puts one on a projector in a lit room and presents it to a client's leadership; later someone opens the same link alone, on a laptop or a phone. A page of a consultant's deck is made for exactly that room: an action title that says what is true, one exhibit that proves it, the point picked out, and where the figures come from. Vici builds a prototype's screen the same way.</p>
+<!-- demo block nocode -->
+<div class="vc-stack vc-stack--lg">
+<h3 class="vc-claim">Merging the two reports saves businesses <mark>up to €1.51m a year</mark>.</h3>
+<figure class="vc-exhibit">
+  <figcaption><span class="vc-exhibit__no">Exhibit 1</span>Net relief a year by option, in € million</figcaption>
+  <div class="vc-bars" style="--vc-bars-ticks: 4">
+    <div class="vc-bars__row is-point"><span class="vc-bars__label">Merge<small>Both ask for the same items</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 94.4"></span></span><span class="vc-bars__value">€1.51m</span></div>
+    <div class="vc-bars__row"><span class="vc-bars__label">Register lookup<small>The register holds the data</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 90.6"></span></span><span class="vc-bars__value">€1.45m</span></div>
+    <div class="vc-bars__row"><span class="vc-bars__label">Keep both<small>Both reports stay as they are</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0"></span></span><span class="vc-bars__value">€0</span></div>
+    <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>0.4</span><span>0.8</span><span>1.2</span><span>1.6</span></div>
+  </div>
+  <p class="vc-exhibit__source">Source: Duty Radar, step 4, after the federal compliance-cost method (Destatis guide, February 2026): €38.60 an hour, 10 minutes a report, 12 reports a year, for at most 22,217 businesses, all assumed to file both (public counts for 2025).</p>
+</figure>
 </div>
+<!-- /demo -->
+<p>Across the room, the viewer reads the claim and its marked figure, sees the one exhibit that proves it and trusts it, because its source sits underneath. The claim and the exhibit come from step 4 of an agent's run in Victor's prototype Duty Radar. <a href="{{root}}guidelines/data-viz.html">Exhibits and charts</a> sets out how to build an exhibit.</p>
 
-<h2>Principles</h2>
-<h3>Cells, not circles</h3>
-<p>If it would be round, make it a hexagon. If it would be a pill, make it a hex capsule. Never mix the two: one circle in a Vici interface looks like a mistake.</p>
-<h3>Deep base, soft light</h3>
-<p>Use merlot for ink, primary actions and the dark canvas. Use pastels for surfaces that carry meaning, for selection and for illustration. Never set body text in a pastel on a light background.</p>
-<h3>Data first</h3>
-<p>Decoration must never compete with numbers. Use tabular figures in every column of numbers, keep charts to six categorical colours, and label data directly where you can.</p>
-<h3>Zero friction</h3>
-<p>Vici has to be faster than not using it. Plain HTML is styled, components are single classes, and no build step stands between an idea and a working page.</p>
-<h3>Accessible by default</h3>
-<p>WCAG 2.2 AA is the floor. Contrast is checked by the build, focus is always visible (as a hexagon ring on hexagon controls), every interactive part is reachable by keyboard, and animations respect reduced-motion settings.</p>
+<h2 id="the-world">The world: paper, merlot and one rose</h2>
+<p>A Vici screen is white paper written in merlot <code>#250010</code>, the colour of Vertex, Victor's logo. The same merlot fills the band across the top of every screen. One pale rose, the highlighter, marks the point; a deeper rose, Vertex's goal node, marks where you are; warm greys carry everything else. Claims and figures are set in Source Serif 4, the interface in Source Sans 3 and code in Source Code Pro. Corners are square, lines are hairline rules, and only what floats casts a shadow. See <a href="{{root}}guidelines/colour.html">Colour</a>, <a href="{{root}}guidelines/typography.html">Typography</a> and <a href="{{root}}guidelines/form.html">Form</a>.</p>
+
+<h2 id="principles">Principles</h2>
+<h3 id="one-claim">One claim per screen</h3>
+<p>A screen says one thing, in a sentence, as its title: the claim, set in the serif with its figure under the highlighter. A topic is not a claim. “Relief by option” names a subject; “Merging the two reports saves businesses up to €1.51m a year” says what is true. See <a href="{{root}}guidelines/writing.html#claims-and-captions">Claims and captions</a>.</p>
+<h3 id="one-point">One point per exhibit</h3>
+<p>An exhibit is grey, and the one figure that proves the claim is the point: its bar in merlot, or its row under the highlighter. Colour marks the point and nothing else, so a chart starts grey and its author colours the point. <code>npm run check</code> fails an exhibit that marks two.</p>
+<h3 id="sources">Every figure says where it comes from</h3>
+<p>Every exhibit has a source line under it, and every number carries its unit. A figure comes from the data the prototype runs on; never invent one.</p>
+<h3 id="square">Square and ruled</h3>
+<p>Every box is square, apart from four parts whose shape carries their meaning, and structure comes from rules rather than boxes. Depth is for what floats: a page, a card or an exhibit casts no shadow. See <a href="{{root}}guidelines/form.html">Form</a>.</p>
+<h3 id="data-first">Data first</h3>
+<p>Nothing may compete with the numbers. Figures that line up use tabular figures, a chart compares at most six categories in colour, and labels sit on the data where there is room.</p>
+<h3 id="zero-friction">Zero friction</h3>
+<p>Vici has to be faster than doing without it. Plain HTML is styled, a component is a class, and no build step stands between an idea and a working page. A copy of Vici in the page's <code>vici/</code> folder works offline and loads nothing from another server.</p>
+<h3 id="accessible">Accessible by default</h3>
+<p>WCAG 2.2 AA is the floor, and the build checks what it can: contrast in both themes, text of 13&nbsp;px or more, targets of 40&nbsp;px. Focus is always visible, everything works by keyboard, motion stops when the reader asks for less, and Windows contrast themes keep every control and every mark. See <a href="{{root}}guidelines/accessibility.html">Accessibility</a>.</p>
 <h3 id="signed">Every surface is signed</h3>
-<p>Every prototype, demo and website made with Vici, the personal site included, carries the byline: “Built by”, Victor's portrait and name linking to LinkedIn, and a globe linking to his website. The build fails when a docs page or starter has none. See <a href="{{root}}brand/profile-links.html#every-surface">Byline and profile links</a>.</p>
+<p>Every prototype, demo and website made with Vici, the personal site included, carries the byline: “Built by”, Victor's portrait and name linking to LinkedIn, and a globe linking to his website. The build fails when a docs page or a starter has none. See <a href="{{root}}brand/profile-links.html#every-surface">Byline and profile links</a>.</p>
 <h3 id="explained">Every prototype explains itself</h3>
 <p>Every prototype, demo, challenge and showcase opens with a How it works guide: what it does, how it works and how to present it, in a few short chapters. Someone who only gets the link still understands what they are looking at. See <a href="{{root}}components/guide.html">How it works guide</a>.</p>
 <h3 id="worth">Every prototype shows what it is worth</h3>
-<p>Every prototype, demo, challenge and showcase shows two to four key figures at the top, usually top right, so a customer sees at once what the case delivers: money gained, lost or saved, lead time, time from detection to decision, session cost, people affected, performance against a benchmark or a score. Its guide's How it works chapter explains each one in a table row: what it measures and its value. The build fails when a starter's guide leaves a key figure out. See <a href="{{root}}components/guide.html#key-figures">Key figures</a> and <a href="{{root}}start/prototypes.html#key-figures">Build a prototype</a>.</p>
+<p>Every prototype, demo, challenge and showcase shows two to four key figures at the top, usually top right, so a client sees at once what the case delivers: money gained, lost or saved, lead time, time from detection to decision, session cost, people affected, performance against a benchmark or a score. A decision that moves a figure draws the highlighter across it, through <code>Vici.figure()</code>. The guide's How it works chapter explains each figure in a table row: what it measures and its value. The build fails when a starter's guide leaves a key figure out. See <a href="{{root}}components/guide.html#key-figures">Key figures</a> and <a href="{{root}}start/prototypes.html#key-figures">Build a prototype</a>.</p>
 <h3 id="ai">Every live run says it is an AI</h3>
-<p>A prototype that can start a live run with a model, on the visitor's own key or anyone else's, says so in fixed words wherever that run is possible: “You are interacting with an AI system” (“Sie interagieren mit einem KI-System” in German), in a lilac feature tag beside the control that starts the run and while it runs. Nothing the agent prepares leaves the page without a person's approval. A replay that calls no model needs no notice. Prototypes check it with <code>aiNoticeProblems(html)</code> from <code>scripts/lib/ai.mjs</code>, which flags a page whose content security policy connects to a model's API, or that marks a control with <code>data-vc-live</code>, and never says it.</p>
+<p>A prototype that can start a live run with a model, on the visitor's own key or anyone else's, says so in fixed words wherever that run is possible: “You are interacting with an AI system” (“Sie interagieren mit einem KI-System” in German), in the AI notice's tag beside the control that starts the run and while it runs. Nothing the agent prepares leaves the page without a person's approval. A replay that calls no model needs no notice. Prototypes check it with <code>aiNoticeProblems(html)</code> from <code>scripts/lib/ai.mjs</code>, which flags a page whose content security policy connects to a model's API, or that marks a control with <code>data-vc-live</code>, and never says it.</p>
 <pre><code>&lt;span class="vc-tag vc-tag--feature"&gt;&lt;span class="vc-icon vc-icon--sparkle" aria-hidden="true"&gt;&lt;/span&gt;You are interacting with an AI system&lt;/span&gt;</code></pre>
 
-<h2>Writing in Vici</h2>
-<p>Interface text follows the same restraint as the visuals: plain words, sentence case, verbs on buttons and errors that say what to do next. The rules, with the patterns Vici leaves out, are on <a href="{{root}}guidelines/writing.html">Writing</a>.</p>
+<h2 id="writing-in-vici">Writing in Vici</h2>
+<p>Interface text keeps the same restraint as the visuals: plain words, sentence case, verbs on buttons and errors that say what to do next. The rules, with the patterns Vici leaves out, are on <a href="{{root}}guidelines/writing.html">Writing</a>.</p>

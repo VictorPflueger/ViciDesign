@@ -1,13 +1,13 @@
 <!--
 title: Accessibility
 section: Guidelines
-order: 11
+order: 10
 icon: accessibility
-description: WCAG 2.2 AA as the floor: contrast checked by the build, visible focus on every control, keyboard patterns per component, semantics and motion.
+description: WCAG 2.2 AA as the floor: contrast, the text floor and the form checked by the build, visible focus on every control, keyboard patterns per component, semantics and motion.
 -->
 <header class="doc-hero">
   <h1>Accessibility</h1>
-  <p class="vc-lead">Vici aims at WCAG 2.2 level AA as the minimum. Some of it is enforced by the build: contrast, the colour-blindness spacing of chart colours, focus colours. The rest depends on how the components are used, and this page explains how.</p>
+  <p class="vc-lead">WCAG 2.2 level AA is Vici's floor. <mark>The build enforces what a script can measure</mark>: contrast, the distance between chart colours, the 13&nbsp;px text floor and the reach of targets. The rest depends on how the components are used, and this page explains how.</p>
 </header>
 
 <h2>What the system guarantees</h2>
@@ -15,18 +15,19 @@ description: WCAG 2.2 AA as the floor: contrast checked by the build, visible fo
   <li>Every semantic text pairing reaches at least 4.5:1 in both themes. Body text reaches 7:1 (AAA). See the <a href="{{root}}guidelines/colour.html#contrast">contrast table</a>.</li>
   <li>Input borders, unchecked controls, focus rings and chart marks reach 3:1 against their surroundings.</li>
   <li>The six categorical chart colours stay measurably apart under simulated protanopia, deuteranopia and tritanopia.</li>
-  <li>Every interactive component has a visible focus indicator: a 2&nbsp;px ring with a 2&nbsp;px gap, hexagonal on hexagon controls.</li>
+  <li>Every interactive component shows where the focus is: a 2&nbsp;px outline, 2&nbsp;px away from it.</li>
+  <li>No visible text is smaller than 13&nbsp;px, in either theme, on a phone or a desk, and every target is at least 40&nbsp;px each way.</li>
   <li>Native elements come first: <code>&lt;button&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code> and <code>popover</code> bring keyboard support and semantics for free.</li>
   <li>Animations stop when the user asks for reduced motion.</li>
 </ul>
 
 <h2>Focus</h2>
-<p>Focus appears for keyboard users only (<code>:focus-visible</code>), and always in <code>--vc-focus</code>: merlot 700 in light mode, blush in dark mode. Text inputs show it whenever they are focused, because typing needs to see where it goes.</p>
+<p>Focus appears for keyboard users only (<code>:focus-visible</code>), and always in <code>--vc-focus</code>: claret (merlot 700) in the light theme, rose in the dark one, and on the band, a dark island, the dark theme's rose, so it reads on the merlot. Text inputs show it whenever they are focused, because typing needs to see where it goes.</p>
 <!-- demo center -->
-<button class="vc-button">Rectangle</button>
+<button class="vc-button">Button</button>
 <button type="button" class="vc-icon-button vc-icon-button--soft" aria-label="Settings"><span class="vc-icon vc-icon--settings" aria-hidden="true"></span></button>
-<label class="vc-radio"><input type="radio" name="a11y-focus"> Hexagon ring</label>
-<button type="button" class="vc-chip" aria-pressed="false">Capsule ring</button>
+<label class="vc-radio"><input type="radio" name="a11y-focus"> Radio</label>
+<button type="button" class="vc-chip" aria-pressed="false">Chip</button>
 <!-- /demo -->
 <p class="vc-caption">Press <kbd>Tab</kbd> to move through the demo.</p>
 
@@ -59,22 +60,22 @@ description: WCAG 2.2 AA as the floor: contrast checked by the build, visible fo
   <li>Connect every form control to a visible <code>&lt;label&gt;</code>. Connect help and error text with <code>aria-describedby</code>, and mark errors with <code>aria-invalid="true"</code>.</li>
   <li>Group related radios and checkboxes in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.</li>
   <li>Use <code>role="switch"</code> on switch checkboxes so screen readers announce “on/off”.</li>
-  <li>Give progress bars and hex progress rings <code>role="progressbar"</code>, <code>aria-valuenow</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code> and a label.</li>
+  <li>Give progress bars <code>role="progressbar"</code>, <code>aria-valuenow</code>, <code>aria-valuemin</code>, <code>aria-valuemax</code> and a label.</li>
   <li>Announce toasts in a live region. <code>Vici.toast()</code> creates one with <code>aria-live="polite"</code> and uses <code>role="alert"</code> for errors.</li>
   <li>The How it works guide has no live region: moving focus to each chapter's heading makes screen readers read the chapter once. The current chapter in the list of chapters has <code>aria-current="step"</code>. See <a href="{{root}}components/guide.html#behaviour">the guide's behaviour</a>.</li>
-  <li>The byline is two links with full names: the person link reads “Victor Pflüger on LinkedIn”, and the globe is labelled “Victor Pflüger's website”. Both are at least 24 × 24&nbsp;px, the WCAG 2.2 minimum for targets.</li>
-  <li>Charts need a text alternative: an <code>aria-label</code> that states the finding, plus the data as a table.</li>
+  <li>The byline is two links with full names: the person link reads “Victor Pflüger on LinkedIn”, and the globe is labelled “Victor Pflüger's website”. Both are 40&nbsp;px targets.</li>
+  <li>Charts need a text alternative: an <code>aria-label</code> that states the finding, plus the data as a table. Bars (<code>.vc-bars</code>) are rows of HTML, so a screen reader reads each label and value, and the claim states the point in words.</li>
 </ul>
 
 <h2>Contrast themes and text size</h2>
 <ul>
-  <li>Windows contrast themes (forced colours) replace the palette with a few system colours and drop background colours. Vici repaints everything it draws with backgrounds, such as icons, hexagon rings, check marks, switches, ratings and focus rings, in system colours, so every control stays visible and operable.</li>
+  <li>Windows contrast themes (forced colours) replace the palette with a few system colours and drop background colours. Vici repaints everything it draws with backgrounds in system colours, so every control stays visible and operable: icons, check marks, switches, ratings and focus rings, the band's marks and the page on show. The highlighter becomes the system's mark colour, so a marked figure stays marked.</li>
   <li>Sizes are in <code>rem</code>, so controls and labels grow with the reader's font size setting. Checkboxes, radios and switches grow with it, and long labels wrap without overlapping.</li>
   <li>Every page reflows at 320&nbsp;px without horizontal scrolling. Wide tables and charts scroll inside their own frame.</li>
 </ul>
 
 <h2>Colour is never the only signal</h2>
-<p>Status always combines colour with an icon and words. Selected chips show a filled shape <em>and</em> a check. Trends pair sage or coral with an arrow. Rating cells change from outline to solid, not only from grey to honey.</p>
+<p>Status always combines colour with an icon and words. A pressed chip fills with ink <em>and</em> shows a check. A change pairs green or red with an arrow. Rating cells change from outline to filled, not only in colour. An exhibit's point is drawn in merlot and named in the claim.</p>
 
 <h2>Testing</h2>
 <ol>

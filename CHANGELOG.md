@@ -3,7 +3,86 @@
 All notable changes to Vici are listed here. Versions follow [Semantic Versioning](https://semver.org/):
 breaking changes to class names or token names bump the major version.
 
-## Unreleased
+## 2.0.0 (4 December 2026)
+
+Vici rebuilt from the ground up as a consulting exhibit: white paper, merlot `#250010` as ink and as the band,
+warm greys for everything else and one rose highlighter on the point; Source Serif 4, Source Sans 3 and Source
+Code Pro; square corners and hairline rules. Every component, the docs and the four starters follow the new
+rules, and 2.0 keeps 526 of 1.x's 603 classes. To move a page from 1.x, follow
+[Move from 1.x](start/migration.html): replace its `vici/` folder, then the 1.x names its checks find.
+
+### Breaking changes
+
+- 74 classes are removed and the three icon classes renamed: the hexagon parts (`vc-hex`, `vc-hex-ring`,
+  `vc-hex-img`, `vc-capsule`, `vc-cell`, `vc-honeycomb`, `vc-bg-honeycomb`, `vc-tile`, `vc-rounded`),
+  `vc-progress-hex`, `vc-tint-*`, `vc-shadow-sm` and `vc-shadow-md`, the pastel modifiers of tags, avatars,
+  cells and tiles, `vc-card--elevated`, `vc-card--tinted`, `vc-divider--hex` and `vc-skeleton--hex`.
+  [Move from 1.x](start/migration.html#classes) gives each its replacement.
+- 59 custom properties are renamed. The status ramps `--vc-coral-*`, `--vc-honey-*`, `--vc-sage-*` and
+  `--vc-fjord-*` become `--vc-red-*`, `--vc-amber-*`, `--vc-green-*` and `--vc-blue-*`, the feature tone becomes
+  the info tone (`--vc-feature-bg` is `--vc-info-bg`), `--vc-accent-soft` becomes `--vc-highlight`,
+  `--vc-font-size-2xs` becomes `--vc-font-size-xs` and `--vc-ease-bounce` becomes `--vc-ease-standard`.
+- 61 custom properties and 11 knobs are removed: the ramps `--vc-apricot-*`, `--vc-teal-*` and `--vc-lilac-*`,
+  the series `--vc-data-7` and `--vc-data-8` with the pastel series, the hexagon, cell and honeycomb sizes,
+  `--vc-shadow-sm` and `--vc-shadow-md`, `--vc-spin` and `--vc-tracking-caps`. 2.0.0 ships no alias for a
+  renamed or removed name; [Move from 1.x](start/migration.html#custom-properties) lists them all.
+- The icons `hexagon`, `honeycomb` and `globe-hex` are redrawn as `square`, `grid` and `globe`, and their
+  classes, custom properties and sprite ids take the new names. Every icon is drawn on the 24 px grid in one
+  1.6 stroke with flat ends, and none is round.
+- Source Serif 4, Source Sans 3 and Source Code Pro replace Bricolage Grotesque, Inter and JetBrains Mono, and
+  Vici Mask is gone; the font tokens keep their names.
+- Charts have six categorical series instead of eight and start grey, with one point in its own colour; past
+  six, a table or small multiples.
+- A How it works guide's markup comes before the byline, and a chapter's lead is one or two sentences;
+  `guideProblems()` fails a guide that breaks either rule.
+
+### Added
+
+- The parts of an exhibit, on [Exhibits](components/exhibits.html): the claim (`vc-claim`) with its figure
+  under the highlighter (`vc-mark`), key figures in a row (`vc-figures`), the numbered exhibit with its source
+  line (`vc-exhibit`, `vc-exhibit__no`, `vc-exhibit__source`), bars in HTML (`vc-bars`) and the decision bar
+  (`vc-turn`).
+- The merlot band (`vc-band`, also the look of `vc-header`) with the run's steps as its tracker, and the screen
+  layout `vc-screen`, which keeps the band, the decision bar and the byline in view at 1280 × 720 while the
+  exhibits scroll.
+- `Vici.figure(el, text, options)` sets a key figure and draws the highlighter across it, at once under
+  reduced motion. With scripting off, a How it works guide stands in the page where its markup sits.
+- The docs: search on every page (`/`), [Classes A–Z](components/classes.html), a 404 page, this changelog as a
+  page, code first on every component page, the migration guide, and `llms.txt` for agents.
+- The vici plugin for Claude: add this repository as a marketplace and every chat knows Vici, through one skill
+  whose references the build writes from the docs. [Integrations](start/integrations.html) says how.
+- `DESIGN.md`, Vici's design contract, with its sidecar `.impeccable/design.json`; `node scripts/build.mjs
+  --check` holds its colours to the tokens. diagram-design's `vici` profile is in
+  `integrations/diagram-design/vici.md`.
+- New checks: `check-shape` in place of `check-hex` (square corners, no soft gradient, blur or glow),
+  `check-craft`, `check-icons`, `check-profile`, `check-exhibit`, `check-trunk`, `check-starter-copy` and
+  `check-starter-fit`, the 13 px text floor in `check-render`, and the move from 1.x in `check-docs`.
+
+### Changed
+
+- Every component is redrawn: square buttons with the primary in ink, fields with hairline borders, ruled
+  cards, callouts and alerts ruled in their status colour, tabs and the side navigation marked in rose,
+  tooltips without a pointer, and one shadow, for what floats over the page. Only the radio dot, the switch's
+  knob, the spinner and the ring's orbit are round.
+- The prototypes' parts keep their rules in the new look. The guide opens under the merlot band and marks the
+  chapter on show, the framework view is ruled cells, the ring a hairline orbit with six stations, the risk
+  matrix's markers numbered squares, and the report prints as a deck on A4 landscape with numbered exhibits
+  and their sources.
+- The starters are rebuilt: the app is a prototype screen of a synthetic freight audit, the dashboard a demo of
+  four exhibits, the blank a band, a claim and an empty exhibit under a strict security policy, and the landing
+  a cover beside Exhibit 1 of the work on Victor's site.
+- The docs are rebuilt in their four sections. Guidelines gains Form, which takes over Hexagon geometry and
+  Elevation and surfaces, whose addresses lead there, and Data visualisation becomes Exhibits and charts.
+- The Power BI, Streamlit, Python and Tailwind exports are regenerated: grey with one point by default, ink and
+  paper, the six series and Vici's faces where the tool can use them.
+- `check-tokens`, `check-fonts`, `check-render`, `check-callout`, `check-docs`, `check-guide` and
+  `check-integrations` follow the new rules, and none of them is weakened.
+
+### Rules from the prototypes' reviews
+
+Rules learned from reviews of Victor's prototypes after 1.0.0. They reached 1.x pages through copies of main
+and are released here: 2.0 keeps each with its check, in the new look. The honeycomb two of them mention went
+with the hexagons.
 
 - From Sovereignty Assessment 2.1.0: in a simulation the cost tile's label says what its figure is (How it works
   guide, Key figures; Build a prototype, Key figures; prototype brief item 3). Three cold reads of the
@@ -288,7 +367,7 @@ breaking changes to class names or token names bump the major version.
   once per tab across both languages, and says where `vici.js` notes that a guide has opened. The self-test plants five
   two-language mistakes and accepts the app starter with a German guide added.
 
-## 1.0.0 — 2026-10-23
+## 1.0.0 (23 October 2026)
 
 First release.
 

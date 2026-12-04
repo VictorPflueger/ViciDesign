@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="vici-build">
   <title>Layout &amp; spacing · Vici Design System</title>
-  <meta name="description" content="The 4 px grid, spacing scale, containers, breakpoints and the layout primitives: stack, cluster, grid, split and honeycomb.">
+  <meta name="description" content="How a screen reads from top to bottom, the 4 px grid and its spacing scale, containers and breakpoints, and the layout primitives: stack, cluster, grid, split and the screen.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbf7f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#250010" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#250010">
   <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../dist/vici.css">
   <link rel="stylesheet" href="../assets/docs/docs.css">
@@ -26,9 +25,12 @@
         </button>
         <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-nav">Open navigation</span>
       </span>
-      <a class="vc-header__brand doc-brand" href="../index.html" aria-label="Vici Design System, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24.55 15.48 73.84 69.63" width="27.57" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M35.86 32.71 L56.58 68.59" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><path d="M63.42 68.59 L79 41.6" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><polygon points="41.45,33.78 34,38.08 26.55,33.78 26.55,25.18 34,20.88 41.45,25.18" style="fill:var(--vc-text)"/><path d="M67.45 78.82 L60 83.12 L52.55 78.82 L52.55 70.22 L60 65.92 L67.45 70.22 Z M63.45 76.51 L60 78.5 L56.55 76.51 L56.55 72.53 L60 70.54 L63.45 72.53 Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M96.39 35.48 L86 41.48 L75.61 35.48 L75.61 23.48 L86 17.48 L96.39 23.48 Z M92.39 33.17 L86 36.86 L79.61 33.17 L79.61 25.79 L86 22.1 L92.39 25.79 Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -712 1560 720" width="45.5" height="21" role="img" class="vc-wordmark"><title>Vici</title><path d="M222.25 0.0H397.0L613.0 -660.0H465.5L312.25 -113.75H309.25L153.75 -660.0H6.0ZM1100.0 13.75Q1162.75 13.75 1207.875 -3.875Q1253.0 -21.5 1281.375 -52.75Q1309.75 -84.0 1321.125 -124.375Q1332.5 -164.75 1328.25 -209.5L1202.75 -216.5Q1205.75 -185.75 1197.0 -156.375Q1188.25 -127.0 1165.5 -108.375Q1142.75 -89.75 1102.25 -89.75Q1063.75 -89.75 1035.75 -109.125Q1007.75 -128.5 992.5 -167.375Q977.25 -206.25 977.25 -263.75Q977.25 -308.5 986.125 -339.625Q995.0 -370.75 1011.0 -390.75Q1027.0 -410.75 1048.5 -420.0Q1070.0 -429.25 1095.25 -429.25Q1125.5 -429.25 1147.75 -416.625Q1170.0 -404.0 1182.0 -378.875Q1194.0 -353.75 1192.75 -315.75L1311.5 -326.5Q1318.0 -382.0 1296.75 -429.75Q1275.5 -477.5 1225.875 -507.5Q1176.25 -537.5 1097.0 -537.5Q1030.5 -537.5 982.0 -515.5Q933.5 -493.5 902.375 -454.125Q871.25 -414.75 856.0 -364.5Q840.75 -314.25 840.75 -257.25Q840.75 -200.5 856.0 -151.375Q871.25 -102.25 903.0 -65.0Q934.75 -27.75 983.875 -7.0Q1033.0 13.75 1100.0 13.75ZM649.0 0.0H784.5V-523.5H649.0ZM1376.0 0.0H1511.5V-523.5H1376.0ZM807.8148803710938 -637.5 762.0324096679688 -716.7974853515625H670.4675903320312L624.6851196289062 -637.5L670.4675903320312 -558.2025146484375H762.0324096679688ZM1534.8148193359375 -637.5 1489.032470703125 -716.7974853515625H1397.467529296875L1351.6851806640625 -637.5L1397.467529296875 -558.2025146484375H1489.032470703125Z" style="fill:currentColor"/></svg><span class="vc-tag vc-tag--sm vc-tag--accent doc-version">v1.0.0</span></a>
-      <nav class="vc-header__nav doc-header__nav" aria-label="Sections"><a href="../start/getting-started.html">Start</a><a href="../guidelines/principles.html" aria-current="true">Guidelines</a><a href="../components/actions.html">Components</a><a href="../brand/logo.html">Brand</a></nav>
+      <a class="vc-header__brand doc-brand" href="../index.html" aria-label="Vici, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24.55 15.48 73.84 69.63" width="27.57" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M35.86 32.71 L56.58 68.59" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><path d="M63.42 68.59 L79 41.6" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><polygon points="41.45,33.78 34,38.08 26.55,33.78 26.55,25.18 34,20.88 41.45,25.18" style="fill:var(--vc-text)"/><path d="M67.45 78.82 L60 83.12 L52.55 78.82 L52.55 70.22 L60 65.92 L67.45 70.22 Z M63.45 76.51 L60 78.5 L56.55 76.51 L56.55 72.53 L60 70.54 L63.45 72.53 Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M96.39 35.48 L86 41.48 L75.61 35.48 L75.61 23.48 L86 17.48 L96.39 23.48 Z M92.39 33.17 L86 36.86 L79.61 33.17 L79.61 25.79 L86 22.1 L92.39 25.79 Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -712 1560 720" width="45.5" height="21" role="img" class="vc-wordmark"><title>Vici</title><path d="M222.25 0.0H397.0L613.0 -660.0H465.5L312.25 -113.75H309.25L153.75 -660.0H6.0ZM1100.0 13.75Q1162.75 13.75 1207.875 -3.875Q1253.0 -21.5 1281.375 -52.75Q1309.75 -84.0 1321.125 -124.375Q1332.5 -164.75 1328.25 -209.5L1202.75 -216.5Q1205.75 -185.75 1197.0 -156.375Q1188.25 -127.0 1165.5 -108.375Q1142.75 -89.75 1102.25 -89.75Q1063.75 -89.75 1035.75 -109.125Q1007.75 -128.5 992.5 -167.375Q977.25 -206.25 977.25 -263.75Q977.25 -308.5 986.125 -339.625Q995.0 -370.75 1011.0 -390.75Q1027.0 -410.75 1048.5 -420.0Q1070.0 -429.25 1095.25 -429.25Q1125.5 -429.25 1147.75 -416.625Q1170.0 -404.0 1182.0 -378.875Q1194.0 -353.75 1192.75 -315.75L1311.5 -326.5Q1318.0 -382.0 1296.75 -429.75Q1275.5 -477.5 1225.875 -507.5Q1176.25 -537.5 1097.0 -537.5Q1030.5 -537.5 982.0 -515.5Q933.5 -493.5 902.375 -454.125Q871.25 -414.75 856.0 -364.5Q840.75 -314.25 840.75 -257.25Q840.75 -200.5 856.0 -151.375Q871.25 -102.25 903.0 -65.0Q934.75 -27.75 983.875 -7.0Q1033.0 13.75 1100.0 13.75ZM649.0 0.0H784.5V-523.5H649.0ZM1376.0 0.0H1511.5V-523.5H1376.0ZM807.8148803710938 -637.5 762.0324096679688 -716.7974853515625H670.4675903320312L624.6851196289062 -637.5L670.4675903320312 -558.2025146484375H762.0324096679688ZM1534.8148193359375 -637.5 1489.032470703125 -716.7974853515625H1397.467529296875L1351.6851806640625 -637.5L1397.467529296875 -558.2025146484375H1489.032470703125Z" style="fill:currentColor"/></svg></a>
+      <nav class="vc-header__nav doc-header__nav" aria-label="Sections"><a href="../start/getting-started.html">Start</a><a href="../guidelines/principles.html" aria-current="true">Guidelines</a><a href="../components/exhibits.html">Components</a><a href="../brand/logo.html">Brand</a></nav>
       <div class="vc-header__actions">
+        <button type="button" class="doc-search-open" data-doc-search-open aria-haspopup="dialog" aria-keyshortcuts="/">
+          <span class="vc-icon vc-icon--search" aria-hidden="true"></span><span class="doc-search-open__label">Search<span class="doc-search-open__more"> pages, classes and tokens</span></span><kbd class="doc-search-open__key" aria-hidden="true">/</kbd>
+        </button>
         <span class="vc-tooltip-anchor">
           <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="doc-tip-theme">
             <span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span>
@@ -39,16 +41,11 @@
       </div>
     </div>
   </header>
+  <nav class="vc-breadcrumb doc-here" aria-label="You are here"><ol><li><a href="../guidelines/principles.html">Guidelines</a></li><li><span aria-current="page">Layout &amp; spacing</span></li></ol></nav>
 
   <div class="doc-shell">
     <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
-      <nav class="vc-sidenav">
-<ul><li><a href="../index.html"><span class="vc-icon vc-icon--home" aria-hidden="true"></span>Overview</a></li></ul>
-<div><p class="vc-sidenav__title">Start</p><ul><li><a href="../start/getting-started.html"><span class="vc-icon vc-icon--flag" aria-hidden="true"></span>Getting started</a></li><li><a href="../start/prototypes.html"><span class="vc-icon vc-icon--cube" aria-hidden="true"></span>Build a prototype</a></li><li><a href="../start/theming.html"><span class="vc-icon vc-icon--drop" aria-hidden="true"></span>Theming</a></li><li><a href="../start/integrations.html"><span class="vc-icon vc-icon--layers" aria-hidden="true"></span>Integrations</a></li><li><a href="../start/starters.html"><span class="vc-icon vc-icon--play" aria-hidden="true"></span>Starters</a></li><li><a href="../start/tokens.html"><span class="vc-icon vc-icon--code" aria-hidden="true"></span>Tokens</a></li><li><a href="../start/licence.html"><span class="vc-icon vc-icon--book" aria-hidden="true"></span>Licence</a></li></ul></div>
-<div><p class="vc-sidenav__title">Guidelines</p><ul><li><a href="../guidelines/principles.html"><span class="vc-icon vc-icon--hexagon" aria-hidden="true"></span>Principles</a></li><li><a href="../guidelines/writing.html"><span class="vc-icon vc-icon--memo" aria-hidden="true"></span>Writing</a></li><li><a href="../guidelines/colour.html"><span class="vc-icon vc-icon--drop" aria-hidden="true"></span>Colour</a></li><li><a href="../guidelines/typography.html"><span class="vc-icon vc-icon--type" aria-hidden="true"></span>Typography</a></li><li><a href="../guidelines/hexagon.html"><span class="vc-icon vc-icon--hexagon" aria-hidden="true"></span>Hexagon</a></li><li><a href="../guidelines/layout.html" aria-current="page"><span class="vc-icon vc-icon--layout" aria-hidden="true"></span>Layout &amp; spacing</a></li><li><a href="../guidelines/elevation.html"><span class="vc-icon vc-icon--layers" aria-hidden="true"></span>Elevation</a></li><li><a href="../guidelines/motion.html"><span class="vc-icon vc-icon--zap" aria-hidden="true"></span>Motion</a></li><li><a href="../guidelines/icons.html"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Icons</a></li><li><a href="../guidelines/data-viz.html"><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Data visualisation</a></li><li><a href="../guidelines/accessibility.html"><span class="vc-icon vc-icon--accessibility" aria-hidden="true"></span>Accessibility</a></li></ul></div>
-<div><p class="vc-sidenav__title">Components</p><ul><li><a href="../components/actions.html"><span class="vc-icon vc-icon--zap" aria-hidden="true"></span>Actions</a></li><li><a href="../components/forms.html"><span class="vc-icon vc-icon--edit" aria-hidden="true"></span>Forms</a></li><li><a href="../components/content.html"><span class="vc-icon vc-icon--cube" aria-hidden="true"></span>Content</a></li><li><a href="../components/navigation.html"><span class="vc-icon vc-icon--menu" aria-hidden="true"></span>Navigation</a></li><li><a href="../components/feedback.html"><span class="vc-icon vc-icon--bell" aria-hidden="true"></span>Feedback</a></li><li><a href="../components/overlays.html"><span class="vc-icon vc-icon--layers" aria-hidden="true"></span>Overlays</a></li><li><a href="../components/data.html"><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Data display</a></li><li><a href="../components/guide.html"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works guide</a></li><li><a href="../components/framework.html"><span class="vc-icon vc-icon--layout" aria-hidden="true"></span>Framework view</a></li><li><a href="../components/report.html"><span class="vc-icon vc-icon--memo" aria-hidden="true"></span>Report</a></li></ul></div>
-<div><p class="vc-sidenav__title">Brand</p><ul><li><a href="../brand/logo.html"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Logo</a></li><li><a href="../brand/profile-links.html"><span class="vc-icon vc-icon--user" aria-hidden="true"></span>Byline and profile links</a></li></ul></div>
-      </nav>
+      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html">Start</a></li><li><a href="../guidelines/principles.html" aria-current="true">Guidelines</a></li><li><a href="../components/exhibits.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Guidelines</p><ul><li><a href="../guidelines/principles.html">Principles</a></li><li><a href="../guidelines/writing.html">Writing</a></li><li><a href="../guidelines/colour.html">Colour</a></li><li><a href="../guidelines/typography.html">Typography</a></li><li><a href="../guidelines/form.html">Form</a></li><li><a href="../guidelines/layout.html" aria-current="page">Layout &amp; spacing</a></li><li><a href="../guidelines/motion.html">Motion</a></li><li><a href="../guidelines/icons.html">Icons</a></li><li><a href="../guidelines/data-viz.html">Exhibits and charts</a></li><li><a href="../guidelines/accessibility.html">Accessibility</a></li></ul></nav>
     </aside>
     <div class="doc-scrim" data-doc-close-sidebar hidden></div>
 
@@ -56,21 +53,84 @@
       <article class="doc-article">
 <header class="doc-hero">
   <h1>Layout &amp; spacing</h1>
-  <p class="vc-lead">Everything sits on a 4&nbsp;px grid. A handful of layout primitives (stack, cluster, grid, split) cover almost every arrangement, so a page is built from intent rather than from margins.</p>
+  <p class="vc-lead">A Vici screen reads from top to bottom like a page of a deck: <mark>the claim, the exhibits that prove it, then the decision</mark>. Everything sits on a 4&nbsp;px grid, and four layout primitives place it.</p>
 </header>
 
+<h2 id="the-screen">A screen, top to bottom</h2>
+<p>Every prototype's screen keeps one order, so a partner who has presented one finds their way around the next:</p>
+<ol>
+  <li>The band, 60&nbsp;px of merlot (<code>--vc-band-height</code>): the prototype's name, SIMULATION or LIVE, the run's steps with the current one marked, How it works and the theme.</li>
+  <li>The claim on the left with one sentence of account under it, and two to four key figures on the right.</li>
+  <li>The exhibits: two side by side at 7:5 on a desk, one above the other on a phone.</li>
+  <li>The decision bar, <code>.vc-turn</code>, wherever the story waits for a person.</li>
+  <li>The byline, in a strip at the foot of the screen.</li>
+</ol>
+<figure class="doc-diagram">
+  <div class="doc-diagram__scroll">
+  <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="screen-top-to-bottom-title screen-top-to-bottom-desc">
+    <title id="screen-top-to-bottom-title">A prototype screen, top to bottom</title>
+    <desc id="screen-top-to-bottom-desc">Duty Radar's screen at 1280 by 720 pixels, drawn to scale: the band across the top, the claim on the left with the key figures on the right, two exhibits side by side at seven to five, the decision bar across the screen and the byline in a strip at the foot.</desc>
+    <rect x="0" y="0" width="640" height="360" style="fill: var(--vc-bg)"/>
+    <rect x="0" y="0" width="640" height="32" style="fill: var(--vc-band)"/>
+    <text x="16" y="21" font-size="14" class="doc-diagram__name" style="fill: var(--vc-on-band)">Band</text>
+    <text x="60" y="21" font-size="13" class="doc-diagram__code" style="fill: var(--vc-on-band-muted)">vc-header</text>
+    <text x="624" y="21" font-size="13" text-anchor="end" style="fill: var(--vc-on-band-muted)">name, SIMULATION, steps, How it works, theme</text>
+    <rect x="16" y="40" width="284" height="44" style="fill: var(--vc-highlight); stroke: var(--vc-point)"/>
+    <text x="28" y="58" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Claim</text>
+    <text x="28" y="76" font-size="13" class="doc-diagram__code" style="fill: var(--vc-point)">vc-claim</text>
+    <text x="100" y="76" font-size="13" style="fill: var(--vc-text)">its figure marked</text>
+    <rect x="376" y="68" width="248" height="44" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="388" y="86" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Key figures</text>
+    <text x="388" y="104" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-figures</text>
+    <text x="476" y="104" font-size="13" style="fill: var(--vc-text-muted)">two to four</text>
+    <rect x="16" y="128" width="344" height="164" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="28" y="148" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Exhibit n.1</text>
+    <line x1="28" y1="156" x2="348" y2="156" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="28" y="176" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-exhibit</text>
+    <text x="116" y="176" font-size="13" style="fill: var(--vc-text-muted)">7 of 12</text>
+    <rect x="28" y="188" width="236" height="12" style="fill: var(--vc-data-point)"/>
+    <rect x="28" y="208" width="220" height="12" style="fill: var(--vc-data-rest)"/>
+    <rect x="28" y="228" width="80" height="12" style="fill: var(--vc-data-rest)"/>
+    <line x1="28" y1="264" x2="348" y2="264" style="stroke: var(--vc-border-subtle)"/>
+    <text x="28" y="282" font-size="13" style="fill: var(--vc-text-muted)">Source line</text>
+    <rect x="380" y="128" width="244" height="164" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="392" y="148" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Exhibit n.2</text>
+    <line x1="392" y1="156" x2="612" y2="156" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="392" y="176" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-exhibit</text>
+    <text x="480" y="176" font-size="13" style="fill: var(--vc-text-muted)">5 of 12</text>
+    <line x1="392" y1="196" x2="612" y2="196" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="216" x2="612" y2="216" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="236" x2="612" y2="236" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="264" x2="612" y2="264" style="stroke: var(--vc-border-subtle)"/>
+    <text x="392" y="282" font-size="13" style="fill: var(--vc-text-muted)">Source line</text>
+    <line x1="0" y1="300" x2="640" y2="300" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="16" y="326" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Your turn</text>
+    <text x="96" y="326" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-turn</text>
+    <rect x="536" y="308" width="88" height="24" style="fill: var(--vc-accent)"/>
+    <text x="580" y="325" font-size="13" text-anchor="middle" class="doc-diagram__name" style="fill: var(--vc-on-accent)">Approve</text>
+    <line x1="0" y1="340" x2="640" y2="340" style="stroke: var(--vc-border-subtle)"/>
+    <text x="16" y="355" font-size="13" style="fill: var(--vc-text-muted)">Built by Victor Pflüger</text>
+    <text x="624" y="355" font-size="13" text-anchor="end" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-byline</text>
+  </svg>
+  </div>
+  <figcaption>Duty Radar's screen at step 4, measured at 1280&nbsp;×&nbsp;720 and drawn to scale.</figcaption>
+</figure>
+<p>At 1280&nbsp;×&nbsp;720, a projector's resolution, the claim, the key figures, both exhibits with their source lines, the decision bar and the byline are all in view; on a shorter screen the decision bar and the byline stay in view while the exhibits scroll. <a href="#screen"><code>vc-screen</code></a> lays a screen out this way, and <a href="../start/prototypes.html#page-structure">Build a prototype</a> says what goes into each part.</p>
+<p>A docs page follows the same band. Below it, the section's pages run down the left, the article takes up to 54&nbsp;rem (62&nbsp;rem on a wide page, such as Colour), and from 1200&nbsp;px On this page lists the article's sections on the right.</p>
+
 <h2 id="spacing-scale">Spacing scale</h2>
-<p>A token's number is its multiple of 4&nbsp;px: <code>--vc-space-4</code> is 16&nbsp;px. Small steps separate related things, large steps separate sections.</p>
+<p>A token's number is its multiple of 4&nbsp;px: <code>--vc-space-4</code> is 16&nbsp;px. <code>--vc-space-hair</code>, 2&nbsp;px, is for the finest gaps. Small steps keep related things together, large steps separate sections.</p>
 <div class="doc-scale"><div class="doc-scale__row"><code>--vc-space-0</code><span class="vc-tabular">0px</span><span class="doc-scale__bar" style="width:0px"></span></div><div class="doc-scale__row"><code>--vc-space-hair</code><span class="vc-tabular">2px</span><span class="doc-scale__bar" style="width:2px"></span></div><div class="doc-scale__row"><code>--vc-space-1</code><span class="vc-tabular">4px</span><span class="doc-scale__bar" style="width:4px"></span></div><div class="doc-scale__row"><code>--vc-space-2</code><span class="vc-tabular">8px</span><span class="doc-scale__bar" style="width:8px"></span></div><div class="doc-scale__row"><code>--vc-space-3</code><span class="vc-tabular">12px</span><span class="doc-scale__bar" style="width:12px"></span></div><div class="doc-scale__row"><code>--vc-space-4</code><span class="vc-tabular">16px</span><span class="doc-scale__bar" style="width:16px"></span></div><div class="doc-scale__row"><code>--vc-space-5</code><span class="vc-tabular">20px</span><span class="doc-scale__bar" style="width:20px"></span></div><div class="doc-scale__row"><code>--vc-space-6</code><span class="vc-tabular">24px</span><span class="doc-scale__bar" style="width:24px"></span></div><div class="doc-scale__row"><code>--vc-space-8</code><span class="vc-tabular">32px</span><span class="doc-scale__bar" style="width:32px"></span></div><div class="doc-scale__row"><code>--vc-space-10</code><span class="vc-tabular">40px</span><span class="doc-scale__bar" style="width:40px"></span></div><div class="doc-scale__row"><code>--vc-space-12</code><span class="vc-tabular">48px</span><span class="doc-scale__bar" style="width:48px"></span></div><div class="doc-scale__row"><code>--vc-space-16</code><span class="vc-tabular">64px</span><span class="doc-scale__bar" style="width:64px"></span></div><div class="doc-scale__row"><code>--vc-space-20</code><span class="vc-tabular">80px</span><span class="doc-scale__bar" style="width:80px"></span></div><div class="doc-scale__row"><code>--vc-space-24</code><span class="vc-tabular">96px</span><span class="doc-scale__bar" style="width:96px"></span></div><div class="doc-scale__row"><code>--vc-space-32</code><span class="vc-tabular">128px</span><span class="doc-scale__bar" style="width:128px"></span></div></div>
 <div class="vc-table-wrap">
 <table class="vc-table vc-table--compact">
-  <thead><tr><th scope="col">Range</th><th scope="col">Use</th></tr></thead>
+  <caption>Which step for which gap</caption>
+  <thead><tr><th scope="col">Steps</th><th scope="col">Use</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>1</code>–<code>2</code></th><td>Icon to label, inside chips and badges</td></tr>
-    <tr><th scope="row"><code>3</code>–<code>4</code></th><td>Between controls in a group, padding of compact components</td></tr>
-    <tr><th scope="row"><code>5</code>–<code>6</code></th><td>Card padding, gaps in grids</td></tr>
+    <tr><th scope="row"><code>1</code>–<code>2</code></th><td>Icon to label, inside chips and tags</td></tr>
+    <tr><th scope="row"><code>3</code>–<code>4</code></th><td>Between controls in a group, the padding of compact parts</td></tr>
+    <tr><th scope="row"><code>5</code>–<code>6</code></th><td>The padding of a card, the gaps of a grid</td></tr>
     <tr><th scope="row"><code>8</code>–<code>12</code></th><td>Between groups within a section</td></tr>
-    <tr><th scope="row"><code>16</code>–<code>32</code></th><td>Between page sections</td></tr>
+    <tr><th scope="row"><code>16</code>–<code>32</code></th><td>Between the sections of a page</td></tr>
   </tbody>
 </table>
 </div>
@@ -80,11 +140,11 @@
   <div class="vc-table-wrap">
   <table class="vc-table vc-table--compact">
     <caption>Containers (<code>.vc-container</code>)</caption>
-    <thead><tr><th scope="col">Modifier</th><th scope="col" class="vc-num">Max width</th></tr></thead>
+    <thead><tr><th scope="col">Modifier</th><th scope="col" class="vc-num">Widest</th></tr></thead>
     <tbody>
       <tr><th scope="row"><code>--prose</code></th><td class="vc-num">50ch</td></tr>
       <tr><th scope="row"><code>--narrow</code></th><td class="vc-num">760px</td></tr>
-      <tr><th scope="row">(default)</th><td class="vc-num">1160px</td></tr>
+      <tr><th scope="row">(none)</th><td class="vc-num">1160px</td></tr>
       <tr><th scope="row"><code>--wide</code></th><td class="vc-num">1400px</td></tr>
     </tbody>
   </table>
@@ -103,7 +163,8 @@
   </table>
   </div>
 </div>
-<p>Containers add fluid side gutters (16–40&nbsp;px, <code>--vc-gutter</code>). Custom properties can't be used inside media queries, so the breakpoints are documented values. They are also exported to <code>dist/tokens.json</code> and the Tailwind theme.</p>
+<p>Containers add side gutters that grow with the window, from 16 to 40&nbsp;px (<code>--vc-gutter</code>); the band and the decision bar use the same gutters, so their content lines up with the page's. Custom properties can't be read inside media queries, so the breakpoints are values to copy; <code>dist/tokens.json</code> and the Tailwind theme carry them too.</p>
+<p>Some parts change their layout below a width of their own. Below 480&nbsp;px a bar's label stands above its track. Below 900&nbsp;px the guide's list of chapters becomes a strip of numbered squares. On a phone, the run's steps scroll inside the band with the current one in view, and a wide table scrolls inside <code>.vc-table-wrap</code>. Every page reflows at 320&nbsp;px without scrolling sideways.</p>
 
 <h2 id="layout-primitives">Layout primitives</h2>
 <h3 id="stack-vertical-rhythm">Stack: vertical rhythm</h3>
@@ -113,29 +174,49 @@
   <div class="vc-skeleton" style="height:2.5rem"></div>
   <div class="vc-skeleton" style="height:2.5rem"></div>
 </div>
-</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-95"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-stack&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--vc-stack-gap: var(--vc-space-3)&quot;</span><span class="tk-punct">&gt;</span>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-102"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-stack&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--vc-stack-gap: var(--vc-space-3)&quot;</span><span class="tk-punct">&gt;</span>
   <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-skeleton&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;height:2.5rem&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
   <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-skeleton&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;height:2.5rem&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
   <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-skeleton&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;height:2.5rem&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-95" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-102" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
 <h3 id="cluster-things-in-a-row-that-wrap">Cluster: things in a row that wrap</h3>
 <div class="doc-demo doc-demo--block"><div class="doc-demo__preview">
 <div class="vc-cluster">
-  <span class="vc-tag vc-tag--fjord">Procurement</span>
-  <span class="vc-tag vc-tag--teal">Supply chain</span>
-  <span class="vc-tag vc-tag--lilac">GenAI</span>
-  <span class="vc-tag vc-tag--honey">Operations</span>
-  <span class="vc-tag vc-tag--sage">Power BI</span>
+  <span class="vc-tag">Procurement</span>
+  <span class="vc-tag">Supply chain</span>
+  <span class="vc-tag">Agentic AI</span>
+  <span class="vc-tag">Operations</span>
+  <span class="vc-tag">Power BI</span>
 </div>
-</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-96"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-cluster&quot;</span><span class="tk-punct">&gt;</span>
-  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag vc-tag--fjord&quot;</span><span class="tk-punct">&gt;</span>Procurement<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
-  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag vc-tag--teal&quot;</span><span class="tk-punct">&gt;</span>Supply chain<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
-  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag vc-tag--lilac&quot;</span><span class="tk-punct">&gt;</span>GenAI<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
-  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag vc-tag--honey&quot;</span><span class="tk-punct">&gt;</span>Operations<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
-  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag vc-tag--sage&quot;</span><span class="tk-punct">&gt;</span>Power BI<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-96" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-103"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-cluster&quot;</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag&quot;</span><span class="tk-punct">&gt;</span>Procurement<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag&quot;</span><span class="tk-punct">&gt;</span>Supply chain<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag&quot;</span><span class="tk-punct">&gt;</span>Agentic AI<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag&quot;</span><span class="tk-punct">&gt;</span>Operations<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag&quot;</span><span class="tk-punct">&gt;</span>Power BI<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-103" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
 <h3 id="grid-responsive-columns">Grid: responsive columns</h3>
-<p><code>.vc-grid</code> fits as many columns as there is room for, never narrower than <code>--vc-grid-min</code>. <code>.vc-grid--2/3/4</code> fix the number of columns and collapse on small screens. <code>.vc-grid-12</code> with <code>.vc-span-1…12</code> gives a classic 12-column grid from 768&nbsp;px.</p>
+<p><code>.vc-grid</code> fits as many columns as there is room for, none narrower than <code>--vc-grid-min</code>. <code>.vc-grid--2</code>, <code>--3</code> and <code>--4</code> fix the number of columns and collapse on small screens. <code>.vc-grid-12</code> gives a 12-column grid from 768&nbsp;px, where <code>.vc-span-1</code> to <code>.vc-span-12</code> set how many columns a child takes; below 768&nbsp;px every child takes the full width.</p>
+<div class="doc-demo doc-demo--block"><div class="doc-demo__preview">
+<div class="vc-grid-12 doc-span-grid">
+  <div class="vc-span-12">12</div>
+  <div class="vc-span-6">6</div><div class="vc-span-6">6</div>
+  <div class="vc-span-4">4</div><div class="vc-span-8">8</div>
+  <div class="vc-span-3">3</div><div class="vc-span-9">9</div>
+  <div class="vc-span-2">2</div><div class="vc-span-10">10</div>
+  <div class="vc-span-5">5</div><div class="vc-span-7">7</div>
+  <div class="vc-span-11">11</div><div class="vc-span-1">1</div>
+</div>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-104"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-grid-12 doc-span-grid&quot;</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-12&quot;</span><span class="tk-punct">&gt;</span>12<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-6&quot;</span><span class="tk-punct">&gt;</span>6<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-6&quot;</span><span class="tk-punct">&gt;</span>6<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-4&quot;</span><span class="tk-punct">&gt;</span>4<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-8&quot;</span><span class="tk-punct">&gt;</span>8<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-3&quot;</span><span class="tk-punct">&gt;</span>3<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-9&quot;</span><span class="tk-punct">&gt;</span>9<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-2&quot;</span><span class="tk-punct">&gt;</span>2<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-10&quot;</span><span class="tk-punct">&gt;</span>10<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-5&quot;</span><span class="tk-punct">&gt;</span>5<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-7&quot;</span><span class="tk-punct">&gt;</span>7<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-11&quot;</span><span class="tk-punct">&gt;</span>11<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-span-1&quot;</span><span class="tk-punct">&gt;</span>1<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-104" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+<p><code>.vc-section</code> gives a band of the page its space above and below (<code>--vc-section-space</code>), <code>.vc-flow</code> spaces running content by <code>--vc-flow-space</code> without a flex box, and <code>.vc-center</code> centres anything in both directions.</p>
 <div class="doc-demo doc-demo--block"><div class="doc-demo__preview">
 <div class="vc-grid" style="--vc-grid-min: 9rem; --vc-grid-gap: var(--vc-space-3)">
   <div class="vc-card vc-card--flat"><div class="vc-card__body">One</div></div>
@@ -143,53 +224,160 @@
   <div class="vc-card vc-card--flat"><div class="vc-card__body">Three</div></div>
   <div class="vc-card vc-card--flat"><div class="vc-card__body">Four</div></div>
 </div>
-</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-97"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-grid&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--vc-grid-min: 9rem; --vc-grid-gap: var(--vc-space-3)&quot;</span><span class="tk-punct">&gt;</span>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-105"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-grid&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--vc-grid-min: 9rem; --vc-grid-gap: var(--vc-space-3)&quot;</span><span class="tk-punct">&gt;</span>
   <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card vc-card--flat&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card__body&quot;</span><span class="tk-punct">&gt;</span>One<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
   <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card vc-card--flat&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card__body&quot;</span><span class="tk-punct">&gt;</span>Two<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
   <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card vc-card--flat&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card__body&quot;</span><span class="tk-punct">&gt;</span>Three<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
   <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card vc-card--flat&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card__body&quot;</span><span class="tk-punct">&gt;</span>Four<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-97" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
-<h3 id="split-sidebar-and-main">Split: sidebar and main</h3>
-<p><code>.vc-split</code> puts a side pane (<code>--vc-split-side</code>, default 18rem) next to a fluid main pane and stacks them when the main pane would get too narrow. No media query needed.</p>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-105" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+<h3 id="split-side-and-main">Split: side and main</h3>
+<p><code>.vc-split</code> puts a side pane (<code>--vc-split-side</code>, 18&nbsp;rem unless you set it) beside a main pane that takes the rest, and stacks them when the main pane would get too narrow. No media query needed.</p>
 <div class="doc-demo doc-demo--block"><div class="doc-demo__preview">
 <div class="vc-split" style="--vc-split-side: 12rem; --vc-split-gap: var(--vc-space-4)">
-  <div class="vc-card vc-card--tinted"><div class="vc-card__body">Side</div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body">Main content takes the remaining width and wraps below the side pane on narrow screens.</div></div>
+  <div class="vc-card vc-card--flat"><div class="vc-card__body">Side</div></div>
+  <div class="vc-card"><div class="vc-card__body">The main pane takes the remaining width and wraps below the side pane on narrow screens.</div></div>
 </div>
-</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-98"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-split&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--vc-split-side: 12rem; --vc-split-gap: var(--vc-space-4)&quot;</span><span class="tk-punct">&gt;</span>
-  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card vc-card--tinted&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card__body&quot;</span><span class="tk-punct">&gt;</span>Side<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
-  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card vc-card--flat&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card__body&quot;</span><span class="tk-punct">&gt;</span>Main content takes the remaining width and wraps below the side pane on narrow screens.<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
-<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-98" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-106"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-split&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--vc-split-side: 12rem; --vc-split-gap: var(--vc-space-4)&quot;</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card vc-card--flat&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card__body&quot;</span><span class="tk-punct">&gt;</span>Side<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-card__body&quot;</span><span class="tk-punct">&gt;</span>The main pane takes the remaining width and wraps below the side pane on narrow screens.<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-106" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+<h3 id="screen">Screen: a prototype on one screen</h3>
+<p><code>.vc-screen</code> lays out a prototype's single screen in the order above: the band, then <code>.vc-screen__main</code> with the claim and its key figures in <code>.vc-screen__head</code>, the exhibits in <code>.vc-screen__body</code> and the decision bar, then the byline in <code>.vc-screen__foot</code>. On a desk the screen is as high as the window, and only the exhibits scroll, inside the body, which <code>vici.js</code> makes reachable by keyboard while it scrolls. From 1200&nbsp;px two exhibits stand side by side at 7:5, and <code>--vc-screen-split</code> sets another split, such as <code>minmax(0, 5fr) minmax(0, 7fr)</code>; narrower, where bars would have no room, they stand one above the other. A lone exhibit takes the body's width. Narrower than 1000&nbsp;px or lower than 600&nbsp;px the screen flows as a page, and the foot comes last. The app, dashboard and blank starters are built on it; put the class on <code>&lt;body&gt;</code>.</p>
+<div class="doc-demo doc-demo--flush"><div class="doc-demo__preview">
+<div class="vc-screen" style="height: 32rem">
+  <div class="vc-header" style="position: relative">
+    <div class="vc-header__inner">
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--truck" aria-hidden="true"></span>Freight audit</span>
+      <span class="vc-tag vc-tag--lg">SIMULATION</span>
+    </div>
+  </div>
+  <div class="vc-screen__main">
+    <div class="vc-screen__head">
+      <div>
+        <h4 class="vc-claim">Fuel surcharges are <mark>€21,300</mark>.</h4>
+        <p>An AI agent checked 312 synthetic carrier invoices against their contracts.</p>
+      </div>
+      <div class="vc-figures">
+        <div class="vc-stat" data-vc-kpi="Money recovered"><span class="vc-stat__label">Money recovered</span><span class="vc-stat__value">€12,400</span><span class="vc-stat__note">of €48,200 flagged</span></div>
+      </div>
+    </div>
+    <div class="vc-screen__body">
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 3.1</span>Overcharges flagged by kind of charge, in euros</figcaption>
+        <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Overcharges flagged: fuel surcharge €21,300, waiting time €14,900, extra services €8,400, rates above the contract €3,600">
+          <div class="vc-bars__row is-point"><span class="vc-bars__label">Fuel surcharge</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 71"></span></span><span class="vc-bars__value">€21,300</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Waiting time</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 49.7"></span></span><span class="vc-bars__value">€14,900</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Extra services</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 28"></span></span><span class="vc-bars__value">€8,400</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Rate above the contract</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 12"></span></span><span class="vc-bars__value">€3,600</span></div>
+          <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>10,000</span><span>20,000</span><span>30,000</span></div>
+        </div>
+        <p class="vc-exhibit__source">Source: the sample's 312 synthetic invoices and the four carrier contracts they are checked against.</p>
+      </figure>
+    </div>
+    <div class="vc-turn" role="region" aria-label="Your turn">
+      <p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Dispute the fuel surcharges?</p>
+      <button type="button" class="vc-button">Dispute €21,300</button>
+    </div>
+  </div>
+  <div class="vc-screen__foot">
+    <p class="vc-byline">
+  <span class="vc-byline__label">Built by</span>
+  <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+    <span class="vc-avatar vc-avatar--xs"><img src="../assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-byline__name">Victor Pflüger</span>
+    <img class="vc-platform-mark" src="../assets/marks/linkedin.png" alt="" width="840" height="779">
+    <span class="vc-visually-hidden"> on LinkedIn</span>
+  </a>
+  <span class="vc-tooltip-anchor">
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+    <span class="vc-tooltip" aria-hidden="true">Website</span>
+  </span>
+</p>
+    <span>Sample data</span>
+  </div>
+</div>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-107"><span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-screen&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;height: 32rem&quot;</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-header&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;position: relative&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-header__inner&quot;</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-header__brand&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-icon vc-icon--truck&quot;</span> <span class="tk-attr">aria-hidden</span>=<span class="tk-str">&quot;true&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>Freight audit<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag vc-tag--lg&quot;</span><span class="tk-punct">&gt;</span>SIMULATION<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-screen__main&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-screen__head&quot;</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+        <span class="tk-punct">&lt;</span><span class="tk-tag">h4</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-claim&quot;</span><span class="tk-punct">&gt;</span>Fuel surcharges are <span class="tk-punct">&lt;</span><span class="tk-tag">mark</span><span class="tk-punct">&gt;</span>€21,300<span class="tk-punct">&lt;/</span><span class="tk-tag">mark</span><span class="tk-punct">&gt;</span>.<span class="tk-punct">&lt;/</span><span class="tk-tag">h4</span><span class="tk-punct">&gt;</span>
+        <span class="tk-punct">&lt;</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span>An AI agent checked 312 synthetic carrier invoices against their contracts.<span class="tk-punct">&lt;/</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-figures&quot;</span><span class="tk-punct">&gt;</span>
+        <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-stat&quot;</span> <span class="tk-attr">data-vc-kpi</span>=<span class="tk-str">&quot;Money recovered&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-stat__label&quot;</span><span class="tk-punct">&gt;</span>Money recovered<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-stat__value&quot;</span><span class="tk-punct">&gt;</span>€12,400<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-stat__note&quot;</span><span class="tk-punct">&gt;</span>of €48,200 flagged<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-screen__body&quot;</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">figure</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-exhibit&quot;</span><span class="tk-punct">&gt;</span>
+        <span class="tk-punct">&lt;</span><span class="tk-tag">figcaption</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-exhibit__no&quot;</span><span class="tk-punct">&gt;</span>Exhibit 3.1<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>Overcharges flagged by kind of charge, in euros<span class="tk-punct">&lt;/</span><span class="tk-tag">figcaption</span><span class="tk-punct">&gt;</span>
+        <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--vc-bars-ticks: 3&quot;</span> <span class="tk-attr">role</span>=<span class="tk-str">&quot;img&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Overcharges flagged: fuel surcharge €21,300, waiting time €14,900, extra services €8,400, rates above the contract €3,600&quot;</span><span class="tk-punct">&gt;</span>
+          <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__row is-point&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__label&quot;</span><span class="tk-punct">&gt;</span>Fuel surcharge<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__track&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__bar&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--value: 71&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__value&quot;</span><span class="tk-punct">&gt;</span>€21,300<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+          <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__row&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__label&quot;</span><span class="tk-punct">&gt;</span>Waiting time<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__track&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__bar&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--value: 49.7&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__value&quot;</span><span class="tk-punct">&gt;</span>€14,900<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+          <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__row&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__label&quot;</span><span class="tk-punct">&gt;</span>Extra services<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__track&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__bar&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--value: 28&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__value&quot;</span><span class="tk-punct">&gt;</span>€8,400<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+          <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__row&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__label&quot;</span><span class="tk-punct">&gt;</span>Rate above the contract<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__track&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__bar&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--value: 12&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__value&quot;</span><span class="tk-punct">&gt;</span>€3,600<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+          <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__axis&quot;</span> <span class="tk-attr">aria-hidden</span>=<span class="tk-str">&quot;true&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>0<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>10,000<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>20,000<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>30,000<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+        <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+        <span class="tk-punct">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-exhibit__source&quot;</span><span class="tk-punct">&gt;</span>Source: the sample's 312 synthetic invoices and the four carrier contracts they are checked against.<span class="tk-punct">&lt;/</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;/</span><span class="tk-tag">figure</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-turn&quot;</span> <span class="tk-attr">role</span>=<span class="tk-str">&quot;region&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Your turn&quot;</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-turn__text&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">strong</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-turn__title&quot;</span><span class="tk-punct">&gt;</span>Your turn<span class="tk-punct">&lt;/</span><span class="tk-tag">strong</span><span class="tk-punct">&gt;</span>Dispute the fuel surcharges?<span class="tk-punct">&lt;/</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;button&quot;</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-button&quot;</span><span class="tk-punct">&gt;</span>Dispute €21,300<span class="tk-punct">&lt;/</span><span class="tk-tag">button</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-screen__foot&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-byline&quot;</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-byline__label&quot;</span><span class="tk-punct">&gt;</span>Built by<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">a</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-byline__person&quot;</span> <span class="tk-attr">href</span>=<span class="tk-str">&quot;https://www.linkedin.com/in/victorpflueger&quot;</span> <span class="tk-attr">rel</span>=<span class="tk-str">&quot;author&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-avatar vc-avatar--xs&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">img</span> <span class="tk-attr">src</span>=<span class="tk-str">&quot;../assets/brand/portrait-96.jpg&quot;</span> <span class="tk-attr">alt</span>=<span class="tk-str">&quot;&quot;</span> <span class="tk-attr">width</span>=<span class="tk-str">&quot;96&quot;</span> <span class="tk-attr">height</span>=<span class="tk-str">&quot;96&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-byline__name&quot;</span><span class="tk-punct">&gt;</span>Victor Pflüger<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">img</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-platform-mark&quot;</span> <span class="tk-attr">src</span>=<span class="tk-str">&quot;../assets/marks/linkedin.png&quot;</span> <span class="tk-attr">alt</span>=<span class="tk-str">&quot;&quot;</span> <span class="tk-attr">width</span>=<span class="tk-str">&quot;840&quot;</span> <span class="tk-attr">height</span>=<span class="tk-str">&quot;779&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-visually-hidden&quot;</span><span class="tk-punct">&gt;</span> on LinkedIn<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">a</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tooltip-anchor&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">a</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-byline__icon&quot;</span> <span class="tk-attr">href</span>=<span class="tk-str">&quot;https://victorpflueger.github.io/VIP/index.html&quot;</span> <span class="tk-attr">rel</span>=<span class="tk-str">&quot;author&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Victor Pflüger's website&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-icon vc-icon--globe&quot;</span> <span class="tk-attr">aria-hidden</span>=<span class="tk-str">&quot;true&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">a</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tooltip&quot;</span> <span class="tk-attr">aria-hidden</span>=<span class="tk-str">&quot;true&quot;</span><span class="tk-punct">&gt;</span>Website<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>Sample data<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-107" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
 
 <h2 id="utility-classes">Utility classes</h2>
-<p>Single-purpose classes for the cases where a component would be too much. They live in the last cascade layer, so they win over component styles.</p>
+<p>Single-purpose classes for when a component would be too much. They sit in the last cascade layer, so they win over the components' styles.</p>
 <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+  <caption>The utility classes</caption>
   <thead><tr><th scope="col">Classes</th><th scope="col">Effect</th></tr></thead>
   <tbody>
-    <tr><td><code>.vc-display</code> <code>.vc-h1</code>…<code>.vc-h6</code> <code>.vc-lead</code> <code>.vc-caption</code></td><td>Text styles, independent of the element (see <a href="../guidelines/typography.html#text-styles">Typography</a>)</td></tr>
-    <tr><td><code>.vc-text-xs</code> <code>-sm</code> <code>-md</code> <code>-lg</code></td><td>Font size from the type scale</td></tr>
-    <tr><td><code>.vc-text-muted</code> <code>.vc-text-subtle</code> <code>.vc-text-accent</code></td><td>Secondary, tertiary and brand-coloured text</td></tr>
+    <tr><td><code>.vc-display</code> <code>.vc-h1</code>…<code>.vc-h6</code> <code>.vc-lead</code> <code>.vc-caption</code></td><td>Text styles on any element (see <a href="../guidelines/typography.html#text-styles">Typography</a>)</td></tr>
+    <tr><td><code>.vc-text-xs</code> <code>.vc-text-sm</code> <code>.vc-text-md</code> <code>.vc-text-lg</code></td><td>A size from the type scale</td></tr>
+    <tr><td><code>.vc-text-muted</code> <code>.vc-text-subtle</code> <code>.vc-text-accent</code></td><td>Secondary, tertiary and accent text</td></tr>
     <tr><td><code>.vc-mono</code> <code>.vc-tabular</code> <code>.vc-medium</code> <code>.vc-semibold</code></td><td>Monospace, tabular figures, weights</td></tr>
     <tr><td><code>.vc-balance</code> <code>.vc-truncate</code> <code>.vc-nowrap</code> <code>.vc-align-center</code> <code>.vc-align-end</code></td><td>Balanced wrapping, one line with an ellipsis, no wrapping, alignment</td></tr>
-    <tr><td><code>.vc-prose</code></td><td>Long-form text: line length, rhythm, hexagon bullets</td></tr>
-    <tr><td><code>.vc-surface</code> <code>.vc-surface-subtle</code></td><td>Card and subtle backgrounds</td></tr>
-    <tr><td><code>.vc-surface-inverse</code></td><td>A section in the opposite theme: dark on a light page, light on a dark one</td></tr>
-    <tr><td><code>.vc-tint-merlot</code> … <code>.vc-tint-lilac</code></td><td>Pastel section; stays light in both themes (see <a href="../start/theming.html#pastel-sections">Theming</a>)</td></tr>
-    <tr><td><code>.vc-bg-honeycomb</code></td><td>Honeycomb line pattern</td></tr>
-    <tr><td><code>.vc-rounded</code> <code>.vc-border</code> <code>.vc-shadow-sm</code> <code>-md</code> <code>-lg</code></td><td>Radius, border and elevation</td></tr>
+    <tr><td><code>.vc-mark</code></td><td>The highlighter, on words that aren't a <code>&lt;mark&gt;</code></td></tr>
+    <tr><td><code>.vc-prose</code></td><td>Long-form text: line length, rhythm, square bullets</td></tr>
+    <tr><td><code>.vc-surface</code> <code>.vc-surface-subtle</code></td><td>The surface or the subtle ground</td></tr>
+    <tr><td><code>.vc-surface-inverse</code></td><td>A section in the other theme: dark on a light page, light on a dark one (see <a href="../start/theming.html#theme-islands">Theming</a>)</td></tr>
+    <tr><td><code>.vc-border</code> <code>.vc-shadow-lg</code></td><td>A rule round a box; the shadow of what floats (see <a href="../guidelines/form.html#shadow">Form</a>)</td></tr>
     <tr><td><code>.vc-hide</code> <code>.vc-hide-mobile</code> <code>.vc-hide-desktop</code></td><td>Hide always, below 768&nbsp;px, or from 768&nbsp;px</td></tr>
-    <tr><td><code>.vc-when-light</code> <code>.vc-when-dark</code></td><td>Show only in one page theme, e.g. the moon and sun of a theme toggle</td></tr>
+    <tr><td><code>.vc-when-light</code> <code>.vc-when-dark</code></td><td>Show only in one page theme, such as the moon and the sun of a theme toggle</td></tr>
     <tr><td><code>.vc-visually-hidden</code> <code>.vc-skip-link</code></td><td>Text for screen readers only; a skip link that appears on focus</td></tr>
   </tbody>
 </table></div>
 
 <h2 id="density">Density</h2>
-<p>Components default to a comfortable density: 40&nbsp;px controls and 16–20&nbsp;px card padding. For data-heavy screens, use the small control size (<code>--sm</code> modifiers, 32&nbsp;px), <code>.vc-table--compact</code> and a <code>--vc-space-3</code> grid gap. Don't go below 32&nbsp;px for anything clickable on a touch screen. 44&nbsp;px is the comfortable minimum for touch targets.</p>
-<p>At the default size every target takes at least 40&nbsp;px each way, also where the control draws smaller: a segmented option's radio covers the control's padding around it, a switch's label reaches above and below its track, a slider's box is centred on its thumb, the summary that opens a chart's numbers and the live-run dialog's acknowledgement reach above and below their line. Each gives the extra space back to the layout. <code>scripts/check-targets.mjs</code> measures them.</p>
+<p>Parts default to a comfortable density: 40&nbsp;px controls and 20&nbsp;px of padding in a card. For a screen full of data, use the small size of a control (the <code>--sm</code> modifiers, 32&nbsp;px), <code>.vc-table--compact</code> and a grid gap of <code>--vc-space-3</code>. Nothing clickable on a touch screen goes below 32&nbsp;px, and 44&nbsp;px is the comfortable minimum for a finger.</p>
+<p>At the default size every target takes at least 40&nbsp;px each way, also where the control draws smaller: a segmented option's radio covers the control's padding around it, a switch's label reaches above and below its track, a slider's box is centred on its thumb, and the summary that opens a chart's numbers and the live-run dialog's acknowledgement reach above and below their line. Each gives the extra space back to the layout. <code>scripts/check-targets.mjs</code> measures them.</p>
 
-<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../guidelines/hexagon.html" rel="prev"><span class="vc-caption">Previous</span><span>Hexagon geometry</span></a><a class="doc-pager__link doc-pager__link--next" href="../guidelines/elevation.html" rel="next"><span class="vc-caption">Next</span><span>Elevation &amp; surfaces</span></a></nav>
+<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../guidelines/form.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Form</span></a><a class="doc-pager__link doc-pager__link--next" href="../guidelines/motion.html" rel="next"><span class="doc-pager__dir">Next</span><span>Motion</span></a></nav>
       </article>
-<nav class="doc-toc" aria-label="On this page"><p class="vc-sidenav__title">On this page</p><ul><li><a href="#spacing-scale">Spacing scale</a></li><li><a href="#containers-and-breakpoints">Containers and breakpoints</a></li><li><a href="#layout-primitives">Layout primitives</a></li><li><a href="#utility-classes">Utility classes</a></li><li><a href="#density">Density</a></li></ul></nav>
+<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#the-screen">A screen, top to bottom</a></li><li><a href="#spacing-scale">Spacing scale</a></li><li><a href="#containers-and-breakpoints">Containers and breakpoints</a></li><li><a href="#layout-primitives">Layout primitives</a></li><li><a href="#utility-classes">Utility classes</a></li><li><a href="#density">Density</a></li></ul></nav>
     </main>
   </div>
 
@@ -205,13 +393,30 @@
     <span class="vc-visually-hidden"> on LinkedIn</span>
   </a>
   <span class="vc-tooltip-anchor">
-    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
     <span class="vc-tooltip" aria-hidden="true">Website</span>
   </span>
 </p>
-        <span>Vici Design System v1.0.0 · code under the <a href="../start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
+        <span>Vici Design System v2.0.0 · code under the <a href="../start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
       </div>
     </div>
   </footer>
+
+  <dialog class="vc-dialog doc-search" id="doc-search" aria-labelledby="doc-search-label" data-doc-index="../assets/docs/search-index.js" data-doc-root="../">
+    <div class="doc-search__head">
+      <label class="doc-search__label" id="doc-search-label" for="doc-search-field">Search the docs</label>
+      <span class="vc-tooltip-anchor">
+        <button type="button" class="vc-icon-button" data-vc-close aria-labelledby="doc-tip-search-close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-search-close">Close</span>
+      </span>
+    </div>
+    <div class="doc-search__field">
+      <span class="vc-icon vc-icon--search" aria-hidden="true"></span>
+      <input class="vc-input" id="doc-search-field" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="doc-search-results" aria-describedby="doc-search-status" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="vc-stat, --vc-highlight or colour">
+    </div>
+    <p class="doc-search__status" id="doc-search-status" role="status">A page, a section, a class or a token, by its name.</p>
+    <ul class="doc-search__results" id="doc-search-results" role="listbox" aria-label="Results"></ul>
+    <p class="doc-search__none" hidden>Every class is listed on <a href="../components/classes.html">Classes A–Z</a>, and every token on <a href="../start/tokens.html#all-tokens">Tokens</a>.</p>
+  </dialog>
 </body>
 </html>

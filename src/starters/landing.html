@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Victor Pflüger · Vici landing starter</title>
-  <meta name="description" content="Personal landing page built with the Vici design system.">
+  <meta name="description" content="Agentic-AI prototypes, demos and challenges by Victor Pflüger, a consultant for data science and AI.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="{{root}}assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- Vici: point these lines at your copy of dist/ (vici/dist/ beside this page) -->
   <link rel="stylesheet" href="{{root}}dist/vici.css">
-  <script>try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="{{root}}dist/vici-theme.js"></script>
   <script src="{{root}}dist/vici.js" defer></script>
   <!-- Profiles in structured data, so search engines connect them to the name (Brand → Byline and profile links) -->
   <script type="application/ld+json">
@@ -21,23 +22,77 @@
   }
   </script>
   <style>
-    .landing-hero { padding-block: clamp(4rem, 9vw, 8rem) clamp(3rem, 7vw, 6rem); }
-    .landing-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: center; gap: var(--vc-space-12); }
-    .landing-hero__portrait { justify-self: center; }
-    .landing-hero__portrait .vc-avatar { --vc-avatar-size: clamp(10rem, 22vw, 15rem); font-size: clamp(3rem, 7vw, 4.5rem); font-family: var(--vc-font-display); }
-    @media (max-width: 799px) { .landing-hero__grid { grid-template-columns: minmax(0, 1fr); } .landing-hero__portrait { justify-self: start; order: -1; } }
-    .landing-section-head { max-width: 40rem; margin-bottom: var(--vc-space-8); }
-    .landing-section-head h2 { margin-bottom: var(--vc-space-3); }
+    /* The page's layout only; every part is a Vici component. A cover on the merlot field beside Exhibit 1 of the
+       work, like a deck's title slide: its words stay in view while the exhibit scrolls past. Then the topics and
+       the experience, each with its head on the cover's column and its body on the exhibit's, and a close on the
+       merlot field again. Everything keeps to the band's measure: on a wide screen the words start where the band's
+       start and the fields run on to the window's edges. The gutter is Vici's, clamp(1rem, 4vw, 2.5rem). */
+    .hero, .part, .close, .foot {
+      --_g: clamp(1rem, 4vw, 2.5rem);
+      --_edge: max(var(--_g), calc((100% - var(--vc-container-wide)) / 2));
+    }
+    .vc-header__brand > svg { height: 1.75rem; }
+    .hero { display: grid; grid-template-columns: var(--_edge) minmax(0, 5fr) minmax(0, 7fr) var(--_edge); }
+    .cover { grid-column: 1 / 3; display: grid; grid-template-columns: subgrid; gap: 0; padding: 0; }   /* the band's own gap would shift the subgrid's lines */
+    .cover__in,
+    .close { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--vc-space-6); }
+    .cover__in { grid-column: 2; align-self: start; position: sticky; top: var(--vc-band-height); box-sizing: border-box; min-height: calc(100dvh - var(--vc-band-height)); gap: var(--vc-space-8); padding: var(--vc-space-12) var(--_g) var(--vc-space-12) 0; }
+    /* The cover is a deck's title slide: its claim grows past the type ramp's top step to fill the merlot field
+       (up to 96 px), and keeps to 11 characters a line so that it stays a block beside the exhibit. */
+    .cover .vc-claim { margin: 0; max-width: 11ch; font-size: clamp(2.25rem, 0.25rem + 6vw, 6rem); line-height: 1.04; hyphens: auto; }
+    .cover p,
+    .close p { max-width: 36ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
+    .work { grid-column: 3 / 5; display: grid; grid-template-columns: subgrid; align-content: start; padding-block: var(--vc-space-8); }
+    .work > .vc-exhibit { grid-column: 1; margin-inline-start: var(--_g); }
+    .work tbody th { width: 9rem; vertical-align: top; color: var(--vc-text-muted); font-weight: var(--vc-weight-semibold); }
+    .work td { vertical-align: top; }
+    /* a prototype's name and what it is: side by side on a wide screen, the name above it where room is short */
+    .proto { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vc-space-1) var(--vc-space-6); }
+    .proto > a { font-weight: var(--vc-weight-semibold); }
+    .work tr.group > * { border-top: var(--vc-stroke-thin) solid var(--vc-border); }
+    .part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; padding: clamp(5rem, 2.5rem + 6vw, 9rem) var(--_edge) clamp(3rem, 1.5rem + 3vw, 5rem); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .part__head { padding-inline-end: var(--_g); }
+    .part__body { padding-inline-start: var(--_g); }
+    .part h2,
+    .close h2 { margin: 0; font-size: var(--vc-font-size-5xl); line-height: 1.08; }
+    .part__head p { max-width: 36ch; margin: var(--vc-space-4) 0 0; color: var(--vc-text-muted); }
+    .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr)); margin: 0; padding: 0; list-style: none; border-top: var(--vc-stroke-thin) solid var(--vc-text); }
+    .topics > li { display: flex; align-items: center; gap: var(--vc-space-3); margin: 0; padding: var(--vc-space-4) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); font-size: var(--vc-font-size-lg); font-weight: var(--vc-weight-semibold); }
+    .topics .vc-icon { color: var(--vc-text-muted); }
+    .part .vc-timeline { margin: 0; }
+    .close { padding: clamp(4rem, 1.5rem + 5vw, 8rem) var(--_edge); }
+    .close h2 { color: var(--vc-on-band); font-size: var(--vc-font-size-6xl); }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--vc-space-6); padding-inline: var(--_edge); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    .foot > * { margin: 0; }
+    @media (min-width: 1200px) {
+      .proto { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+    }
+    @media (max-width: 999.98px) {
+      .hero { grid-template-columns: var(--_edge) minmax(0, 1fr) var(--_edge); }
+      .cover,
+      .work { grid-column: 1 / -1; }
+      .cover__in { position: static; min-height: 0; padding-inline-end: 0; }
+      .work > .vc-exhibit { grid-column: 2; margin-inline-start: 0; }
+      .work tbody th { width: auto; }
+      .part { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-8); }
+      .part__head,
+      .part__body { padding-inline: 0; }
+    }
+    @media (max-width: 39.99em) {
+      .work :is(th, td) { padding-inline: var(--vc-space-2); }
+      .work :is(thead th:first-child, tbody th) { padding-inline-start: 0; }
+      .work :is(thead th:last-child, td) { padding-inline-end: 0; }
+    }
   </style>
 </head>
 <body>
   <a class="vc-skip-link" href="#main">Skip to content</a>
   <header class="vc-header">
-    <div class="vc-header__inner" style="--vc-header-max: var(--vc-container-content)">
+    <div class="vc-header__inner">
       <a class="vc-header__brand" href="#"><!-- @vertex-mark -->Victor Pflüger</a>
       <nav class="vc-header__nav" aria-label="Main">
-        <a href="#topics">Topics</a>
         <a href="#work">Work</a>
+        <a href="#topics">Topics</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -55,109 +110,93 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="landing-hero">
-      <div class="vc-container landing-hero__grid">
-        <div>
-          <h1 class="vc-display" style="margin-bottom: var(--vc-space-5)">Hello, I'm Victor.</h1>
-          <p class="vc-lead" style="max-width: 34rem; margin-bottom: var(--vc-space-8)">A short introduction in one or two sentences: who you are, what you help with and for whom. Replace this text with your own.</p>
+    <div class="hero">
+      <!-- Example text: replace the claim and the introduction with your own -->
+      <section class="cover vc-band" aria-labelledby="claim">
+        <div class="cover__in">
+          <h1 class="vc-claim" id="claim">Agentic-AI prototypes, <mark>built to be shown</mark>.</h1>
+          <p>I’m Victor Pflüger, a consultant for data science and AI.</p>
           <div class="vc-cluster">
-            <a class="vc-button vc-button--lg" href="#contact">Get in touch <span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span></a>
-            <a class="vc-button vc-button--lg vc-button--ghost" href="#work">Selected work</a>
+            <a class="vc-button vc-button--lg" href="#work">See the work</a>
+            <a class="vc-button vc-button--secondary vc-button--lg" href="#contact">Get in touch</a>
           </div>
         </div>
-        <div class="landing-hero__portrait">
-          <span class="vc-avatar"><img src="{{root}}assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
-        </div>
-      </div>
-    </section>
-
-    <section class="vc-section" id="topics" aria-labelledby="topics-title">
-      <div class="vc-container">
-        <div class="vc-grid vc-grid--2" style="align-items: center">
-          <div class="landing-section-head">
-            <h2 id="topics-title">One cell per topic</h2>
-            <p class="vc-text-muted">Put the subjects you want to be found for into the honeycomb. Replace the six example labels with your own and keep an even number of columns.</p>
+      </section>
+      <section class="work" id="work" aria-label="Work">
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 1</span>Twelve prototypes and one showcase, by topic</figcaption>
+          <div class="vc-table-wrap">
+            <table class="vc-table">
+              <thead><tr><th scope="col">Topic</th><th scope="col">Prototype</th></tr></thead>
+              <tbody>
+                <tr class="group"><th scope="rowgroup" rowspan="3">Procurement</th><td><div class="proto"><a href="https://victorpflueger.github.io/PROC-Rebate-Hunter/">Rebate Hunter</a><span>Procurement Rebate Hunter</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/PROC-price-variance/">Price Variance Agent</a><span>Procurement price variance</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/PROC-data-quality/">Data Quality Agent</a><span>Procurement data quality</span></div></td></tr>
+                <tr class="group"><th scope="rowgroup" rowspan="3">Strategy</th><td><div class="proto"><a href="https://victorpflueger.github.io/BMC-challenger/">Business Model Canvas Challenger</a><span>Find where a business model breaks, and rebuild it</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/SWOT-challenger/">SWOT Challenger</a><span>Strengths, weaknesses, opportunities and threats, put to the test</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/PESTEL-challenger/">PESTEL Challenger</a><span>Outside forces, put to the test</span></div></td></tr>
+                <tr class="group"><th scope="rowgroup" rowspan="2">Public sector</th><td><div class="proto"><a href="https://victorpflueger.github.io/dutyradar/">Duty Radar</a><span>Find, cluster and price duties</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/sovereigntyassessment/">Sovereignty Assessment</a><span>Digital sovereignty of German public services</span></div></td></tr>
+                <tr class="group"><th scope="rowgroup" rowspan="2">Rail</th><td><div class="proto"><a href="https://victorpflueger.github.io/physicalAI-scheduler/">Timetable Translator</a><span>Two timetables, one truth</span></div></td></tr>
+                <tr><td><div class="proto"><a href="https://victorpflueger.github.io/mobilitychallenge/">Dispatch Lab</a><span>T-Brain Mobility Challenge</span></div></td></tr>
+                <tr class="group"><th scope="row">Supply chain</th><td><div class="proto"><a href="https://victorpflueger.github.io/supply-chain-navigator/">Navigator</a><span>Supply Chain Disruption Navigator</span></div></td></tr>
+                <tr class="group is-point"><th scope="row">Logistics</th><td><div class="proto"><a href="https://victorpflueger.github.io/physicalAI-repacking/">Repack Pilot</a><span>Physical AI repacking showcase</span></div></td></tr>
+                <tr class="group"><th scope="row">Innovation</th><td><div class="proto"><a href="https://victorpflueger.github.io/PrototypeIdeator/">Prototype Ideator</a><span>From documents to agentic-AI prototypes worth building</span></div></td></tr>
+              </tbody>
+            </table>
           </div>
-          <ul class="vc-honeycomb" style="--vc-honeycomb-cell: 7rem; --vc-honeycomb-cols: 4">
-            <li class="vc-tile vc-tile--solid"><span class="vc-icon vc-icon--flag" aria-hidden="true"></span>Strategy</li>
-            <li class="vc-tile vc-tile--lilac"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Prototyping</li>
-            <li class="vc-tile vc-tile--fjord"><span class="vc-icon vc-icon--search" aria-hidden="true"></span>Research</li>
-            <li class="vc-tile vc-tile--teal"><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Analytics</li>
-            <li class="vc-tile vc-tile--honey"><span class="vc-icon vc-icon--users" aria-hidden="true"></span>Workshops</li>
-            <li class="vc-tile"><span class="vc-icon vc-icon--book" aria-hidden="true"></span>Writing</li>
-          </ul>
-        </div>
+          <p class="vc-exhibit__source">Source: the prototypes on <a href="<!-- @profile website -->">Victor’s website</a>, 3 December 2026.</p>
+        </figure>
+      </section>
+    </div>
+
+    <!-- Example text: put the subjects you want to be found for here -->
+    <section class="part" id="topics" aria-labelledby="topics-title">
+      <div class="part__head">
+        <h2 id="topics-title">Topics</h2>
+        <p>The subjects to be found for, one to a line. Replace the six examples with your own.</p>
+      </div>
+      <div class="part__body">
+        <ul class="topics">
+          <li><span class="vc-icon vc-icon--flag" aria-hidden="true"></span>Strategy</li>
+          <li><span class="vc-icon vc-icon--layout" aria-hidden="true"></span>Prototyping</li>
+          <li><span class="vc-icon vc-icon--search" aria-hidden="true"></span>Research</li>
+          <li><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Analytics</li>
+          <li><span class="vc-icon vc-icon--users" aria-hidden="true"></span>Workshops</li>
+          <li><span class="vc-icon vc-icon--book" aria-hidden="true"></span>Writing</li>
+        </ul>
       </div>
     </section>
 
-    <section class="vc-section vc-surface-subtle" id="work" aria-labelledby="work-title">
-      <div class="vc-container">
-        <div class="landing-section-head">
-          <h2 id="work-title">Selected work</h2>
-        </div>
-        <div class="vc-grid vc-grid--3">
-          <article class="vc-card vc-card--interactive">
-            <div class="vc-card__body">
-              <span class="vc-cell vc-cell--lg vc-cell--lilac" aria-hidden="true"><span class="vc-icon vc-icon--sparkle"></span></span>
-              <h3 class="vc-card__title"><a class="vc-card__link" href="#">Project title</a></h3>
-              <p class="vc-card__meta">One or two sentences on the problem and what the project shows.</p>
-            </div>
-            <div class="vc-card__footer"><span class="vc-tag vc-tag--sm vc-tag--lilac">Prototype</span><span class="vc-tag vc-tag--sm">2026</span></div>
-          </article>
-          <article class="vc-card vc-card--interactive">
-            <div class="vc-card__body">
-              <span class="vc-cell vc-cell--lg vc-cell--fjord" aria-hidden="true"><span class="vc-icon vc-icon--chart-line"></span></span>
-              <h3 class="vc-card__title"><a class="vc-card__link" href="#">Case study title</a></h3>
-              <p class="vc-card__meta">Who it was for, what changed and how you measured it.</p>
-            </div>
-            <div class="vc-card__footer"><span class="vc-tag vc-tag--sm vc-tag--fjord">Case study</span><span class="vc-tag vc-tag--sm">2025</span></div>
-          </article>
-          <article class="vc-card vc-card--interactive">
-            <div class="vc-card__body">
-              <span class="vc-cell vc-cell--lg vc-cell--apricot" aria-hidden="true"><span class="vc-icon vc-icon--book"></span></span>
-              <h3 class="vc-card__title"><a class="vc-card__link" href="#">Talk or article</a></h3>
-              <p class="vc-card__meta">Where it appeared, and the one idea a reader should take away.</p>
-            </div>
-            <div class="vc-card__footer"><span class="vc-tag vc-tag--sm vc-tag--apricot">Writing</span></div>
-          </article>
-        </div>
+    <!-- Example text: your roles and studies, the latest first -->
+    <section class="part" id="experience" aria-labelledby="experience-title">
+      <div class="part__head">
+        <h2 id="experience-title">Experience</h2>
       </div>
-    </section>
-
-    <section class="vc-section" id="experience" aria-labelledby="experience-title">
-      <div class="vc-container vc-container--narrow">
-        <div class="landing-section-head">
-          <h2 id="experience-title">Experience</h2>
-        </div>
+      <div class="part__body">
         <ol class="vc-timeline">
-          <li class="vc-timeline__item--current"><span class="vc-timeline__date">Year – today</span><p class="vc-timeline__title">Current role · Organisation</p><p class="vc-timeline__text">One line on the focus of this role.</p></li>
-          <li class="vc-timeline__item--done"><span class="vc-timeline__date">Year – year</span><p class="vc-timeline__title">Previous role · Organisation</p><p class="vc-timeline__text">One line on what you did and achieved.</p></li>
-          <li class="vc-timeline__item--done"><span class="vc-timeline__date">Year – year</span><p class="vc-timeline__title">Studies · University</p><p class="vc-timeline__text">Degree and specialisation.</p></li>
+          <li class="vc-timeline__item--current"><span class="vc-timeline__date">Year to today</span><p class="vc-timeline__title">Current role, organisation</p><p class="vc-timeline__text">One line on the focus of this role.</p></li>
+          <li class="vc-timeline__item--done"><span class="vc-timeline__date">Year to year</span><p class="vc-timeline__title">Previous role, organisation</p><p class="vc-timeline__text">One line on what you did and achieved.</p></li>
+          <li class="vc-timeline__item--done"><span class="vc-timeline__date">Year to year</span><p class="vc-timeline__title">Studies, university</p><p class="vc-timeline__text">Degree and specialisation.</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="vc-section" id="contact" aria-labelledby="contact-title" data-theme="dark">
-      <div class="vc-container vc-container--narrow" style="text-align: center">
-        <h2 id="contact-title">Let's talk</h2>
-        <p class="vc-lead" style="margin-inline: auto; max-width: 32rem">One sentence on what people should get in touch about, and how quickly you reply.</p>
-        <div class="vc-cluster" style="justify-content: center; margin-top: var(--vc-space-6)">
-          <!-- Replace the address with your own -->
-          <a class="vc-button vc-button--lg" href="mailto:hello@example.com">Write an email <span class="vc-icon vc-icon--mail" aria-hidden="true"></span></a>
-          <a class="vc-button vc-button--lg vc-button--secondary" href="https://www.linkedin.com/in/victorpflueger" rel="me"><!-- @platform-mark linkedin -->LinkedIn</a>
-          <a class="vc-button vc-button--lg vc-button--secondary" href="https://github.com/VictorPflueger" rel="me"><!-- @platform-mark github -->GitHub</a>
-        </div>
+    <section class="close vc-band" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let’s talk</h2>
+      <p>One sentence on what people should get in touch about, and how quickly you reply.</p>
+      <div class="vc-cluster">
+        <!-- Replace the address with your own -->
+        <a class="vc-button vc-button--lg" href="mailto:hello@example.com"><span class="vc-icon vc-icon--mail" aria-hidden="true"></span>Write an email</a>
+        <a class="vc-button vc-button--ghost vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me"><!-- @platform-mark linkedin -->LinkedIn</a>
+        <a class="vc-button vc-button--ghost vc-button--lg" href="https://github.com/VictorPflueger" rel="me"><!-- @platform-mark github -->GitHub</a>
       </div>
     </section>
   </main>
 
-  <footer class="vc-footer vc-footer--brand">
-    <div class="vc-container">
-      <div class="vc-footer__bottom" style="margin-top: 0; padding-top: 0; border-top: 0">
-        <!-- @byline -->
-        <span>© Victor Pflüger</span>
-      </div>
-    </div>
+  <footer class="foot">
+    <!-- @byline -->
+    <span>© Victor Pflüger</span>
   </footer>
 </body>
 </html>

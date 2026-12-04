@@ -2,14 +2,14 @@
 title: Iconography
 nav: Icons
 section: Guidelines
-order: 9
+order: 8
 icon: sparkle
 layout: wide
-description: An original set of line icons on a 24 px grid where every round form is a hexagon, used as CSS classes, a sprite or inline SVG.
+description: An original set of line icons ruled on a 24 px grid with one 1.6 px stroke, used as CSS classes, a sprite or inline SVG.
 -->
 <header class="doc-hero">
   <h1>Iconography</h1>
-  <p class="vc-lead">Vici has its own set of <!-- @icon-count --> line icons. They are drawn on a 24&nbsp;px grid with 1.75&nbsp;px strokes and rounded joins, and they follow the hexagon rule: the search lens, a user's head, an eye's pupil, a clock face, the dots of “more” and the info and success badges are all hexagons, and the moon is a hexagonal crescent. Arrowheads and chevrons use the hexagon's 120° corner instead of the usual right angle, which gives the set its slightly pointed look.</p>
+  <p class="vc-lead">Vici has its own set of <!-- @icon-count --> line icons, drawn with a ruler like the hairlines of an exhibit: straight lines on a 24&nbsp;px grid, one 1.6&nbsp;px stroke, flat ends and sharp corners. Nothing in the set is round. The search lens, a user's head, a clock face and the info and success badges are squares, the dots of “more” are small solid squares, and the globe and the moon cut their corners at 45°.</p>
 </header>
 
 <h2>The set</h2>
@@ -22,25 +22,26 @@ description: An original set of line icons on a 24 px grid where every round for
 <!-- demo center -->
 <span class="vc-icon vc-icon--search" aria-hidden="true"></span>
 <span class="vc-icon vc-icon--sparkle vc-icon--lg vc-text-accent" aria-hidden="true"></span>
-<span class="vc-icon vc-icon--chart-line vc-icon--xl" style="color: var(--vc-fjord-600)" aria-hidden="true"></span>
+<span class="vc-icon vc-icon--chart-line vc-icon--xl vc-text-muted" aria-hidden="true"></span>
 <button type="button" class="vc-button vc-button--secondary"><span class="vc-icon vc-icon--download" aria-hidden="true"></span>Export</button>
 <!-- /demo -->
 <p>Sizes: <code>--xs</code> 14&nbsp;px, <code>--sm</code> 16&nbsp;px, default 20&nbsp;px, <code>--lg</code> 24&nbsp;px, <code>--xl</code> 32&nbsp;px, or any value through <code>--vc-icon-size</code>.</p>
 
 <h3>From the sprite</h3>
 <pre><code>&lt;svg class="my-icon" width="24" height="24" aria-hidden="true"&gt;
-  &lt;use href="/dist/vici-icons.svg#vc-search"&gt;&lt;/use&gt;
+  &lt;use href="vici/dist/vici-icons.svg#vc-search"&gt;&lt;/use&gt;
 &lt;/svg&gt;</code></pre>
-<p>Sprites only work from the same origin, so copy <code>dist/vici-icons.svg</code> into your site. The single SVG files are in <code>src/icons/</code> for design tools and inline use.</p>
+<p>A sprite only works from the same origin as the page, which <code>vici/dist/vici-icons.svg</code> is in a page's own copy of Vici. The single SVG files are in <code>src/icons/</code> of the repository, for design tools and for drawing an icon inline.</p>
 
 <h2>Drawing new icons</h2>
 <ul>
-  <li>24&nbsp;×&nbsp;24 artboard, 2&nbsp;px padding, <code>stroke-width="1.75"</code>, round caps and joins, no fills except for small dots.</li>
-  <li>Draw round elements as hexagons. A flat-top hexagon with a circumradius of 9 replaces a full-size circle. Smaller dots are hexagons with a radius of 1.2–1.75.</li>
-  <li>Horizontal and vertical arrows and chevrons open at 120°: each wing leaves the tip at 60° to the shaft. Diagonal arrows (external link, trends) keep a right-angled head that sits on the grid.</li>
-  <li>Prefer sharp, chamfered corners over rounded ones; a corner that would be rounded is cut at 45° or 60°.</li>
-  <li>Keep the visual weight of a 16&nbsp;px circle: if an icon looks lighter than its neighbours, enlarge it, don't thicken the strokes.</li>
-  <li>Save the file into <code>src/icons/</code> with a lowercase, hyphenated name and run the build. The class, the sprite symbol and the gallery are generated.</li>
+  <li>24&nbsp;×&nbsp;24 artboard and a live area from 2 to 22: every point sits on the half-pixel grid inside it.</li>
+  <li>One stroke for the whole set: <code>stroke-width="1.6"</code>, <code>stroke-linecap="butt"</code> and <code>stroke-linejoin="miter"</code> on the <code>&lt;svg&gt;</code>, and nothing on a path that changes them.</li>
+  <li>Draw with <code>&lt;path&gt;</code> and straight segments only (M, L, H, V and Z), so nothing is round. A full-size round subject becomes an 18&nbsp;px square; when its roundness is the point, as with the globe and the moon, cut its corners at 45°. Hexagons are gone with 1.x.</li>
+  <li>Prefer lines at 0°, 45° and 90°. Arrowheads and chevrons open at a right angle, with wings at 45° to the shaft.</li>
+  <li>Fill only small marks, such as dots, as closed shapes with <code>fill="currentColor" stroke="none"</code>.</li>
+  <li>Match the visual weight of the neighbours: if an icon looks lighter, enlarge it, don't thicken the stroke.</li>
+  <li>Save the file into <code>src/icons/</code> with a lowercase, hyphenated name and run the build. The class, the sprite symbol and the gallery are generated, and <code>npm run check</code> holds the drawing to these rules.</li>
   <li>Don't draw icons for other brands. A link to LinkedIn or GitHub uses the platform's own logo file, unchanged (see <a href="{{root}}brand/profile-links.html#other-brands-logos">Profile links</a>).</li>
 </ul>
 

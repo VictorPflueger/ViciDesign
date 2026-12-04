@@ -2,7 +2,9 @@
 // running footer stands on every page (the report pattern's render check, and the prototypes' own report
 // tests). It inflates the page streams, maps each font's glyph codes to text through its ToUnicode map,
 // and joins the strings the page shows, a line break where the text moves to another line, with ligatures
-// read back as their letters. It reads the PDFs Chromium writes; it is not a general PDF parser.
+// read back as their letters. It also gives each page's size and the colours the file paints, so a check
+// can prove a report prints on A4 landscape and that a background printed. It reads the PDFs Chromium
+// writes; it is not a general PDF parser.
 import { inflateSync } from 'node:zlib';
 
 /** Every indirect object of the file: { num, dict, stream } with the stream inflated where it can be. */
@@ -133,11 +135,8 @@ function showText(content, fonts) {
   return out;
 }
 
-/** The text of every page, in page order. */
-export function pdfPageTexts(bytes) {
-  const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
-  const objs = objects(buf);
-  // Page order: follow the page tree from the catalog's Pages, depth first.
+/** The page objects in page order: the page tree from the catalog's Pages, depth first. */
+function pageOrder(objs) {
   const catalog = [...objs.values()].find((o) => /\/Type\s*\/Catalog\b/.test(o.dict));
   const order = [];
   const walk = (num, seen = new Set()) => {
@@ -152,6 +151,49 @@ export function pdfPageTexts(bytes) {
   };
   const root = catalog ? ref(catalog.dict, 'Pages') : null;
   if (root !== null) walk(root);
+  return order;
+}
+
+/** The size of every page in points, [width, height], in page order (from its MediaBox, or its tree's). */
+export function pdfPageSizes(bytes) {
+  const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
+  const objs = objects(buf);
+  const box = (dict) => (dict.match(/\/MediaBox\s*\[\s*([-\d.\s]+)\]/) || [])[1];
+  const inherited = [...objs.values()].filter((o) => /\/Type\s*\/Pages\b/.test(o.dict)).map((o) => box(o.dict)).find(Boolean);
+  return pageOrder(objs).map((num) => {
+    const [x0, y0, x1, y1] = (box(objs.get(num).dict) || inherited || '0 0 0 0').trim().split(/\s+/).map(Number);
+    return [Math.abs(x1 - x0), Math.abs(y1 - y0)];
+  });
+}
+
+/**
+ * The RGB colours a PDF paints, as lower-case hex: fills and strokes set in the content streams (rg, RG,
+ * sc, scn), the end colours of gradient functions (/C0, /C1), and the colours a PostScript calculator
+ * function pushes, which is how Chromium writes a hard-edged gradient. Each part is rounded to 1/255.
+ * Enough to tell whether a background printed; not a general PDF reader.
+ */
+export function pdfColours(bytes) {
+  const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
+  const objs = objects(buf);
+  const hex = (r, g, b) => '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(Number(v) * 255))).toString(16).padStart(2, '0')).join('');
+  const num = '(-?\\d*\\.?\\d+)';
+  const found = new Set();
+  for (const o of objs.values()) {
+    const text = `${o.dict}\n${o.stream ? o.stream.toString('latin1') : ''}`;
+    for (const m of text.matchAll(new RegExp(`${num}\\s+${num}\\s+${num}\\s+(?:rg|RG|sc|SC|scn|SCN)\\b`, 'g'))) found.add(hex(m[1], m[2], m[3]));
+    for (const m of text.matchAll(new RegExp(`/C[01]\\s*\\[\\s*${num}\\s+${num}\\s+${num}\\s*\\]`, 'g'))) found.add(hex(m[1], m[2], m[3]));
+    if (/\/FunctionType\s+4\b/.test(o.dict) && o.stream) {
+      for (const m of o.stream.toString('latin1').matchAll(new RegExp(`${num}\\s+${num}\\s+${num}\\s+1\\s*\\n`, 'g'))) found.add(hex(m[1], m[2], m[3]));
+    }
+  }
+  return found;
+}
+
+/** The text of every page, in page order. */
+export function pdfPageTexts(bytes) {
+  const buf = Buffer.isBuffer(bytes) ? bytes : Buffer.from(bytes);
+  const objs = objects(buf);
+  const order = pageOrder(objs);
   return order.map((num) => {
     const page = objs.get(num);
     const fonts = fontsOf(page, objs);

@@ -1,5 +1,8 @@
 /* ==========================================================================
-   Actions — button, icon button, link, segmented control, button group
+   Actions — button, icon button, link, segmented control, button group.
+   Square controls: the primary action is ink, a secondary one is outlined in
+   ink, quieter ones are a hairline or nothing until hovered. A pressed or
+   checked control fills with ink, so its state shows in light as well as hue.
    ========================================================================== */
 
 @layer vici.components {
@@ -22,8 +25,7 @@
     max-width: 100%;
     min-height: var(--_h);
     padding: var(--vc-space-1) var(--_px);
-    border: 1px solid var(--_bd);
-    border-radius: var(--vc-radius-md);
+    border: var(--vc-stroke-thin) solid var(--_bd);
     background: var(--_bg);
     color: var(--_fg);
     font-family: var(--vc-font-text);
@@ -63,10 +65,11 @@
   }
 
   .vc-button--secondary {
-    --_bg: var(--vc-accent-soft);
-    --_bg-hover: var(--vc-accent-soft-hover);
-    --_bg-active: var(--vc-accent-soft-hover);
-    --_fg: var(--vc-on-accent-soft);
+    --_bg: transparent;
+    --_bg-hover: var(--vc-surface-hover);
+    --_bg-active: var(--vc-surface-pressed);
+    --_fg: var(--vc-text);
+    --_bd: var(--vc-text);
   }
   .vc-button--outline {
     --_bg: transparent;
@@ -103,12 +106,17 @@
     width: 100%;
   }
   /* .vc-button--toggle: vici.js flips its aria-pressed on click. Any pressed button (toggle
-     buttons, theme pickers) shows its state in the fill and the border. */
+     buttons, theme pickers) fills with ink, so the state reads in light as well as hue. A choice
+     among buttons, where a primary is filled already, also shows a check while pressed, as a toggle
+     chip does: <span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true">. Its
+     label stays as it is; the page says in words what was chosen. */
   .vc-button--toggle { user-select: none; }
+  .vc-button:not([aria-pressed='true']) > .vc-button__check { display: none; }
   .vc-button[aria-pressed='true'] {
-    --_bg: var(--vc-accent-soft);
-    --_bg-hover: var(--vc-accent-soft-hover);
-    --_fg: var(--vc-on-accent-soft);
+    --_bg: var(--vc-accent);
+    --_bg-hover: var(--vc-accent-hover);
+    --_bg-active: var(--vc-accent-pressed);
+    --_fg: var(--vc-on-accent);
     --_bd: var(--vc-accent);
   }
   .vc-button:disabled,
@@ -130,97 +138,63 @@
     display: inline-flex;
     isolation: isolate;
   }
-  .vc-button-group > .vc-button {
-    border-radius: 0;
-  }
   .vc-button-group > .vc-button + .vc-button {
     margin-inline-start: -1px;
-  }
-  .vc-button-group > .vc-button:first-child {
-    border-start-start-radius: var(--vc-radius-md);
-    border-end-start-radius: var(--vc-radius-md);
-  }
-  .vc-button-group > .vc-button:last-child {
-    border-start-end-radius: var(--vc-radius-md);
-    border-end-end-radius: var(--vc-radius-md);
   }
   .vc-button-group > .vc-button:focus-visible {
     z-index: 1;
   }
 
   /* ---------- Attention: the control a person acts on next ----------
-     Where a run waits for a person ("Your turn"), the button they press next draws the eye: a merlot
-     ring pulses out three times, then rests as a soft frame. Reduced motion keeps only the frame. */
+     Where a run waits for a person ("Your turn"), the button they press next draws the eye once: a rose
+     outline closes in from a distance and settles around it, then stays. Reduced motion shows it settled.
+     Focus replaces it with the focus ring while the control has the focus. */
   .vc-attention {
-    box-shadow: 0 0 0 4px color-mix(in oklab, var(--vc-accent) 28%, transparent);
-    animation: vc-attention 1.4s var(--vc-ease-standard) 3;
+    outline: var(--vc-stroke-thick) solid var(--vc-marker);
+    outline-offset: 3px;
+    animation: vc-attention 600ms var(--vc-ease-enter) 1 both;
   }
   @keyframes vc-attention {
-    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--vc-accent) 60%, transparent); }
-    70% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--vc-accent) 0%, transparent); }
-    100% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--vc-accent) 28%, transparent); }
+    from { outline-offset: 14px; outline-color: transparent; }
   }
 
-  /* ---------- Icon button: a hexagon cell ----------
-     The host stays unclipped so the focus ring (::after) can sit outside the
-     hexagon; ::before paints the cell. */
+  /* ---------- Icon button: a square cell ----------
+     A transparent border keeps every variant outlined where forced colours drop the fill. */
   .vc-icon-button {
     --_h: var(--vc-control-md);
     --_fill: transparent;
     --_fill-hover: var(--vc-surface-hover);
     --_fill-active: var(--vc-surface-pressed);
     --_fg: var(--vc-text);
-    position: relative;
-    isolation: isolate;
+    --_bd: transparent;
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: calc(var(--_h) * 1.1547);
+    width: var(--_h);
     height: var(--_h);
     padding: 0;
-    border: 0;
-    background: none;
+    border: var(--vc-stroke-thin) solid var(--_bd);
+    background: var(--_fill);
     color: var(--_fg);
     text-decoration: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), border-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-icon-button::before,
-  .vc-icon-button::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
+  .vc-icon-button:hover { background: var(--_fill-hover); }
+  .vc-icon-button:active { background: var(--_fill-active); }
+  .vc-icon-button:focus-visible {
+    outline: var(--vc-stroke-focus) solid var(--vc-focus);
+    outline-offset: 2px;
   }
-  .vc-icon-button::before {
-    inset: 0;
-    background: var(--_fill);
-    clip-path: var(--vc-hex);
-    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard);
-  }
-  .vc-icon-button::after {
-    inset: -4px -4.6188px;
-    background: var(--vc-focus);
-    opacity: 0;
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
-  }
-  .vc-icon-button:hover::before { background: var(--_fill-hover); }
-  .vc-icon-button:active::before { background: var(--_fill-active); }
-  .vc-icon-button:focus-visible { outline: none; }
-  .vc-icon-button:focus-visible::after { opacity: 1; }
   .vc-icon-button > .vc-icon {
     width: calc(var(--_h) * 0.5);
     height: calc(var(--_h) * 0.5);
   }
   .vc-icon-button--soft {
-    --_fill: var(--vc-accent-soft);
-    --_fill-hover: var(--vc-accent-soft-hover);
-    --_fill-active: var(--vc-accent-soft-hover);
-    --_fg: var(--vc-on-accent-soft);
+    --_fill: var(--vc-bg-subtle);
+    --_fill-hover: var(--vc-surface-pressed);
+    --_fill-active: var(--vc-surface-pressed);
   }
   .vc-icon-button--solid {
     --_fill: var(--vc-accent);
@@ -228,25 +202,14 @@
     --_fill-active: var(--vc-accent-pressed);
     --_fg: var(--vc-on-accent);
   }
-  .vc-icon-button--outline::before {
-    background: var(--vc-border-strong);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 0.8660px) 1.5px, 1.7321px 50%, calc(25% + 0.8660px) calc(100% - 1.5px),
-      calc(75% - 0.8660px) calc(100% - 1.5px), calc(100% - 1.7321px) 50%,
-      calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
-  }
-  .vc-icon-button--outline:hover::before {
-    background: var(--vc-surface-hover);
-    clip-path: var(--vc-hex);
-  }
+  .vc-icon-button--outline { --_bd: var(--vc-border-strong); }
   .vc-icon-button--floating {
     --_h: 3.5rem;
     --_fill: var(--vc-accent);
     --_fill-hover: var(--vc-accent-hover);
     --_fill-active: var(--vc-accent-pressed);
     --_fg: var(--vc-on-accent);
-    filter: drop-shadow(0 10px 14px color-mix(in oklab, var(--vc-shadow-color) 28%, transparent));
+    box-shadow: var(--vc-shadow-lg);
   }
   .vc-icon-button--sm { --_h: var(--vc-control-sm); }
   .vc-icon-button--lg { --_h: var(--vc-control-lg); }
@@ -294,9 +257,8 @@
     display: inline-flex;
     gap: 2px;
     padding: 4px;
-    border: 1px solid var(--vc-border);
-    border-radius: var(--vc-radius-md);
-    background: var(--vc-bg-subtle);
+    border: var(--vc-stroke-thin) solid var(--vc-border-strong);
+    background: var(--vc-surface);
     max-width: 100%;
     overflow-x: auto;
   }
@@ -310,7 +272,7 @@
     inset: -4px 0;
     margin: 0;
     /* The radio covers its whole option. The browser's own radio is round, so even unseen it takes square
-       corners: nothing in Vici is round. */
+       corners: the option is a square box. */
     appearance: none;
     border-radius: 0;
     cursor: pointer;
@@ -321,24 +283,22 @@
     gap: var(--vc-space-2);
     min-height: calc(var(--vc-control-md) - 8px);
     padding: 0 var(--vc-space-4);
-    border-radius: calc(var(--vc-radius-md) - 2px);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
     font-weight: var(--vc-weight-medium);
     white-space: nowrap;
     transition: background-color var(--vc-duration-quick) var(--vc-ease-standard), color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-segmented input:hover + span { color: var(--vc-text); }
+  .vc-segmented input:hover + span { background: var(--vc-surface-hover); color: var(--vc-text); }
   .vc-segmented > label > span > .vc-icon { width: 1.1em; height: 1.1em; }
   .vc-segmented input:checked + span {
-    background: var(--vc-surface);
-    color: var(--vc-text);
+    background: var(--vc-accent);
+    color: var(--vc-on-accent);
     font-weight: var(--vc-weight-semibold);
-    box-shadow: var(--vc-shadow-sm), 0 0 0 1px var(--vc-border-subtle);
   }
   .vc-segmented input:focus-visible + span {
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
     outline-offset: 1px;
   }
-  .vc-segmented input:disabled + span { opacity: 0.45; }
+  .vc-segmented input:disabled + span { opacity: 0.45; cursor: not-allowed; }
 }

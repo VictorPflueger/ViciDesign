@@ -2,11 +2,21 @@
    Horizon strip: when issues arrive. Lanes for spans of time run left to right, each holding the
    numbered markers of the risk matrix, so the room follows one issue across both views. Every lane
    names its span in words, an empty lane says so, and the numbers sit in a table one click away.
+   Lanes are flat grey fields side by side, square, an arrow under them for the way time runs.
    ========================================================================== */
 
 @layer vici.components {
   /* One column as wide as the figure, as in the risk matrix: the opened numbers scroll in their wrap. */
-  .vc-horizon { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vc-space-3); min-width: 0; margin: 0; }
+  .vc-horizon {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vc-space-3);
+    min-width: 0;
+    margin: 0;
+    /* the lanes and the markers in them print */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   .vc-horizon > figcaption > * { margin: 0; }
 
   /* The lanes in the order of time, earliest first; an arrow under them says which way time runs. */
@@ -15,16 +25,17 @@
     display: grid;
     grid-auto-columns: minmax(0, 1fr);
     grid-auto-flow: column;
-    gap: 3px;
+    --_arrow: 8px;
+    gap: var(--vc-space-hair);
     margin: 0;
-    padding: 0 0 14px;
+    padding: 0 0 calc(var(--_arrow) + var(--vc-space-2));   /* room for the arrow of time under the lanes */
     list-style: none;
   }
   .vc-horizon__lanes::after {
     content: '';
     position: absolute;
     inset: auto 0 0;
-    height: 8px;
+    height: var(--_arrow);
     background: var(--vc-border-strong);
     clip-path: polygon(0 3px, calc(100% - 9px) 3px, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, calc(100% - 9px) 5px, 0 5px);
   }
@@ -36,7 +47,6 @@
     gap: var(--vc-space-1);
     min-width: 0;
     padding: var(--vc-space-2) var(--vc-space-3) var(--vc-space-3);
-    border-radius: var(--vc-radius-sm);
     background: var(--vc-bg-subtle);
   }
   /* The span a lane covers: its name, and beside it the years in words. */
@@ -52,7 +62,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 3px;
+    gap: var(--vc-space-1);
     min-width: 0;
     margin: 0;
     padding: 0;

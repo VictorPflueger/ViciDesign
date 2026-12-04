@@ -3,191 +3,189 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Operations dashboard · Vici starter</title>
+  <title>Freight audit in figures · Vici dashboard starter</title>
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="{{root}}assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- Vici: point these lines at your copy of dist/ (vici/dist/ beside this page) -->
   <link rel="stylesheet" href="{{root}}dist/vici.css">
-  <script>try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="{{root}}dist/vici-theme.js"></script>
   <script src="{{root}}dist/vici.js" defer></script>
-  <style>
-    .dash-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--vc-space-4); padding-block: var(--vc-space-8) var(--vc-space-6); }
-    .dash-head h1 { margin: 0; font-size: var(--vc-font-size-4xl); }
-    .dash-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--vc-space-5); }
-    .dash-grid > * { grid-column: span 12; }
-    @media (min-width: 1024px) {
-      .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-8 { grid-column: span 8; }
-    }
-    /* charts sit side by side only where they fit at the size they are drawn */
-    @media (min-width: 1200px) {
-      .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; } .span-7 { grid-column: span 7; }
-    }
-    @media (min-width: 640px) and (max-width: 1023px) { .span-3 { grid-column: span 6; } }
-    .dash-credit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--vc-space-3); margin-top: var(--vc-space-10); padding-top: var(--vc-space-4); border-top: 1px solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
-  </style>
 </head>
-<body>
+<!-- The screen is vc-screen's: from 1200 px the four exhibits stand two to a row at 7:5, and they scroll inside
+     the screen while the claim, the key figures and the byline stay in view. -->
+<body class="vc-screen">
   <a class="vc-skip-link" href="#main">Skip to content</a>
+
   <header class="vc-header">
     <div class="vc-header__inner">
-      <a class="vc-header__brand" href="#"><span class="vc-cell vc-cell--sm vc-cell--solid" aria-hidden="true"><span class="vc-icon vc-icon--chart-line"></span></span>Pulse</a>
-      <nav class="vc-header__nav" aria-label="Main">
-        <a href="#" aria-current="page">Overview</a>
-        <a href="#">Procurement</a>
-        <a href="#">Agents</a>
-      </nav>
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--truck" aria-hidden="true"></span>Freight audit</span>
+      <!-- SIMULATION while it shows sample data or a replay; LIVE when its figures come from a real run -->
+      <span class="vc-tag vc-tag--lg">SIMULATION</span>
       <div class="vc-header__actions">
         <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-vc-guide-open="guide"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
         <span class="vc-tooltip-anchor">
           <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
           <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
         </span>
-        <span class="vc-tooltip-anchor">
-          <button type="button" class="vc-icon-button vc-header__toggle" aria-expanded="false" aria-labelledby="tip-menu"><span class="vc-icon vc-icon--menu" aria-hidden="true"></span></button>
-          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-menu">Menu</span>
-        </span>
       </div>
     </div>
   </header>
 
-  <main id="main" class="vc-container vc-container--wide" tabindex="-1" style="padding-bottom: var(--vc-space-16)">
-    <div class="dash-head">
+  <main class="vc-screen__main" id="main" tabindex="-1">
+    <section class="vc-screen__head" aria-label="This week">
       <div>
-        <h1>Operations overview</h1>
+        <h1 class="vc-claim">Carriers overcharged <mark>€48,200</mark> this week, a twelve-week high.</h1>
+        <p>A demo of the Freight audit sample: twelve weeks of synthetic carrier invoices, each checked by an AI agent against its contract.</p>
       </div>
-      <div class="vc-cluster">
-        <div class="vc-segmented" role="radiogroup" aria-label="Period">
-          <label><input type="radio" name="period"><span>Month</span></label>
-          <label><input type="radio" name="period" checked><span>Quarter</span></label>
-          <label><input type="radio" name="period"><span>Year</span></label>
-        </div>
-        <button type="button" class="vc-button vc-button--outline"><span class="vc-icon vc-icon--download" aria-hidden="true"></span>Export</button>
+      <div class="vc-figures">
+        <div class="vc-stat" data-vc-kpi="Invoices checked"><span class="vc-stat__label">Invoices checked</span><span class="vc-stat__value">312</span><span class="vc-stat__note">this week</span></div>
+        <div class="vc-stat" data-vc-kpi="Money recovered"><span class="vc-stat__label">Money recovered</span><span class="vc-stat__value">€12,400</span><span class="vc-stat__note">disputed so far</span></div>
+        <div class="vc-stat" data-vc-kpi="Detection to decision"><span class="vc-stat__label">Detection to decision</span><span class="vc-stat__value">6<span class="vc-stat__unit">min</span></span><span class="vc-stat__note">3 days by hand</span></div>
       </div>
-    </div>
+    </section>
 
-    <div class="dash-grid">
-      <article class="vc-stat span-3" data-vc-kpi="Savings identified">
-        <p class="vc-stat__label"><span class="vc-icon vc-icon--trend-up" aria-hidden="true"></span>Savings identified</p>
-        <p class="vc-stat__value">€ 2.41<span class="vc-stat__unit">M</span></p>
-        <p class="vc-stat__delta vc-stat__delta--up"><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>+18.2&nbsp;%</p>
-        <!-- @chart sparkline up 1 -->
-      </article>
-      <article class="vc-stat span-3" data-vc-kpi="Median cycle time">
-        <p class="vc-stat__label"><span class="vc-icon vc-icon--clock" aria-hidden="true"></span>Median cycle time</p>
-        <p class="vc-stat__value">3.6<span class="vc-stat__unit">days</span></p>
-        <p class="vc-stat__delta vc-stat__delta--up"><span class="vc-icon vc-icon--arrow-down" aria-hidden="true"></span>−1.2 days</p>
-        <!-- @chart sparkline down 2 -->
-      </article>
-      <article class="vc-stat span-3" data-vc-kpi="Open exceptions">
-        <p class="vc-stat__label"><span class="vc-icon vc-icon--warning" aria-hidden="true"></span>Open exceptions</p>
-        <p class="vc-stat__value">128</p>
-        <p class="vc-stat__delta vc-stat__delta--down"><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>+23</p>
-        <!-- @chart sparkline wave 3 -->
-      </article>
-      <article class="vc-stat span-3" data-vc-kpi="Agent accuracy">
-        <p class="vc-stat__label"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Agent accuracy</p>
-        <div class="vc-cluster" style="justify-content: space-between">
-          <p class="vc-stat__value" style="margin:0">94.1<span class="vc-stat__unit">%</span></p>
-          <span class="vc-progress-hex vc-progress-hex--sm" role="progressbar" aria-label="Agent accuracy" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100" style="--value: 94">94</span>
-        </div>
-        <p class="vc-stat__delta"><span class="vc-icon vc-icon--minus" aria-hidden="true"></span>stable</p>
-      </article>
-
-      <div class="span-7"><!-- @chart lines 560 --></div>
-      <div class="span-5"><!-- @chart waffle --></div>
-      <div class="span-6"><!-- @chart bars 500 --></div>
-      <div class="span-6"><!-- @chart diverging 500 --></div>
-
-      <section class="span-8" aria-labelledby="suppliers-title">
-        <h2 id="suppliers-title" class="vc-h5" style="margin-bottom: var(--vc-space-3)">Top suppliers</h2>
-        <div class="vc-table-wrap">
-          <table class="vc-table vc-table--compact" data-vc-sortable>
-            <thead><tr><th scope="col"><button type="button" class="vc-table__sort">Supplier</button></th><th scope="col" class="vc-num" aria-sort="descending"><button type="button" class="vc-table__sort">Spend (€ k)</button></th><th scope="col" class="vc-num"><button type="button" class="vc-table__sort">Δ</button></th><th scope="col">Risk</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Nordlicht Logistik</th><td class="vc-num">4,820</td><td class="vc-num" data-value="12.4">+12.4&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--success">Low</span></td></tr>
-              <tr><th scope="row">Rheinwerk Components</th><td class="vc-num">3,915</td><td class="vc-num" data-value="-3.1">−3.1&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--warning">Medium</span></td></tr>
-              <tr><th scope="row">Alpenglanz Services</th><td class="vc-num">2,640</td><td class="vc-num" data-value="5.8">+5.8&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--success">Low</span></td></tr>
-              <tr><th scope="row">Kranich Software</th><td class="vc-num">1,980</td><td class="vc-num" data-value="21">+21.0&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--warning">Medium</span></td></tr>
-              <tr><th scope="row">Elbufer Facility</th><td class="vc-num">1,204</td><td class="vc-num" data-value="-11.6">−11.6&nbsp;%</td><td><span class="vc-tag vc-tag--sm vc-tag--danger">High</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section class="span-4" aria-labelledby="agents-title">
-        <h2 id="agents-title" class="vc-h5" style="margin-bottom: var(--vc-space-3)">Agent runs</h2>
-        <div class="vc-card">
-          <div class="vc-card__body vc-stack">
-            <div class="vc-progress-field"><span id="run-1">Invoice matching</span><span class="vc-progress-field__value">100&nbsp;%</span><div class="vc-progress vc-progress--success" role="progressbar" aria-labelledby="run-1" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="--value: 100"><span class="vc-progress__bar"></span></div></div>
-            <div class="vc-progress-field"><span id="run-2">Contract extraction</span><span class="vc-progress-field__value">62&nbsp;%</span><div class="vc-progress" role="progressbar" aria-labelledby="run-2" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="--value: 62"><span class="vc-progress__bar"></span></div></div>
-            <div class="vc-progress-field"><span id="run-3">Supplier risk scan</span><span class="vc-progress-field__value"><span class="vc-spinner vc-spinner--sm" aria-hidden="true"></span> queued</span><div class="vc-progress vc-progress--indeterminate" role="progressbar" aria-labelledby="run-3"><span class="vc-progress__bar"></span></div></div>
+    <div class="vc-screen__body" role="region" aria-label="Exhibits">
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 1</span>Overcharges flagged each week, in euros</figcaption>
+        <div class="vc-chart">
+          <div class="vc-chart__plot">
+            <svg viewBox="0 0 676 240" width="676" height="240" role="img" aria-label="Line chart: overcharges flagged each week from calendar week 37 to 48, rising from €21,400 to €48,200 this week, the highest of the twelve. Weeks 37 to 48: €21,400, €18,900, €26,300, €23,100, €30,800, €27,600, €33,900, €29,700, €36,200, €41,500, €38,800 and €48,200.">
+              <line class="vc-chart__grid" x1="56" x2="592" y1="210" y2="210"/><text class="vc-chart__axis" x="48" y="215" text-anchor="end">0</text>
+              <line class="vc-chart__grid" x1="56" x2="592" y1="170.4" y2="170.4"/><text class="vc-chart__axis" x="48" y="175.4" text-anchor="end">10,000</text>
+              <line class="vc-chart__grid" x1="56" x2="592" y1="130.8" y2="130.8"/><text class="vc-chart__axis" x="48" y="135.8" text-anchor="end">20,000</text>
+              <line class="vc-chart__grid" x1="56" x2="592" y1="91.2" y2="91.2"/><text class="vc-chart__axis" x="48" y="96.2" text-anchor="end">30,000</text>
+              <line class="vc-chart__grid" x1="56" x2="592" y1="51.6" y2="51.6"/><text class="vc-chart__axis" x="48" y="56.6" text-anchor="end">40,000</text>
+              <line class="vc-chart__grid" x1="56" x2="592" y1="12" y2="12"/><text class="vc-chart__axis" x="48" y="17" text-anchor="end">50,000</text>
+              <text class="vc-chart__axis" x="56" y="232" text-anchor="middle">37</text>
+              <text class="vc-chart__axis" x="104.7" y="232" text-anchor="middle">38</text>
+              <text class="vc-chart__axis" x="153.5" y="232" text-anchor="middle">39</text>
+              <text class="vc-chart__axis" x="202.2" y="232" text-anchor="middle">40</text>
+              <text class="vc-chart__axis" x="250.9" y="232" text-anchor="middle">41</text>
+              <text class="vc-chart__axis" x="299.6" y="232" text-anchor="middle">42</text>
+              <text class="vc-chart__axis" x="348.4" y="232" text-anchor="middle">43</text>
+              <text class="vc-chart__axis" x="397.1" y="232" text-anchor="middle">44</text>
+              <text class="vc-chart__axis" x="445.8" y="232" text-anchor="middle">45</text>
+              <text class="vc-chart__axis" x="494.5" y="232" text-anchor="middle">46</text>
+              <text class="vc-chart__axis" x="543.3" y="232" text-anchor="middle">47</text>
+              <text class="vc-chart__axis" x="592" y="232" text-anchor="middle">48</text>
+              <path d="M56 125.3 L104.7 135.2 L153.5 105.9 L202.2 118.5 L250.9 88 L299.6 100.7 L348.4 75.8 L397.1 92.4 L445.8 66.6 L494.5 45.7 L543.3 56.4 L592 19.1" fill="none" style="stroke: var(--vc-data-rest)" stroke-width="2"/>
+              <rect x="588" y="15.1" width="8" height="8" style="fill: var(--vc-data-point)"/>
+              <text class="vc-chart__axis" x="602" y="24.1" style="fill: var(--vc-point); font-weight: 600">€48,200</text>
+            </svg>
           </div>
         </div>
-      </section>
+        <p class="vc-exhibit__source">Source: the sample's synthetic invoices, calendar weeks 37 to 48; the agent's flags are replayed from recorded runs.</p>
+      </figure>
+
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 2</span>This week's overcharges by kind of charge, in euros</figcaption>
+        <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="This week's overcharges by kind of charge: fuel surcharge €21,300, waiting time €14,900, extra services €8,400, rate above the contract €3,600.">
+          <div class="vc-bars__row is-point"><span class="vc-bars__label">Fuel surcharge</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 71"></span></span><span class="vc-bars__value">€21,300</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Waiting time</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 49.7"></span></span><span class="vc-bars__value">€14,900</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Extra services</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 28"></span></span><span class="vc-bars__value">€8,400</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Rate above the contract</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 12"></span></span><span class="vc-bars__value">€3,600</span></div>
+          <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>10,000</span><span>20,000</span><span>30,000</span></div>
+        </div>
+        <p class="vc-exhibit__source">Source: this week's 312 synthetic invoices, checked against four carrier contracts.</p>
+      </figure>
+
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 3</span>This week's invoices by carrier contract</figcaption>
+        <div class="vc-table-wrap">
+          <table class="vc-table vc-table--compact">
+            <thead><tr><th scope="col">Contract</th><th scope="col" class="vc-num">Invoices</th><th scope="col" class="vc-num">Flagged</th><th scope="col" class="vc-num">Overcharges</th></tr></thead>
+            <tbody>
+              <tr class="is-point"><th scope="row">Road freight, north</th><td class="vc-num">118</td><td class="vc-num">6</td><td class="vc-num">€21,900</td></tr>
+              <tr><th scope="row">Road freight, south</th><td class="vc-num">96</td><td class="vc-num">4</td><td class="vc-num">€13,800</td></tr>
+              <tr><th scope="row">Rail freight</th><td class="vc-num">61</td><td class="vc-num">3</td><td class="vc-num">€9,700</td></tr>
+              <tr><th scope="row">Short-sea freight</th><td class="vc-num">37</td><td class="vc-num">1</td><td class="vc-num">€2,800</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">All four contracts</th><td class="vc-num">312</td><td class="vc-num">14</td><td class="vc-num">€48,200</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="vc-exhibit__source">Source: as Exhibit 2.</p>
+      </figure>
+
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 4</span>From invoice to decision, and where the time goes</figcaption>
+        <ol class="vc-timeline">
+          <li><span class="vc-timeline__date">20&nbsp;s</span><p class="vc-timeline__title">The agent reads the invoice</p></li>
+          <li><span class="vc-timeline__date">5&nbsp;s</span><p class="vc-timeline__title">It compares each charge with the contract</p></li>
+          <li><span class="vc-timeline__date">1&nbsp;s</span><p class="vc-timeline__title">It flags what the contract doesn't cover</p></li>
+          <li class="is-point"><span class="vc-timeline__date">6&nbsp;min</span><p class="vc-timeline__title">A person decides</p><p class="vc-timeline__text">By hand the whole check takes 3&nbsp;days.</p></li>
+        </ol>
+        <p class="vc-exhibit__source">Source: the timings of the replayed run, the median for a flagged invoice.</p>
+      </figure>
     </div>
-    <footer class="dash-credit">
-      <!-- Profile links: see Brand → Profile links in the Vici docs -->
-      <!-- @byline -->
-      <span>Sample data</span>
-    </footer>
+
+    <!-- How it works: Vici's guide. vici.js builds the chapter rail and opens it once per browser tab. -->
+    <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}" data-vc-guide-rail="Chapters">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="guide-title">How the demo works</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-guide__chapters">
+        <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
+          <h3>Twelve weeks of a freight audit, and <mark>€48,200</mark> this week</h3>
+          <p class="vc-guide__lead">A demo of figures from the Freight audit sample: what an AI agent flagged on carrier invoices each week, and what people did with it.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>This week</caption>
+            <tbody>
+              <tr><th scope="row">Invoices checked</th><td class="vc-num">312</td></tr>
+              <tr><th scope="row">Flagged by the agent</th><td class="vc-num">14</td></tr>
+              <tr><th scope="row">Overcharges flagged</th><td class="vc-num">€48,200</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
+          <h3>Three figures sum up the week</h3>
+          <p class="vc-guide__lead">The figures at the top right sum up this week, and the four exhibits below show where they come from.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>Key figures</caption>
+            <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col" class="vc-num">This week</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Invoices checked</th><td>Carrier invoices the agent read and compared with their contracts</td><td class="vc-num">312</td></tr>
+              <tr><th scope="row">Money recovered</th><td>Overcharges a person approved for dispute, of the €48,200 flagged</td><td class="vc-num">€12,400</td></tr>
+              <tr><th scope="row">Detection to decision</th><td>From a flag to a person's decision, the median; 3&nbsp;days by hand</td><td class="vc-num">6&nbsp;min</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="exhibits" data-vc-nav="The exhibits">
+          <h3>Each exhibit answers one question</h3>
+          <p class="vc-guide__lead">Every exhibit marks one point and leaves the rest grey. All its figures are synthetic sample data.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>Questions and exhibits</caption>
+            <thead><tr><th scope="col">Question</th><th scope="col">Exhibit</th></tr></thead>
+            <tbody>
+              <tr><td>How did the overcharges change?</td><td>Exhibit 1, a line, this week marked</td></tr>
+              <tr><td>Which charges cost most?</td><td>Exhibit 2, bars, the fuel surcharge marked</td></tr>
+              <tr><td>Which contract do they come from?</td><td>Exhibit 3, a table, the northern road contract marked</td></tr>
+              <tr><td>Where does the time go?</td><td>Exhibit 4, a sequence, the person's decision marked</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
+          <h3>Show it in four minutes</h3>
+          <p class="vc-guide__lead">Three steps, four minutes in all. Start on this screen.</p>
+          <ol class="vc-guide__path">
+            <li><strong>Point at the claim and Exhibit 1.</strong> “This week carriers overcharged €48,200, more than in any of the eleven weeks before.” <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Read Exhibits 2 and 3.</strong> “Fuel surcharges cost most, and the northern road contract brings the most overcharges.” <span class="vc-guide__time">2 min</span></li>
+            <li><strong>End on Exhibit 4.</strong> “The agent needs seconds; the 6 minutes are a person deciding.” <span class="vc-guide__time">1 min</span></li>
+          </ol>
+        </section>
+      </div>
+      <footer class="vc-dialog__footer vc-guide__footer">
+        <span class="vc-guide__count"></span>
+        <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Back</button>
+        <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+      </footer>
+    </dialog>
   </main>
 
-  <!-- How it works: Vici's guide. vici.js builds the chapter rail and opens it once per browser tab. -->
-  <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}">
-    <header class="vc-dialog__header">
-      <h2 class="vc-dialog__title" id="guide-title">How the demo works</h2>
-      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
-    </header>
-    <div class="vc-guide__chapters">
-      <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
-        <h3>One page for the quarter's operations</h3>
-        <p class="vc-guide__lead">A sample dashboard for one quarter: what each business line earned, how support tickets were resolved and how invoices were processed.</p>
-        <ul>
-          <li>Revenue by business line, in € million per quarter.</li>
-          <li>The share of tickets resolved by an agent, an assistant or a person, month by month.</li>
-          <li>How 12,400 invoices were processed.</li>
-        </ul>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
-        <h3>Four figures sum up the quarter</h3>
-        <p class="vc-guide__lead">The dashboard reads one quarter of operations data. The four figures at the top sum it up, and the charts below show where they come from.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption>Key figures</caption>
-          <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col" class="vc-num">This quarter</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Savings identified</th><td>Savings found in supplier spend</td><td class="vc-num">€&nbsp;2.41M</td></tr>
-            <tr><th scope="row">Median cycle time</th><td>Days from an invoice's arrival to its payment</td><td class="vc-num">3.6 days</td></tr>
-            <tr><th scope="row">Open exceptions</th><td>Invoices waiting for a person</td><td class="vc-num">128</td></tr>
-            <tr><th scope="row">Agent accuracy</th><td>Share of the agent's decisions a person confirmed</td><td class="vc-num">94.1&nbsp;%</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="charts" data-vc-nav="The charts">
-        <h3>Each chart answers one kind of question</h3>
-        <p class="vc-guide__lead">Bars compare the business lines, lines follow a change over twelve months, and the hexagon waffle shows parts of a whole: each cell is 2&nbsp;% of the invoices.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption>Questions and charts</caption>
-          <thead><tr><th scope="col">Question</th><th scope="col">Chart</th></tr></thead>
-          <tbody>
-            <tr><td>Which business line earned most?</td><td>Bars, side by side</td></tr>
-            <tr><td>Who resolved the tickets, month by month?</td><td>Lines, labelled at their ends</td></tr>
-            <tr><td>How were the invoices processed?</td><td>A hexagon waffle instead of a pie</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
-        <h3>Show it in four minutes</h3>
-        <p class="vc-guide__lead">Three steps, four minutes in all.</p>
-        <ol class="vc-guide__path">
-          <li><strong>Point at the four key figures.</strong> “Savings identified, median cycle time, open exceptions and agent accuracy: the quarter at a glance.” <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Walk through the revenue bars.</strong> “All three business lines grew, and hardware leads in Q4.” <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Finish on the waffle.</strong> “Almost two in three invoices are now processed automatically.” <span class="vc-guide__time">2 min</span></li>
-        </ol>
-      </section>
-    </div>
-    <footer class="vc-dialog__footer vc-guide__footer">
-      <span class="vc-guide__count"></span>
-      <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Back</button>
-      <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
-    </footer>
-  </dialog>
+  <footer class="vc-screen__foot">
+    <!-- Profile links: see Brand → Byline and profile links in the Vici docs -->
+    <!-- @byline -->
+    <span>Sample data: synthetic invoices and replayed runs, no model is called</span>
+  </footer>
 </body>
 </html>

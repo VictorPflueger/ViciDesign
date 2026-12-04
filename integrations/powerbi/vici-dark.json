@@ -1,46 +1,98 @@
 {
   "name": "Vici Dark",
   "dataColors": [
-    "#de9b98",
-    "#c2eaea",
-    "#f3c6a4",
-    "#94bde9",
-    "#ac8bc9",
-    "#b8964d",
-    "#b2a4a3",
-    "#e7ddda"
+    "#fbe8e5",
+    "#6ba0d8",
+    "#c3914a",
+    "#2d6e47",
+    "#f2bdb8",
+    "#8e7f80"
   ],
-  "foreground": "#f3ebe7",
+  "foreground": "#faf5f5",
   "foregroundNeutralSecondary": "#d6c9c6",
   "foregroundNeutralTertiary": "#b2a4a3",
-  "background": "#2d0617",
-  "backgroundLight": "#180008",
-  "backgroundNeutral": "#67444e",
-  "tableAccent": "#fcd2d5",
-  "good": "#e4f2e5",
-  "neutral": "#e2cfa0",
+  "background": "#13060b",
+  "backgroundLight": "#250010",
+  "backgroundNeutral": "#4d2834",
+  "tableAccent": "#faf5f5",
+  "good": "#cde9d4",
+  "neutral": "#eacb9e",
   "bad": "#d88071",
-  "maximum": "#fff4f4",
+  "maximum": "#fef4f3",
   "center": "#c77d74",
   "minimum": "#3d051e",
-  "null": "#b2a4a3",
-  "hyperlink": "#fcd2d5",
-  "visitedHyperlink": "#fcd2d5",
+  "null": "#716163",
+  "hyperlink": "#f3cfc9",
+  "visitedHyperlink": "#f2bdb8",
+  "visualStyles": {
+    "barChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#716163"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#716163"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "columnChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#716163"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "clusteredColumnChart": {
+      "*": {
+        "dataPoint": [
+          {
+            "defaultColor": {
+              "solid": {
+                "color": "#716163"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
   "textClasses": {
     "callout": {
       "fontSize": 28,
       "fontFace": "Segoe UI Semibold",
-      "color": "#f3ebe7"
+      "color": "#faf5f5"
     },
     "title": {
       "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
-      "color": "#f3ebe7"
+      "color": "#faf5f5"
     },
     "header": {
       "fontSize": 12,
       "fontFace": "Segoe UI Semibold",
-      "color": "#f3ebe7"
+      "color": "#faf5f5"
     },
     "label": {
       "fontSize": 10,

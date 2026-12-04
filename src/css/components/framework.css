@@ -2,6 +2,9 @@
    Framework view: the areas of a strategy framework (a SWOT's four fields, a
    PESTEL's six factors, a business model canvas's nine blocks) and the items
    in them, each with a state that carries a mark and a word.
+   Ruled cells, as a consultant draws a framework on a page: each area stands
+   under a rule, its items run as rows between hairlines, and a state colours
+   the rule while its mark and word say what it is.
    ========================================================================== */
 
 @layer vici.components {
@@ -10,44 +13,47 @@
     --vc-framework-cols: 2;
     display: grid;
     grid-template-columns: repeat(var(--vc-framework-cols), minmax(0, 1fr));
-    gap: var(--vc-space-3);
+    gap: var(--vc-space-6) var(--vc-space-8);
     min-width: 0;
+    /* states are rules and tints: they print */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .vc-framework--3 { --vc-framework-cols: 3; }
 
+  /* An area stands under an ink hairline. A state widens it and gives it the state's colour; the
+     padding gives back what the rule takes, so the titles of a row stay on one line. */
   .vc-framework__area {
+    --_rule: var(--vc-text);
+    --_rule-w: var(--vc-stroke-thin);
     display: flex;
     flex-direction: column;
     gap: var(--vc-space-2);
     min-width: 0;
     min-height: 0;
-    padding: var(--vc-space-3) var(--vc-space-4) var(--vc-space-4);
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-md);
-    background: var(--vc-surface);
+    padding-top: calc(var(--vc-space-3) + var(--vc-stroke-thick) - var(--_rule-w));
+    border-top: var(--_rule-w) solid var(--_rule);
   }
-  /* A card elsewhere on the screen points at this area. */
+  /* A state on a whole area, as a canvas's blocks have: under pressure (the danger rule, the warning mark
+     and its issues in words, such as "2 issues · high"), on watch (the warning rule, the eye and "1 issue ·
+     low") or addressed by a chosen answer (the success rule, the check and a word such as "Adapted").
+     data-source="ai" says the AI completed the area. Each state shows as a tag with a mark and a word in
+     .vc-framework__states under the title, never as colour alone. */
+  .vc-framework__area[data-status] { --_rule-w: var(--vc-stroke-thick); }
+  .vc-framework__area[data-status='pressure'] { --_rule: var(--vc-danger-solid); }
+  .vc-framework__area[data-status='watch'] { --_rule: var(--vc-warning-text); }
+  .vc-framework__area[data-status='addressed'] { --_rule: var(--vc-success-solid); }
+  /* A card elsewhere on the screen points at this area: its rule becomes the rose mark, as the band marks
+     the step on show. */
   .vc-framework__area[aria-current='true'] {
-    border-color: var(--vc-accent);
-    box-shadow: inset 0 0 0 1px var(--vc-accent);
+    --_rule: var(--vc-marker);
+    --_rule-w: var(--vc-tracker-mark);
   }
-  /* A whole area can carry a state too, as a canvas's blocks do: under pressure (coral edge, the
-     warning mark and its issues in words, such as "2 issues · high"), on watch (honey edge, the eye
-     and "1 issue · low") or addressed by a chosen answer (sage edge, the check and a word such as
-     "Adapted"). data-source="ai" says the AI completed the area. Each state shows as a tag with a mark
-     and a word in .vc-framework__states under the title, never as colour alone. */
-  .vc-framework__area[data-status='pressure'] {
-    border-color: var(--vc-danger-border);
-    box-shadow: inset 0 0 0 1px var(--vc-danger-border);
-  }
-  .vc-framework__area[data-status='watch'] { border-color: var(--vc-warning-border); }
-  .vc-framework__area[data-status='addressed'] { border-color: var(--vc-success-border); }
-  .vc-framework__area[data-status][aria-current='true'] { border-color: var(--vc-accent); }
   .vc-framework__head { display: grid; gap: var(--vc-space-1); min-width: 0; }
   .vc-framework__head > * { margin: 0; }
   .vc-framework__states { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-1); }
   .vc-framework__state > .vc-icon { width: 0.95em; height: 0.95em; }
-  .vc-framework__state--source { --_bg: var(--vc-feature-bg); --_fg: var(--vc-feature-text); }
+  .vc-framework__state--source { --_bg: var(--vc-info-bg); --_fg: var(--vc-info-text); }
   .vc-framework__area[data-status='pressure'] .vc-framework__state--status { --_bg: var(--vc-danger-bg); --_fg: var(--vc-danger-text); }
   .vc-framework__area[data-status='watch'] .vc-framework__state--status { --_bg: var(--vc-warning-bg); --_fg: var(--vc-warning-text); }
   .vc-framework__area[data-status='addressed'] .vc-framework__state--status { --_bg: var(--vc-success-bg); --_fg: var(--vc-success-text); }
@@ -56,22 +62,23 @@
     align-items: center;
     gap: var(--vc-space-2);
     font-family: var(--vc-font-display);
-    font-size: var(--vc-font-size-lg);
+    font-size: var(--vc-font-size-xl);
     font-weight: var(--vc-weight-semibold);
     line-height: var(--vc-leading-snug);
+    letter-spacing: var(--vc-tracking-heading);
   }
-  /* The area's letter or number in a flat-top hexagon: S, W, O and T spell out the framework. */
+  /* The area's letter or number in a square drawn in ink: S, W, O and T spell out the framework. */
   .vc-framework__letter {
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: 2.1rem;
-    aspect-ratio: var(--vc-hex-ratio);
-    background: var(--vc-bg-subtle);
+    width: 1.75rem;
+    height: 1.75rem;
+    border: var(--vc-stroke-thin) solid currentColor;
     color: var(--vc-text);
-    clip-path: var(--vc-hex);
     font-size: var(--vc-font-size-sm);
     line-height: 1;
+    letter-spacing: 0;
   }
   .vc-framework__question {
     color: var(--vc-text-muted);
@@ -82,18 +89,18 @@
   .vc-framework__items {
     display: grid;
     align-content: start;
-    gap: var(--vc-space-1);
     min-height: 0;
     margin: 0;
     padding: 0;
+    border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle);
     list-style: none;
   }
-  /* An area with nothing in it yet says what belongs there. */
+  .vc-framework__items > li { margin: 0; }
+  /* An area with nothing in it yet says what belongs there, inside a dashed edge. */
   .vc-framework__empty {
     margin: 0;
     padding: var(--vc-space-2) var(--vc-space-3);
-    border: 1px dashed var(--vc-border);
-    border-radius: var(--vc-radius-sm);
+    border: var(--vc-stroke-thin) dashed var(--vc-border-strong);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
   }
@@ -101,46 +108,38 @@
   /* ---------- Item ----------
      A details element: the summary shows the mark, the text and the state words; opened, it
      shows the whole text and the notes. data-source is entered, ai or added; data-status is
-     challenged, addressed or removed, or absent. */
+     challenged, addressed or removed, or absent. Items run as rows between hairlines. */
   .vc-item {
     --_mark: var(--vc-text);
-    --_edge: var(--vc-border-subtle);
     min-width: 0;
-    border: 1px solid var(--_edge);
-    border-radius: var(--vc-radius-sm);
-    background: var(--vc-surface);
+    border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
     color: var(--vc-text);
     font-size: var(--vc-font-size-sm);
     line-height: 1.4;
   }
+  /* What the AI wrote, or the challenge added, keeps the AI notice's quiet tint across its row. */
   .vc-item[data-source='ai'],
   .vc-item[data-source='added'] {
-    --_mark: var(--vc-feature-text);
-    --_edge: var(--vc-feature-border);
-    background: var(--vc-feature-bg);
+    --_mark: var(--vc-info-text);
+    background: var(--vc-info-bg);
   }
+  /* A challenged item: the danger frame all round, as a field in error draws it. */
   .vc-item[data-status='challenged'] {
     --_mark: var(--vc-danger-text);
-    --_edge: var(--vc-danger-border);
-    box-shadow: inset 0 0 0 1px var(--vc-danger-border);
+    outline: var(--vc-stroke-thick) solid var(--vc-danger-solid);
+    outline-offset: calc(-1 * var(--vc-stroke-thick));
   }
-  .vc-item[data-status='addressed'] {
-    --_mark: var(--vc-success-text);
-    --_edge: var(--vc-success-border);
-  }
+  .vc-item[data-status='addressed'] { --_mark: var(--vc-success-text); }
   /* An item a chosen answer removes: quiet and struck through, with the minus mark and a word such as
      "Removed". It shows where the change is compared; the framework after the change leaves it out. */
   .vc-item[data-status='removed'] {
     --_mark: var(--vc-text-muted);
-    --_edge: var(--vc-border);
-    background: var(--vc-bg-subtle);
+    background: none;
   }
   .vc-item[data-status='removed'] .vc-item__text { color: var(--vc-text-muted); text-decoration: line-through; }
-  /* A card elsewhere points at this item: the issue it belongs to, the strategy that answers it. */
-  .vc-item[aria-current='true'] {
-    outline: var(--vc-stroke-focus, 2px) solid var(--vc-accent);
-    outline-offset: 1px;
-  }
+  /* A card elsewhere points at this item, the issue it belongs to or the strategy that answers it: the
+     item is the current row, so it carries the highlighter. */
+  .vc-item[aria-current='true'] { background: var(--vc-highlight); }
 
   /* Mark, text and state words on one line; in a narrow area the words wrap under the text rather
      than squeeze it. */
@@ -149,18 +148,19 @@
     flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--vc-space-1) var(--vc-space-2);
-    min-height: 2rem;
+    min-height: var(--vc-control-sm);
     padding: var(--vc-space-1) var(--vc-space-2);
     cursor: pointer;
     list-style: none;
   }
   .vc-item__summary::-webkit-details-marker { display: none; }
+  .vc-item__summary:hover .vc-item__text { text-decoration: underline; text-decoration-color: var(--vc-border-strong); text-underline-offset: 0.2em; }
+  .vc-item[data-status='removed'] .vc-item__summary:hover .vc-item__text { text-decoration: line-through; }
   .vc-item__summary:focus-visible {
-    outline: var(--vc-stroke-focus, 2px) solid var(--vc-focus);
-    outline-offset: 1px;
-    border-radius: var(--vc-radius-sm);
+    outline: var(--vc-stroke-focus) solid var(--vc-focus);
+    outline-offset: calc(-1 * var(--vc-stroke-focus));
   }
-  /* The mark: a small ink hexagon for an entered item, an icon for every other state. */
+  /* The mark: a small ink square for an entered item, an icon for every other state. */
   .vc-item__mark {
     display: inline-grid;
     place-items: center;
@@ -171,10 +171,9 @@
   }
   .vc-item__mark:empty::before {
     content: '';
-    width: 0.6rem;
-    aspect-ratio: var(--vc-hex-ratio);
+    width: 0.5rem;
+    height: 0.5rem;
     background: currentColor;
-    clip-path: var(--vc-hex);
   }
   .vc-item__mark > .vc-icon { width: 1rem; height: 1rem; }
   .vc-item__text {
@@ -194,7 +193,7 @@
   }
   .vc-item__states:has(> .vc-visually-hidden:only-child) { display: contents; }
   .vc-item__state { white-space: nowrap; }
-  .vc-item__state--source { --_bg: var(--vc-feature-bg); --_fg: var(--vc-feature-text); }
+  .vc-item__state--source { --_bg: var(--vc-info-bg); --_fg: var(--vc-info-text); }
   .vc-item[data-source='ai'] .vc-item__state--source,
   .vc-item[data-source='added'] .vc-item__state--source { --_bg: var(--vc-surface); }
   .vc-item[data-status='challenged'] .vc-item__state--status { --_bg: var(--vc-danger-bg); --_fg: var(--vc-danger-text); }
@@ -237,7 +236,7 @@
   .vc-framework__legend .vc-item__mark { height: 1.2em; }
   .vc-framework__legend [data-mark='entered'] .vc-item__mark { --_mark: var(--vc-text); }
   .vc-framework__legend [data-mark='ai'] .vc-item__mark,
-  .vc-framework__legend [data-mark='added'] .vc-item__mark { --_mark: var(--vc-feature-text); }
+  .vc-framework__legend [data-mark='added'] .vc-item__mark { --_mark: var(--vc-info-text); }
   .vc-framework__legend [data-mark='challenged'] .vc-item__mark { --_mark: var(--vc-danger-text); }
   .vc-framework__legend [data-mark='addressed'] .vc-item__mark { --_mark: var(--vc-success-text); }
   .vc-framework__legend [data-mark='removed'] .vc-item__mark { --_mark: var(--vc-text-muted); }
@@ -245,6 +244,6 @@
   .vc-framework__legend [data-mark='watch'] .vc-item__mark { --_mark: var(--vc-warning-text); }
 
   @media (prefers-reduced-motion: no-preference) {
-    .vc-item { transition: border-color var(--vc-duration-base) var(--vc-ease-standard), background-color var(--vc-duration-base) var(--vc-ease-standard); }
+    .vc-item { transition: background-color var(--vc-duration-base) var(--vc-ease-standard); }
   }
 }

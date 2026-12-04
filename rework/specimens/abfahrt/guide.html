@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the prototype works · Duty Radar · Abfahrt specimen</title>
+<link rel="stylesheet" href="abfahrt.css">
+<style>
+  body { height: 100vh; overflow: hidden; }
+  .behind { position: fixed; inset: 0; border: 0; width: 100%; height: 100%; }
+  .scrim { position: fixed; inset: 0; background: var(--scrim); }
+  dialog { position: fixed; inset: 0; margin: auto; width: min(1040px, calc(100vw - 64px)); height: min(720px, calc(100vh - 64px)); padding: 0; border: 0; border-radius: 4px; background: var(--bg); color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; box-shadow: 0 24px 64px rgb(4 10 24 / 0.35), 0 4px 12px rgb(4 10 24 / 0.2); overflow: hidden; }
+  .dlg-head { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 12px 0 24px; background: var(--rail); color: var(--rail-ink); }
+  .dlg-head h2 { font: 700 1.375rem/1 var(--board); }
+  .close { all: unset; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 3px; cursor: pointer; }
+  .close:hover { background: var(--rail-2); }
+  .dlg-body { display: grid; grid-template-columns: 248px 1fr; min-height: 0; }
+  .rail-list { margin: 0; padding: 16px 0; list-style: none; border-right: 1px solid var(--line); background: var(--bg-2); }
+  .rail-list button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 20px; cursor: pointer; font: 600 1.0625rem/1.2 var(--board); color: var(--ink-2); }
+  .rail-list button:hover { color: var(--ink); background: var(--bg); }
+  .rail-list button[aria-current] { background: var(--now); color: var(--now-ink); }
+  .chapter { padding: 32px 40px; overflow: auto; }
+  .chapter h3 { font: 700 2rem/1.1 var(--board); letter-spacing: -0.01em; max-width: 24ch; }
+  .chapter .lead { margin: 12px 0 24px; font-size: 1.125rem; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+  .run td:first-child { width: 9rem; }
+  .run .big { font: 700 1.25rem/1 var(--board); }
+  .dlg-foot { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-top: 1px solid var(--line); }
+  .count { margin-right: auto; font: 600 1rem/1 var(--board); color: var(--ink-2); }
+</style>
+</head>
+<body>
+<iframe class="behind" src="screen.html" title="Duty Radar, behind the guide" tabindex="-1" aria-hidden="true"></iframe>
+<div class="scrim"></div>
+<dialog open aria-labelledby="g-title" aria-modal="true">
+  <header class="dlg-head">
+    <h2 id="g-title">How the prototype works</h2>
+    <button type="button" class="close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </header>
+  <div class="dlg-body">
+    <ol class="rail-list" aria-label="Chapters">
+      <li><button type="button" aria-current="step"><span class="sq">1</span>What it does</button></li>
+      <li><button type="button"><span class="sq">2</span>How it works</button></li>
+      <li><button type="button"><span class="sq">3</span>From law to duty</button></li>
+      <li><button type="button"><span class="sq">4</span>From duty to decision</button></li>
+      <li><button type="button"><span class="sq">5</span>What is real</button></li>
+      <li><button type="button"><span class="sq">6</span>How to present</button></li>
+    </ol>
+    <section class="chapter">
+      <h3 tabindex="-1">An AI agent finds duties that ask businesses twice</h3>
+      <p class="lead">The federal and state governments want at least a third fewer reporting duties. Duty Radar shows how an AI agent finds where to start, in 31 laws chosen by hand for this demo from five topic areas.</p>
+      <table class="board run">
+        <caption>One run on 31 laws</caption>
+        <tbody>
+          <tr><td class="name">Read</td><td><span class="big">31</span> laws, <span class="big">778</span> sections, <span class="big">4,904</span> sentences</td></tr>
+          <tr><td class="name">Found</td><td><span class="big">745</span> duties, <span class="big">320</span> of them reporting duties</td></tr>
+          <tr class="is-now"><td class="name">Asked twice</td><td><span class="big">203</span> duties in <span class="big">48</span> clusters</td></tr>
+          <tr><td class="name">Priced</td><td>Two monthly reports, up to <span class="big">0.53 million</span> a year: up to <span class="big">€3.70m</span> a year for businesses</td></tr>
+          <tr><td class="name">Decided</td><td>By a person, with a reason. Nothing is sent.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <footer class="dlg-foot">
+    <span class="count">1 of 6</span>
+    <button type="button" class="btn secondary" disabled>Back</button>
+    <button type="button" class="btn">Next</button>
+  </footer>
+</dialog>
+</body>
+</html>

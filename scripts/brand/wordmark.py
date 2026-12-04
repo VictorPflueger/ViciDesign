@@ -31,7 +31,7 @@ import io
 INK_TRAP = 10   # font units: slits narrower than twice this are filled
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-FONT = ROOT / "assets/fonts/bricolage-grotesque-latin.woff2"
+FONT = ROOT / "scripts/brand/fonts/bricolage-grotesque-latin.woff2"  # the wordmarks' source only; Vici 2.0 no longer ships it
 OUT = ROOT / "src/brand/wordmarks.json"
 
 WORDMARKS = {

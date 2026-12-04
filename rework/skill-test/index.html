@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense check · Travel claims against the travel policy</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="vici/assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- Vici 1.0.0, from the page's own copy in vici/ -->
+  <link rel="stylesheet" href="vici/dist/vici.css">
+  <script src="vici/dist/vici-theme.js"></script>
+  <script src="vici/dist/vici.js" defer></script>
+  <style>
+    /* The screen is vc-screen's. This page sets its split, so the agent's flags, Exhibit 3.2, take the wider column,
+       and marks the flag the decision bar asks about. Every value comes from a token. */
+    .vc-screen__body { --vc-screen-split: minmax(0, 5fr) minmax(0, 7fr); }
+    .flags__ai { margin: 0 0 var(--vc-space-3); color: var(--vc-text-muted); }
+    .flags__ai .vc-tag { margin-inline-end: var(--vc-space-2); }
+    .flags th small { display: block; color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
+    .flags td:last-child { white-space: nowrap; text-align: end; }
+    .flags tr[aria-current="true"] > * { background: var(--vc-surface-selected); }
+    .flags__turn { display: flex; width: max-content; margin-block-start: var(--vc-space-1); }
+    .case-status { margin: 0; }
+    .case-status .vc-tag { margin-inline-end: var(--vc-space-2); }
+    /* On a phone a flag keeps its name, what the agent suggests and Review; what it compared and how sure it is
+       open with Review. A decided flag keeps its decision and what it held back. */
+    @media (max-width: 47.99em) {
+      #panel-open tr > :is(:nth-child(2), :nth-child(4)) { display: none; }
+      #panel-decided tr > :nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body class="vc-screen">
+  <a class="vc-skip-link" href="#main">Skip to content</a>
+
+  <header class="vc-header">
+    <div class="vc-header__inner">
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--receipt" aria-hidden="true"></span>Expense check</span>
+      <span class="vc-tag vc-tag--lg">SIMULATION</span>
+      <ol class="vc-stepper" aria-label="The run">
+        <li class="vc-step vc-step--done"><span class="vc-step__marker">1<span class="vc-visually-hidden"> (done)</span></span><span class="vc-step__label">It reads</span></li>
+        <li class="vc-step vc-step--done"><span class="vc-step__marker">2<span class="vc-visually-hidden"> (done)</span></span><span class="vc-step__label">It checks</span></li>
+        <li class="vc-step vc-step--current" aria-current="step"><span class="vc-step__marker">3</span><span class="vc-step__label">You decide</span></li>
+      </ol>
+      <div class="vc-header__actions">
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-vc-guide-open="guide"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="vc-screen__main" id="main" tabindex="-1">
+    <section class="vc-screen__head" aria-label="This step">
+      <div>
+        <h1 class="vc-claim" id="claim">Hotels make up <mark>€760</mark> of the €1,826 over the policy.</h1>
+        <p>An AI agent checked this month's synthetic travel expense claims against the travel policy and flagged 8 that break it; you decide each flag.</p>
+      </div>
+      <div class="vc-figures">
+        <button type="button" class="vc-stat" id="kpi-open" data-vc-kpi="Left to decide" aria-controls="panel-open"><span class="vc-stat__label">Left to decide</span><span class="vc-stat__value">8<span class="vc-stat__unit">of 8 flags</span></span><span class="vc-stat__note" id="kpi-open-note">€1,826 at stake</span></button>
+        <button type="button" class="vc-stat" id="kpi-pay" data-vc-kpi="To reimburse" data-vc-open="pay" aria-haspopup="dialog"><span class="vc-stat__label">To reimburse</span><span class="vc-stat__value">€7,172</span><span class="vc-stat__note" id="kpi-pay-note">as claimed, before your decisions</span></button>
+      </div>
+    </section>
+
+    <div class="vc-screen__body" role="region" aria-label="Exhibits">
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 3.1</span>Claimed over the travel policy, by rule broken, in euros</figcaption>
+        <div class="vc-bars" style="--vc-bars-ticks: 4" role="img" aria-label="Claimed over the travel policy, by rule broken: hotel over the nightly cap €760, class above the policy €625, rental car above compact €231, meals and hotel extras €210.">
+          <div class="vc-bars__row is-point"><span class="vc-bars__label">Hotel over the nightly cap<small>€140 a night in Germany, €200 abroad</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 76"></span></span><span class="vc-bars__value">€760</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Class above the policy<small>Business flights under 6&nbsp;h, first-class trains under 3&nbsp;h</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 62.5"></span></span><span class="vc-bars__value">€625</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Rental car above compact<small>Unless 3 or more travel together</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 23.1"></span></span><span class="vc-bars__value">€231</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Meals and hotel extras<small>Over €60 a person, minibar and bar</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 21"></span></span><span class="vc-bars__value">€210</span></div>
+          <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>250</span><span>500</span><span>750</span><span>1,000</span></div>
+        </div>
+        <p class="vc-exhibit__source">Source: the 8 synthetic claims of this month's sample, checked against a sample travel policy by a simulated agent.</p>
+      </figure>
+
+      <figure class="vc-exhibit flags">
+        <figcaption><span class="vc-exhibit__no">Exhibit 3.2</span>The agent's 8 flags: what it compared, what it suggests and how sure it is</figcaption>
+        <p class="flags__ai"><span class="vc-tag vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Flagged by the AI agent</span>Approving a flag holds back the amount over the policy; rejecting it pays the claim as filed.</p>
+        <div class="vc-tabs">
+          <div class="vc-tabs__list" role="tablist" aria-label="The agent's flags">
+            <button type="button" role="tab" id="tab-open" aria-controls="panel-open" aria-selected="true">To decide <span class="vc-badge vc-badge--soft" id="count-open">8</span></button>
+            <button type="button" role="tab" id="tab-decided" aria-controls="panel-decided" aria-selected="false">Decided <span class="vc-badge vc-badge--soft" id="count-decided">0</span></button>
+          </div>
+          <div class="vc-tabs__panel" role="tabpanel" id="panel-open" aria-labelledby="tab-open" tabindex="0">
+            <div class="vc-table-wrap" id="open-wrap">
+              <table class="vc-table vc-table--compact">
+                <thead><tr><th scope="col">Claim</th><th scope="col">What it compared</th><th scope="col" class="vc-num">It suggests</th><th scope="col">How sure</th><th scope="col"><span class="vc-visually-hidden">The case</span></th></tr></thead>
+                <tbody id="rows-open">
+                  <tr data-order="1" data-kind="hotel" data-item="hotel" data-claimed="1486" data-over="380" data-rule="Hotels: up to €140 a night in Germany" data-why="The policy allows up to €140 a night for a hotel in Germany. The hotel bill shows €235 a night for 4&nbsp;nights, and the claim gives no reason for the higher rate."><th scope="row">Anna Weber<small>Trade fair in Munich, 4&nbsp;nights</small></th><td>€235 a night billed, €140&nbsp;allowed</td><td class="vc-num">Hold back €380</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Anna Weber's hotel</span></button></td></tr>
+                  <tr data-order="2" data-kind="hotel" data-item="hotel" data-claimed="1644" data-over="270" data-rule="Hotels: up to €200 a night abroad" data-why="The policy allows up to €200 a night for a hotel abroad. The hotel bill shows €290 a night for 3&nbsp;nights, and the claim gives no reason for the higher rate."><th scope="row">Daniel Wagner<small>Client workshop in London, 3&nbsp;nights</small></th><td>€290 a night billed, €200&nbsp;allowed</td><td class="vc-num">Hold back €270</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Daniel Wagner's hotel</span></button></td></tr>
+                  <tr data-order="3" data-kind="hotel" data-item="hotel" data-claimed="702" data-over="110" data-rule="Hotels: up to €140 a night in Germany, or what a client books" data-why="The hotel bill shows €195 a night, €55 over the cap. The claim's note says the client booked the hotel, which the policy allows, but no booking is attached, so the agent can't confirm it."><th scope="row">Sophie Wolf<small>Audit in Hamburg, 2&nbsp;nights</small></th><td>€195 a night billed, €140&nbsp;allowed</td><td class="vc-num">Hold back €110</td><td>Medium</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Sophie Wolf's hotel</span></button></td></tr>
+                  <tr data-order="4" data-kind="class" data-item="flight" data-claimed="1312" data-over="570" data-rule="Flights: economy under 6&nbsp;hours" data-why="The policy allows business class only on flights of 6&nbsp;hours or more. Frankfurt to Madrid takes 2&nbsp;h 35&nbsp;min, and economy on the same flight cost €410."><th scope="row">Jonas Becker<small>Sales visit in Madrid, 2&nbsp;days</small></th><td>€980 in business class, €410 in&nbsp;economy</td><td class="vc-num">Hold back €570</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Jonas Becker's flight</span></button></td></tr>
+                  <tr data-order="5" data-kind="class" data-item="train ticket" data-claimed="176" data-over="55" data-rule="Trains: second class under 3&nbsp;hours" data-why="The policy allows first class only on train journeys of 3&nbsp;hours or more, and Berlin to Hamburg takes 1&nbsp;h 45&nbsp;min. The claim's note says second class was sold out, which the agent can't check."><th scope="row">Lena Fischer<small>Workshop in Hamburg, day trip</small></th><td>€139 in first class, €84 in&nbsp;second</td><td class="vc-num">Hold back €55</td><td>Medium</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Lena Fischer's train ticket</span></button></td></tr>
+                  <tr data-order="6" data-kind="car" data-item="rental car" data-claimed="842" data-over="231" data-rule="Rental cars: compact, unless 3 or more travel together" data-why="The policy allows a compact car unless 3 or more colleagues travel together. The claim names one traveller and a premium car for 3&nbsp;days."><th scope="row">Mehmet Yilmaz<small>Plant visit in Stuttgart, 3&nbsp;days</small></th><td>€129 a day premium, €52&nbsp;compact</td><td class="vc-num">Hold back €231</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Mehmet Yilmaz's rental car</span></button></td></tr>
+                  <tr data-order="7" data-kind="meals" data-item="dinner" data-claimed="392" data-over="152" data-rule="Business meals: up to €60 a person" data-why="The policy allows €60 a person for a business meal. The receipt shows €392 for 4&nbsp;people, the guests named, so €152 is over the limit."><th scope="row">Sarah Hoffmann<small>Customer dinner in Frankfurt</small></th><td>€98 a person, €60&nbsp;allowed</td><td class="vc-num">Hold back €152</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Sarah Hoffmann's dinner</span></button></td></tr>
+                  <tr data-order="8" data-kind="meals" data-item="minibar bill" data-claimed="618" data-over="58" data-rule="Hotel extras: no minibar or bar bills" data-why="The policy doesn't pay for minibar or bar bills. The hotel bill lists €58 of them, and the claim includes them."><th scope="row">Julia Schneider<small>Conference in Berlin, 2&nbsp;nights</small></th><td>€58 minibar and bar, none&nbsp;allowed</td><td class="vc-num">Hold back €58</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Julia Schneider's minibar bill</span></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="vc-empty" id="open-empty" hidden>
+              <div class="vc-empty__art" aria-hidden="true"><span class="vc-icon vc-icon--check"></span></div>
+              <p class="vc-empty__title">No flags left to decide</p>
+              <p class="vc-empty__text">All 8 are in Decided, with who decided each and when.</p>
+            </div>
+          </div>
+          <div class="vc-tabs__panel" role="tabpanel" id="panel-decided" aria-labelledby="tab-decided" tabindex="0" hidden>
+            <div class="vc-table-wrap" id="decided-wrap" hidden>
+              <table class="vc-table vc-table--compact">
+                <thead><tr><th scope="col">Claim</th><th scope="col">Your decision</th><th scope="col" class="vc-num">Held back</th><th scope="col">Decided</th><th scope="col"><span class="vc-visually-hidden">The case</span></th></tr></thead>
+                <tbody id="rows-decided"></tbody>
+              </table>
+            </div>
+            <div class="vc-empty" id="decided-empty">
+              <div class="vc-empty__art" aria-hidden="true"><span class="vc-icon vc-icon--flag"></span></div>
+              <p class="vc-empty__title">No flag decided yet</p>
+              <p class="vc-empty__text">Approve or reject the first one in Your turn, and it moves here with who decided and when.</p>
+            </div>
+          </div>
+        </div>
+        <p class="vc-exhibit__source">Source: as Exhibit 3.1; the agent's reasons and how sure it is are written for this simulation.</p>
+      </figure>
+    </div>
+
+    <div class="vc-turn" role="region" aria-label="Your turn">
+      <p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong><span id="turn-ask" aria-live="polite">Approve to hold back €380 on Anna Weber's hotel, or reject to pay it.</span></p>
+      <button type="button" class="vc-button vc-attention" id="decide-approve">Approve flag<span class="vc-visually-hidden" id="approve-for"> on Anna Weber's hotel</span></button>
+      <button type="button" class="vc-button vc-button--secondary" id="decide-reject">Reject flag<span class="vc-visually-hidden" id="reject-for"> on Anna Weber's hotel</span></button>
+      <button type="button" class="vc-button vc-button--secondary" id="undo" hidden>Undo</button>
+    </div>
+
+    <!-- The case behind Review: the script fills it from the flag's row. -->
+    <dialog class="vc-dialog vc-dialog--drawer" id="case" aria-labelledby="case-title">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="case-title">The flag</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-dialog__body vc-stack">
+        <div class="vc-table-wrap">
+          <table class="vc-table vc-table--compact">
+            <caption id="case-trip">The trip</caption>
+            <tbody>
+              <tr><th scope="row">The policy</th><td id="case-rule"></td></tr>
+              <tr><th scope="row">What it compared</th><td id="case-compared"></td></tr>
+              <tr><th scope="row">It suggests</th><td id="case-suggests"></td></tr>
+              <tr><th scope="row">How sure</th><td id="case-sure"></td></tr>
+              <tr><th scope="row">The whole claim</th><td id="case-claimed"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="vc-callout vc-callout--ai">
+          <span class="vc-callout__cell" aria-hidden="true"><span class="vc-icon vc-icon--sparkle"></span></span>
+          <div class="vc-callout__body"><p class="vc-callout__title">The agent's reason</p><p id="case-why"></p></div>
+        </div>
+        <p class="case-status" id="case-status" hidden></p>
+      </div>
+      <footer class="vc-dialog__footer">
+        <button type="button" class="vc-button vc-button--ghost" data-vc-close>Close</button>
+        <button type="button" class="vc-button vc-button--secondary" id="case-reject">Reject flag</button>
+        <button type="button" class="vc-button" id="case-approve">Approve flag</button>
+      </footer>
+    </dialog>
+
+    <!-- Where To reimburse comes from: every claim, what it claimed, what a person held back and what is paid. -->
+    <dialog class="vc-dialog vc-dialog--drawer" id="pay" aria-labelledby="pay-title">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="pay-title">To reimburse: €7,172</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close the sum"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-dialog__body vc-stack">
+        <p>What the company pays back for the 8 flagged claims: each claim as filed, less what you held back.</p>
+        <div class="vc-table-wrap">
+          <table class="vc-table vc-table--compact">
+            <caption>The 8 claims, in euros</caption>
+            <thead><tr><th scope="col">Claim</th><th scope="col" class="vc-num">Claimed</th><th scope="col" class="vc-num">Held back</th><th scope="col" class="vc-num">To reimburse</th></tr></thead>
+            <tbody id="pay-rows">
+              <tr><th scope="row">Anna Weber</th><td class="vc-num">€1,486</td><td class="vc-num">Not decided</td><td class="vc-num">€1,486</td></tr>
+              <tr><th scope="row">Daniel Wagner</th><td class="vc-num">€1,644</td><td class="vc-num">Not decided</td><td class="vc-num">€1,644</td></tr>
+              <tr><th scope="row">Sophie Wolf</th><td class="vc-num">€702</td><td class="vc-num">Not decided</td><td class="vc-num">€702</td></tr>
+              <tr><th scope="row">Jonas Becker</th><td class="vc-num">€1,312</td><td class="vc-num">Not decided</td><td class="vc-num">€1,312</td></tr>
+              <tr><th scope="row">Lena Fischer</th><td class="vc-num">€176</td><td class="vc-num">Not decided</td><td class="vc-num">€176</td></tr>
+              <tr><th scope="row">Mehmet Yilmaz</th><td class="vc-num">€842</td><td class="vc-num">Not decided</td><td class="vc-num">€842</td></tr>
+              <tr><th scope="row">Sarah Hoffmann</th><td class="vc-num">€392</td><td class="vc-num">Not decided</td><td class="vc-num">€392</td></tr>
+              <tr><th scope="row">Julia Schneider</th><td class="vc-num">€618</td><td class="vc-num">Not decided</td><td class="vc-num">€618</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">All 8 claims</th><td class="vc-num" id="pay-claimed">€7,172</td><td class="vc-num" id="pay-held">€0</td><td class="vc-num" id="pay-total">€7,172</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- How it works: Vici's guide. vici.js builds the chapter rail and opens it once per browser tab. -->
+    <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}" data-vc-guide-rail="Chapters">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="guide-title">How the prototype works</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-guide__chapters">
+        <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
+          <h3>Finds <mark>€1,826</mark> claimed over the travel policy</h3>
+          <p class="vc-guide__lead">Expense check is a sample prototype. An AI agent checks each travel expense claim against the travel policy and flags what breaks it; a person approves or rejects each flag.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>This month's run</caption>
+            <tbody>
+              <tr><th scope="row">Claims flagged by the agent</th><td class="vc-num">8</td></tr>
+              <tr><th scope="row">Claimed on them</th><td class="vc-num">€7,172</td></tr>
+              <tr><th scope="row">Over the policy</th><td class="vc-num">€1,826</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
+          <h3>Two figures follow every decision</h3>
+          <p class="vc-guide__lead">The agent flags each claim that breaks the policy and says what it compared and how sure it is. Nothing is held back until a person approves the flag.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>Key figures</caption>
+            <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col" class="vc-num">Now</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Left to decide</th><td>Flags still waiting for a person, out of the agent's 8, and the money over the policy they hold</td><td class="vc-num" id="guide-open">8 of 8</td></tr>
+              <tr><th scope="row">To reimburse</th><td>What the company pays back for the 8 claims: what was claimed, less what a person held back</td><td class="vc-num" id="guide-pay">€7,172</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="policy" data-vc-nav="The policy">
+          <h3>Four rules of the travel policy flag the 8 claims</h3>
+          <p class="vc-guide__lead">The agent reads every receipt on a claim and compares it with the company's travel policy, a sample written for this prototype.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>The rules it checks</caption>
+            <tbody>
+              <tr><th scope="row">Hotel</th><td>Up to €140 a night in Germany and €200 abroad, or what a client books</td></tr>
+              <tr><th scope="row">Travel class</th><td>Economy on flights under 6&nbsp;hours, second class on trains under 3&nbsp;hours</td></tr>
+              <tr><th scope="row">Rental car</th><td>Compact, unless 3 or more colleagues travel together</td></tr>
+              <tr><th scope="row">Meals and extras</th><td>Up to €60 a person for a business meal; no minibar or bar bills</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="real" data-vc-nav="What is real">
+          <h3>The claims are synthetic and no model is called</h3>
+          <p class="vc-guide__lead">The agent's answers are written into this page, so the run calls no model and costs nothing. Nothing you decide leaves the page.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>Where the figures come from</caption>
+            <tbody>
+              <tr><th scope="row">Claims and travel policy</th><td>Synthetic: 8 claims by 8 made-up employees, a sample policy</td></tr>
+              <tr><th scope="row">The agent's flags</th><td>Written for this simulation, with the agent's reasons and how sure it is</td></tr>
+              <tr><th scope="row">The sums</th><td>Computed on this page from the claims and your decisions</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
+          <h3>Show it in five minutes</h3>
+          <p class="vc-guide__lead">Five steps, five minutes in all. Start on this screen.</p>
+          <ol class="vc-guide__path">
+            <li><strong>Point at the claim and Exhibit 3.1.</strong> <span class="vc-guide__say">“Hotels are the biggest part: <span data-fig="hotel">€760</span> of the <span data-fig="over">€1,826</span> the agent found over the policy.”</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Review Anna Weber's hotel.</strong> <span class="vc-guide__say">“It compared <span data-fig="first.compared">€235 a night billed, €140&nbsp;allowed</span> and says why under the AI's mark.”</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Press Approve flag in Your turn.</strong> <span class="vc-guide__say">“Only a person decides: To reimburse falls to <span data-fig="pay.first">€6,792</span>, Left to decide to <span data-fig="open.first">7 of 8</span>.”</span> <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Review Sophie Wolf's hotel and press Reject flag.</strong> “The client booked it, so the claim is paid as filed: only Left to decide moves.” <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Approve Daniel Wagner's hotel and open Decided.</strong> <span class="vc-guide__say">“The claim now says you held back <span data-fig="hotel.script">€650</span>, and Decided logs who decided what and when.”</span> <span class="vc-guide__time">1 min</span></li>
+          </ol>
+        </section>
+      </div>
+      <footer class="vc-dialog__footer vc-guide__footer">
+        <span class="vc-guide__count"></span>
+        <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Back</button>
+        <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+      </footer>
+    </dialog>
+  </main>
+
+  <footer class="vc-screen__foot">
+    <!-- Profile links: see Brand → Byline and profile links in the Vici docs -->
+    <p class="vc-byline">
+  <span class="vc-byline__label">Built by</span>
+  <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+    <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-byline__name">Victor Pflüger</span>
+    <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
+    <span class="vc-visually-hidden"> on LinkedIn</span>
+  </a>
+  <span class="vc-tooltip-anchor">
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+    <span class="vc-tooltip" aria-hidden="true">Website</span>
+  </span>
+</p>
+    <span>Sample data: 8 synthetic claims and a simulated agent, no model is called</span>
+  </footer>
+
+  <script>
+    // The decisions. The rows of Exhibit 3.2 are the page's one copy of the data: each flag carries its claim, the
+    // amount over the policy and the agent's reason. Your turn asks about the first open flag; Review opens any flag.
+    // A decision moves the flag to Decided with who decided and when, Undo takes the last one back, and the key figures
+    // follow: Vici.figure() draws the highlighter across the value a decision moved, and the value the run started
+    // from stays in front of it, struck through. Nothing is stored, sent or kept: a reload starts again.
+    document.addEventListener('DOMContentLoaded', function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var open = $('rows-open');
+      var decidedRows = $('rows-decided');
+      var ask = $('turn-ask');
+      var approve = $('decide-approve');
+      var reject = $('decide-reject');
+      var undo = $('undo');
+      var caseDialog = $('case');
+      var claim = $('claim');
+      var CLAIM = claim.innerHTML;
+      var euros = function (n) { return '€' + n.toLocaleString('en-GB'); };
+      var over = function (list) { return list.reduce(function (s, f) { return s + f.over; }, 0); };
+      var clock = function (d) { return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+      var el = function (tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      };
+
+      var flags = Array.prototype.map.call(open.rows, function (row) {
+        var name = row.cells[0].firstChild.textContent.trim();
+        return {
+          row: row, log: null, decision: null, at: null,
+          name: name, what: name + "'s " + row.dataset.item, kind: row.dataset.kind,
+          trip: row.cells[0].querySelector('small').textContent,
+          compared: row.cells[1].textContent, sure: row.cells[3].textContent,
+          claimed: Number(row.dataset.claimed), over: Number(row.dataset.over),
+          rule: row.dataset.rule, why: row.dataset.why
+        };
+      });
+      var CLAIMED = flags.reduce(function (s, f) { return s + f.claimed; }, 0);
+      var hotels = flags.filter(function (f) { return f.kind === 'hotel'; });
+      var history = [];
+      var current = null;
+      var claimShown = null;
+      var openFlags = function () { return flags.filter(function (f) { return !f.decision; }); };
+      var decidedAs = function (decision) { return flags.filter(function (f) { return f.decision === decision; }); };
+
+      // The talk track quotes the figures from the same data the tiles show, so the script can't drift from the demo.
+      // The presenter approves the first flag, rejects the hotel the client booked and approves the other hotel.
+      var fig = function (name, text) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-fig="' + name + '"]'), function (n) { n.textContent = text; });
+      };
+      fig('hotel', euros(over(hotels)));
+      fig('over', euros(over(flags)));
+      fig('first.compared', flags[0].compared);
+      fig('pay.first', euros(CLAIMED - flags[0].over));
+      fig('open.first', (flags.length - 1) + ' of ' + flags.length);
+      fig('hotel.script', euros(over(hotels.filter(function (f) { return f.sure === 'High'; }))));
+
+      // A key figure a decision moved: the new value under the highlighter, the starting value struck through before it.
+      var shown = {};
+      function show(tile, text, start, moved) {
+        if (!(tile.id in shown)) shown[tile.id] = start;
+        if (!moved || shown[tile.id] === text) return;
+        shown[tile.id] = text;
+        var value = tile.querySelector('.vc-stat__value');
+        if (window.Vici && Vici.figure) {
+          Vici.figure(tile, text);
+        } else {
+          Array.prototype.slice.call(value.childNodes).forEach(function (n) {
+            if (!(n.classList && n.classList.contains('vc-stat__unit'))) value.removeChild(n);
+          });
+          value.insertBefore(document.createTextNode(text), value.firstChild);
+        }
+        var stale = value.querySelector('s.vc-stat__was');
+        if (stale) value.removeChild(stale);
+        if (text !== start) {
+          var was = el('s', 'vc-stat__was');
+          was.appendChild(el('span', 'vc-visually-hidden', 'was '));
+          was.appendChild(document.createTextNode(start));
+          was.appendChild(el('span', 'vc-visually-hidden', ', now '));
+          value.insertBefore(was, value.firstChild);
+        }
+      }
+
+      // A decided flag's row in Decided: the decision, what it held back, who decided and when.
+      function logRow(f) {
+        var row = f.log || (f.log = el('tr'));
+        row.textContent = '';
+        var head = el('th');
+        head.scope = 'row';
+        head.appendChild(document.createTextNode(f.name));
+        head.appendChild(el('small', '', f.trip));
+        var tag = el('span', f.decision === 'approve' ? 'vc-tag vc-tag--success' : 'vc-tag');
+        var icon = el('span', 'vc-icon ' + (f.decision === 'approve' ? 'vc-icon--check' : 'vc-icon--close'));
+        icon.setAttribute('aria-hidden', 'true');
+        tag.appendChild(icon);
+        tag.appendChild(document.createTextNode(f.decision === 'approve' ? 'Approved' : 'Rejected'));
+        var decision = el('td');
+        decision.appendChild(tag);
+        var review = el('button', 'vc-button vc-button--ghost vc-button--sm', 'Review');
+        review.type = 'button';
+        review.setAttribute('data-review', '');
+        review.appendChild(el('span', 'vc-visually-hidden', ' ' + f.what));
+        var last = el('td');
+        last.appendChild(review);
+        row.appendChild(head);
+        row.appendChild(decision);
+        row.appendChild(el('td', 'vc-num', euros(f.decision === 'approve' ? f.over : 0)));
+        row.appendChild(el('td', '', 'By you, ' + clock(f.at)));
+        row.appendChild(last);
+        return row;
+      }
+
+      // The claim states the stake until the hotel flags are decided, then the result the person chose.
+      function renderClaim(moved) {
+        var all = hotels.every(function (f) { return f.decision; });
+        var total = over(hotels);
+        var held = over(hotels.filter(function (f) { return f.decision === 'approve'; }));
+        var key = all ? String(held) : null;
+        if (key === claimShown) return;
+        claimShown = key;
+        if (!all) { claim.innerHTML = CLAIM; return; }
+        var figure = el('span');
+        claim.textContent = '';
+        if (held === total) claim.append('You held back all ', figure, ' over the hotel cap.');
+        else if (!held) claim.append('You paid the ', figure, ' over the hotel cap as claimed.');
+        else claim.append('You held back ', figure, ' of the ' + euros(total) + ' over the hotel cap.');
+        var text = euros(held && held !== total ? held : total);
+        if (moved && window.Vici && Vici.figure) Vici.figure(figure, text);
+        else figure.appendChild(el('mark', '', text));
+      }
+
+      function render(moved) {
+        var left = openFlags();
+        var next = left[0] || null;
+        var held = over(decidedAs('approve'));
+        var paid = over(decidedAs('reject'));
+
+        // Exhibit 3.2: open flags in their order, decided ones in the order they were decided.
+        flags.forEach(function (f) {
+          if (f.decision && f.row.parentNode) f.row.parentNode.removeChild(f.row);
+          if (!f.decision && f.log && f.log.parentNode) f.log.parentNode.removeChild(f.log);
+          f.row.removeAttribute('aria-current');
+          var turn = f.row.querySelector('.flags__turn');
+          if (turn) turn.parentNode.removeChild(turn);
+        });
+        left.forEach(function (f) { open.appendChild(f.row); });
+        history.forEach(function (f) { decidedRows.appendChild(logRow(f)); });
+        if (next) {
+          next.row.setAttribute('aria-current', 'true');
+          next.row.cells[0].appendChild(el('span', 'vc-tag vc-tag--sm vc-tag--accent flags__turn', 'Your turn'));
+          if (moved) next.row.scrollIntoView({ block: 'nearest' });
+        } else if (moved) {
+          // Nothing left to decide: both exhibits read again from their captions.
+          document.querySelector('.vc-screen__body').scrollTop = 0;
+        }
+        $('open-wrap').hidden = !left.length;
+        $('open-empty').hidden = left.length > 0;
+        $('decided-wrap').hidden = !history.length;
+        $('decided-empty').hidden = history.length > 0;
+        $('count-open').textContent = left.length;
+        $('count-decided').textContent = history.length;
+
+        // The key figures, and the guide's table that explains them.
+        show($('kpi-open'), String(left.length), String(flags.length), moved);
+        $('kpi-open-note').textContent = euros(over(left)) + ' at stake';
+        show($('kpi-pay'), euros(CLAIMED - held), euros(CLAIMED), moved);
+        $('kpi-pay-note').textContent = history.length ? euros(held) + ' held back by you' : 'as claimed, before your decisions';
+        $('guide-open').textContent = left.length + ' of ' + flags.length;
+        $('guide-pay').textContent = euros(CLAIMED - held);
+
+        // Where To reimburse comes from.
+        $('pay-title').textContent = 'To reimburse: ' + euros(CLAIMED - held);
+        var payRows = $('pay-rows');
+        payRows.textContent = '';
+        flags.forEach(function (f) {
+          var kept = f.decision === 'approve' ? f.over : 0;
+          var row = el('tr');
+          var head = el('th', '', f.name);
+          head.scope = 'row';
+          row.appendChild(head);
+          row.appendChild(el('td', 'vc-num', euros(f.claimed)));
+          row.appendChild(el('td', 'vc-num', f.decision ? euros(kept) : 'Not decided'));
+          row.appendChild(el('td', 'vc-num', euros(f.claimed - kept)));
+          payRows.appendChild(row);
+        });
+        $('pay-held').textContent = euros(held);
+        $('pay-total').textContent = euros(CLAIMED - held);
+
+        renderClaim(moved);
+
+        // Your turn: the first open flag, or what the person decided once none is left.
+        if (next) {
+          ask.textContent = 'Approve to hold back ' + euros(next.over) + ' on ' + next.what + ', or reject to pay it.';
+          $('approve-for').textContent = ' on ' + next.what;
+          $('reject-for').textContent = ' on ' + next.what;
+        } else {
+          ask.textContent = 'All ' + flags.length + ' decided: ' + euros(held) + ' held back, ' + euros(paid) + ' paid as claimed. Nothing is sent.';
+        }
+        approve.hidden = reject.hidden = !next;
+        undo.hidden = !history.length;
+      }
+
+      function decide(f, decision) {
+        if (!f || f.decision) return;
+        f.decision = decision;
+        f.at = new Date();
+        history.push(f);
+        approve.classList.remove('vc-attention');
+        render(true);
+      }
+
+      function openCase(f) {
+        current = f;
+        $('case-title').textContent = f.what;
+        $('case-trip').textContent = f.trip;
+        $('case-rule').textContent = f.rule;
+        $('case-compared').textContent = f.compared;
+        $('case-suggests').textContent = 'Hold back ' + euros(f.over);
+        $('case-sure').textContent = f.sure;
+        $('case-claimed').textContent = euros(f.claimed) + ' in all';
+        $('case-why').textContent = f.why;
+        var status = $('case-status');
+        status.textContent = '';
+        status.hidden = !f.decision;
+        if (f.decision) {
+          var tag = el('span', f.decision === 'approve' ? 'vc-tag vc-tag--success' : 'vc-tag');
+          var icon = el('span', 'vc-icon ' + (f.decision === 'approve' ? 'vc-icon--check' : 'vc-icon--close'));
+          icon.setAttribute('aria-hidden', 'true');
+          tag.appendChild(icon);
+          tag.appendChild(document.createTextNode(f.decision === 'approve' ? 'Approved' : 'Rejected'));
+          status.appendChild(tag);
+          status.appendChild(document.createTextNode(f.decision === 'approve'
+            ? 'By you at ' + clock(f.at) + ': ' + euros(f.over) + ' held back.'
+            : 'By you at ' + clock(f.at) + ': the claim is paid as filed.'));
+        }
+        $('case-approve').hidden = $('case-reject').hidden = !!f.decision;
+        caseDialog.showModal();
+      }
+
+      // After a decision in the case, the focus goes on to the next open flag, or to Undo.
+      function decideCase(decision) {
+        var f = current;
+        caseDialog.close();
+        decide(f, decision);
+        var next = openFlags()[0];
+        (next ? next.row.querySelector('[data-review]') : undo).focus();
+      }
+
+      approve.addEventListener('click', function () {
+        decide(openFlags()[0], 'approve');
+        if (approve.hidden) undo.focus();
+      });
+      reject.addEventListener('click', function () {
+        decide(openFlags()[0], 'reject');
+        if (reject.hidden) undo.focus();
+      });
+      undo.addEventListener('click', function () {
+        var f = history.pop();
+        if (!f) return;
+        f.decision = null;
+        f.at = null;
+        render(true);
+        (approve.hidden ? $('main') : approve).focus();
+      });
+      $('case-approve').addEventListener('click', function () { decideCase('approve'); });
+      $('case-reject').addEventListener('click', function () { decideCase('reject'); });
+
+      document.addEventListener('click', function (e) {
+        var review = e.target.closest('[data-review]');
+        if (review) {
+          var row = review.closest('tr');
+          var f = flags.filter(function (x) { return x.row === row || x.log === row; })[0];
+          if (f) openCase(f);
+          return;
+        }
+        // A count opens what it counts: its tab, with the focus on the list.
+        var count = e.target.closest('button.vc-stat[aria-controls]');
+        var tab = count && document.querySelector('[role="tab"][aria-controls="' + count.getAttribute('aria-controls') + '"]');
+        if (tab) { tab.click(); $(count.getAttribute('aria-controls')).focus(); }
+      });
+
+      render(false);
+    });
+  </script>
+</body>
+</html>

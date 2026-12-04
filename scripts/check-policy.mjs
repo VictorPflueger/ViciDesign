@@ -19,6 +19,8 @@ const planted = {
   'a second policy': page(strict + strict, '<main></main>'),
   "'unsafe-inline' for scripts": page(`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'">`, '<main></main>'),
   'styles from anywhere': page(`<meta http-equiv="Content-Security-Policy" content="script-src 'self'; style-src *">`, '<main></main>'),
+  // Every directive the page leaves unset falls back to default-src, so a loose one lets in fetches and frames.
+  'a default-src that lets in anything': page(`<meta http-equiv="Content-Security-Policy" content="default-src *; script-src 'self'; style-src 'self'">`, '<main></main>'),
   'an inline theme line': page(`${strict}<script>try{document.documentElement.dataset.theme='dark'}catch(e){}</script>`, '<main></main>'),
   'a style attribute': page(strict, '<main><h1 style="margin:0">Title</h1></main>'),
   'a style element': page(`${strict}<style>h1{margin:0}</style>`, '<main></main>'),
@@ -27,6 +29,9 @@ const planted = {
 };
 const selfFailures = [];
 if (policyProblems(good).length) selfFailures.push(`a page that keeps the rule was rejected: ${policyProblems(good).join('; ')}`);
+// HTML lets an attribute's value go unquoted when it has no space, and the browser applies such a policy.
+const unquoted = good.replace('http-equiv="Content-Security-Policy"', 'http-equiv=Content-Security-Policy');
+if (policyProblems(unquoted).length) selfFailures.push(`a policy whose http-equiv is unquoted was missed: ${policyProblems(unquoted).join('; ')}`);
 for (const [name, html] of Object.entries(planted)) if (!policyProblems(html).length) selfFailures.push(`missed: ${name}`);
 if (selfFailures.length) {
   console.error(selfFailures.map((f) => `self-test failed: ${f}`).join('\n'));
