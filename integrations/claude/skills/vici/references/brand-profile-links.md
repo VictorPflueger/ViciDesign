@@ -120,7 +120,7 @@ index.html
 </p>
 ```
 
-A page that may load files from another server can take the images from jsDelivr instead: replace `vici/` with `https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v1.0.0/`, pinned to the release the page uses.
+A page that may load files from another server can take the images from jsDelivr instead: replace `vici/` with `https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v2.0.0/`, pinned to the release the page uses.
 
 Streamlit apps don't load Vici's stylesheet, so `integrations/streamlit/vici_byline.py` writes the same byline with inline styles, its images from jsDelivr, pinned to the release. Copy it next to the app:
 

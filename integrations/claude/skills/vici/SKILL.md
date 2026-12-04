@@ -5,11 +5,11 @@ description: Vici, Victor Pflüger's design system (VictorPflueger/ViciDesign). 
 
 # Vici
 
-Vici 1.0.0 is the design system of every prototype, demo, challenge, showcase and website Victor Pflüger builds: one stylesheet, an optional script, tokens, 86 icons, four starters and themes for Streamlit, Power BI, Python and Tailwind. It is plain HTML and CSS with nothing to install or build. Each page keeps its own copy of Vici in a `vici/` folder beside it, so it works offline and under a security policy that allows only its own files.
+Vici 2.0.0 is the design system of every prototype, demo, challenge, showcase and website Victor Pflüger builds: one stylesheet, an optional script, tokens, 86 icons, four starters and themes for Streamlit, Power BI, Python and Tailwind. It is plain HTML and CSS with nothing to install or build. Each page keeps its own copy of Vici in a `vici/` folder beside it, so it works offline and under a security policy that allows only its own files.
 
 Every screen is a consulting exhibit: one claim as its title with its figure under the highlighter, numbered exhibits that prove it, grey with one point, a source line under each, and a decision bar where a person decides. White paper, merlot ink, a rose highlighter, Source Serif 4 for claims and figures, Source Sans 3 for everything else, square corners and hairline rules.
 
-`<skill>` below is this skill's folder, the base directory named when the skill loads. Everything it points to is in `<skill>/references/`, written from the Vici 1.0.0 sources, so it matches the release below; [references/index.md](references/index.md) lists every file.
+`<skill>` below is this skill's folder, the base directory named when the skill loads. Everything it points to is in `<skill>/references/`, written from the Vici 2.0.0 sources, so it matches the release below; [references/index.md](references/index.md) lists every file.
 
 ## Name the surface first
 
@@ -30,11 +30,11 @@ A page that already exists gets the three lines of [references/start-getting-sta
 2. Put Vici beside the page. In the page's folder, from the release this skill was written from (the brief's step 1, pinned to that release):
 
    ```sh
-   git clone --depth 1 --branch v1.0.0 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
+   git clone --depth 1 --branch v2.0.0 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
    mkdir vici && cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
    ```
 
-   When git finds no tag `v1.0.0`, clone without `--branch` and check that `../ViciDesign/package.json` reads `"version": "1.0.0"`. The clone also holds the checks of step 6. A page that may load files from another server can link Vici from jsDelivr instead, as [references/start-getting-started.md#jsdelivr](references/start-getting-started.md#jsdelivr) shows; a prototype keeps its own copy. Done when `vici/dist/vici.css` and `vici/assets/fonts/` sit beside the page.
+   When git finds no tag `v2.0.0`, clone without `--branch` and check that `../ViciDesign/package.json` reads `"version": "2.0.0"`. The clone also holds the checks of step 6. A page that may load files from another server can link Vici from jsDelivr instead, as [references/start-getting-started.md#jsdelivr](references/start-getting-started.md#jsdelivr) shows; a prototype keeps its own copy. Done when `vici/dist/vici.css` and `vici/assets/fonts/` sit beside the page.
 3. Copy the surface's starter: `cp <skill>/references/starter-app.html index.html`. Its links already lead into `vici/`. Done when the page opens from disk with its byline and, for a prototype, its guide.
 4. Lay the screen out top to bottom as [references/start-prototypes.md#page-structure](references/start-prototypes.md#page-structure) shows: the band, the claim with its key figures, the exhibits, the decision bar, the byline. Take each part's markup from the component pages, which give the code first:
 

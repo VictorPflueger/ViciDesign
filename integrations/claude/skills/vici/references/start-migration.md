@@ -9,7 +9,7 @@ On this page: [Before you begin](#before-you-begin) · [Go back to 1.x](#roll-ba
 ## Before you begin
 
 - Commit the page, so the move is one change you can read through and undo.
-- Clone the ViciDesign repository next to the page’s folder, as [Get Vici](start-getting-started.md#get-vici) shows, and check that its `package.json` reads `"version": "1.0.0"`. The clone holds the new `dist/` and `assets/` and the checks the steps run.
+- Clone the ViciDesign repository next to the page’s folder, as [Get Vici](start-getting-started.md#get-vici) shows, and check that its `package.json` reads `"version": "2.0.0"`. The clone holds the new `dist/` and `assets/` and the checks the steps run.
 
 1. **Replace vici/**
 

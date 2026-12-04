@@ -83,9 +83,9 @@ A page that may load files from another server can link Vici from jsDelivr inste
 index.html
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v1.0.0/dist/vici.min.css">
-<script src="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v1.0.0/dist/vici-theme.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v1.0.0/dist/vici.js" defer></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v2.0.0/dist/vici.min.css">
+<script src="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v2.0.0/dist/vici-theme.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v2.0.0/dist/vici.js" defer></script>
 ```
 
 <a id="troubleshooting"></a>

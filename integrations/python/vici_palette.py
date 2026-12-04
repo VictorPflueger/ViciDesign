@@ -10,7 +10,7 @@ CATEGORICAL series are for a chart that compares categories; beyond six, use a t
     fig.update_layout(template=plotly_template("dark"))
 """
 
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 
 COLORS = {
     "merlot": {

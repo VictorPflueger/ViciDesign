@@ -392,7 +392,7 @@ Controls are square and quiet; state shows in light as well as hue, by filling w
 - **Your turn** (`.vc-turn`, `role="region"`, named "Your turn"): an ink rule above, the blush ground (`bg-subtle`), a serif title at 1.3125 rem, the ask in up to 75 characters, the one primary action and its alternatives as secondary buttons.
 
 ### The highlighter (signature)
-A hard-edged band from 40 % to 88 % of the line behind `mark` or `.vc-mark`, drawn as a background gradient (decision D5: the only gradient that colours words; no soft gradients or glows). It prints, and under forced colours it becomes a Mark background. When a decision changes a figure, `Vici.figure()` draws it left to right in 400 ms on the enter easing; under reduced motion it is simply there.
+A hard-edged band from 40 % to 88 % of the line behind `mark` or `.vc-mark`, drawn as a background gradient (decision D5: the only gradient that colours words; no soft gradients or glows). It replaces the browser's own mark colour, so no yellow shows round it, and reaches 0.08 em past its words on each side. It prints, and under forced colours it becomes a Mark background. When a decision changes a figure, `Vici.figure()` draws it left to right in 400 ms on the enter easing; under reduced motion it is simply there.
 
 ### How it works guide
 A dialog 64 rem wide and `min(85vh, 46rem)` high: its header is the merlot band at 60 px with the title at 1.3125 rem, a 15 rem rail of chapters as 40 px rows between hairlines with the chapter on show under the highlighter, and one chapter at a time (up to 46 rem wide) with Back and Next. It opens once per tab; `?guide=0` keeps it closed and `?guide=present` opens the presenting chapter.

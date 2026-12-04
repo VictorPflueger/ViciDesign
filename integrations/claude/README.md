@@ -16,7 +16,7 @@ In Claude's apps, add the GitHub repository `VictorPflueger/ViciDesign` as a plu
 ## What is in it
 
 - `skills/vici/SKILL.md`: when to use Vici and how to build a page with it, step by step.
-- `skills/vici/references/`: the Vici 1.0.0 documentation as Markdown, the agent brief, the four starters as a page copies them, DESIGN.md and the diagram-design profile. `references/index.md` lists every file.
+- `skills/vici/references/`: the Vici 2.0.0 documentation as Markdown, the agent brief, the four starters as a page copies them, DESIGN.md and the diagram-design profile. `references/index.md` lists every file.
 - `skills/vici/scripts/check-page.mjs`: runs Vici's checks on a page you built.
 
 ## Where it comes from

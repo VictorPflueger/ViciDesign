@@ -1,7 +1,7 @@
 {
   "name": "vici-design",
-  "version": "1.0.0",
-  "description": "Vici — a personal design system for prototypes and websites: hexagons instead of circles, merlot #250010 with pastel families, light and dark themes.",
+  "version": "2.0.0",
+  "description": "Vici, Victor Pflüger's design system for prototypes and websites: consulting exhibits on white paper, merlot ink and band, one rose highlighter on the point, square corners, light and dark themes.",
   "private": true,
   "type": "module",
   "author": "Victor Pflüger",

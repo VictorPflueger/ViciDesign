@@ -256,7 +256,7 @@
   &lt;/span&gt;
 &lt;/p&gt;</code></pre>
 </div>
-<p>A page that may load files from another server can take the images from jsDelivr instead: replace <code>vici/</code> with <code>https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v1.0.0/</code>, pinned to the release the page uses.</p>
+<p>A page that may load files from another server can take the images from jsDelivr instead: replace <code>vici/</code> with <code>https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v2.0.0/</code>, pinned to the release the page uses.</p>
 <p>Streamlit apps don't load Vici's stylesheet, so <code>integrations/streamlit/vici_byline.py</code> writes the same byline with inline styles, its images from jsDelivr, pinned to the release. Copy it next to the app:</p>
 <div class="vc-code">
   <div class="vc-code__header"><span>app.py</span><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-copy" data-vc-copy="#streamlit-byline" aria-label="Copy the lines"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div>
@@ -439,7 +439,7 @@ st.sidebar.markdown(vici_byline(), unsafe_allow_html=True)            # light th
     <span class="vc-tooltip" aria-hidden="true">Website</span>
   </span>
 </p>
-        <span>Vici Design System v1.0.0 · code under the <a href="../start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
+        <span>Vici Design System v2.0.0 · code under the <a href="../start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
       </div>
     </div>
   </footer>

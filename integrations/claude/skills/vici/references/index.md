@@ -2,7 +2,7 @@
 
 # The Vici skill's references
 
-Vici 1.0.0. Every file here is written by the build from the repository, so it matches the release this plugin came with.
+Vici 2.0.0. Every file here is written by the build from the repository, so it matches the release this plugin came with.
 
 | File | What it holds |
 | --- | --- |

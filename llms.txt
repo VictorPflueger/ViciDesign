@@ -1,6 +1,6 @@
 # Vici
 
-> Vici is Victor Pflüger's design system for the prototypes, demos, challenges and websites he builds: one stylesheet, an optional script, tokens, 86 icons, four starters and themes for Power BI, Streamlit, Python and Tailwind. It is plain HTML and CSS with nothing to install, and every page keeps its own copy of Vici beside it. Version 1.0.0.
+> Vici is Victor Pflüger's design system for the prototypes, demos, challenges and websites he builds: one stylesheet, an optional script, tokens, 86 icons, four starters and themes for Power BI, Streamlit, Python and Tailwind. It is plain HTML and CSS with nothing to install, and every page keeps its own copy of Vici beside it. Version 2.0.0.
 
 Every page built with Vici keeps these:
 

@@ -134,6 +134,9 @@ if (pages.includes('index.html')) {
     if (!homeMain.includes(`href="${target}`)) failures.push(`index.html does not link to ${target} from its main content`);
   }
 }
+// A version is released with its entry: CHANGELOG.md has a section for the version package.json names.
+const packageVersion = JSON.parse(read('package.json')).version;
+if (!read('CHANGELOG.md').split('\n').some((line) => line.startsWith(`## ${packageVersion} `) || line === `## ${packageVersion}`)) failures.push(`CHANGELOG.md has no entry for ${packageVersion}, the version package.json names`);
 if (pages.includes('changelog.html')) {
   const log = read('changelog.html');
   for (const m of read('CHANGELOG.md').matchAll(/^## (.+)$/gm)) {
