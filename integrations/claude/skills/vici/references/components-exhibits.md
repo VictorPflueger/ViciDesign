@@ -21,18 +21,19 @@ The screen's action title: one sentence in the serif that says what the screen s
 <a id="mark"></a>
 ## The highlighter
 
-A hard-edged band of highlighter rose behind the words that carry the figure, three to six of them, never a whole sentence. `<mark>` draws it in running text, and `.vc-mark` on an element that has to stay what it is, such as a link to the exhibit behind a figure. It is the one gradient Vici draws; it prints, and under Windows contrast themes it takes the system's Mark colour.
+A hard-edged band of highlighter rose behind the figure and the words that carry it, from the figure alone to six words, never a whole sentence. `<mark>` draws it in running text, and `.vc-mark` on an element that has to stay what it is, such as a link to the exhibit behind a figure. It is the one gradient Vici draws; it prints, and under Windows contrast themes it takes the system's Mark colour.
 
 ```html
 <p>Register lookup nets businesses <mark>€1.85m a year</mark> against the administration's €0.39m of lookups, plus €0.25m once.</p>
 <p><a class="vc-mark" href="#bars">Exhibit 4.1</a> compares the three options.</p>
 ```
 
-When a figure changes, `Vici.figure()` sets the new text and draws the stroke again, left to right in 400 ms. Under reduced motion the mark is simply there. [Motion](guidelines-motion.md#the-highlighter) shows it live.
+When a figure changes, `Vici.figure()` sets the new text and draws the stroke again, left to right in 400 ms. Under reduced motion the mark is simply there. [Motion](guidelines-motion.md#the-highlighter) shows it live. It takes a key figure, its value or any element, by itself or by its id, and keeps the figure's unit and a value a page has struck through in front (`s.vc-stat__was`, under [Key figures](#key-figures)). A claim's own mark, given an id, takes the new words and draws again.
 
 ```js
 Vici.figure('relief', '€1.45m');                  // the new figure, marked
 Vici.figure('relief', '€1.45m', { mark: false });  // the new figure, without a mark
+Vici.figure('claim-figure', 'up to €1.45m a year'); // a claim's <mark id="claim-figure">, drawn again
 ```
 
 ## Key figures
@@ -141,7 +142,7 @@ A bar chart in HTML rows of label, track and value. The bars are grey; the row t
 
 ## Decision bar
 
-Where the run waits for a person: `.vc-turn`, a region named “Your turn” (“Du bist dran”), with the ask in one sentence, the one primary action and its alternatives. A decision shows in the button that made it, pressed and with its check, and it moves the key figures. The bar stays in view while the exhibits scroll.
+Where the run waits for a person: `.vc-turn`, a region named “Your turn” (“Du bist dran”), with the ask in one sentence of 75 characters at most, so it stays one line on a projector, the one primary action and its alternatives. A decision shows in the button that made it, pressed and with its check, and it moves the key figures. The bar stays in view while the exhibits scroll.
 
 ```html
 <div class="vc-turn" role="region" aria-label="Your turn">

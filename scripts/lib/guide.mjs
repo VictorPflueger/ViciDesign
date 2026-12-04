@@ -18,6 +18,8 @@ const TITLES = {
 };
 const TITLE = new RegExp(`^(${Object.values(TITLES).map((r) => r.source.slice(1, -1)).join('|')})$`);
 const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+/** How many sentences a text holds: a stop, a question or an exclamation mark, then a capital or a quote. */
+const sentences = (s) => s.split(/(?<=[.!?…])\s+(?=[\p{Lu}"“‘(])/u).filter((x) => x.trim()).length;
 /** The primary language of a lang attribute, lower case: "en-GB" gives "en"; null without one. */
 const primary = (attrs) => ((attrs.match(/\blang="([^"]+)"/) || [])[1] || '').split('-')[0].toLowerCase() || null;
 
@@ -113,6 +115,7 @@ function oneGuide(html, [, attrs, body], lang, several) {
     const leads = [...c.body.matchAll(/<p\b[^>]*class="[^"]*\bvc-guide__lead\b[^"]*"[^>]*>([\s\S]*?)<\/p>/g)];
     if (leads.length !== 1) out.push(`${where}: ${leads.length} leads, needs one`);
     else if (text(leads[0][1]).split(' ').length > 40) out.push(`${where}: lead longer than 40 words`);
+    else if (sentences(text(leads[0][1])) > 2) out.push(`${where}: lead of ${sentences(text(leads[0][1]))} sentences, needs one or two`);
     // a table inside a figure counts once
     const tables = (c.body.match(/<table\b/g) || []).length;
     const figures = (c.body.match(/<figure\b/g) || []).length;

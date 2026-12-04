@@ -583,7 +583,7 @@ On this page: [A](#letter-a) · [B](#letter-b) · [C](#letter-c) · [D](#letter-
 | `vc-stat__unit` | [Exhibits, Key figures](components-exhibits.md#key-figures) |
 | `vc-stat__unit--before` | [Exhibits, Key figures](components-exhibits.md#key-figures) |
 | `vc-stat__value` | [Exhibits, Key figures](components-exhibits.md#key-figures) |
-| `vc-stat__was` | [Exhibits, Key figures](components-exhibits.md#key-figures) |
+| `vc-stat__was` | [Exhibits, The highlighter](components-exhibits.md#mark) |
 | `vc-step` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step--current` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step--done` | [Navigation, Stepper](components-navigation.md#stepper) |

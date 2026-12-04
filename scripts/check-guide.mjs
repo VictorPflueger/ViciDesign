@@ -53,7 +53,8 @@ const planted = {
   'key figure the guide never names': good.replace('<main', '<p class="vc-stat" data-vc-kpi="Pallets per hour">48</p><main'),
   'key figure explained outside How it works': good
     .replace('<main', '<p class="vc-stat" data-vc-kpi="Pallets per hour">48</p><main')
-    .replace('<p class="vc-guide__lead">Four steps', '<p class="vc-guide__lead">Pallets per hour counts the work. Four steps'),
+    .replace('<p class="vc-guide__lead">Four steps', '<p class="vc-guide__lead">Pallets per hour counts the work; four steps'),
+  'a lead of three sentences': good.replace('<p class="vc-guide__lead">Four steps', '<p class="vc-guide__lead">Start where the agent stopped. Four steps'),
   'key figure row without its value': good.replace(/(<th scope="row">Money recovered<\/th><td>[^<]*<\/td>)<td[^>]*>[^<]*<\/td>/, '$1'),
   'heading too long': good.replace(/<h3>[^<]*<\/h3>/, `<h3>${'A heading that runs far beyond the sixty characters a guide allows'}</h3>`),
   'two guides, one without lang': twoLanguages.replace('id="guide-de" lang="de"', 'id="guide-de"'),

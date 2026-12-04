@@ -27,7 +27,7 @@ A page that already exists gets the three lines of [references/start-getting-sta
 ## Build a page
 
 1. For a prototype, demo, challenge or showcase, read [references/brief.md](references/brief.md) in full before you write any markup. It is the procedure, step by step, each step ending on the state that shows it is done; the steps here add where this skill keeps what the brief names. Done when you can name the brief's three things and the reader it builds for.
-2. Put Vici beside the page. In the page's folder, from the release this skill was written from:
+2. Put Vici beside the page. In the page's folder, from the release this skill was written from (the brief's step 1, pinned to that release):
 
    ```sh
    git clone --depth 1 --branch v1.0.0 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign

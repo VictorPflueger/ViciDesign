@@ -1725,6 +1725,9 @@
     height: 100dvh;
     margin: 0;
   }
+  /* The screen runs to the window's edges, so its band does too: the band's words start with the claim and end
+     with the body on a 1920 px projector, instead of standing in a centred column above them. */
+  .vc-screen { --vc-header-max: 100%; }
   .vc-screen__main {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;

@@ -686,7 +686,7 @@ let behaviourRuns = 0;
   writeFileSync(join(dir, 'figures.html'), `<!DOCTYPE html><html lang="en-GB" data-vc-theme-default="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Figures</title><link rel="stylesheet" href="${css}"><script src="${themeJs}"></script><script src="${js}" defer></script></head><body>
 <div class="vc-band"><span>Duty Radar</span><button type="button" class="vc-icon-button" id="theme" data-vc-theme-toggle aria-label="Dark theme" aria-pressed="false"><span class="vc-icon vc-icon--moon" aria-hidden="true"></span></button></div>
 <main class="vc-container" id="main"><h1 class="vc-claim">Merging the two reports saves <mark id="claim-mark">up to €1.51m a year</mark>.</h1>
-<div class="vc-figures"><div class="vc-stat" data-vc-kpi="Relief" id="relief"><p class="vc-stat__label">Relief</p><p class="vc-stat__value" id="relief-value">€1.51m<span class="vc-stat__unit">a year</span></p></div><div class="vc-stat" data-vc-kpi="Cases" id="cases"><p class="vc-stat__label">Cases</p><p class="vc-stat__value">22,217</p></div><div class="vc-stat" data-vc-kpi="At stake" id="stake"><p class="vc-stat__label">At stake</p><p class="vc-stat__value" id="stake-value"><span class="vc-stat__unit vc-stat__unit--before" id="stake-unit">up to</span>€1.51m</p></div></div></main>
+<div class="vc-figures"><div class="vc-stat" data-vc-kpi="Relief" id="relief"><p class="vc-stat__label">Relief</p><p class="vc-stat__value" id="relief-value">€1.51m<span class="vc-stat__unit">a year</span></p></div><div class="vc-stat" data-vc-kpi="Cases" id="cases"><p class="vc-stat__label">Cases</p><p class="vc-stat__value"><s class="vc-stat__was" id="cases-was">22,217</s>22,217</p></div><div class="vc-stat" data-vc-kpi="At stake" id="stake"><p class="vc-stat__label">At stake</p><p class="vc-stat__value" id="stake-value"><span class="vc-stat__unit vc-stat__unit--before" id="stake-unit">up to</span>€1.51m</p></div></div></main>
 <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}">
 <header class="vc-dialog__header"><h2 class="vc-dialog__title" id="guide-title">How the prototype works</h2><button type="button" class="vc-icon-button" id="guide-close" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button></header>
 <div class="vc-guide__chapters">${chapter('what', 'What it does', 'Shows what the agent does')}${chapter('how', 'How it works', 'Three figures show what it is worth')}${chapter('present', 'How to present', 'Show it in five minutes')}</div>
@@ -735,8 +735,23 @@ let behaviourRuns = 0;
         const out = [];
         if (typeof window.Vici?.figure !== 'function') return out;
         window.Vici.figure('cases', '22,400');
+        window.Vici.figure('cases', '22,560');
         const cases = document.getElementById('cases');
-        if (!cases.querySelector('.vc-stat__value mark') || cases.querySelector('.vc-stat__value').textContent !== '22,400') out.push('an id did not reach its figure');
+        if (!cases.querySelector('.vc-stat__value mark')) out.push('an id did not reach its figure');
+        // The old value a page strikes through stays in front of the new one, however often the figure moves.
+        const was = document.getElementById('cases-was');
+        if (!was || was.parentElement !== cases.querySelector('.vc-stat__value') || cases.querySelector('.vc-stat__value').firstElementChild !== was) out.push('the struck-through old value (s.vc-stat__was) is gone or no longer in front');
+        if (cases.querySelector('.vc-stat__value').textContent !== '22,21722,560') out.push(`a figure with its old value reads "${cases.querySelector('.vc-stat__value').textContent}", not the old value and then 22,560`);
+        // A claim's figure is its own mark: setting it leaves one mark with the new words, drawn again.
+        window.Vici.figure('claim-mark', 'up to €2.10m a year');
+        const claim = document.querySelector('h1.vc-claim');
+        const marks = claim.querySelectorAll('mark');
+        if (marks.length !== 1) out.push(`setting a claim's mark left ${marks.length} marks in the claim, not one`);
+        else {
+          if (marks[0].textContent !== 'up to €2.10m a year') out.push(`the claim's mark reads "${marks[0].textContent}"`);
+          if (marks[0].id !== 'claim-mark') out.push('the claim\'s mark lost its id, so the page can no longer reach it');
+          if (!marks[0].getAnimations().length) out.push('the claim\'s new mark is not drawn');
+        }
         window.Vici.figure('stake', '€2.10m');
         const stake = document.getElementById('stake-value');
         if (stake.firstElementChild?.id !== 'stake-unit' || stake.textContent.replace(/\s+/g, '') !== 'upto€2.10m') out.push(`a unit before the number did not stay in front: "${stake.textContent}"`);
@@ -1022,7 +1037,7 @@ console.log(`The band in ${bandRuns - 1} themes: merlot and 60 px high; its word
 console.log(`The run's steps on the band in ${trackerRuns} renders (1280, 390 and 320 px, and German at 1024 px): on a phone they scroll inside the band with the step on show in view, also after the run moves on, and the page stays as wide as the window; on a desk none is scrolled; where German steps don't fit at 1024 px the band keeps one row with its actions and the steps scroll inside it.`);
 console.log(`The screen in ${screenRuns} renders: at 1280 × 720 and 1024 × 768 the band, the claim with its key figures, the decision bar and the foot stay in view while the exhibits scroll inside the body, which is reachable by keyboard and leaves main its role; two exhibits at 7 : 5 from 1200 px and one above the other at 1024 px, a lone one the body's width; at 390 × 844 and 1280 × 560 the screen flows as a page.`);
 console.log(`The guide in ${guideRuns} renders (light, dark, toggled dark, a phone, forced colours): its header the merlot band with its title and focus ring readable on it, chapter rows of 40 px with the one on show under the highlighter, 40 px squares on a phone, Highlight under forced colours.`);
-console.log(`Behaviour in ${behaviourRuns} runs: Vici.figure() sets a key figure and draws its highlighter left to right for --vc-highlight-duration, keeps its unit, and places the mark at once under reduced motion; with the script off the figures, marks and the guide's chapters show and the theme follows the system, while a scripted page keeps the closed guide out; with storage blocked the guide opens and the theme toggle works.`);
+console.log(`Behaviour in ${behaviourRuns} runs: Vici.figure() sets a key figure and draws its highlighter left to right for --vc-highlight-duration, keeps its unit and the old value struck through in front, redraws a claim's own mark without nesting another, and places the mark at once under reduced motion; with the script off the figures, marks and the guide's chapters show and the theme follows the system, while a scripted page keeps the closed guide out; with storage blocked the guide opens and the theme toggle works.`);
 console.log(`Printed without background graphics, the exhibit keeps ${printParts} of its parts that are backgrounds (the claim's highlighter, the point's and the rest's bars, the point row); with economy forced, the control loses them.`);
 console.log(`The exhibit components in ${exhibitRuns} renders (light and dark at 1280 px, a 320 px phone): claim and key figures in the serif, the caption over an ink rule, the point's bar and value in the point colour and the rest in grey, the table's point row under the highlighter, a sequence's point step with its square and its time in the point colour, key figures in a row kept apart by hairlines while one that starts a row has none and no inset, no overflow, nothing under 13 px; notes and axis numbers at 14 px or more, notes 1.35 apart, captions and bar labels 1.3; every axis number centred on its tick and the track painting all of its ticks, the last at its end; a pressed button's check shown and one not pressed hidden.`);
 console.log(`${wideRenders} wide renders (${pages.length} pages × 1920 and 2560 px): the content sits beside the sidebar, On this page fits, the page block is centred.`);

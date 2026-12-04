@@ -23,14 +23,15 @@ description: The parts of a Vici screen: the claim with its figure under the hig
 </ul>
 
 <h2 id="mark">The highlighter</h2>
-<p>A hard-edged band of highlighter rose behind the words that carry the figure, three to six of them, never a whole sentence. <code>&lt;mark&gt;</code> draws it in running text, and <code>.vc-mark</code> on an element that has to stay what it is, such as a link to the exhibit behind a figure. It is the one gradient Vici draws; it prints, and under Windows contrast themes it takes the system's Mark colour.</p>
+<p>A hard-edged band of highlighter rose behind the figure and the words that carry it, from the figure alone to six words, never a whole sentence. <code>&lt;mark&gt;</code> draws it in running text, and <code>.vc-mark</code> on an element that has to stay what it is, such as a link to the exhibit behind a figure. It is the one gradient Vici draws; it prints, and under Windows contrast themes it takes the system's Mark colour.</p>
 <!-- demo block -->
 <p>Register lookup nets businesses <mark>€1.85m a year</mark> against the administration's €0.39m of lookups, plus €0.25m once.</p>
 <p><a class="vc-mark" href="#bars">Exhibit 4.1</a> compares the three options.</p>
 <!-- /demo -->
-<p>When a figure changes, <code>Vici.figure()</code> sets the new text and draws the stroke again, left to right in 400&nbsp;ms. Under reduced motion the mark is simply there. <a href="{{root}}guidelines/motion.html#the-highlighter">Motion</a> shows it live.</p>
+<p>When a figure changes, <code>Vici.figure()</code> sets the new text and draws the stroke again, left to right in 400&nbsp;ms. Under reduced motion the mark is simply there. <a href="{{root}}guidelines/motion.html#the-highlighter">Motion</a> shows it live. It takes a key figure, its value or any element, by itself or by its id, and keeps the figure's unit and a value a page has struck through in front (<code>s.vc-stat__was</code>, under <a href="#key-figures">Key figures</a>). A claim's own mark, given an id, takes the new words and draws again.</p>
 <pre><code>Vici.figure('relief', '€1.45m');                  // the new figure, marked
-Vici.figure('relief', '€1.45m', { mark: false });  // the new figure, without a mark</code></pre>
+Vici.figure('relief', '€1.45m', { mark: false });  // the new figure, without a mark
+Vici.figure('claim-figure', 'up to €1.45m a year'); // a claim's &lt;mark id="claim-figure"&gt;, drawn again</code></pre>
 
 <h2 id="key-figures">Key figures</h2>
 <p>Two to four figures in a row under the claim, kept apart by hairlines: <code>.vc-figures</code> around one <code>.vc-stat</code> for each. A key figure has a label, its value in the serif with the unit beside it, and a note that says what it counts or what it assumes. A figure that counts things on the screen is a button that opens them; <a href="{{root}}components/data.html#count">Count</a> shows how.</p>
@@ -129,7 +130,7 @@ Vici.figure('relief', '€1.45m', { mark: false });  // the new figure, without 
 </ul>
 
 <h2 id="decision-bar">Decision bar</h2>
-<p>Where the run waits for a person: <code>.vc-turn</code>, a region named “Your turn” (“Du bist dran”), with the ask in one sentence, the one primary action and its alternatives. A decision shows in the button that made it, pressed and with its check, and it moves the key figures. The bar stays in view while the exhibits scroll.</p>
+<p>Where the run waits for a person: <code>.vc-turn</code>, a region named “Your turn” (“Du bist dran”), with the ask in one sentence of 75 characters at most, so it stays one line on a projector, the one primary action and its alternatives. A decision shows in the button that made it, pressed and with its check, and it moves the key figures. The bar stays in view while the exhibits scroll.</p>
 <!-- demo block -->
 <div class="vc-turn" role="region" aria-label="Your turn">
   <p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Decide what goes into the dossier. Only your decision moves the key figures.</p>

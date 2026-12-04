@@ -8,6 +8,8 @@
 // The app, dashboard and blank starters are single screens: the page itself doesn't scroll, the claim, the key
 // figures, the decision bar and the byline stay in view, and where a decision waits, the exhibit it asks about
 // shows in full above the decision bar (Build a prototype: every option shows in full above it at 1280 × 720).
+// They are also measured at 1920 × 1080, where the brief tests a prototype too, and at every size the band's words
+// start with the claim and end with the screen's body.
 // The landing starter is a website, so its byline stays at the end of the page as Fixed asks; its cover's claim
 // and both of its actions are in view. It is also measured on a wide screen (1920 × 1080) and a small phone (320 ×
 // 640): the cover's words start where the band's words start and Exhibit 1 ends where they end, so on a wide
@@ -39,6 +41,9 @@ const SIZES = [[1280, 720], [1024, 768]];
 const SCREENS = ['app', 'dashboard', 'blank'];
 const WEBSITES = ['landing'];
 const WEBSITE_SIZES = [[1920, 1080], [320, 640]];
+// The agent brief tests every prototype at 1920 × 1080 as well (Task 20's skill test found the band's words
+// centred there while the screen ran to the window's edges).
+const SCREEN_SIZES = [[1920, 1080]];
 
 // [selector, German, 'html' to set the markup] — otherwise the element's own words are set and its child elements
 // (icons, units, notes) stay.
@@ -167,6 +172,20 @@ function measure(kind) {
   inView(claim, 'the claim (h1)');
   if (kind === 'screen') {
     if (doc.scrollHeight > vh + 1) out.push(`the page scrolls: it is ${doc.scrollHeight} px high in a ${vh} px window`);
+    // The band's words start where the claim starts and end where the screen's body ends, at every width.
+    const inner = document.querySelector('.vc-header__inner');
+    const body = document.querySelector('.vc-screen__body');
+    if (inner && claim && body) {
+      const r = inner.getBoundingClientRect();
+      const s = getComputedStyle(inner);
+      const left = r.left + parseFloat(s.paddingLeft);
+      const right = r.right - parseFloat(s.paddingRight);
+      const c = claim.getBoundingClientRect();
+      const b = body.getBoundingClientRect();
+      const end = b.right - parseFloat(getComputedStyle(body).paddingRight);
+      if (Math.abs(c.left - left) > 1) out.push(`the claim starts at ${Math.round(c.left)} px, the band's words at ${Math.round(left)} px`);
+      if (Math.abs(end - right) > 1) out.push(`the screen's body ends at ${Math.round(end)} px, the band's words at ${Math.round(right)} px`);
+    }
     const figures = document.querySelector('.vc-figures');
     if (figures) inView(figures, 'the key figures');
     inView(document.querySelector('.vc-byline'), 'the byline');
@@ -245,13 +264,17 @@ try {
       tall.style.height = '480px';
       if (claim) claim.after(tall);
     }],
+    ['a band whose words stop short of the screen\'s edges', /the band's words at/, () => {
+      const inner = document.querySelector('.vc-header__inner');
+      if (inner) inner.style.maxWidth = '900px';
+    }],
   ];
   for (const [what, expect, plant] of planted) {
     const found = await render('app', SIZES[0], 'en', plant);
     if (!found.some((p) => expect.test(p))) failures.push(`self-test: ${what} was not caught (found: ${found.join('; ') || 'nothing'})`);
   }
   for (const starter of [...SCREENS, ...WEBSITES]) {
-    for (const size of WEBSITES.includes(starter) ? [...SIZES, ...WEBSITE_SIZES] : SIZES) {
+    for (const size of WEBSITES.includes(starter) ? [...SIZES, ...WEBSITE_SIZES] : [...SIZES, ...SCREEN_SIZES]) {
       for (const lang of ['en', 'de']) {
         const problems = await render(starter, size, lang);
         renders++;
@@ -268,6 +291,6 @@ if (failures.length) {
   console.error(`\n${failures.length} problem(s)`);
   process.exit(1);
 }
-console.log(`Two planted mistakes caught first: a brand too long for the band, and a head that pushes the decision bar and the byline out of view.`);
-console.log(`${renders} renders of the four starters at 1280 × 720 and 1024 × 768 in English and German, and of the landing at two more sizes: the band one row of 60 px with every step showing and nothing sticking out; the app, dashboard and blank starters fit their screen with the claim, the key figures, the decision bar and the byline in view and the exhibit the decision asks about in full above the bar; the landing's claim and both actions in view, also at 1920 × 1080 and 320 × 640, its cover's words and Exhibit 1 within the band's measure and no name in Exhibit 1 past two lines; nothing scrolls sideways.`);
+console.log(`Three planted mistakes caught first: a brand too long for the band, a head that pushes the decision bar and the byline out of view, and a band whose words stop short of the screen's edges.`);
+console.log(`${renders} renders of the four starters at 1280 × 720 and 1024 × 768 in English and German, of the app, dashboard and blank starters also at 1920 × 1080, and of the landing at 1920 × 1080 and 320 × 640: the band one row of 60 px with every step showing and nothing sticking out; the app, dashboard and blank starters fit their screen with the claim, the key figures, the decision bar and the byline in view, the exhibit the decision asks about in full above the bar, and the band's words starting with the claim and ending with the screen's body; the landing's claim and both actions in view, its cover's words and Exhibit 1 within the band's measure and no name in Exhibit 1 past two lines; nothing scrolls sideways.`);
 console.log('STARTER FIT OK');

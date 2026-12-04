@@ -1281,35 +1281,50 @@
   // it should: base.css draws the mark left to right for --vc-highlight-duration, and under reduced motion it
   // is simply there. el is a key figure (.vc-stat or [data-vc-kpi]), its value, any other element, or an id.
   // text replaces the figure's number and keeps the units beside it (.vc-stat__unit after the number,
-  // .vc-stat__unit--before in front of it); leave it out to mark the figure as it stands. With { mark: false } the figure is set without a mark, and loses one it had.
+  // .vc-stat__unit--before in front of it) and the old value a page strikes through in front (s.vc-stat__was);
+  // leave it out to mark the figure as it stands. With { mark: false } the figure is set without a mark, and loses
+  // one it had. el may also be a mark of its own, such as the figure in a claim: it takes the new words and draws
+  // again, keeping its id, instead of taking a second mark inside it.
   // The figure that changed carries data-vc-changed while it is marked. Returns the mark, or the text node.
   function figure(el, text, options) {
     var target = typeof el === 'string' ? document.getElementById(el) : el;
     if (!target || !target.closest) return null;
     var host = target.closest('.vc-stat, [data-vc-kpi]') || target;
     var value = target.matches('.vc-stat, [data-vc-kpi]') ? (target.querySelector('.vc-stat__value') || target) : target;
+    var marked = !(options && options.mark === false);
+    // A new mark each time, so the stroke draws again; the attribute goes once it has drawn, so moving the
+    // figure later never replays it. Under reduced motion there is nothing to draw.
+    var draw = function (m) {
+      if (reducedMotion()) return m;
+      m.setAttribute('data-vc-draw', '');
+      m.addEventListener('animationend', function () { m.removeAttribute('data-vc-draw'); }, { once: true });
+      return m;
+    };
+    if (value.nodeName === 'MARK') {
+      var words = text !== undefined && text !== null ? String(text) : value.textContent;
+      var next = marked ? value.cloneNode(false) : document.createTextNode(words);
+      if (marked) { next.removeAttribute('data-vc-draw'); next.textContent = words; draw(next); }
+      value.parentNode.replaceChild(next, value);
+      if (host !== value) { if (marked) host.setAttribute('data-vc-changed', ''); else host.removeAttribute('data-vc-changed'); }
+      return next;
+    }
     var unit = null;
     var lead = null;
+    var was = null;
     var number = '';
     for (var n = value.firstChild; n; n = n.nextSibling) {
       if (n.nodeType === 1 && n.classList.contains('vc-stat__unit--before')) lead = lead || n;
       else if (n.nodeType === 1 && n.classList.contains('vc-stat__unit')) unit = unit || n;
+      else if (n.nodeType === 1 && n.classList.contains('vc-stat__was')) was = was || n;
       else number += n.textContent;
     }
     if (text !== undefined && text !== null) number = String(text);
     else number = number.trim();
-    Array.prototype.slice.call(value.childNodes).forEach(function (c) { if (c !== unit && c !== lead) value.removeChild(c); });
-    var marked = !(options && options.mark === false);
+    Array.prototype.slice.call(value.childNodes).forEach(function (c) { if (c !== unit && c !== lead && c !== was) value.removeChild(c); });
     var node;
     if (marked) {
-      node = document.createElement('mark');
+      node = draw(document.createElement('mark'));
       node.textContent = number;
-      // A new mark each time, so the stroke draws again; the attribute goes once it has drawn, so moving the
-      // figure later never replays it. Under reduced motion there is nothing to draw.
-      if (!reducedMotion()) {
-        node.setAttribute('data-vc-draw', '');
-        node.addEventListener('animationend', function () { node.removeAttribute('data-vc-draw'); }, { once: true });
-      }
       host.setAttribute('data-vc-changed', '');
     } else {
       node = document.createTextNode(number);
