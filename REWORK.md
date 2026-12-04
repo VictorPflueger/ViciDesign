@@ -166,6 +166,7 @@ Task lines from superpowers' executing-plans are copied here as they complete (f
   - Ruling: the artifact takes the type's read-only route, static previews, because Vici has no component library to run; the page says so above the cards.
   - Ruling: the artifact's stylesheet is `dist/vici.css` without its eight `@font-face` rules, since the page declares the faces from `tokens.json` and the stylesheet's relative paths break inside the static previews; the brand book says where the faces come from.
   - Open, for Task 22: DESIGN.md could say in one sentence that the highlighter replaces the browser's mark colour (the slides test met the yellow); the getting-started section pins jsDelivr to `@v1.0.0` until the version moves.
+  - Gates after Task 21, re-verified on bedd311: 40 of 53 met (G34 and G36 for the first time, none lost); 13 open, all for Tasks 22 and 23: 10 with an oracle (G20, G21, G22, G25, G30, G38, G39, G40, G41, G42) and 3 judged by hand (G24, G43, G46); none abandoned.
 
 ## Running the gates
 
