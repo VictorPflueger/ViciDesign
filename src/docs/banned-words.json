@@ -1,7 +1,7 @@
 {
   "_comment": "Stock words the Writing guideline (guidelines/writing.html) asks Vici's pages and starters to leave out. The Writing page renders this table with the @banned-words widget, and check-docs fails when any word marked for checking appears in the visible text of a docs page or starter. Words that are only filler when used figuratively, such as landscape, set check to false: the page lists them, the check leaves them alone.",
   "allow": ["elevated"],
-  "_allow": "Forms of a stock word that are fine in Vici: elevated is the name of a shadow level and a card variant.",
+  "_allow": "Forms of a stock word that are fine in Vici: elevated is part of vc-card--elevated, the 1.x card that the migration guide names.",
   "groups": [
     { "words": ["leverage", "utilise", "utilize"], "instead": "use" },
     { "words": ["seamless", "effortless"], "instead": "say what is quicker or gone: “one click”, “no sign-in”" },
