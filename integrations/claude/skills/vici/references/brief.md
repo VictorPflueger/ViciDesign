@@ -43,6 +43,7 @@ Work in the prototype's folder, with ViciDesign cloned beside it, in a POSIX she
    Done when the first view at 1280 × 720 shows the band, the claim with its figure, the key figures, the first exhibit and the decision bar.
 4. Let the decisions move the figures. A decision changes a key figure through Vici.figure(el, text), which draws the highlighter across the figure it changed, and the presenter's script points at the figure as it moves. Done when every decision moves a key figure and the guide explains every figure.
 5. Keep the rules Victor's reviews taught Vici:
+   - Nothing moves on by itself. No step, section, chapter or slide opens without a click, a key or a clicker: no Play, Pause or Replay button that walks the steps, no autoplay, no countdown such as "Next in 10 s" and no timer that presses Next. Where the story runs on between two steps, the bar's primary action names the next one. check-page.mjs reports a walk: components-guide.md#no-auto-advance
    - A person approves everything the agent prepares, such as a payment or a message, before it leaves the page, and the prototype logs who approved what.
    - Where a live run with a model can start, "You are interacting with an AI system" stands beside the control in a vc-tag--feature tag while the run lasts, and the control carries data-vc-live. A replay that calls no model needs no notice: guidelines-principles.md#ai
    - What the AI generated, suggested or summarised carries the AI's mark: the info colour and the sparkle icon, as vc-callout--ai draws them.

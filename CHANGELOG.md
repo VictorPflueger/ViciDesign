@@ -3,6 +3,21 @@
 All notable changes to Vici are listed here. Versions follow [Semantic Versioning](https://semver.org/):
 breaking changes to class names or token names bump the major version.
 
+## Unreleased
+
+### Changed
+
+- Nothing moves on by itself (How it works guide, Presenting step by step; prototype brief item 5; the vici
+  skill). No step, section, chapter or slide of a page built with Vici opens without a click, a key or a clicker:
+  Play, Pause and Replay that walk the steps, autoplay, countdowns such as "Next in 10 s" and timers that press Next
+  are banned, and the rules that described Play are gone. Rebate Hunter 8's "Playing. Next, step 2 … in 10 s" bar is
+  the pattern: a visitor who looked away came back to another screen, and a presenter raced the page while talking.
+  `--vc-step-fill` now shows only how far the agent's work on a step has got.
+- `autoAdvanceProblems()` (`scripts/lib/advance.mjs`) reports such a walk: a Play or Pause button, the pause icon,
+  "Playing" in the bar, a countdown to the next step and code named for autoplay or auto-advance. The vici skill's
+  `check-page.mjs` runs it on every page and its own scripts, and `scripts/check-advance.mjs` proves it on planted
+  walks and clean controls, then holds the starters and the guide page to it.
+
 ## 2.0.0 (4 December 2026)
 
 Vici rebuilt from the ground up as a consulting exhibit: white paper, merlot `#250010` as ink and as the band,

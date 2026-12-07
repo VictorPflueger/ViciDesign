@@ -11,7 +11,7 @@
 // <style> elements and style attributes, and the // and /* */ comments in its <script> elements, strings kept as they
 // are. Every check gets the page so, and code commented out counts for none of them. The checks that read markup (the
 // byline, writing, guide, exhibits, counts and the parts, and what finds a part) also leave out the code of its inline
-// scripts, so a template in one is no markup; the names, storage, policy and AI notice checks read it. What a script
+// scripts, so a template in one is no markup; the names, auto-advance, storage, policy and AI notice checks read it. What a script
 // writes into the page while it runs is read by none of them. Then the page's own files: the
 // stylesheets (a <link> whose rel names stylesheet) and scripts (<script src>) it links by a relative path, then every
 // stylesheet those files and the page's <style> elements reach by a relative @import, and every module the scripts and
@@ -45,6 +45,9 @@
 //   byline, writing                on every page
 //   How it works guide             on every page but a website, which --website marks and which has none
 //   AI notice, exhibits, counts    on every page
+//   nothing moves on by itself     on every page and its own scripts: no Play or Pause button, pause icon, "Playing" bar,
+//                                  countdown to the next step or code named for autoplay or auto-advance
+//                                  (components/guide.html#no-auto-advance)
 //   storage                        on every page but a website: no script of the page's own (the page's inline scripts,
 //                                  named by the page's file name, and the scripts it links and imports) uses IndexedDB,
 //                                  the Cache API or cookies, and only the files --storage-allow names use local or session
@@ -57,7 +60,8 @@
 //   risk matrix, horizon strip, framework view, ring, live-run dialog, drop zone, report
 //                                  when a class attribute names the part (vc-risk, vc-horizon, vc-framework, vc-ring,
 //                                  vc-live, vc-dropzone, vc-report) or one of its elements
-// Only the two names checks and the storage check read the page's own files; the others read the page.
+// Only the two names checks, the auto-advance check and the storage check read the page's own files; the others read
+// the page.
 //
 // Output: "✓ <check>" when it passes; "✗ <check>:" followed by each problem on a line of its own, indented four spaces,
 // a problem in one of the page's own files starting with the file's path; "? <check>: …" when the clone can't run the
@@ -120,7 +124,7 @@ const markup = readFileSync(page, 'utf8')
   .replace(/(\sstyle\s*=\s*)(["'])([\s\S]*?)\2/gi, (m, pre, quote, code) => pre + quote + cssCode(code) + quote);
 // What the page's scripts write while it runs is no markup: the checks that read markup (byline, writing, guide,
 // exhibits, counts and the parts) get the page with the code of its inline scripts left out, so a template in one
-// counts for none of them. The names, storage, policy and AI notice checks read the scripts too.
+// counts for none of them. The names, auto-advance, storage, policy and AI notice checks read the scripts too.
 const markupOnly = markup.replace(/(<script\b[^>]*>)[\s\S]*?(<\/script>)/gi, '$1 $2');
 const version = (() => { try { return JSON.parse(readFileSync(join(clone, 'package.json'), 'utf8')).version; } catch { return null; } })();
 
@@ -226,6 +230,7 @@ const CHECKS = [
   ['AI notice', 'ai.mjs', 'aiNoticeProblems', true, onPage],
   ['exhibits', 'exhibit.mjs', 'exhibitProblems', true, onMarkup],
   ['counts', 'counts.mjs', 'countProblems', true, onMarkup],
+  ['nothing moves on by itself', 'advance.mjs', 'autoAdvanceProblems', true, withFiles],
   ['storage', 'storage.mjs', 'storageProblems', !website, (check) => check(
     { [basename(page)]: markup, ...Object.fromEntries(ownFiles.filter((f) => !f.css).map((f) => [f.src, f.code])) },
     { allow: storageAllow },

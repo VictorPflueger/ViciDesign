@@ -53,6 +53,12 @@
       <article class="doc-article">
 <h1>Changelog</h1>
 <p>All notable changes to Vici are listed here. Versions follow <a href="https://semver.org/">Semantic Versioning</a>: breaking changes to class names or token names bump the major version.</p>
+<h2 id="unreleased">Unreleased</h2>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>Nothing moves on by itself (How it works guide, Presenting step by step; prototype brief item 5; the vici skill). No step, section, chapter or slide of a page built with Vici opens without a click, a key or a clicker: Play, Pause and Replay that walk the steps, autoplay, countdowns such as &quot;Next in 10 s&quot; and timers that press Next are banned, and the rules that described Play are gone. Rebate Hunter 8's &quot;Playing. Next, step 2 … in 10 s&quot; bar is the pattern: a visitor who looked away came back to another screen, and a presenter raced the page while talking. <code>--vc-step-fill</code> now shows only how far the agent's work on a step has got.</li>
+<li><code>autoAdvanceProblems()</code> (<code>scripts/lib/advance.mjs</code>) reports such a walk: a Play or Pause button, the pause icon, &quot;Playing&quot; in the bar, a countdown to the next step and code named for autoplay or auto-advance. The vici skill's <code>check-page.mjs</code> runs it on every page and its own scripts, and <code>scripts/check-advance.mjs</code> proves it on planted walks and clean controls, then holds the starters and the guide page to it.</li>
+</ul>
 <h2 id="2-0-0-4-december-2026">2.0.0 (4 December 2026)</h2>
 <p>Vici rebuilt from the ground up as a consulting exhibit: white paper, merlot <code>#250010</code> as ink and as the band, warm greys for everything else and one rose highlighter on the point; Source Serif 4, Source Sans 3 and Source Code Pro; square corners and hairline rules. Every component, the docs and the four starters follow the new rules, and 2.0 keeps 526 of 1.x's 603 classes. To move a page from 1.x, follow <a href="start/migration.html">Move from 1.x</a>: replace its <code>vici/</code> folder, then the 1.x names its checks find.</p>
 <h3 id="breaking-changes">Breaking changes</h3>
@@ -75,7 +81,7 @@
 <li><code>DESIGN.md</code>, Vici's design contract, with its sidecar <code>.impeccable/design.json</code>; <code>node scripts/build.mjs --check</code> holds its colours to the tokens. diagram-design's <code>vici</code> profile is in <code>integrations/diagram-design/vici.md</code>.</li>
 <li>New checks: <code>check-shape</code> in place of <code>check-hex</code> (square corners, no soft gradient, blur or glow), <code>check-craft</code>, <code>check-icons</code>, <code>check-profile</code>, <code>check-exhibit</code>, <code>check-trunk</code>, <code>check-starter-copy</code> and <code>check-starter-fit</code>, the 13 px text floor in <code>check-render</code>, and the move from 1.x in <code>check-docs</code>.</li>
 </ul>
-<h3 id="changed">Changed</h3>
+<h3 id="changed-x">Changed</h3>
 <ul>
 <li>Every component is redrawn: square buttons with the primary in ink, fields with hairline borders, ruled cards, callouts and alerts ruled in their status colour, tabs and the side navigation marked in rose, tooltips without a pointer, and one shadow, for what floats over the page. Only the radio dot, the switch's knob, the spinner and the ring's orbit are round.</li>
 <li>The prototypes' parts keep their rules in the new look. The guide opens under the merlot band and marks the chapter on show, the framework view is ruled cells, the ring a hairline orbit with six stations, the risk matrix's markers numbered squares, and the report prints as a deck on A4 landscape with numbered exhibits and their sources.</li>
