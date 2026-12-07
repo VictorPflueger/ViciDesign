@@ -17,7 +17,9 @@
     .vc-screen__body { --vc-screen-split: minmax(0, 5fr) minmax(0, 7fr); }
     .flags .vc-chip-group { margin-bottom: var(--vc-space-3); }
     .flags th small { display: block; color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
-    .flags td:last-child { white-space: nowrap; text-align: end; }
+    .flags td:last-child { padding-inline-start: 0; white-space: nowrap; text-align: end; }   /* Review's own padding keeps it apart */
+    /* an invoice is named by its lane, which reads as one name: it stays on one line where the table has room */
+    @media (min-width: 48em) { .flags tbody th { white-space: nowrap; } }
     /* On a phone a flag keeps its invoice, what the agent suggests and your decision, one button above the other;
        what it compared and how sure it is open with Review. */
     @media (max-width: 47.99em) {

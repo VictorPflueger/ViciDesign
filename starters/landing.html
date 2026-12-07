@@ -37,9 +37,10 @@
     .cover__in,
     .close { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--vc-space-6); }
     .cover__in { grid-column: 2; align-self: start; position: sticky; top: var(--vc-band-height); box-sizing: border-box; min-height: calc(100dvh - var(--vc-band-height)); gap: var(--vc-space-8); padding: var(--vc-space-12) var(--_g) var(--vc-space-12) 0; }
-    /* The cover is a deck's title slide: its claim grows past the type ramp's top step to fill the merlot field
-       (up to 96 px), and keeps to 11 characters a line so that it stays a block beside the exhibit. */
-    .cover .vc-claim { margin: 0; max-width: 11ch; font-size: clamp(2.25rem, 0.25rem + 6vw, 6rem); line-height: 1.04; hyphens: auto; }
+    /* The cover is a deck's title slide: its claim takes the type ramp's 6xl (62 px at most, the brief's
+       "about 58 px"), and keeps to 12 characters a line so that it stays a block of three or four lines beside
+       the exhibit, with the exhibit's point row in the first view. */
+    .cover .vc-claim { margin: 0; max-width: 12ch; font-size: var(--vc-font-size-6xl); line-height: 1.04; hyphens: auto; }
     .cover p,
     .close p { max-width: 36ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
     .work { grid-column: 3 / 5; display: grid; grid-template-columns: subgrid; align-content: start; padding-block: var(--vc-space-8); }
@@ -190,8 +191,8 @@
       <div class="vc-cluster">
         <!-- Replace the address with your own -->
         <a class="vc-button vc-button--lg" href="mailto:hello@example.com"><span class="vc-icon vc-icon--mail" aria-hidden="true"></span>Write an email</a>
-        <a class="vc-button vc-button--ghost vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me"><img class="vc-platform-mark" src="../assets/marks/linkedin.png" alt="" width="840" height="779">LinkedIn</a>
-        <a class="vc-button vc-button--ghost vc-button--lg" href="https://github.com/VictorPflueger" rel="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="vc-platform-mark" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>GitHub</a>
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me"><img class="vc-platform-mark" src="../assets/marks/linkedin.png" alt="" width="840" height="779">LinkedIn</a>
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://github.com/VictorPflueger" rel="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="vc-platform-mark" aria-hidden="true" focusable="false"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>GitHub</a>
       </div>
     </section>
   </main>

@@ -410,4 +410,22 @@
     }, { rootMargin: '-72px 0px -60% 0px' });
     headings.forEach(function (h) { io.observe(h); });
   }
+  /* A diagram that scrolls sideways on a phone is a region a keyboard can reach and scroll (WCAG 2.1.1),
+     named by its drawing's title; where it fits it is no stop in the tab order. */
+  var diagrams = Array.prototype.slice.call(document.querySelectorAll('.doc-diagram__scroll'));
+  function syncDiagram(el) {
+    var scrolls = el.scrollWidth > el.clientWidth + 1;
+    if (scrolls && !el.hasAttribute('tabindex')) {
+      var title = el.querySelector('svg > title');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'region');
+      el.setAttribute('aria-label', title ? title.textContent.trim() : 'Diagram');
+    } else if (!scrolls && el.hasAttribute('tabindex')) {
+      el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label');
+    }
+  }
+  if (diagrams.length && typeof ResizeObserver === 'function') {
+    var diagramObserver = new ResizeObserver(function (entries) { entries.forEach(function (en) { syncDiagram(en.target); }); });
+    diagrams.forEach(function (el) { syncDiagram(el); diagramObserver.observe(el); });
+  } else diagrams.forEach(syncDiagram);
 })();

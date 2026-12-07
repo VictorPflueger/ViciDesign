@@ -4,19 +4,29 @@ description: Vici is Victor Pflüger's design system for prototypes, demos and w
 -->
 <header class="doc-home-cover">
   <h1 class="vc-claim">A prototype starts from <mark>the app starter</mark>, with its byline and its guide already in it.</h1>
-  <p class="vc-lead">Vici is Victor Pflüger's design system: a stylesheet, an optional script, tokens, <!-- @icon-count --> icons, four starters and themes for Power BI, Streamlit, Python and Tailwind. Copy a starter, put Vici beside it in a <code>vici/</code> folder and open it: it works offline. An AI agent starts from <a href="{{root}}llms.txt">llms.txt</a>.</p>
+  <p class="vc-lead">Vici is Victor Pflüger's design system: a stylesheet, an optional script, tokens, <!-- @icon-count --> icons, four starters and themes for Power BI, Streamlit, Python and Tailwind. <a href="#get-vici">Get Vici</a> into a <code>vici/</code> folder, copy a starter beside it and open it: it works offline. An AI agent starts from <a href="{{root}}llms.txt">llms.txt</a>.</p>
   <p class="doc-home-actions">
     <a class="vc-button vc-button--lg" href="{{root}}start/getting-started.html">Get started</a>
     <button type="button" class="vc-button vc-button--lg vc-button--secondary" data-doc-search-open aria-haspopup="dialog"><span class="vc-icon vc-icon--search" aria-hidden="true"></span>Search the docs</button>
   </p>
 </header>
 
+<h2 id="get-vici">Get Vici</h2>
+<p>Copy the release's <code>dist/</code> and <code>assets/</code> into <code>vici/</code>, beside your page:</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>Terminal: macOS, Linux or Git Bash</span><!-- @copy-button home-get-vici Copy the commands --></div>
+  <pre><code id="home-get-vici"><span class="doc-line">git clone --depth 1 --branch v<!-- @version --> https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
+</span><span class="doc-line">mkdir vici
+</span><span class="doc-line">cp -R ../ViciDesign/dist ../ViciDesign/assets vici/</span></code></pre>
+</div>
+<p>Without git, take them from the <a href="https://github.com/VictorPflueger/ViciDesign/releases/latest">latest release</a>'s ZIP. <a href="{{root}}start/getting-started.html">Getting started</a> covers PowerShell and existing pages.</p>
+
 <h2 id="starters">Start from a starter</h2>
 <!-- @starters-exhibit 1 -->
 
 <h2 id="parts">Find a part</h2>
-<p>Search finds any page, section, class or token by its name: press <kbd>/</kbd>. Each family of parts has its own page, with live examples and their code.</p>
+<p>Press <kbd>/</kbd> to find any page, class or token by its name. Each family of parts has a page of live examples with their code.</p>
 <!-- @parts-exhibit 2 -->
 
 <h2 id="changes">What changed</h2>
-<p>Vici 2.0 looks like a consulting exhibit: white paper, merlot as ink and band, one rose highlighter for the point, square corners and hairline rules, set in Source Serif 4, Source Sans 3 and Source Code Pro. The hexagons and pastels of 1.x are gone. The <a href="{{root}}changelog.html">changelog</a> lists every change.</p>
+<p>Vici 2.0 is a consulting exhibit: merlot, one rose highlighter, square corners. See the <a href="{{root}}changelog.html">changelog</a>.</p>

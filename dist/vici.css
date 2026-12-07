@@ -5339,6 +5339,13 @@
     white-space: nowrap;
   }
   .vc-bars__axis:dir(rtl) > * { translate: 50% 0; }
+  /* A narrow track has no room for every tick's number side by side: it keeps the first and the last, and the
+     hairlines still mark the ticks between them. The axis is its own container, so this follows the track's
+     width wherever the exhibit stands, not the window's. */
+  .vc-bars__axis { container: bars-axis / inline-size; }
+  @container bars-axis (max-width: 11rem) {
+    .vc-bars__axis > :not(:first-child, :last-child) { visibility: hidden; }
+  }
   /* A phone: the label above its track and value */
   @media (max-width: 479px) {
     .vc-bars { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--vc-space-2); }

@@ -60,6 +60,14 @@
 <li><code>autoAdvanceProblems()</code> (<code>scripts/lib/advance.mjs</code>) reports such a walk: a Play or Pause button, the pause icon, &quot;Playing&quot; in the bar, a countdown to the next step and code named for autoplay or auto-advance. The vici skill's <code>check-page.mjs</code> runs it on every page and its own scripts, and <code>scripts/check-advance.mjs</code> proves it on planted walks and clean controls, then holds the starters and the guide page to it.</li>
 <li>Victor's marks drawn for 2.0: Vertex's nodes are squares instead of hexagons, its arms run at exactly 60° and stop a gap short of each node, with a wider gap under the rose goal. A small cut (<code>vertex/small-*.svg</code>) with solid nodes takes over under 48 px and draws the band's inline mark; the app icon and favicon sit on a square merlot tile. The wordmarks are Source Serif 4 outlines with square dots instead of Bricolage Grotesque with hexagon dots, and the VP monogram (<code>monogram/*.svg</code>) replaces the five hexagon options. Vertex in hexagons moves to <code>archive/vertex-hex/</code>. <code>scripts/check-logo.mjs</code> fails on any edge off the square-and-60° lattice.</li>
 </ul>
+<h3 id="fixed-review-of-2-0-7-december-2026">Fixed (review of 2.0, 7 December 2026)</h3>
+<ul>
+<li>The home page shows how to get Vici: Get Vici comes first, with the clone and copy commands and the latest release's ZIP, and the lede points there. Its lede keeps to about 72 characters a line.</li>
+<li>A bars exhibit whose track is narrow keeps only its first and last tick numbers, so the numbers never run into each other (the app starter's Exhibit 3.1 at 1200 px showed <code>10,00020,00030,000</code>).</li>
+<li>The app starter: an invoice's lane in Exhibit 3.2 stays on one line on a laptop.</li>
+<li>The landing starter: the cover's claim takes the type ramp's 6xl (62 px at most, near the brief's 58 px), and the close's LinkedIn and GitHub are outlined, so on a phone every row of actions starts on one edge.</li>
+<li>Accessibility: the Navigation page's examples have names of their own beside the docs' navigation, and the Layout page's diagram can be reached and scrolled by keyboard where it scrolls on a phone.</li>
+</ul>
 <h2 id="2-0-0-4-december-2026">2.0.0 (4 December 2026)</h2>
 <p>Vici rebuilt from the ground up as a consulting exhibit: white paper, merlot <code>#250010</code> as ink and as the band, warm greys for everything else and one rose highlighter on the point; Source Serif 4, Source Sans 3 and Source Code Pro; square corners and hairline rules. Every component, the docs and the four starters follow the new rules, and 2.0 keeps 526 of 1.x's 603 classes. To move a page from 1.x, follow <a href="start/migration.html">Move from 1.x</a>: replace its <code>vici/</code> folder, then the 1.x names its checks find.</p>
 <h3 id="breaking-changes">Breaking changes</h3>
