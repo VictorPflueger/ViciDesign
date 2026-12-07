@@ -135,7 +135,7 @@ let bandRuns = 0;
   writeFileSync(join(dir, 'band.html'), `<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>Band</title><link rel="stylesheet" href="${css}"></head><body>
 <header class="vc-header" id="header"><div class="vc-header__inner"><a class="vc-header__brand" href="#top" id="brand">Duty Radar</a>
 <nav class="vc-header__nav" aria-label="Sections"><a href="#a" aria-current="page" id="nav-current">Start</a><a href="#b" id="nav-other">Guidelines</a></nav>
-<div class="vc-header__actions"><button type="button" class="vc-icon-button" id="band-button" aria-label="Theme"><span class="vc-icon vc-icon--moon" aria-hidden="true"></span></button></div></div></header>
+<svg viewBox="0 0 10 10" width="20" height="20" aria-hidden="true"><path id="band-mark" d="M1 1 L9 9" fill="none" stroke-width="2" style="stroke:var(--vc-text)"/><path id="band-mark-planted" d="M1 9 L9 1" fill="none" stroke-width="2" style="stroke:#faf5f5"/></svg><span class="vc-icon vc-icon--search" id="band-icon" aria-hidden="true" style="color: var(--vc-on-band)"></span><div class="vc-header__actions"><button type="button" class="vc-icon-button" id="band-button" aria-label="Theme"><span class="vc-icon vc-icon--moon" aria-hidden="true"></span></button></div></div></header>
 <div class="vc-band" id="band"><ol class="vc-stepper" aria-label="Run"><li class="vc-step vc-step--done"><span class="vc-step__marker">1</span><span class="vc-step__label">The target</span></li><li class="vc-step vc-step--current" aria-current="step" id="step-current"><span class="vc-step__marker">2</span><span class="vc-step__label" id="step-label">It reads</span></li><li class="vc-step" id="step-next"><span class="vc-step__marker">3</span><span class="vc-step__label">It prices</span></li></ol><span id="band-text">Selected words</span></div>
 <div class="vc-band" id="planted" style="background: #fff"></div>
 <main><h1>Page</h1><nav class="vc-sidenav" aria-label="Section"><ul><li><a href="#c" aria-current="page" id="side-current">Getting started</a></li><li><a href="#d" id="side-other">Theming</a></li></ul></nav>
@@ -177,7 +177,16 @@ let bandRuns = 0;
         // The page on show in a side navigation carries the highlighter across its row (Highlight under forced colours).
         const rowBg = (id) => getComputedStyle($(id)).backgroundColor;
         if (forced ? rowBg('side-current') !== MARK : (rowBg('side-current') === rowBg('side-other') || /, 0\)$/.test(rowBg('side-current')))) problems.push(`the side navigation's current page is painted ${rowBg('side-current')}, the others ${rowBg('side-other')}: it carries no highlighter`);
-        if (forced) return problems;
+        // Under forced colours the band loses its merlot for Canvas, so a mark or an icon drawn in the band's light
+        // words (Vertex, the wordmark, the search icon) must take the system's text colour; a stroke planted in the
+        // light words' literal colour shows the test can fail.
+        if (forced) {
+          const ground = rgb(getComputedStyle($('header')).backgroundColor);
+          const drawn = [['the band\'s mark (stroke var(--vc-text))', getComputedStyle($('band-mark')).stroke], ['the band\'s icon (color var(--vc-on-band))', getComputedStyle($('band-icon')).backgroundColor]];
+          for (const [what, c] of drawn) if (ratio(rgb(c), ground) < 3) problems.push(`under forced colours ${what} is ${c} on the band's ${getComputedStyle($('header')).backgroundColor}: ${ratio(rgb(c), ground).toFixed(2)}:1, needs 3:1`);
+          if (ratio(rgb(getComputedStyle($('band-mark-planted')).stroke), ground) >= 3) problems.push('forced-colours self-test: a stroke planted in the band\'s light words still reads on the band, so the test cannot tell');
+          return problems;
+        }
         for (const id of ['header', 'band']) {
           const el = $(id);
           const bg = getComputedStyle(el).backgroundColor;
@@ -424,6 +433,25 @@ let exhibitRuns = 0;
       await context.close();
       exhibitRuns++;
       for (const p of r) failures.push(`the exhibit components [${run.scheme} ${run.width}px]: ${p}`);
+    }
+    // Under forced colours the bars lose their grey and point colour with the background: each bar is drawn in
+    // CanvasText and the point's in Highlight, so lengths and the one point survive. The zero bar is the control.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light', forcedColors: 'active' });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(join(dir, 'exhibit.html')).href, { waitUntil: 'load' });
+      const r = await page.evaluate(() => {
+        const probe = (c) => { const s = document.createElement('span'); s.style.cssText = `forced-color-adjust:none;background-color:${c}`; document.body.append(s); const v = getComputedStyle(s).backgroundColor; s.remove(); return v; };
+        const bg = (id) => getComputedStyle(document.getElementById(id)).backgroundColor;
+        const problems = [];
+        if (bg('bar-point') !== probe('Highlight')) problems.push(`the point's bar is ${bg('bar-point')}, not Highlight`);
+        if (bg('bar-rest') !== probe('CanvasText')) problems.push(`the rest's bar is ${bg('bar-rest')}, not CanvasText`);
+        if (bg('bar-rest') === bg('bar-point')) problems.push('the point\'s bar is drawn like the rest');
+        return problems;
+      });
+      await context.close();
+      exhibitRuns++;
+      for (const p of r) failures.push(`the exhibit components [forced colours]: ${p}`);
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

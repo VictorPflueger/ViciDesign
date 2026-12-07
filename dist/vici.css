@@ -6862,6 +6862,25 @@
       box-shadow: inset 0 0 0 0.25rem Canvas;
     }
 
+    /* The band's marks and icons: the band loses its merlot for the theme's Canvas, so Vertex, the wordmark
+       and the band's icons, drawn in the band's light text colour, take CanvasText (Vertex's goal node keeps
+       its own colour). */
+    :is(.vc-band, .vc-header, .vc-guide > .vc-dialog__header) {
+      --vc-text: CanvasText;
+      --vc-on-band: CanvasText;
+    }
+
+    /* An exhibit's bars lose their grey and their point colour with the background: each bar is drawn in
+       CanvasText, the point's in Highlight, so the bars keep their lengths and the point stays the one marked. */
+    .vc-bars__bar {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    .vc-bars__row.is-point .vc-bars__bar {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+
     /* Selected, checked and current parts */
     .vc-rating:not(:has(label:hover)) > label:has(~ input:checked)::before,
     .vc-rating:not(:has(label:hover)) > input:checked + label::before,
