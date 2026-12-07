@@ -5,14 +5,14 @@ section: Brand
 order: 1
 icon: sparkle
 layout: wide
-description: Vertex is Victor Pflüger's logo. Which file to use where, the symbol, lockup, app icon, favicon and wordmark, five monogram options to choose from, and the rules for using them.
+description: Vertex is Victor Pflüger's logo. Which file to use where, the symbol, lockup, app icon, favicon, wordmarks and monogram, and the rules for using them.
 -->
 <header class="doc-hero">
   <h1>Logo</h1>
-  <p class="vc-lead">Vertex is Victor Pflüger's logo: a V drawn as a path through three hexagonal nodes, from a solid start through a checkpoint to a rose goal. Every mark on this page is a file in <code>assets/logo/</code>, and <mark>each is used as it is, never redrawn, recoloured or cropped</mark>.</p>
+  <p class="vc-lead">Vertex is Victor Pflüger's logo: a V drawn as a path through three square nodes, from a solid start through a checkpoint to a rose goal it hasn't reached yet. Every mark on this page is a file in <code>assets/logo/</code>, and <mark>each is used as it is, never redrawn, recoloured or cropped</mark>.</p>
   <div class="doc-meta">
     <span class="vc-tag vc-tag--success"><span class="vc-icon vc-icon--check" aria-hidden="true"></span>Logo: Vertex</span>
-    <span class="vc-tag vc-tag--warning">Monogram: five options, none chosen yet</span>
+    <span class="vc-tag vc-tag--success"><span class="vc-icon vc-icon--check" aria-hidden="true"></span>Monogram: VP</span>
   </div>
 </header>
 
@@ -26,8 +26,10 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <tr><th scope="row">The band of a website</th><td>The symbol drawn inline beside the name, as the landing starter has it (see <a href="#lockup">Lockup</a>)</td></tr>
     <tr><th scope="row">A title slide, a document, an image</th><td><code>vertex/lockup.svg</code> on paper, <code>vertex/lockup-dark.svg</code> on merlot</td></tr>
     <tr><th scope="row">The symbol on its own</th><td><code>vertex/color.svg</code> on paper, <code>vertex/dark.svg</code> on merlot, <code>vertex/mono.svg</code> in one ink</td></tr>
+    <tr><th scope="row">The symbol under 48&nbsp;px</th><td><code>vertex/small-color.svg</code>, <code>vertex/small-dark.svg</code> or <code>vertex/small-mono.svg</code></td></tr>
     <tr><th scope="row">A browser tab</th><td><code>favicon.svg</code></td></tr>
     <tr><th scope="row">An app icon</th><td><code>vertex/tile.svg</code></td></tr>
+    <tr><th scope="row">A profile picture, a signature, the corner of a slide</th><td><code>monogram/tile.svg</code>, or <code>monogram/color.svg</code>, <code>monogram/dark.svg</code> and <code>monogram/mono.svg</code></td></tr>
     <tr><th scope="row">The name without the symbol</th><td><code>wordmark/color.svg</code>, <code>wordmark/dark.svg</code> or <code>wordmark/mono.svg</code></td></tr>
   </tbody>
 </table>
@@ -35,8 +37,7 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
 <p>A prototype's band carries its own name and icon instead, and the byline says who built it (see <a href="{{root}}brand/profile-links.html">Byline and profile links</a>).</p>
 
 <h2 id="symbol">Symbol</h2>
-<p><strong>The idea:</strong> the node-path V of the mark on Victor's personal website, with every round node turned into a hexagon. The V is a path through data: a solid start node, a checkpoint at the apex, and a goal the path hasn't quite reached yet. Both arms run at exactly 60°, and the nodes are turned so that the arms meet their faces at right angles, which makes the joints look engineered rather than glued on.</p>
-<p>The hexagons belong to the marks. Vici's own shapes are square from 2.0 on (see <a href="{{root}}guidelines/form.html">Form</a>), and the marks keep the geometry they were drawn in.</p>
+<p><strong>The idea:</strong> the node-path V of the mark on Victor's personal website. The V is a path through data: a solid start node, a checkpoint at the apex, and a goal the path hasn't quite reached yet. Vici 1.x drew the nodes as hexagons; from 2.0 on Vici's shapes are square (see <a href="{{root}}guidelines/form.html">Form</a>), and so are the nodes. Both arms run at exactly 60°, every arm stops the same gap short of its node, and the arm ends are cut flat, parallel to the nodes' faces. Only the last gap, under the goal, is twice as wide.</p>
 <div class="doc-plates doc-plates--3">
   <figure class="doc-plate">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/color.svg" alt="Vertex in merlot with a rose goal node"></div>
@@ -51,9 +52,24 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <figcaption>Mono <code>vertex/mono.svg</code></figcaption>
   </figure>
 </div>
+<p>Under 48&nbsp;px the small cut takes over: heavier arms, solid nodes and no counters, so the V and its rose goal still read at 16&nbsp;px.</p>
+<div class="doc-plates doc-plates--3">
+  <figure class="doc-plate">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/small-color.svg" alt="Small cut of Vertex in merlot with a solid rose goal node"></div>
+    <figcaption>Small, colour <code>vertex/small-color.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--band">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/small-dark.svg" alt="Small cut of Vertex in off-white on merlot"></div>
+    <figcaption>Small, dark <code>vertex/small-dark.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--grey">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/small-mono.svg" alt="Small cut of Vertex in one colour"></div>
+    <figcaption>Small, mono <code>vertex/small-mono.svg</code></figcaption>
+  </figure>
+</div>
 
 <h2 id="lockup">Lockup</h2>
-<p>Symbol and name together, for title slides, documents and images. The symbol is about twice the cap height of the name, and the gap between them is a little more than half the cap height. The lockup files carry the name as the wordmark, with its hexagon dots.</p>
+<p>Symbol and name together, for title slides, documents and images. The symbol is about twice the cap height of the name, and the gap between them is a little more than half the cap height. The lockup files carry the name as the wordmark, with its square dots.</p>
 <div class="doc-plates">
   <figure class="doc-plate doc-plate--lockup">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/lockup.svg" alt="Vertex beside the wordmark Victor Pflüger, in merlot"></div>
@@ -64,7 +80,7 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <figcaption>Lockup, dark <code>vertex/lockup-dark.svg</code></figcaption>
   </figure>
 </div>
-<p>In a website's band, <code>.vc-header__brand</code> sets the lockup in HTML instead: the 32&nbsp;px symbol beside the name in live text. The build draws that symbol inline, so its strokes take the band's text colour and its goal node keeps <code>#c77d74</code>, the rose of the band's marker. The landing starter's band has it, ready to copy from <a href="{{root}}start/starters.html">Starters</a>:</p>
+<p>In a website's band, <code>.vc-header__brand</code> sets the lockup in HTML instead: the symbol, in its small cut, beside the name in live text. The build draws that symbol inline, so its arms and nodes take the band's text colour and its goal node keeps <code>#c77d74</code>, the rose of the band's marker. The landing starter's band has it, ready to copy from <a href="{{root}}start/starters.html">Starters</a>:</p>
 <!-- demo flush nocode -->
 <header class="vc-header">
   <div class="vc-header__inner">
@@ -74,13 +90,13 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
 <!-- /demo -->
 
 <h2 id="app-icon-and-favicon">App icon and favicon</h2>
-<p>The app icon sets the symbol in a merlot hexagon. Below 64&nbsp;px the favicon cut takes over: heavier strokes, solid nodes and no counters, so the V still reads at 16&nbsp;px. Every docs page and starter names <code>favicon.svg</code> as its icon.</p>
+<p>The app icon sets the symbol in a square merlot tile. The favicon is the same tile with the small cut, drawn larger, so the V still reads at 16&nbsp;px. Every docs page and starter names <code>favicon.svg</code> as its icon.</p>
 <div class="doc-plates">
   <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/tile.svg" alt="Vertex app icon: the symbol in a merlot hexagon"></div>
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/tile.svg" alt="Vertex app icon: the symbol in a square merlot tile"></div>
     <figcaption>App icon <code>vertex/tile.svg</code></figcaption>
   </figure>
-  <figure class="doc-plate doc-plate--sizes">
+  <figure class="doc-plate">
     <div class="doc-plate__ground">
       <img src="{{root}}assets/logo/favicon.svg" alt="Favicon at 64 pixels" style="height:55px">
       <img src="{{root}}assets/logo/favicon.svg" alt="Favicon at 32 pixels" style="height:28px">
@@ -91,170 +107,48 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
 </div>
 
 <h2 id="wordmark">Wordmark</h2>
-<p>The name, set in Bricolage Grotesque Semibold at its largest optical size, with hexagons for the dot of the i and both dots of the ü. It stands on its own where the symbol would be too much, and it is the text half of the lockup. The system's own name, Vici, has a wordmark in the same face; the docs' band draws it inline in the band's text colour.</p>
+<p>The name, set in Source Serif 4 Semibold, Vici's display face, at its display optical size, with squares for the dot of the i and both dots of the ü: Vertex's nodes in the letters. It stands on its own where the symbol would be too much, and it is the text half of the lockup. The system's own name, Vici, has a wordmark in the same face; the docs' band draws it inline in the band's text colour.</p>
 <div class="doc-plates">
-  <figure class="doc-plate doc-plate--wordmark">
+  <figure class="doc-plate">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/wordmark/color.svg" alt="Wordmark Victor Pflüger in merlot"></div>
     <figcaption>Colour <code>wordmark/color.svg</code></figcaption>
   </figure>
-  <figure class="doc-plate doc-plate--wordmark doc-plate--band">
+  <figure class="doc-plate doc-plate--band">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/wordmark/dark.svg" alt="Wordmark Victor Pflüger in off-white on merlot"></div>
     <figcaption>Dark <code>wordmark/dark.svg</code></figcaption>
   </figure>
-  <figure class="doc-plate doc-plate--wordmark doc-plate--grey">
+  <figure class="doc-plate doc-plate--grey">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/wordmark/mono.svg" alt="Wordmark Victor Pflüger in black"></div>
     <figcaption>Mono <code>wordmark/mono.svg</code></figcaption>
   </figure>
-  <figure class="doc-plate doc-plate--wordmark">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/wordmark/vici.svg" alt="The Vici wordmark with hexagon dots"></div>
+  <figure class="doc-plate">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/wordmark/vici.svg" alt="The Vici wordmark with square dots"></div>
     <figcaption>Vici, the system's name <code>wordmark/vici.svg</code></figcaption>
   </figure>
 </div>
-<p>The wordmarks are outlines: <code>scripts/brand/wordmark.py</code> draws them from the font in <code>scripts/brand/fonts/</code>, so they look the same everywhere and need no installed font. Bricolage Grotesque is no longer one of Vici's typefaces; it stays only as the source of the wordmarks.</p>
+<p>The wordmarks are outlines: <code>scripts/brand/wordmark.py</code> draws them from <code>assets/fonts/source-serif-4-latin.woff2</code>, so they look the same everywhere and need no installed font.</p>
 
 <h2 id="monogram">Monogram</h2>
-<p>A monogram stands in where the full mark is too wide: a profile picture, a signature, the corner of a slide, a watermark. No monogram is chosen yet; the five options below are for Victor to choose from.</p>
-<p>Ligature, Stem and Seal are drawn on the same lattice as Vertex: every diagonal runs at 60° like its arms, terminals are cut flat on the cap line, and the P's bowl is a hexagonal D whose slanted sides run parallel to the V's arms. Cell takes its bowl from Vertex instead, a whole hexagon turned like Vertex's nodes, and Initials is set in the wordmark's typeface. Each option comes in colour, dark and mono, and as a tile for avatars and app icons, in its own folder under <code>assets/logo/monogram/</code>.</p>
-
-<h3 id="monogram-ligature">Ligature</h3>
-<p><strong>The idea:</strong> the V's right arm runs straight into the top corner of the P, so the two letters share one sharp junction and read as a single sign. The bowl has four sides of a hexagon, its slanted sides parallel to the V's arms. The pale rose counter is the only colour.</p>
+<p><strong>The idea:</strong> V and P in the wordmark's face, closed by Vertex's goal node as the full stop: a rose square on the baseline. It belongs to the wordmark as a short signature belongs to a full one, and it stands in where the full mark is too wide: a profile picture, a signature, the corner of a slide, a watermark.</p>
 <div class="doc-plates doc-plates--4">
   <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/ligature/color.svg" alt="Ligature monogram: V and P joined at the top, merlot with a pale rose counter"></div>
-    <figcaption>Colour <code>color.svg</code></figcaption>
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/color.svg" alt="Monogram VP in merlot with a rose square full stop"></div>
+    <figcaption>Colour <code>monogram/color.svg</code></figcaption>
   </figure>
   <figure class="doc-plate doc-plate--band">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/ligature/dark.svg" alt="Ligature monogram in off-white on merlot"></div>
-    <figcaption>Dark <code>dark.svg</code></figcaption>
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/dark.svg" alt="Monogram VP in off-white with a pale rose full stop, on merlot"></div>
+    <figcaption>Dark <code>monogram/dark.svg</code></figcaption>
   </figure>
   <figure class="doc-plate doc-plate--grey">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/ligature/mono.svg" alt="Ligature monogram in one colour"></div>
-    <figcaption>Mono <code>mono.svg</code></figcaption>
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/mono.svg" alt="Monogram VP in one colour"></div>
+    <figcaption>Mono <code>monogram/mono.svg</code></figcaption>
   </figure>
   <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/ligature/tile.svg" alt="Ligature monogram in a merlot hexagon tile"></div>
-    <figcaption>Tile <code>tile.svg</code></figcaption>
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/tile.svg" alt="Monogram VP in a square merlot tile"></div>
+    <figcaption>Tile <code>monogram/tile.svg</code></figcaption>
   </figure>
 </div>
-<p><strong>Good for:</strong> headers, title slides, the back of a business card. It's wide, so give it at least 24&nbsp;px of height.</p>
-
-<h3 id="monogram-stem">Stem</h3>
-<p><strong>The idea:</strong> the V's second arm stands upright and becomes the stem of the P. With one diagonal and one vertical it is the most compact of the five, and the strongest as a small avatar.</p>
-<div class="doc-plates doc-plates--4">
-  <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/stem/color.svg" alt="Stem monogram: a V whose right arm is the stem of the P, merlot with a pale rose counter"></div>
-    <figcaption>Colour <code>color.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate doc-plate--band">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/stem/dark.svg" alt="Stem monogram in off-white on merlot"></div>
-    <figcaption>Dark <code>dark.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate doc-plate--grey">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/stem/mono.svg" alt="Stem monogram in one colour"></div>
-    <figcaption>Mono <code>mono.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/stem/tile.svg" alt="Stem monogram in a merlot hexagon tile"></div>
-    <figcaption>Tile <code>tile.svg</code></figcaption>
-  </figure>
-</div>
-<p><strong>Good for:</strong> profile pictures and other square spots. The V reads a little less plainly than in the others, because one of its arms is upright.</p>
-
-<h3 id="monogram-cell">Cell</h3>
-<p><strong>The idea:</strong> the P's bowl is a whole hexagon, upright like the nodes of Vertex, with a pale rose centre: Vertex's goal node, now inside the initial. It is the closest relative of the logo and shows the hexagon most plainly.</p>
-<div class="doc-plates doc-plates--4">
-  <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/cell/color.svg" alt="Cell monogram: a V and a P whose bowl is a hexagon with a pale rose centre"></div>
-    <figcaption>Colour <code>color.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate doc-plate--band">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/cell/dark.svg" alt="Cell monogram in off-white on merlot"></div>
-    <figcaption>Dark <code>dark.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate doc-plate--grey">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/cell/mono.svg" alt="Cell monogram in one colour"></div>
-    <figcaption>Mono <code>mono.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/cell/tile.svg" alt="Cell monogram in a merlot hexagon tile"></div>
-    <figcaption>Tile <code>tile.svg</code></figcaption>
-  </figure>
-</div>
-<p><strong>Good for:</strong> places where the monogram stands next to Vertex, such as a slide master with the logo on the title slide and the monogram on every other slide.</p>
-
-<h3 id="monogram-seal">Seal</h3>
-<p><strong>The idea:</strong> the initials in lighter strokes inside a thin hexagon ring, like a signet or a stamp, which makes it calm and a little formal. In the tile, the ring moves inside the hexagon as a pale rose line.</p>
-<div class="doc-plates doc-plates--4">
-  <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/seal/color.svg" alt="Seal monogram: V and P inside a rose hexagon ring"></div>
-    <figcaption>Colour <code>color.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate doc-plate--band">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/seal/dark.svg" alt="Seal monogram in off-white inside a pale rose ring on merlot"></div>
-    <figcaption>Dark <code>dark.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate doc-plate--grey">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/seal/mono.svg" alt="Seal monogram in one colour"></div>
-    <figcaption>Mono <code>mono.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/seal/tile.svg" alt="Seal monogram: a merlot hexagon tile with a pale rose inner ring"></div>
-    <figcaption>Tile <code>tile.svg</code></figcaption>
-  </figure>
-</div>
-<p><strong>Good for:</strong> signatures, certificates, watermarks and stamps in print. The thin ring needs room, so use it from 32&nbsp;px up.</p>
-
-<h3 id="monogram-initials">Initials</h3>
-<p><strong>The idea:</strong> V and P in the wordmark's typeface, Bricolage Grotesque Bold, closed by a rose hexagon full stop. It is the most direct option, and belongs to the wordmark as a short signature belongs to a full one.</p>
-<div class="doc-plates doc-plates--4">
-  <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/initials/color.svg" alt="Initials monogram: VP in Bricolage Grotesque with a rose hexagon full stop"></div>
-    <figcaption>Colour <code>color.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate doc-plate--band">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/initials/dark.svg" alt="Initials monogram in off-white with a pale rose full stop on merlot"></div>
-    <figcaption>Dark <code>dark.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate doc-plate--grey">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/initials/mono.svg" alt="Initials monogram in one colour"></div>
-    <figcaption>Mono <code>mono.svg</code></figcaption>
-  </figure>
-  <figure class="doc-plate">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/initials/tile.svg" alt="Initials monogram in a merlot hexagon tile"></div>
-    <figcaption>Tile <code>tile.svg</code></figcaption>
-  </figure>
-</div>
-<p><strong>Good for:</strong> email signatures, document footers, the corner of a slide. It's the safest choice, and also the least unusual.</p>
-
-<h3 id="monogram-compare">Side by side</h3>
-<p>The tiles are mostly seen at 64, 40, 32 or 24&nbsp;px. Below 32&nbsp;px their pale rose details shrink to specks, so a favicon would need its own heavier cut of the chosen monogram, as Vertex has one.</p>
-<div class="vc-table-wrap" data-theme="light">
-<table class="vc-table doc-sizes">
-  <caption>The tiles at 64, 40, 32 and 24&nbsp;px, on paper</caption>
-  <thead><tr><th scope="col">Option</th><th scope="col">64&nbsp;px</th><th scope="col">40&nbsp;px</th><th scope="col">32&nbsp;px</th><th scope="col">24&nbsp;px</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Ligature</th><td><img src="{{root}}assets/logo/monogram/ligature/tile.svg" alt="Ligature tile at 64 pixels" style="height:55px"></td><td><img src="{{root}}assets/logo/monogram/ligature/tile.svg" alt="Ligature tile at 40 pixels" style="height:35px"></td><td><img src="{{root}}assets/logo/monogram/ligature/tile.svg" alt="Ligature tile at 32 pixels" style="height:28px"></td><td><img src="{{root}}assets/logo/monogram/ligature/tile.svg" alt="Ligature tile at 24 pixels" style="height:21px"></td></tr>
-    <tr><th scope="row">Stem</th><td><img src="{{root}}assets/logo/monogram/stem/tile.svg" alt="Stem tile at 64 pixels" style="height:55px"></td><td><img src="{{root}}assets/logo/monogram/stem/tile.svg" alt="Stem tile at 40 pixels" style="height:35px"></td><td><img src="{{root}}assets/logo/monogram/stem/tile.svg" alt="Stem tile at 32 pixels" style="height:28px"></td><td><img src="{{root}}assets/logo/monogram/stem/tile.svg" alt="Stem tile at 24 pixels" style="height:21px"></td></tr>
-    <tr><th scope="row">Cell</th><td><img src="{{root}}assets/logo/monogram/cell/tile.svg" alt="Cell tile at 64 pixels" style="height:55px"></td><td><img src="{{root}}assets/logo/monogram/cell/tile.svg" alt="Cell tile at 40 pixels" style="height:35px"></td><td><img src="{{root}}assets/logo/monogram/cell/tile.svg" alt="Cell tile at 32 pixels" style="height:28px"></td><td><img src="{{root}}assets/logo/monogram/cell/tile.svg" alt="Cell tile at 24 pixels" style="height:21px"></td></tr>
-    <tr><th scope="row">Seal</th><td><img src="{{root}}assets/logo/monogram/seal/tile.svg" alt="Seal tile at 64 pixels" style="height:55px"></td><td><img src="{{root}}assets/logo/monogram/seal/tile.svg" alt="Seal tile at 40 pixels" style="height:35px"></td><td><img src="{{root}}assets/logo/monogram/seal/tile.svg" alt="Seal tile at 32 pixels" style="height:28px"></td><td><img src="{{root}}assets/logo/monogram/seal/tile.svg" alt="Seal tile at 24 pixels" style="height:21px"></td></tr>
-    <tr><th scope="row">Initials</th><td><img src="{{root}}assets/logo/monogram/initials/tile.svg" alt="Initials tile at 64 pixels" style="height:55px"></td><td><img src="{{root}}assets/logo/monogram/initials/tile.svg" alt="Initials tile at 40 pixels" style="height:35px"></td><td><img src="{{root}}assets/logo/monogram/initials/tile.svg" alt="Initials tile at 32 pixels" style="height:28px"></td><td><img src="{{root}}assets/logo/monogram/initials/tile.svg" alt="Initials tile at 24 pixels" style="height:21px"></td></tr>
-  </tbody>
-</table>
-</div>
-<div class="vc-table-wrap">
-<table class="vc-table vc-table--compact">
-  <caption>The five options compared</caption>
-  <thead><tr><th scope="col">Option</th><th scope="col">Character</th><th scope="col">Mark from</th><th scope="col">Tile from</th><th scope="col">Tie to Vertex</th><th scope="col">Best for</th></tr></thead>
-  <tbody>
-    <tr><th scope="row">Ligature</th><td>Sharp, connected</td><td>24&nbsp;px high</td><td>32&nbsp;px</td><td>60° arms, pale rose counter</td><td>Headers, slides</td></tr>
-    <tr><th scope="row">Stem</th><td>Compact, bold</td><td>16&nbsp;px</td><td>32&nbsp;px</td><td>60° arm, pale rose counter</td><td>Avatars</td></tr>
-    <tr><th scope="row">Cell</th><td>Geometric, playful</td><td>24&nbsp;px</td><td>32&nbsp;px</td><td>The goal node as the bowl</td><td>Next to the logo</td></tr>
-    <tr><th scope="row">Seal</th><td>Calm, formal</td><td>32&nbsp;px</td><td>40&nbsp;px</td><td>Hexagon ring</td><td>Signatures, print</td></tr>
-    <tr><th scope="row">Initials</th><td>Direct, typographic</td><td>16&nbsp;px</td><td>32&nbsp;px</td><td>The wordmark's letters</td><td>Email, documents</td></tr>
-  </tbody>
-</table>
-</div>
-<p>The choice is Victor's: one option, or ideas combined, such as the Stem's silhouette with the Cell's hexagon bowl. The chosen monogram moves up to <code>assets/logo/monogram/</code> and the others go to the archive. All five are drawn from geometry in <code>scripts/lib/logos.mjs</code>, so stroke weight, bowl size and colours can still change before the choice.</p>
+<p><strong>Good for:</strong> avatars, email signatures, document footers and the corner of a slide. The tile reads from 24&nbsp;px, the letters on their own from 16&nbsp;px high.</p>
 
 <h2 id="usage">Usage</h2>
 <div class="doc-dos">
@@ -262,7 +156,7 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
     <ul class="vc-list">
       <li>Keep the height of the goal node free on every side of the symbol, and twice that round a lockup. In a band, keep that space between the symbol and the sections or actions; the band itself is the ground.</li>
-      <li>Keep the symbol at 24&nbsp;px high or more, the favicon cut at 16&nbsp;px or more and the lockup at 120&nbsp;px wide or more. A monogram tile needs no space beyond its own hexagon.</li>
+      <li>Keep the symbol at 24&nbsp;px high or more, the favicon cut at 16&nbsp;px or more and the lockup at 120&nbsp;px wide or more. A tile, the app icon's or the monogram's, needs no space beyond its own square.</li>
       <li>Set the colour version on paper or a light ground, the dark version on the merlot band or a dark photograph, and mono where only one ink prints: stamps, embossing, single-colour print.</li>
     </ul>
   </div>
@@ -270,19 +164,34 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
     <ul class="vc-list">
       <li>Rotate, stretch or outline a mark, or give it a shadow.</li>
-      <li>Redraw its hexagons as circles, or as squares to match Vici's shapes.</li>
+      <li>Round the nodes, turn them into hexagons again, or close the gap under the goal.</li>
       <li>Set the colour version on a mid-tone ground, where the goal node disappears.</li>
     </ul>
   </div>
 </div>
-<p>The logo, the monogram options and the wordmarks are Victor Pflüger's personal brand assets and are not covered by the MIT licence of the code (see <a href="{{root}}start/licence.html">Licence</a>).</p>
+<p>The logo, the monogram and the wordmarks are Victor Pflüger's personal brand assets and are not covered by the MIT licence of the code (see <a href="{{root}}start/licence.html">Licence</a>).</p>
 
 <h2 id="earlier-concepts">Earlier concepts</h2>
-<p>Facet and Honeycomb were the other two symbol directions before Vertex was chosen. They stay in <code>assets/logo/archive/</code> for reference. The first monogram draft, one continuous line with a slanted P, was dropped in favour of the five options.</p>
+<p>Vertex was drawn in hexagons for Vici 1.x, and Facet and Honeycomb were the other two symbol directions before Vertex was chosen. They stay in <code>assets/logo/archive/</code> for reference. The five hexagon monogram options of 1.x (Ligature, Stem, Cell, Seal and Initials) gave way to the VP monogram in 2.0.</p>
 <div class="vc-accordion">
   <details>
-    <summary>Facet and Honeycomb</summary>
+    <summary>Vertex in hexagons, Facet and Honeycomb</summary>
     <div class="vc-accordion__content">
+      <p><strong>The idea of Vertex in hexagons:</strong> the same path through a start, a checkpoint and a goal, with the website mark's round nodes turned into hexagons, in Vici 1.x's honeycomb language.</p>
+      <div class="doc-plates doc-plates--3">
+        <figure class="doc-plate">
+          <div class="doc-plate__ground"><img src="{{root}}assets/logo/archive/vertex-hex/color.svg" alt="Vertex in hexagons, in colour" loading="lazy"></div>
+          <figcaption>Colour <code>archive/vertex-hex/color.svg</code></figcaption>
+        </figure>
+        <figure class="doc-plate doc-plate--band">
+          <div class="doc-plate__ground"><img src="{{root}}assets/logo/archive/vertex-hex/dark.svg" alt="Vertex in hexagons for dark grounds" loading="lazy"></div>
+          <figcaption>Dark <code>archive/vertex-hex/dark.svg</code></figcaption>
+        </figure>
+        <figure class="doc-plate doc-plate--grey">
+          <div class="doc-plate__ground"><img src="{{root}}assets/logo/archive/vertex-hex/mono.svg" alt="Vertex in hexagons in one colour" loading="lazy"></div>
+          <figcaption>Mono <code>archive/vertex-hex/mono.svg</code></figcaption>
+        </figure>
+      </div>
       <p><strong>The idea of Facet:</strong> a hexagon split into three rhombi becomes a cube, the building block of data. The two lower faces meet in a V-shaped notch under the pale rose top face.</p>
       <div class="doc-plates doc-plates--3">
         <figure class="doc-plate">

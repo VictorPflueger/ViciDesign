@@ -49,7 +49,7 @@ the brief for a prototype, `start/prototype-brief.md`.
 
 - **Guidelines:** principles, writing, colour, typography, layout, motion, icons, charts and accessibility.
 - **Components:** actions, forms, content, navigation, feedback, overlays and data display; the parts of an exhibit (the claim, key figures, numbered exhibits, bars, the decision bar); the framework view and the ring; the How it works guide; reports that print as a deck. Every class is on Classes A–Z.
-- **Brand:** the Vertex logo with its lockups, app icon and favicon, the wordmarks, five monogram options, and the "Built by" byline for every surface.
+- **Brand:** the Vertex logo with its small cut, lockups, app icon and favicon, the wordmarks, the VP monogram, and the "Built by" byline for every surface.
 - **Starters:** an app prototype, a demo of figures, a blank prototype and a personal landing page in `starters/`.
 - **Integrations:** Streamlit theme and byline helper, Power BI theme, Python palette for matplotlib and plotly, Tailwind CSS v4 theme, all generated from the same tokens.
 - **Icons:** 86 line icons drawn for Vici on a 24 px grid: one 1.6 stroke, straight segments, square ends.
@@ -70,7 +70,7 @@ All fonts are self-hosted in `assets/fonts/`, so no font is requested from a thi
 ```
 dist/                 vici.css · vici.min.css · vici-tokens.css · vici-theme.js · vici.js · vici-icons.svg · tokens.json   (generated)
 assets/fonts/         WOFF2 files + OFL licences
-assets/logo/          Vertex logo, wordmarks, monogram options, archived concepts as SVG                 (generated)
+assets/logo/          Vertex logo, wordmarks, monogram, archived concepts as SVG                         (generated)
 assets/marks/         other brands' logos for profile links (GitHub's Invertocat, LinkedIn's [in] logo), unchanged
 assets/brand/         Victor Pflüger's portrait (original and a 96 px copy)
 src/tokens/           tokens.json — the single source of truth (DTCG-style)

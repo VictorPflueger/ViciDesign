@@ -1,7 +1,9 @@
-// Victor Pflüger's logo (Vertex), wordmarks, monogram options and the archived concepts,
-// generated from geometry so every variant stays exact. Inspiration for the symbol: the
-// node-path "V" of the personal website mark, translated into Vici's hexagon language.
-// Every round node becomes a hexagon; strokes follow the 60° lattice of the honeycomb.
+// Victor Pflüger's logo (Square Vertex), wordmarks, monogram and the archived concepts,
+// generated from geometry so every variant stays exact. The symbol is the node-path "V" of
+// the personal website mark: a start node, a checkpoint at the apex and a goal the path hasn't
+// quite reached. Vici 1.x drew the nodes as hexagons; 2.0 is square, so the nodes are squares,
+// the arms run at exactly 60° and every arm end is cut flat, parallel to the nodes' faces.
+// The wordmarks are Source Serif 4 outlines with square dots (scripts/brand/wordmark.py).
 // This file is part of Victor Pflüger's personal brand and is not MIT-licensed: its coordinates
 // and colours are the designs. All rights reserved (see LICENSE, section 2).
 
@@ -40,7 +42,89 @@ function svg(viewBox, body, { title, width, height, extraAttrs = '' } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${size}${title ? ' role="img"' : ' aria-hidden="true" focusable="false"'}${extraAttrs}>${t}${body}</svg>\n`;
 }
 
-// ------------------------------------------------------------------ 1 · Vertex
+// ----------------------------------------------------------- 1 · Square Vertex
+// Coordinates on a 256 grid. L, A and R are the centres of the start node, the apex node and
+// the goal node; the arms run between them at 60° and stop a gap short of each node, and the
+// right arm stops further from the goal than anywhere else: the goal isn't reached yet.
+const T60 = Math.tan(deg(60));
+const SQ_HALF = 86; // half the V's width, node centre to node centre
+const SQ = {
+  // regular cut: ring nodes with counters, from 48 px upwards
+  regular: { arm: 25, start: 30, apex: 34, apexRing: 10, goal: 44, goalRing: 11, gap: 8, reach: 2.2 },
+  // small cut for 16–32 px: heavier arms, solid nodes, no counters
+  small: { arm: 38, start: 44, apex: 46, apexRing: 0, goal: 56, goalRing: 0, gap: 9, reach: 1.2 },
+};
+
+const sqPath = (cx, cy, s) => {
+  const h = s / 2;
+  return `M${r2(cx - h)} ${r2(cy - h)}H${r2(cx + h)}V${r2(cy + h)}H${r2(cx - h)}Z`;
+};
+// clockwise outer square and counter-clockwise inner one, so the counter is a hole with either fill rule
+const sqRing = (cx, cy, s, t) => {
+  const h = s / 2 - t;
+  return `${sqPath(cx, cy, s)} M${r2(cx - h)} ${r2(cy - h)}V${r2(cy + h)}H${r2(cx + h)}V${r2(cy - h)}Z`;
+};
+/** A 60° arm from p (top) to q (bottom), `w` wide measured horizontally, both ends cut flat. */
+const arm = (p, q, w) => `M${r2(p[0] - w / 2)} ${r2(p[1])}H${r2(p[0] + w / 2)}L${r2(q[0] + w / 2)} ${r2(q[1])}H${r2(q[0] - w / 2)}Z`;
+
+function squareVertexParts(cut = 'regular') {
+  const k = SQ[cut];
+  const L = [128 - SQ_HALF, 0];
+  const R = [128 + SQ_HALF, 0];
+  const A = [128, SQ_HALF * T60];
+  // left arm: from under the start node down to above the apex node
+  const y1 = L[1] + k.start / 2 + k.gap;
+  const y2 = A[1] - k.apex / 2 - k.gap;
+  const left = arm([L[0] + (y1 - L[1]) / T60, y1], [A[0] - (A[1] - y2) / T60, y2], k.arm);
+  // right arm: from above the apex node up to a wider gap under the goal (drawn bottom-up)
+  const y4 = R[1] + k.goal / 2 + k.gap * k.reach;
+  const right = arm([R[0] - (y4 - R[1]) / T60, y4], [A[0] + (A[1] - y2) / T60, y2], k.arm);
+  const box = { x: L[0] - k.start / 2, y: Math.min(L[1] - k.start / 2, R[1] - k.goal / 2), x2: R[0] + k.goal / 2, y2: A[1] + k.apex / 2 };
+  return { k, L, A, R, left, right, box };
+}
+
+function squareVertexBody({ ink, goal }, cut = 'regular') {
+  const g = squareVertexParts(cut);
+  const { k } = g;
+  const apex = k.apexRing ? sqRing(...g.A, k.apex, k.apexRing) : sqPath(...g.A, k.apex);
+  const goalNode = k.goalRing ? sqRing(...g.R, k.goal, k.goalRing) : sqPath(...g.R, k.goal);
+  return `<path d="${g.left} ${g.right} ${sqPath(...g.L, k.start)} ${apex}" fill="${ink}" fill-rule="evenodd"/><path d="${goalNode}" fill="${goal}" fill-rule="evenodd"/>`;
+}
+
+const boxOf = (cut, pad = 4) => {
+  const { box } = squareVertexParts(cut);
+  return { x: r2(box.x - pad), y: r2(box.y - pad), w: r2(box.x2 - box.x + 2 * pad), h: r2(box.y2 - box.y + 2 * pad) };
+};
+const VERTEX_BOX = boxOf('regular');
+const vb = (b) => `${b.x} ${b.y} ${b.w} ${b.h}`;
+
+const VERTEX_COLORS = {
+  color: { ink: C.ink, goal: C.dusty },
+  dark: { ink: C.linen, goal: C.blush },
+  mono: { ink: C.ink, goal: C.ink },
+};
+
+function vertexSymbol(variant, cut = 'regular') {
+  const title = cut === 'small' ? 'Vertex, small-size cut — Victor Pflüger' : 'Vertex — Victor Pflüger';
+  return svg(vb(boxOf(cut)), squareVertexBody(VERTEX_COLORS[variant], cut), { title });
+}
+
+/** The symbol centred in a square merlot tile of side 120; `fill` is its share of the tile's width. */
+function vertexInTile(cut, fill, title) {
+  const { box } = squareVertexParts(cut);
+  const w = box.x2 - box.x;
+  const h = box.y2 - box.y;
+  const s = (120 * fill) / w;
+  const tx = 60 - (box.x + w / 2) * s;
+  const ty = 60 - (box.y + h / 2) * s - 1.5; // optical centre: a touch above the middle
+  const tile = `<path d="M0 0H120V120H0Z" fill="${C.ink}"/>`;
+  return svg('0 0 120 120', `${tile}<g transform="translate(${r2(tx)} ${r2(ty)}) scale(${r2(s * 10000) / 10000})">${squareVertexBody(VERTEX_COLORS.dark, cut)}</g>`, { title });
+}
+const vertexTile = () => vertexInTile('regular', 0.68, 'Vertex app icon');
+// Small-size cut for favicons (16–32 px): heavier arms, solid nodes, no counters, a fuller tile.
+const vertexFavicon = () => vertexInTile('small', 0.8, 'Vici');
+
+// ------------------------------------------------- archive · Vertex in hexagons (Vici 1.x)
 // A V drawn as a path through three hexagonal data nodes: a solid start, a ring at the
 // apex and a pastel ring as the goal — the website mark, rebuilt on the honeycomb lattice.
 function vertexGeometry(cx, cy, len) {
@@ -89,46 +173,19 @@ function vertexBody({ stroke, start, apex, goal, ...geo }) {
   ].join('');
 }
 
-const VERTEX_BOX = (() => {
+const HEX_VERTEX_BOX = (() => {
   const { box } = vertexParts();
   const pad = 2;
   return { x: r2(box.x - pad), y: r2(box.y - pad), w: r2(box.x2 - box.x + 2 * pad), h: r2(box.y2 - box.y + 2 * pad) };
 })();
-const vb = (b) => `${b.x} ${b.y} ${b.w} ${b.h}`;
 
-function vertexSymbol(variant) {
+function hexVertexSymbol(variant) {
   const scheme = {
     color: { stroke: C.ink, start: C.ink, apex: C.ink, goal: C.dusty },
     dark: { stroke: C.linen, start: C.linen, apex: C.linen, goal: C.blush },
     mono: { stroke: C.ink, start: C.ink, apex: C.ink, goal: C.ink },
   }[variant];
-  return svg(vb(VERTEX_BOX), vertexBody(scheme), { title: 'Vertex — Victor Pflüger' });
-}
-
-function vertexTile() {
-  const tile = `<polygon points="${pts(hexPoints(60, 51.96, 60))}" fill="${C.ink}"/>`;
-  // centre the V's bounding box in the tile
-  const geo = { len: 56, k: 1.02, cx: 60, cy: 52 };
-  const b = vertexParts(geo).box;
-  geo.cx += 60 - (b.x + b.x2) / 2;
-  geo.cy += 51.96 - (b.y + b.y2) / 2 + 1.5;
-  return svg('0 0 120 103.92', tile + vertexBody({ stroke: C.linen, start: C.linen, apex: C.linen, goal: C.blush, ...geo }), { title: 'Vertex app icon' });
-}
-
-// Small-size cut for favicons (16–32 px): heavier strokes, solid nodes, no counters.
-function vertexFavicon() {
-  const tile = `<polygon points="${pts(hexPoints(60, 51.96, 60))}" fill="${C.ink}"/>`;
-  const geo = { len: 50, cx: 60, cy: 52 };
-  const g = vertexParts(geo);
-  const sw = 11;
-  const node = (c, r, fill) => `<polygon points="${pts(hexPoints(c[0], c[1], r, true))}" fill="${fill}"/>`;
-  const dy = 51.96 - (g.box.y + g.box.y2) / 2 + 2;
-  const sh = ([x, y]) => [r2(x), r2(y + dy)];
-  const [L, A, R] = [sh(g.L), sh(g.A), sh(g.R)];
-  const unit = [Math.cos(deg(60)), Math.sin(deg(60))];
-  const stop = [R[0] - unit[0] * 17, R[1] + unit[1] * 17];
-  const body = `<path d="M${L[0]} ${L[1]} L${A[0]} ${A[1]} L${r2(stop[0])} ${r2(stop[1])}" fill="none" stroke="${C.linen}" stroke-width="${sw}" stroke-linejoin="bevel"/>${node(L, 11, C.linen)}${node(A, 10, C.linen)}${node(R, 13, C.blush)}`;
-  return svg('0 0 120 103.92', tile + body, { title: 'Vici' });
+  return svg(vb(HEX_VERTEX_BOX), vertexBody(scheme), { title: 'Vertex in hexagons, 1.x — Victor Pflüger' });
 }
 
 // ------------------------------------------------------------------ 2 · Facet
@@ -213,188 +270,42 @@ function honeycombSymbol(variant) {
   return svg(`0 0 ${width} ${height}`, honeycombBody(scheme), { title: 'Honeycomb — Victor Pflüger' });
 }
 
-// --------------------------------------------------------------- 4 · Monogram
-// Five directions for a VP monogram, to choose from. Ligature, Stem and Seal share one
-// lattice: cap height 100 units, every diagonal at 60° (the angle of the honeycomb and of
-// Vertex's arms), flat terminals on the cap line, and a P whose bowl is a hexagonal D: four
-// sides of a flat-top hexagon, its slanted sides parallel to the V's arms. Cell's bowl is a
-// whole pointy-top hexagon like Vertex's nodes; Initials uses the wordmark's typeface.
-const S3 = Math.sqrt(3);
-const MONO_W = 16; // stroke across an arm or stem, on a cap height of 100
-const UNDERLAP = 0.8; // pastel counters reach this far under the ink, so no hairline seam shows
-
-const pathD = (poly) => 'M' + poly.map(([x, y]) => `${r2(x)} ${r2(y)}`).join(' L') + ' Z';
-
-function cross([x1, y1], [x2, y2], [x3, y3], [x4, y4]) {
-  const den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
-  const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den;
-  return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
-}
-
-/** Moves every edge of a convex polygon inwards by d (the counter of a stroked shape). */
-function insetPolygon(poly, d) {
-  const n = poly.length;
-  let area = 0;
-  for (let i = 0; i < n; i++) area += poly[i][0] * poly[(i + 1) % n][1] - poly[(i + 1) % n][0] * poly[i][1];
-  const sgn = area > 0 ? 1 : -1;
-  const edges = poly.map((p, i) => {
-    const q = poly[(i + 1) % n];
-    const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    const nx = (-sgn * (q[1] - p[1])) / len;
-    const ny = (sgn * (q[0] - p[0])) / len;
-    return [[p[0] + nx * d, p[1] + ny * d], [q[0] + nx * d, q[1] + ny * d]];
-  });
-  return edges.map((e, i) => cross(...edges[(i - 1 + n) % n], ...e));
-}
-
-/** V with 60° arms; outer top-left corner at (x, 0), apex on the baseline y = h. */
-function chevron(x, h, w) {
-  const t = (2 * w) / S3; // horizontal thickness of a 60° arm
-  const run = h / S3; // horizontal run of an arm over the full height
-  return { poly: [[x, 0], [x + t, 0], [x + run, h - 2 * w], [x + 2 * run - t, 0], [x + 2 * run, 0], [x + run, h]], right: x + 2 * run, t };
-}
-
-/** P on a stem at x: a hexagonal-D bowl of height b whose top edge reaches `ext` past the stem. */
-function hexBowlP(x, h, w, { b = 58, ext = 27 } = {}) {
-  const X1 = x + w + ext;
-  const X2 = X1 + b / 2 / S3;
-  const bowlOutline = [[x, 0], [X1, 0], [X2, b / 2], [X1, b], [x, b]];
-  const counter = insetPolygon(bowlOutline, w);
-  counter[0][0] = x + w; // the counter starts at the inside of the stem
-  counter[4][0] = x + w;
-  const outline = [[x, 0], [X1, 0], [X2, b / 2], [X1, b], [x + w, b], [x + w, h], [x, h]];
-  return { outline, counter, right: X2 };
-}
-
-const part = (role, polys, evenodd = false) => ({ role, d: polys.map(pathD).join(' '), evenodd });
-
-// 4a · Ligature: the V's right arm runs into the P's top corner, so the two letters share one
-// sharp junction and read as a single sign.
-function monoLigature() {
-  const V = chevron(0, 100, MONO_W);
-  const P = hexBowlP(V.right - V.t, 100, MONO_W); // the arm's inner top corner is the stem's corner
-  return { parts: [part('accent', [insetPolygon(P.counter, -UNDERLAP)]), part('ink', [V.poly]), part('ink', [P.outline, P.counter], true)], box: { x: 0, y: 0, x2: P.right, y2: 100 } };
-}
-
-// 4b · Stem: the V's second arm stands upright and is the P's stem. The most compact cut.
-function monoStem() {
-  const w = MONO_W;
-  const t = (2 * w) / S3;
-  const xs = 100 / S3; // the arm reaches the stem's foot
-  const yJoin = (xs - t) * S3; // where the arm's inner edge meets the stem
-  const b = 58;
-  const X1 = xs + w + 27;
-  const X2 = X1 + b / 2 / S3;
-  const outline = [[0, 0], [t, 0], [xs, yJoin], [xs, 0], [X1, 0], [X2, b / 2], [X1, b], [xs + w, b], [xs + w, 100], [xs, 100]];
-  const counter = insetPolygon([[xs, 0], [X1, 0], [X2, b / 2], [X1, b], [xs, b]], w);
-  counter[0][0] = xs + w;
-  counter[4][0] = xs + w;
-  return { parts: [part('accent', [insetPolygon(counter, -UNDERLAP)]), part('ink', [outline, counter], true)], box: { x: 0, y: 0, x2: X2, y2: 100 } };
-}
-
-// 4c · Cell: the P's bowl is a whole hexagon cell, and its pastel centre is Vertex's goal node.
-function monoCell() {
-  const w = MONO_W;
-  const R = 32; // the cell's circumradius: the bowl is 64 % of the cap height
-  const V = chevron(0, 100, w);
-  const xs = V.right;
-  const cx = xs + (S3 / 2) * R;
-  const H = hexPoints(cx, R, R, true); // pointy-top: its left side is upright and doubles as the stem
-  const join = [xs + w, H[2][1] + w / S3]; // where the stem leaves the cell's lower left edge
-  const outline = [H[4], H[5], H[0], H[1], join, [xs + w, 100], [xs, 100], H[2], H[3]];
-  const counter = hexPoints(cx, R, R - w / (S3 / 2), true);
-  return { parts: [part('accent', [hexPoints(cx, R, R - (w - UNDERLAP) / (S3 / 2), true)]), part('ink', [V.poly]), part('ink', [outline, counter], true)], box: { x: 0, y: 0, x2: H[0][0], y2: 100 } };
-}
-
-// 4d · Seal: the initials inside a thin hexagon ring, like a stamp or a signet.
-function monoSeal() {
-  const R = 60;
-  const ringT = 4;
-  const w = 13;
-  const V = chevron(0, 100, w);
-  const P = hexBowlP(V.right + 5, 100, w, { b: 56, ext: 22 });
-  const s = (0.44 * S3 * R) / 100;
-  const cx = R;
-  const cy = (S3 * R) / 2;
-  // centred optically, not by the bounding box: the V's top corners reach towards the ring's
-  // slanted sides while the P's bowl point sits at mid-height, so the letters move right a little
-  const optical = 3.2;
-  const tx = cx - (P.right / 2) * s + optical;
-  const ty = cy - 50 * s;
-  const T = (poly) => poly.map(([x, y]) => [tx + x * s, ty + y * s]);
-  return {
-    parts: [
-      part('frame', [hexPoints(cx, cy, R), hexPoints(cx, cy, R - (2 * ringT) / S3)], true),
-      part('ink', [T(V.poly)]),
-      part('ink', [T(P.outline), T(P.counter)], true),
-    ],
-    box: { x: 0, y: 0, x2: 2 * R, y2: S3 * R },
-    framed: true,
-  };
-}
-
-// 4e · Initials: V and P from the wordmark's typeface, closed by a hexagon point.
-function monoInitials(root) {
-  const wm = wordmarks(root).initials;
-  const k = 100 / wm.capHeight; // font units → monogram units
-  const h = 0.62 * wm.point.d * k; // flat-top hexagon, a little lighter than the type's own stop
-  const cx = wm.point.cx * k;
-  const point = hexPoints(cx, -h / 2, h / S3); // sits on the baseline (y = 0)
-  const letters = { role: 'ink', d: wm.d, evenodd: false, transform: `translate(0 100) scale(${r2(k * 10000) / 10000})` };
-  return { parts: [letters, { role: 'point', d: pathD(point.map(([x, y]) => [x, y + 100])) }], box: { x: 0, y: 0, x2: cx + h / S3, y2: 100 } };
-}
-
+// ---------------------------------------------------------------- 4 · Monogram
+// VP in the wordmark's face, Source Serif 4, closed by Vertex's goal node as its full stop:
+// a rose square on the baseline. Victor's short signature, for avatars, corners and watermarks.
 const MONO_COLORS = {
-  color: { ink: C.ink, accent: C.blush, frame: C.dusty, point: C.dusty },
-  dark: { ink: C.linen, accent: C.dusty, frame: C.blush, point: C.blush },
-  mono: { ink: C.ink, accent: '', frame: C.ink, point: C.ink },
-  tile: { ink: C.linen, accent: C.blush, frame: '', point: C.blush },
+  color: { ink: C.ink, point: C.dusty },
+  dark: { ink: C.linen, point: C.blush },
+  mono: { ink: C.ink, point: C.ink },
+  tile: { ink: C.linen, point: C.blush },
 };
 
-function monoParts(m, colors) {
-  return m.parts
-    .filter((p) => colors[p.role])
-    .map((p) => `<path${p.transform ? ` transform="${p.transform}"` : ''} d="${p.d}" fill="${colors[p.role]}"${p.evenodd ? ' fill-rule="evenodd"' : ''}/>`)
-    .join('');
+function monogramParts(root) {
+  const wm = wordmarks(root).initials;
+  const s = 0.9 * wm.point.d; // the square's side: the type's own stop, squared like the wordmarks' dots
+  const cx = wm.point.cx - 0.2 * s; // where the typeface sets its stop, nudged in: a square reads wider than a round dot
+  const point = sqPath(cx, -s / 2, s); // standing on the baseline
+  return { wm, point, box: { x: wm.bbox[0], y: -wm.capHeight, x2: cx + s / 2, y2: 0 } };
 }
 
-function monogramSvg(m, variant, name) {
+function monogramSvg(root, variant) {
+  const m = monogramParts(root);
   const colors = MONO_COLORS[variant];
-  const title = `Monogram VP, ${name} — Victor Pflüger`;
-  if (variant !== 'tile') {
-    const b = m.box;
-    const pad = m.framed ? 0 : 6;
-    return svg(`${r2(b.x - pad)} ${r2(b.y - pad)} ${r2(b.x2 - b.x + 2 * pad)} ${r2(b.y2 - b.y + 2 * pad)}`, monoParts(m, colors), { title });
-  }
-  // Tile: the app icon and avatar version, the letters in a merlot cell.
-  const R = 60;
-  const H = S3 * R;
-  const tile = `<polygon points="${pts(hexPoints(R, H / 2, R))}" fill="${C.ink}"/>`;
-  if (m.framed) {
-    // the seal's ring moves inside the cell
-    const ring = `<path d="${pathD(hexPoints(R, H / 2, R - 7))} ${pathD(hexPoints(R, H / 2, R - 7 - 4 / (S3 / 2)))}" fill="${C.blush}" fill-rule="evenodd"/>`;
-    const inner = m.parts.filter((p) => p.role !== 'frame');
-    const k = 0.84;
-    return svg(`0 0 ${2 * R} ${r2(H)}`, tile + ring + `<g transform="translate(${r2(R * (1 - k))} ${r2((H / 2) * (1 - k))}) scale(${k})">${monoParts({ parts: inner }, colors)}</g>`, { title });
-  }
+  const title = 'Monogram VP — Victor Pflüger';
+  const body = `<path d="${m.wm.d}" fill="${colors.ink}"/><path d="${m.point}" fill="${colors.point}"/>`;
   const b = m.box;
-  const bw = b.x2 - b.x;
-  const bh = b.y2 - b.y;
-  // the largest letter block that keeps a margin inside the cell, at most 46 % of its height
-  const margin = 12;
-  const s = Math.min((0.46 * H) / bh, (R - margin) / (bw / 2 + bh / (2 * S3)));
-  const tx = R - (b.x + bw / 2) * s;
-  const ty = H / 2 - (b.y + bh / 2) * s;
-  return svg(`0 0 ${2 * R} ${r2(H)}`, tile + `<g transform="translate(${r2(tx)} ${r2(ty)}) scale(${r2(s * 10000) / 10000})">${monoParts(m, colors)}</g>`, { title });
+  if (variant !== 'tile') {
+    const pad = 40;
+    return svg(`${r2(b.x - pad)} ${r2(b.y - pad)} ${r2(b.x2 - b.x + 2 * pad)} ${r2(b.y2 - b.y + 2 * pad)}`, body, { title });
+  }
+  // Tile: the avatar and app-icon version, the letters in a square merlot tile.
+  const w = b.x2 - b.x;
+  const h = b.y2 - b.y;
+  const s = Math.min((120 * 0.74) / w, (120 * 0.5) / h);
+  const tx = 60 - (b.x + w / 2) * s;
+  const ty = 60 - (b.y + h / 2) * s;
+  return svg('0 0 120 120', `<path d="M0 0H120V120H0Z" fill="${C.ink}"/><g transform="translate(${r2(tx)} ${r2(ty)}) scale(${r2(s * 100000) / 100000})">${body}</g>`, { title });
 }
-
-export const MONOGRAMS = [
-  { id: 'ligature', name: 'Ligature', make: monoLigature },
-  { id: 'stem', name: 'Stem', make: monoStem },
-  { id: 'cell', name: 'Cell', make: monoCell },
-  { id: 'seal', name: 'Seal', make: monoSeal },
-  { id: 'initials', name: 'Initials', make: monoInitials },
-];
 
 // ---------------------------------------------------------------- 5 · Wordmark
 function wordmarks(root) {
@@ -402,37 +313,40 @@ function wordmarks(root) {
 }
 
 function wordmarkSvg(wm, fill, title) {
-  // font units → px: cap height 660 → 40px tall caps
-  const pad = 20;
-  const top = -wm.capHeight - 60; // room above caps for umlaut dots
-  const bottom = -wm.descender + 10; // descenders
-  const vb = `${-pad} ${top} ${wm.advance + 2 * pad} ${bottom - top}`;
-  return svg(vb, `<path d="${wm.d}" fill="${fill}"/>`, { title });
+  // the outline's own bounds (font units, y down) plus a margin of a fifth of the cap height
+  const pad = Math.round(wm.capHeight / 5);
+  const [x0, y0, x1, y1] = wm.bbox;
+  const vbox = `${r2(x0 - pad)} ${r2(y0 - pad)} ${r2(x1 - x0 + 2 * pad)} ${r2(y1 - y0 + 2 * pad)}`;
+  return svg(vbox, `<path d="${wm.d}" fill="${fill}"/>`, { title });
 }
 
-function lockupSvg(symbolBody, symbolBox, wm, { symbolScale = 1, fill, title }) {
-  // Horizontal lockup: symbol on the left, wordmark aligned to the symbol's optical centre.
-  const capPx = 660;
-  const s = (capPx * 2.05) / symbolBox.h; // symbol height ≈ 2 × cap height
-  const symW = symbolBox.w * s * symbolScale;
-  const symH = symbolBox.h * s * symbolScale;
-  const gap = capPx * 0.6;
-  const textX = symW + gap;
-  const baseline = symH / 2 + capPx / 2;
-  const width = textX + wm.advance + 30;
-  const body = `<g transform="translate(0 0) scale(${r2(s * symbolScale)}) translate(${-symbolBox.x} ${-symbolBox.y})">${symbolBody}</g><g transform="translate(${r2(textX)} ${r2(baseline)})"><path d="${wm.d}" fill="${fill}"/></g>`;
-  return svg(`0 -10 ${r2(width)} ${r2(symH + 20)}`, body, { title });
+function lockupSvg(colors, wm, title) {
+  // Horizontal lockup: the symbol about twice the cap height, the name's caps centred on it,
+  // and a gap between them of a little more than half the cap height.
+  const cap = wm.capHeight;
+  const box = VERTEX_BOX;
+  const s = (cap * 2.05) / box.h;
+  const symW = box.w * s;
+  const symH = box.h * s;
+  const textX = symW + cap * 0.6;
+  const baseline = symH / 2 + cap / 2;
+  const top = Math.min(0, baseline + wm.bbox[1]) - 10;
+  const bottom = Math.max(symH, baseline + wm.bbox[3]) + 10;
+  const width = textX + wm.bbox[2] + 30;
+  const body = `<g transform="scale(${r2(s * 10000) / 10000}) translate(${-box.x} ${-box.y})">${squareVertexBody(colors)}</g><g transform="translate(${r2(textX)} ${r2(baseline)})"><path d="${wm.d}" fill="${colors.ink}"/></g>`;
+  return svg(`0 ${r2(top)} ${r2(width)} ${r2(bottom - top)}`, body, { title });
 }
 
 // ------------------------------------------------------------------ exports
 /** Inline header mark that follows the page theme (uses Vici CSS variables). */
 export function logoMarkSvg({ size = 32, title = true } = {}) {
-  const body = vertexBody({ stroke: 'var(--vc-text)', start: 'var(--vc-text)', apex: 'var(--vc-text)', goal: 'var(--vc-merlot-500)' })
-    .replace(/stroke="(var\([^"]+\))"/g, 'style="stroke:$1"')
-    .replace(/fill="(var\([^"]+\))"/g, 'style="fill:$1"');
+  // under 48 px the small cut: in a band at 26 px the ring nodes' counters would close up
+  const cut = size < 48 ? 'small' : 'regular';
+  const box = boxOf(cut);
+  const body = squareVertexBody({ ink: 'var(--vc-text)', goal: 'var(--vc-merlot-500)' }, cut).replace(/fill="(var\([^"]+\))"/g, 'style="fill:$1"');
   const height = size;
-  const width = r2((size * VERTEX_BOX.w) / VERTEX_BOX.h);
-  return svg(vb(VERTEX_BOX), body, { title: title ? 'Vici' : '', width, height, extraAttrs: ' class="vc-logo"' }).trim();
+  const width = r2((size * box.w) / box.h);
+  return svg(vb(box), body, { title: title ? 'Vici' : '', width, height, extraAttrs: ' class="vc-logo"' }).trim();
 }
 
 export function buildLogos({ root }) {
@@ -441,30 +355,31 @@ export function buildLogos({ root }) {
   const add = (p, c) => files.push([`assets/logo/${p}`, c]);
   for (const v of ['color', 'dark', 'mono']) {
     add(`vertex/${v}.svg`, vertexSymbol(v));
+    add(`vertex/small-${v}.svg`, vertexSymbol(v, 'small'));
+    add(`monogram/${v}.svg`, monogramSvg(root, v));
+    add(`archive/vertex-hex/${v}.svg`, hexVertexSymbol(v));
     add(`archive/facet/${v}.svg`, facetSymbol(v));
     add(`archive/honeycomb/${v}.svg`, honeycombSymbol(v));
   }
-  for (const { id, name, make } of MONOGRAMS) {
-    const m = make(root);
-    for (const v of ['color', 'dark', 'mono', 'tile']) add(`monogram/${id}/${v}.svg`, monogramSvg(m, v, name));
-  }
+  add('monogram/tile.svg', monogramSvg(root, 'tile'));
   add('vertex/tile.svg', vertexTile());
   add('favicon.svg', vertexFavicon());
   add('wordmark/color.svg', wordmarkSvg(wm['victor-pflueger'], C.ink, 'Victor Pflüger'));
   add('wordmark/dark.svg', wordmarkSvg(wm['victor-pflueger'], C.linen, 'Victor Pflüger'));
   add('wordmark/mono.svg', wordmarkSvg(wm['victor-pflueger'], '#000000', 'Victor Pflüger'));
   add('wordmark/vici.svg', wordmarkSvg(wm.vici, C.ink, 'Vici'));
-  const vBox = VERTEX_BOX;
-  add('vertex/lockup.svg', lockupSvg(vertexBody({ stroke: C.ink, start: C.ink, apex: C.ink, goal: C.dusty }), vBox, wm['victor-pflueger'], { fill: C.ink, title: 'Victor Pflüger' }));
-  add('vertex/lockup-dark.svg', lockupSvg(vertexBody({ stroke: C.linen, start: C.linen, apex: C.linen, goal: C.blush }), vBox, wm['victor-pflueger'], { fill: C.linen, title: 'Victor Pflüger' }));
+  add('vertex/lockup.svg', lockupSvg(VERTEX_COLORS.color, wm['victor-pflueger'], 'Victor Pflüger'));
+  add('vertex/lockup-dark.svg', lockupSvg(VERTEX_COLORS.dark, wm['victor-pflueger'], 'Victor Pflüger'));
   return files;
 }
 
-/** Inline "Vici" wordmark (hexagon tittles) in currentColor, for page headers. */
+/** Inline "Vici" wordmark (square tittles) in currentColor, for page headers. */
 export function viciWordmarkSvg(root, { height = 22, title = 'Vici' } = {}) {
   const wm = wordmarks(root).vici;
-  const top = -wm.capHeight - 52;
-  const vbH = wm.capHeight + 52 + 8;
-  const width = r2((height * (wm.advance + 8)) / vbH);
-  return svg(`-4 ${top} ${wm.advance + 8} ${vbH}`, `<path d="${wm.d}" style="fill:currentColor"/>`, { title, width, height, extraAttrs: ' class="vc-wordmark"' }).trim();
+  const [x0, y0, x1, y1] = wm.bbox;
+  const pad = 8;
+  const vbH = y1 - y0 + 2 * pad;
+  const vbW = x1 - x0 + 2 * pad;
+  const width = r2((height * vbW) / vbH);
+  return svg(`${r2(x0 - pad)} ${r2(y0 - pad)} ${r2(vbW)} ${r2(vbH)}`, `<path d="${wm.d}" style="fill:currentColor"/>`, { title, width, height, extraAttrs: ' class="vc-wordmark"' }).trim();
 }

@@ -239,7 +239,7 @@ On a personal site, also list the profiles in the page's structured data, so sea
 - `assets/brand/portrait.jpg` is the original photo, 640 × 640 px, for large avatars such as a page's cover. `assets/brand/portrait-96.jpg` is a 96 px copy for the byline and small avatars, made by `scripts/brand/portrait.py`.
 - To replace it, use another square photo of 640 px or more, so it stays sharp at the largest size, and run the script again. The avatar is square, so a square photo shows whole.
 - The alt text is empty (`alt=""`) when the name is right next to the portrait, as in the byline. On its own, describe it: “Portrait of Victor Pflüger”.
-- Without the photo, use his initials in an avatar, or the chosen monogram's tile once there is one (see [Monogram](brand-logo.md#monogram)).
+- Without the photo, use his initials in an avatar, or the monogram's tile, `assets/logo/monogram/tile.svg` (see [Monogram](brand-logo.md#monogram)).
 - The portrait belongs to Victor Pflüger's personal brand and isn't covered by the MIT licence of the code.
 
 ```html
