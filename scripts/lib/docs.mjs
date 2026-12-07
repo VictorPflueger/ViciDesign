@@ -671,7 +671,7 @@ ${rows}
   <div class="vc-table-wrap"><table class="vc-table" role="table">
     <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Family</th><th scope="col" role="columnheader">Its main classes, the most used first</th><th scope="col" role="columnheader" class="vc-num">Classes</th></tr></thead>
     <tbody role="rowgroup">${rows.join('')}</tbody>
-    <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">All</th><td role="cell">Every class, its modifiers and parts included, on <a href="{{root}}components/classes.html">Classes A–Z</a></td><td role="cell" class="vc-num">${total}</td></tr></tfoot>
+    <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">All</th><td role="cell">Main classes; with their modifiers and parts, ${ctx.places.size} classes in all on <a href="{{root}}components/classes.html">Classes A–Z</a></td><td role="cell" class="vc-num">${total}</td></tr></tfoot>
   </table></div>
   <p class="vc-exhibit__source">Source: <code>dist/vici.css</code>, each block counted on the page that shows it most.</p>
 </figure>`;
@@ -1010,7 +1010,7 @@ export function renderDocs({ root, version, docsUrl, tokens, flat, icons, stats,
   const indexPages = [home, ...ordered, changelog].filter(Boolean);
   const places = classPlaces(classes, indexPages.map((p) => ([home, classIndex, changelog, migrationGuide].includes(p)
     ? { html: '', headings: [] }
-    : { html: p.html, headings: p.outline.map((h) => ({ id: h.id, at: p.html.indexOf(`id="${h.id}"`) })) })));
+    : { html: p.html, components: p.meta.section === 'Components', headings: p.outline.map((h) => ({ id: h.id, at: p.html.indexOf(`id="${h.id}"`) })) })));
   ctx.places = places;
   ctx.indexPages = indexPages;
   classIndex.body = classIndexBody(classes, places, indexPages);

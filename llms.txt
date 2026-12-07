@@ -11,6 +11,16 @@ Every page built with Vici keeps these:
 
 To build a prototype, demo, challenge or showcase, read the brief first: https://victorpflueger.github.io/ViciDesign/start/prototype-brief.md
 
+## Get Vici
+
+In a terminal, in an empty folder for the page:
+
+```sh
+git clone --depth 1 --branch v2.0.0 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
+mkdir vici
+cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
+```
+
 ## Starters
 
 Each starter is a whole page. From a clone of the repository beside your page, this copies one with its links into `vici/`: `sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html > index.html`

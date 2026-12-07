@@ -8,21 +8,29 @@ description: Copy a starter, put Vici beside it in a vici/ folder, open it and r
 -->
 <header class="doc-hero">
   <h1>Getting started</h1>
-  <p class="vc-lead">Four steps: copy a starter, put Vici beside it, open it and replace its content. The starter already ends with Victor's byline and opens with its How it works guide, so the page is <mark>signed and explains itself</mark> from the first minute.</p>
+  <p class="vc-lead">Four steps: put Vici in a folder, copy a starter beside it, open it and replace its content. The starter already ends with Victor's byline and opens with its How it works guide, so the page is <mark>signed and explains itself</mark> from the first minute.</p>
 </header>
 
 <ol class="doc-steps doc-steps--stacked">
-  <li><h2 data-toc="false">Copy a starter</h2><p>Press Copy beside one in Exhibit&nbsp;1 below, paste it into a text editor and save it as <code>index.html</code> in an empty folder. In a terminal, the last command of step&nbsp;2 writes the app starter for you instead.</p></li>
-  <li><h2 data-toc="false">Put Vici beside it</h2><p>From the page's folder, take the release from GitHub and copy its <code>dist/</code> and <code>assets/</code> into a folder named <code>vici/</code>:</p>
+  <li><h2 data-toc="false">Put Vici in a folder</h2><p>In a terminal, in an empty folder for your page, take the release from GitHub and copy its <code>dist/</code> and <code>assets/</code> into a folder named <code>vici/</code>:</p>
 <div class="vc-code">
   <div class="vc-code__header"><span>Terminal: macOS, Linux or Git Bash</span><!-- @copy-button get-vici-commands Copy the commands --></div>
-  <pre><code id="get-vici-commands">git clone --depth 1 --branch v<!-- @version --> https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
-mkdir vici
-cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
-# Without step 1: the app starter, its links led into vici/
-sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html &gt; index.html</code></pre>
+  <pre><code id="get-vici-commands"><span class="doc-line">git clone --depth 1 --branch v<!-- @version --> https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
+</span><span class="doc-line">mkdir vici
+</span><span class="doc-line">cp -R ../ViciDesign/dist ../ViciDesign/assets vici/</span></code></pre>
 </div>
-<p>In Windows PowerShell the copy is <code>Copy-Item -Recurse ../ViciDesign/dist, ../ViciDesign/assets vici/</code>. Without git, download the release from GitHub as a ZIP and copy the two folders by hand.</p></li>
+<p>In Windows PowerShell, after the clone, the copy is:</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>Windows PowerShell</span><!-- @copy-button get-vici-powershell Copy the command --></div>
+  <pre><code id="get-vici-powershell"><span class="doc-line">Copy-Item -Recurse ../ViciDesign/dist, ../ViciDesign/assets vici/</span></code></pre>
+</div>
+<p>Without git, download the release from GitHub as a ZIP and copy the two folders by hand.</p></li>
+  <li><h2 data-toc="false">Copy a starter</h2><p>This writes the app starter as <code>index.html</code>, with its links pointing into <code>vici/</code>. For another starter, put <code>dashboard</code>, <code>landing</code> or <code>blank</code> in place of <code>app</code>:</p>
+<div class="vc-code">
+  <div class="vc-code__header"><span>Terminal</span><!-- @copy-button get-starter Copy the command --></div>
+  <pre><code id="get-starter"><span class="doc-line">sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html &gt; index.html</span></code></pre>
+</div>
+<p>Without a terminal, press Copy beside a starter in Exhibit&nbsp;1 and save what you paste as <code>index.html</code>.</p></li>
   <li><h2 data-toc="false">Open it</h2><p>Open <code>index.html</code> in a browser. A prototype's guide opens first and the byline ends the page. Nothing loads from another server, so it works offline.</p></li>
   <li><h2 data-toc="false">Replace the content</h2><p>Keep the byline and the guide's order: what it does, how it works, how to present it. <a href="{{root}}start/prototypes.html">Build a prototype</a> says what else a prototype needs.</p></li>
 </ol>
@@ -30,8 +38,8 @@ sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html &gt; index.html</code>
 <!-- @starters-exhibit 1 -->
 
 <h2 id="get-vici">Get Vici</h2>
-<p>A page keeps its own copy of Vici in <code>vici/</code>: the folders <code>dist/</code> and <code>assets/</code> of the <a href="https://github.com/VictorPflueger/ViciDesign">ViciDesign repository</a> at a release, unchanged, as step&nbsp;2 copies them. The copy is the version the page was built with, so a later change to Vici never changes the page. To move a page to a newer Vici, replace both folders. The clone next to your folder also holds the checks a prototype runs, as <a href="{{root}}start/prototypes.html#before-you-share">Before you share it</a> shows.</p>
-<p>An AI agent starts from <a href="{{root}}llms.txt">llms.txt</a>: every page of these docs in one list, with the same commands.</p>
+<p>A page keeps its own copy of Vici in <code>vici/</code>: the folders <code>dist/</code> and <code>assets/</code> of the <a href="https://github.com/VictorPflueger/ViciDesign">ViciDesign repository</a> at a release, unchanged, as step&nbsp;1 copies them. The copy is the version the page was built with, so a later change to Vici never changes the page. To move a page to a newer Vici, replace both folders. The clone next to your folder also holds the checks a prototype runs, as <a href="{{root}}start/prototypes.html#before-you-share">Before you share it</a> shows.</p>
+<p>An AI agent starts from <a href="{{root}}llms.txt">llms.txt</a>: every page of these docs in one list, with the commands of steps 1 and 2.</p>
 <!-- @vici-files -->
 
 <h2 id="existing-page">Add Vici to a page you have</h2>

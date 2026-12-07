@@ -1063,3 +1063,6 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 .doc-diagram svg .doc-diagram__name { font-weight: var(--vc-weight-semibold); }
 .doc-diagram svg .doc-diagram__code { font-family: var(--vc-font-mono); }
 .doc-diagram figcaption { margin-top: var(--vc-space-2); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+
+/* A command that wraps keeps its continuation indented, so it never reads as a new command (Getting started). */
+.doc-line { display: block; padding-inline-start: 2ch; text-indent: -2ch; }

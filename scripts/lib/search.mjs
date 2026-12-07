@@ -41,7 +41,7 @@ export function classPlaces(classes, pages) {
     let titled = [];
     for (let n = parts.length; n > 0 && !titled.length; n--) {
       id = parts.slice(0, n).join('-');
-      titled = [...byPage.keys()].filter((i) => pages[i].headings.some((h) => h.id === id));
+      titled = [...byPage.keys()].filter((i) => pages[i].headings.some((h) => h.id === id || h.id === `${id}-block`));
     }
     let best = null;
     for (const i of titled.length ? titled : byPage.keys()) {
@@ -49,7 +49,11 @@ export function classPlaces(classes, pages) {
       if (!best || hit.count > best.hit.count) best = { i, hit };
     }
     // Its own section by name; a block that lives with another one, at its first mention on that page.
-    if (titled.length && id === parts.join('-')) return { page: best.i, hash: id, count: best.hit.count };
+    if (titled.length && id === parts.join('-')) {
+      // a section named after the block, or after it with "block" (Content's Code block for vc-code)
+      const own = pages[best.i].headings.find((h) => h.id === id) || pages[best.i].headings.find((h) => h.id === `${id}-block`);
+      return { page: best.i, hash: own.id, count: best.hit.count };
+    }
     const heading = pages[best.i].headings.filter((h) => h.at < best.hit.first).at(-1);
     return { page: best.i, hash: heading ? heading.id : '', count: best.hit.count };
   };

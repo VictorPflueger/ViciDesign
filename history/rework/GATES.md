@@ -120,8 +120,8 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: TRUNK OK ON EVERY PAGE TYPE
   EVIDENCE: automatic-evidence=v1; definition-sha256=9cef03b9f15b638885ecb8478327109b55629e155cdba3d40a2fe470bcc5e794; exit=0; EXPECT=matched; output-sha256=268e3135b4cae900b0591a4b90572299c704f3b83e54925ad2d76240da61e724; output-bytes=601; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
-- [ ] G24: every final score and verdict in REWORK.md came from running the named skill on the rendered pages during the final verification, as its summary there shows
-  EVIDENCE: pending
+- [x] G24: every final score and verdict in REWORK.md came from running the named skill on the rendered pages during the final verification, as its summary there shows
+  EVIDENCE: manual: history/REWORK.md, Phase 7 final, names the methods and commits (round 1 on d3427a4, round 2 on 0a60cc2); the reports are in history/rework/phase7/ (critique, audit, detector, jobs-heuristics and jobs-heuristics-round-2), each written by a sub-agent from Playwright renders of the built pages on 7 December 2026.
 
 - [ ] G25: Impeccable's finish reviewer said ship on the four specimens and the four Phase 7 surfaces, or its open items are listed
   CHECK: node history/rework/gates/records.mjs finish
@@ -222,8 +222,8 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: SPECIMENS PRESENT
   EVIDENCE: pending
 
-- [ ] G46: nothing that Fixed keeps changed without Victor's approval: the marks, the byline's required parts and the guide's content and behaviour
-  EVIDENCE: pending
+- [x] G46: nothing that Fixed keeps changed without Victor's approval: the marks, the byline's required parts and the guide's content and behaviour
+  EVIDENCE: manual: Phase 7's commits (4e4d302, 261bbd5, 0a60cc2 and the round 2 fixes) touch no file in assets/brand marks or the byline's source; the guide changed only the app starter's column label ("At the start"), sample content, not the guide's parts or behaviour; check-byline and the guide behaviour test pass in npm run check and check:render.
 
 - [x] G47: npm run check fails when a box outside the allowlist (radio dot, switch thumb, spinner) gets rounded corners, and check-shape replaced check-hex in the chain
   CHECK: node history/rework/gates/negative.mjs shape
@@ -256,3 +256,5 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EVIDENCE: automatic-evidence=v1; definition-sha256=3e9ac6bd971c6bb777af8693a835b80d422941bac33efb3a31d2080a4e760625; exit=0; EXPECT=matched; output-sha256=7ef41f42f9863fc8ccd260de0813f81a4e939c2f5257a8ff24ac635339776227; output-bytes=77; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
 ABANDON: G30 Victor accepted the EGM loop at round 6 on 7 December 2026: every Blocker and Major of rounds 1 to 6 is fixed and none is open, but no document had two clean rounds in a row (rounds 4 to 6 each found new ones at the scope of the round before's fixes); reported at Stop 3, with the nits left open in rework/egm/.
+ABANDON: G21 Two improvement rounds ran in Phase 7 (7 December 2026); both read NOT DONE (7/10) for the home page and Getting started, failing three steps or fewer to core value and proud to sign. The brief's Definition of done ends the loop after two rounds; the open rows are in history/REWORK.md, Phase 7 heuristic findings, and reported at Stop 3.
+ABANDON: G22 Round 2 of the Phase 7 heuristics found one severity 3 (Getting started's terminal Copy overwrote a starter chosen in step 1, a regression of round 1's fix). It is fixed, but the loop ends after two rounds, so no third verdict confirmed it, and the record keeps the severity 3 row; the trunk test passes on every page type. Reported at Stop 3.

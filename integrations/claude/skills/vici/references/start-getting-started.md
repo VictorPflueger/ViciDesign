@@ -2,16 +2,13 @@
 
 # Getting started
 
-Four steps: copy a starter, put Vici beside it, open it and replace its content. The starter already ends with Victor's byline and opens with its How it works guide, so the page is signed and explains itself from the first minute.
+Four steps: put Vici in a folder, copy a starter beside it, open it and replace its content. The starter already ends with Victor's byline and opens with its How it works guide, so the page is signed and explains itself from the first minute.
 
 On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-page) · [If it doesn't look right](#troubleshooting) · [What Vici leaves out](#left-out) · [Browser support](#browser-support)
 
-1. **Copy a starter**
+1. **Put Vici in a folder**
 
-   Press Copy beside one in Exhibit 1 below, paste it into a text editor and save it as `index.html` in an empty folder. In a terminal, the last command of step 2 writes the app starter for you instead.
-2. **Put Vici beside it**
-
-   From the page's folder, take the release from GitHub and copy its `dist/` and `assets/` into a folder named `vici/`:
+   In a terminal, in an empty folder for your page, take the release from GitHub and copy its `dist/` and `assets/` into a folder named `vici/`:
 
    Terminal: macOS, Linux or Git Bash
 
@@ -19,11 +16,28 @@ On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-p
    git clone --depth 1 --branch v2.0.0 https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign
    mkdir vici
    cp -R ../ViciDesign/dist ../ViciDesign/assets vici/
-   # Without step 1: the app starter, its links led into vici/
+   ```
+
+   In Windows PowerShell, after the clone, the copy is:
+
+   Windows PowerShell
+
+   ```
+   Copy-Item -Recurse ../ViciDesign/dist, ../ViciDesign/assets vici/
+   ```
+
+   Without git, download the release from GitHub as a ZIP and copy the two folders by hand.
+2. **Copy a starter**
+
+   This writes the app starter as `index.html`, with its links pointing into `vici/`. For another starter, put `dashboard`, `landing` or `blank` in place of `app`:
+
+   Terminal
+
+   ```sh
    sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html > index.html
    ```
 
-   In Windows PowerShell the copy is `Copy-Item -Recurse ../ViciDesign/dist, ../ViciDesign/assets vici/`. Without git, download the release from GitHub as a ZIP and copy the two folders by hand.
+   Without a terminal, press Copy beside a starter in Exhibit 1 and save what you paste as `index.html`.
 3. **Open it**
 
    Open `index.html` in a browser. A prototype's guide opens first and the byline ends the page. Nothing loads from another server, so it works offline.
@@ -44,9 +58,9 @@ Source: `starters/`. Copy gives a starter with its links into `vici/`.
 
 ## Get Vici
 
-A page keeps its own copy of Vici in `vici/`: the folders `dist/` and `assets/` of the [ViciDesign repository](https://github.com/VictorPflueger/ViciDesign) at a release, unchanged, as step 2 copies them. The copy is the version the page was built with, so a later change to Vici never changes the page. To move a page to a newer Vici, replace both folders. The clone next to your folder also holds the checks a prototype runs, as [Before you share it](start-prototypes.md#before-you-share) shows.
+A page keeps its own copy of Vici in `vici/`: the folders `dist/` and `assets/` of the [ViciDesign repository](https://github.com/VictorPflueger/ViciDesign) at a release, unchanged, as step 1 copies them. The copy is the version the page was built with, so a later change to Vici never changes the page. To move a page to a newer Vici, replace both folders. The clone next to your folder also holds the checks a prototype runs, as [Before you share it](start-prototypes.md#before-you-share) shows.
 
-An AI agent starts from [llms.txt](https://victorpflueger.github.io/ViciDesign/llms.txt): every page of these docs in one list, with the same commands.
+An AI agent starts from [llms.txt](https://victorpflueger.github.io/ViciDesign/llms.txt): every page of these docs in one list, with the commands of steps 1 and 2.
 
 **What `vici/` holds**
 

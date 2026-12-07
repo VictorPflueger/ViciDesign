@@ -34,6 +34,10 @@ export function renderLlms({ docsUrl, version, repo, sections, pages, starters, 
   out.push('- Class names start with `vc-`, custom properties with `--vc-`.', '');
   out.push(`To build a prototype, demo, challenge or showcase, read the brief first: ${url('start/prototype-brief.md')}`, '');
 
+  out.push('## Get Vici', '');
+  out.push('In a terminal, in an empty folder for the page:', '');
+  out.push('```sh', `git clone --depth 1 --branch v${version} https://github.com/VictorPflueger/ViciDesign.git ../ViciDesign`, `mkdir ${vendorDir.replace(/\/$/, '')}`, `cp -R ../ViciDesign/dist ../ViciDesign/assets ${vendorDir}`, '```', '');
+
   out.push('## Starters', '');
   out.push(`Each starter is a whole page. From a clone of the repository beside your page, this copies one with its links into \`${vendorDir}\`: \`sed 's#="\\.\\./#="${vendorDir}#g' ../ViciDesign/starters/app.html > index.html\``, '');
   for (const s of starters) out.push(line(s.label, `starters/${s.file}`, `${sentence(s.purpose)} ${s.guide ? `Opens with ${s.guide}.` : "No guide: websites don't get one."}`));
