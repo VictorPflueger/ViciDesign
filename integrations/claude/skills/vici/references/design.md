@@ -1129,7 +1129,7 @@ Every width and height `dist/vici.css` queries, 14 media and container queries, 
 | `@media (max-width: 600px)` | `.vc-guide` |
 | `@media (max-width: 639px)` | `.vc-grid`, `.vc-toast-region` |
 | `@media (max-width: 767px)` | `.vc-header`, `.vc-hide-mobile`, `.vc-horizon` |
-| `@media (max-width: 47.99em)` | `.vc-figures` |
+| `@media (max-width: 47.99em)` | `.vc-band`, `.vc-figures`, `.vc-header`, `.vc-step` |
 | `@media (min-width: 768px)` | `.vc-hide-desktop`, `.vc-span-1`, `.vc-span-10`, `.vc-span-11`, `.vc-span-12`, `.vc-span-2`, `.vc-span-3`, `.vc-span-4`, `.vc-span-5`, `.vc-span-6`, `.vc-span-7`, `.vc-span-8`, `.vc-span-9` |
 | `@media (max-height: 880px)` | `.vc-dialog`, `.vc-live` |
 | `@media (max-width: 899px)` | `.vc-guide`, `.vc-step`, `.vc-stepper` |

@@ -3797,6 +3797,19 @@
   :is(.vc-band, .vc-header) .vc-step__button { align-self: stretch; }
 
   /* The rose mark: along the bottom edge of the current section and the current step */
+  /* On a phone the steps that aren't current show their number alone (their names stay for screen readers),
+     so the whole run fits the band without a step cut at its edge. */
+  @media (max-width: 47.99em) {
+    :is(.vc-band, .vc-header) .vc-step:not(.vc-step--current) .vc-step__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    :is(.vc-band, .vc-header) .vc-step:not(.vc-step--current) { padding-inline: var(--vc-space-2); }
+  }
   :is(.vc-band, .vc-header) .vc-step--current::before,
   .vc-header__nav a:is([aria-current='page'], [aria-current='true'])::after {
     content: '';

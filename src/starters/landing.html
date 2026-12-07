@@ -48,7 +48,9 @@
     .work td { vertical-align: top; }
     /* a prototype's name and what it is: side by side on a wide screen, the name above it where room is short */
     .proto { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vc-space-1) var(--vc-space-6); }
-    .proto > a { font-weight: var(--vc-weight-semibold); }
+    /* the names in the text colour over a hairline, so the marked row is the one colour in the exhibit */
+    .proto > a { color: var(--vc-text); font-weight: var(--vc-weight-semibold); text-decoration-color: var(--vc-border); }
+    .proto > a:hover { text-decoration-color: currentColor; }
     .work tr.group > * { border-top: var(--vc-stroke-thin) solid var(--vc-border); }
     .part { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; padding: clamp(5rem, 2.5rem + 6vw, 9rem) var(--_edge) clamp(3rem, 1.5rem + 3vw, 5rem); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
     .part__head { padding-inline-end: var(--_g); }
@@ -154,7 +156,7 @@
     <section class="part" id="topics" aria-labelledby="topics-title">
       <div class="part__head">
         <h2 id="topics-title">Topics</h2>
-        <p>The subjects to be found for, one to a line. Replace the six examples with your own.</p>
+        <p>The subjects you want to be found for. Replace the six examples with your own.</p>
       </div>
       <div class="part__body">
         <ul class="topics">
