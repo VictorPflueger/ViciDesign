@@ -18,12 +18,13 @@ rules, and 2.0 keeps 526 of 1.x's 603 classes. To move a page from 1.x, follow
   `vc-progress-hex`, `vc-tint-*`, `vc-shadow-sm` and `vc-shadow-md`, the pastel modifiers of tags, avatars,
   cells and tiles, `vc-card--elevated`, `vc-card--tinted`, `vc-divider--hex` and `vc-skeleton--hex`.
   [Move from 1.x](start/migration.html#classes) gives each its replacement.
-- 59 custom properties are renamed. The status ramps `--vc-coral-*`, `--vc-honey-*`, `--vc-sage-*` and
+- 57 custom properties are renamed. The status ramps `--vc-coral-*`, `--vc-honey-*`, `--vc-sage-*` and
   `--vc-fjord-*` become `--vc-red-*`, `--vc-amber-*`, `--vc-green-*` and `--vc-blue-*`, the feature tone becomes
-  the info tone (`--vc-feature-bg` is `--vc-info-bg`), `--vc-accent-soft` becomes `--vc-highlight`,
-  `--vc-font-size-2xs` becomes `--vc-font-size-xs` and `--vc-ease-bounce` becomes `--vc-ease-standard`.
-- 61 custom properties and 11 knobs are removed: the ramps `--vc-apricot-*`, `--vc-teal-*` and `--vc-lilac-*`,
-  the series `--vc-data-7` and `--vc-data-8` with the pastel series, the hexagon, cell and honeycomb sizes,
+  the info tone (`--vc-feature-bg` is `--vc-info-bg`), `--vc-font-size-2xs` becomes `--vc-font-size-xs` and
+  `--vc-ease-bounce` becomes `--vc-ease-standard`.
+- 63 custom properties and 11 knobs are removed: the ramps `--vc-apricot-*`, `--vc-teal-*` and `--vc-lilac-*`,
+  `--vc-accent-soft` and `--vc-night-accent`, whose rose 2.0 keeps for the point, each replaced by the role for what
+  it did, the series `--vc-data-7` and `--vc-data-8` with the pastel series, the hexagon, cell and honeycomb sizes,
   `--vc-shadow-sm` and `--vc-shadow-md`, `--vc-spin` and `--vc-tracking-caps`. 2.0.0 ships no alias for a
   renamed or removed name; [Move from 1.x](start/migration.html#custom-properties) lists them all.
 - The icons `hexagon`, `honeycomb` and `globe-hex` are redrawn as `square`, `grid` and `globe`, and their

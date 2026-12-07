@@ -106,10 +106,8 @@
     "--vc-feature-text": "--vc-info-text",
     "--vc-feature-solid": "--vc-info-solid",
     "--vc-feature-on-solid": "--vc-info-on-solid",
-    "--vc-accent-soft": "--vc-highlight",
     "--vc-accent-soft-hover": "--vc-surface-hover",
     "--vc-on-accent-soft": "--vc-text",
-    "--vc-night-accent": "--vc-night-highlight",
     "--vc-night-feature": "--vc-night-info",
     "--vc-font-size-2xs": "--vc-font-size-xs",
     "--vc-ease-bounce": "--vc-ease-standard"
@@ -154,6 +152,8 @@
     "--vc-ring-cell": "remove it: the ring (vc-ring) sizes itself; set --vc-ring-size on it for its widest orbit, 16rem unless set",
     "--vc-ring-cell-sm": "remove it: the ring (vc-ring) sizes itself; set --vc-ring-size on it for its widest orbit, 16rem unless set",
     "--vc-ring-gap": "remove it: the ring (vc-ring) sizes itself; set --vc-ring-size on it for its widest orbit, 16rem unless set",
-    "--vc-skeleton-hex": "a width and a height on vc-skeleton"
+    "--vc-skeleton-hex": "a width and a height on vc-skeleton",
+    "--vc-accent-soft": "the role for what it did: --vc-highlight behind the words or the row that carry the point; --vc-surface-selected for a selected row or item; --vc-bg-subtle for a soft fill of a button, chip, card, panel or drop zone, as the rose never fills one",
+    "--vc-night-accent": "the role for what it did: --vc-highlight behind the words or the row that carry the point; --vc-surface-selected for a selected row or item; --vc-bg-subtle for a soft fill of a button, chip, card, panel or drop zone, as the rose never fills one; each role takes its night value itself"
   }
 }

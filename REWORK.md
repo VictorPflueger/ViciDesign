@@ -1141,6 +1141,13 @@ Round 5 (7 December 2026, in a new chat), the same configuration with six fresh 
 | The Vici skill | skill-5-21: storage the check can't see (handlers, `javascript:`, workers, frames) went unlisted. | Major | Fixed, round 5: listed with what to do; a page that is no HTML file stops with status 2, test first. |
 | The Vici skill | skill-5-22: "every decision moves a key figure" can't hold for Leave them; Undo's mark. | Major | Fixed, round 5: decisions that change what a figure counts; Undo marks as the starter does. |
 | The Vici skill | skill-5-23: a report's byline before the guide failed the guide's order. | Major | Fixed, round 5: in code, test first: a report's own byline doesn't count. |
+| The migration guide | mig-5-1: every command hard-coded `../ViciDesign` while the guide sent other set-ups to `--vici`. | Major | Fixed, round 5: the clone named once in `VICI_DIR`, every command and the check taking it from there. |
+| The migration guide | mig-5-2: only names, the guide's place, faces and colours had a step; a missing byline, a new guide, two-sentence leads and key figures had none. | Major | Fixed, round 5: step 4 brings the byline, the guide and the key figures to 2.0. |
+| The migration guide | mig-5-3: the catch-all for names the tables don't hold took typos and the page's own names. | Major | Fixed, round 5: four ordered cases, with where to find an earlier 1.x name. |
+| The migration guide | mig-5-15: no rule for the page's own CSS on 1.x names or Vici's custom properties. | Major | Fixed, round 5: three rules in step 3. |
+| The migration guide | mig-5-16: `--vc-accent-soft` renamed to `--vc-highlight` without a condition, against the Two Roses Rule. | Major | Fixed, round 5: removed, replaced by the role for what it did; counts and CHANGELOG follow. |
+| The migration guide | mig-5-17: names in scripts went unchecked after the replacement. | Major | Fixed, round 5: in code, test first: the third check reads scripts' whole names. |
+| The migration guide | mig-5-18: the copy of an ignored `vici/` was to be deleted though the roll-back needs it. | Major | Fixed, round 5: kept until the move no longer needs undoing. |
 
 ## Overrides
 
