@@ -347,6 +347,21 @@ A prototype that tells a story in steps lets the presenter, or a visitor alone, 
 - The address follows the presenter, such as `?case=early-pay&step=4`, so a link opens the same screen. A link to a later step runs the steps before it at once and opens on that step.
 - Each step change moves the focus to the step's title, so a screen reader announces it. A title that only a screen reader sees stays hidden while it has the focus, so the buttons under the pointer do not move.
 
+<a id="two-panels"></a>
+### Two panels say what they are
+
+Where a screen pairs a stage with a story, the result on one side and the agent's work on the other, each panel carries a label of its own, and one sentence says once, at the first step, how the two relate. Sovereignty Assessment's reviewer asked what the right-hand side showed: its panels now read “Result” and “What the agent does”, and Understand says “Left, the result with its sources; right, what the agent did for it and what you do next.” Mark each panel with `data-vc-panel`, put its label in `vc-panel-label`, and the sentence in an element with `data-vc-relation`. `panelProblems(html)` from `scripts/lib/panels.mjs` reports a panel without its label, two with the same one, and a relation said never or twice; the vici skill's `check-page.mjs` runs it where a page has panels.
+
+Result
+
+BundID: who makes and runs each part, with its sources.
+
+Left, the result with its sources; right, what the agent did for it and what you do next.
+
+What the agent does
+
+Its words, the decision log and your turn.
+
 ```html
 <div class="doc-turn">
   <div class="vc-callout">
