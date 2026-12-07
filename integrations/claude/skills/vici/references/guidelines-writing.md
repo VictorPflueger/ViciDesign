@@ -115,6 +115,7 @@ Two short titles and a code. Only someone who works with these laws can read it.
 - Where the short form is the evidence, as in a citation, it stays on the screen beside the name in words and links to the source: “Trade and services statistics, § 11 HdlDlStatG”.
 - A name the room has never heard says what it is in plain words where it first appears: “PflichtenLichten is the federal and state governments' plan to take duties off businesses.”
 - A code from the data's own vocabulary, such as a reason code, reads as its words: “because both ask for the same data”, not “Z1”. The code stays in the data and the logs, as record ids do.
+- A check holds a page to this. A prototype keeps a glossary of every short form and unfamiliar name its screens show, each with its long form and a source, and writes each one out where it first appears on a step: “DVDV (Deutsches Verwaltungsdiensteverzeichnis: the directory through which administrations find each other)”. `shortFormProblems(html, glossary)` from `scripts/lib/shortforms.mjs` reports a short form that isn't written out where it first appears, or that the glossary lacks; EU, USA, KI, AI, IT and the legal forms pass, as do a word set in capitals and a unit. Call it on each step's markup; the vici skill's `check-page.mjs` runs it on the page as served.
 
 ## Numbers and units
 
