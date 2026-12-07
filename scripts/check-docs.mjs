@@ -417,7 +417,8 @@ function agentTextProblems(f, text, { ids = idsOf, exists = (rel) => existsSync(
     else if (hash && !(ids.get(target) || new Set()).has(hash)) out.push(`${f}: ${u} leads to no section #${hash}`);
   }
   for (const c of new Set([...text.matchAll(/(?<![\w-])vc-[a-z0-9]+(?:(?:--|-|__)[a-z0-9]+)*/g)].map((m) => m[0]))) {
-    if (!classSet.has(c) && !STORAGE_KEYS.has(c)) out.push(`${f} names ${c}, which dist/vici.css doesn't define`);
+    // A hook (HOOKS) is a class Vici reads without styling it: real, though dist/vici.css doesn't define it.
+    if (!classSet.has(c) && !STORAGE_KEYS.has(c) && !HOOKS.has(c)) out.push(`${f} names ${c}, which dist/vici.css doesn't define`);
   }
   // A knob is a property the stylesheet reads without declaring it (--vc-gutter), so a page sets it; a family written
   // with a placeholder (--vc-svg-<name>, --vc-leading-*) names the properties that start with it, at least one.
@@ -448,7 +449,7 @@ function agentTextProblems(f, text, { ids = idsOf, exists = (rel) => existsSync(
     'a function its file lacks': 'noSuchProblems(html) from ../ViciDesign/scripts/lib/guide.mjs returns an empty list.',
   };
   const missed = Object.entries(plant).filter(([, t]) => !agentTextProblems('planted', t).problems.length).map(([k]) => k);
-  const clean = agentTextProblems('clean', `See ${DOCS}start/getting-started.html#get-vici: vc-stat, vc-button--secondary and --vc-highlight; set --vc-grid-min; --vc-svg-<name> and --vc-leading-*; Vici.figure() and Vici.report.print; vc-theme stays; guideProblems(html) from ../ViciDesign/scripts/lib/guide.mjs.`).problems;
+  const clean = agentTextProblems('clean', `See ${DOCS}start/getting-started.html#get-vici: vc-stat, vc-button--secondary, the hook vc-byline__label and --vc-highlight; set --vc-grid-min; --vc-svg-<name> and --vc-leading-*; Vici.figure() and Vici.report.print; vc-theme stays; guideProblems(html) from ../ViciDesign/scripts/lib/guide.mjs.`).problems;
   if (missed.length || clean.length) {
     console.error(`self-test failed: the agent-text rule ${missed.length ? `missed ${missed.join(', ')}` : ''}${clean.length ? `rejected clean text: ${clean.join('; ')}` : ''}`);
     process.exit(1);
