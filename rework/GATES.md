@@ -93,12 +93,12 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=c8bc87e177f4c0c005bc4b551926a415534b7a9779a4a8a392f986d2871cf493; output-bytes=173; shell=/bin/sh; cwd=/home/claude/vicidesign; path=c60a9ad31ba6/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=71fbb2abac337345c99bdcc4e7935563593a937b75ee445ef03b244d0395489a; output-bytes=173; shell=/bin/sh; cwd=/home/claude/vicidesign; path=c60a9ad31ba6/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=fa8d1bea07326bc33b739a88a77a00f91081a34385ffc5e9aae4e6c42d6a8344; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=c60a9ad31ba6/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=0ef1dfa3d888a4fa1604e8bcff86df71742e96eea676245de63212c35fb82041; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=c60a9ad31ba6/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
@@ -192,7 +192,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G39: CHANGELOG.md has a 2.0.0 entry that lists the breaking changes and links the migration guide
   CHECK: node rework/gates/release.mjs changelog
   EXPECT: CHANGELOG 2.0.0 OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=6a293d19a81abebcda45bce8669d1e54112de1c0dc0805fe5da260e521a0b146; exit=0; EXPECT=matched; output-sha256=96c47edab108769b3b8995a43672d2a6af44c70972e9c02ae545edb2c1d7b1e7; output-bytes=99; shell=/bin/sh; cwd=/home/claude/vicidesign; path=c60a9ad31ba6/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6a293d19a81abebcda45bce8669d1e54112de1c0dc0805fe5da260e521a0b146; exit=0; EXPECT=matched; output-sha256=5d84e2590f1484c97bfdf8df75b30bc3791d53432d8360427a025da75f3518bb; output-bytes=99; shell=/bin/sh; cwd=/home/claude/vicidesign; path=c60a9ad31ba6/17 entries
 
 - [x] G40: the migration guide names every 1.x class and custom property that 2.0 removes or renames
   CHECK: node rework/gates/release.mjs migration
@@ -215,7 +215,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G44: no built page links to the published docs or to a root-absolute path, so the site works from disk and on GitHub Pages
   CHECK: node rework/gates/artefacts.mjs relative-links
   EXPECT: DOCS LINKS RELATIVE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=0c80a3741d2b94abfd375924413c18705cb8ddf0fe3fd6f62f5ff64725e7695b; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=c60a9ad31ba6/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=5a3d59d3715a2734e73e374be405ba6e7d5b379b7c62bb580a25e1d9f8506c9e; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=c60a9ad31ba6/17 entries
 
 - [x] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
   CHECK: node rework/gates/artefacts.mjs specimens
