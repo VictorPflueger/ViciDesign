@@ -73,7 +73,7 @@ An AI agent starts from [llms.txt](https://victorpflueger.github.io/ViciDesign/l
 | `vici/dist/vici-icons.svg` | Every icon in one sprite, for `<use href="vici/dist/vici-icons.svg#vc-search">`. |
 | `vici/dist/tokens.json` | Every token's value, resolved, for scripts and other tools. |
 | `vici/assets/fonts/` | Source Serif 4, Source Sans 3 and Source Code Pro as WOFF2 files, each with its licence. The stylesheet loads them from here. |
-| `vici/assets/brand/` `vici/assets/marks/` | Victor's portrait and LinkedIn's logo, for the byline. |
+| `vici/assets/brand/` `vici/assets/marks/` | Victor's portrait and LinkedIn's logo, for the byline, and in `assets/brand/icons/` his logo as PNG and ICO files for places that take no SVG. |
 | `vici/assets/logo/` | Vertex, Victor's logo: the favicon and the files for a header. |
 
 <a id="existing-page"></a>

@@ -38,7 +38,7 @@ const VICI_FILES = [
   [['dist/vici-icons.svg'], 'Every icon in one sprite, for <code>&lt;use href="vici/dist/vici-icons.svg#vc-search"&gt;</code>.'],
   [['dist/tokens.json'], "Every token's value, resolved, for scripts and other tools."],
   [['assets/fonts/'], 'Source Serif 4, Source Sans 3 and Source Code Pro as WOFF2 files, each with its licence. The stylesheet loads them from here.'],
-  [['assets/brand/', 'assets/marks/'], "Victor's portrait and LinkedIn's logo, for the byline."],
+  [['assets/brand/', 'assets/marks/'], "Victor's portrait and LinkedIn's logo, for the byline, and in <code>assets/brand/icons/</code> his logo as PNG and ICO files for places that take no SVG."],
   [['assets/logo/'], "Vertex, Victor's logo: the favicon and the files for a header."],
 ];
 

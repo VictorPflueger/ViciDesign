@@ -23,6 +23,11 @@ breaking changes to class names or token names bump the major version.
   merlot tile. The wordmarks are Source Serif 4 outlines with square dots instead of Bricolage Grotesque with
   hexagon dots, and the VP monogram (`monogram/*.svg`) replaces the five hexagon options. Vertex in hexagons
   moves to `archive/vertex-hex/`. `scripts/check-logo.mjs` fails on any edge off the square-and-60° lattice.
+- The logo set measured against modern logo standards (`history/logo/AUDIT.md`) and completed: a stacked lockup,
+  one-colour black and white versions of every mark, reversed versions thinned against irradiation, the app icon
+  inside the maskable safe zone, a larger full stop on the monogram tile, and `assets/brand/icons/` with
+  `favicon.ico`, the Apple touch icon, manifest icons and PNG lockups for email and Office, which the docs link.
+  The Logo page's minimum sizes and grounds follow the tests.
 
 ### Fixed (review of 2.0, 7 December 2026)
 

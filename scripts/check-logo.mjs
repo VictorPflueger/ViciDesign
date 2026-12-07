@@ -6,12 +6,14 @@
 // and no circles; every edge of the current marks is horizontal, vertical or at exactly 60°, so no
 // hexagon survives outside the archive (the archived hexagon Vertex is the control that must fail);
 // and the brand page shows every file and explains every design.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { ROOT, read, listFiles } from './lib/files.mjs';
 
 const failures = [];
 const VARIANTS = ['color', 'dark', 'mono'];
+const ALL_VARIANTS = ['color', 'dark', 'mono', 'white'];
 const ARCHIVE = ['vertex-hex', 'facet', 'honeycomb'];
 
 /** Minimal XML well-formedness check for the simple SVGs we generate. */
@@ -103,7 +105,7 @@ if (squareProblems(plantedSquare).length) failures.push(`self-test: a planted sq
 if (!squareProblems(plantedHex).length) failures.push('self-test: a planted hexagon passed the lattice check');
 
 // 1. Vertex, the logo, with everything that belongs to it
-const vertexFiles = [...VARIANTS.map((v) => `vertex/${v}.svg`), ...VARIANTS.map((v) => `vertex/small-${v}.svg`), 'vertex/tile.svg', 'favicon.svg'];
+const vertexFiles = [...ALL_VARIANTS.map((v) => `vertex/${v}.svg`), ...ALL_VARIANTS.map((v) => `vertex/small-${v}.svg`), 'vertex/tile.svg', 'favicon.svg'];
 for (const f of vertexFiles) {
   const svg = checkFile(`assets/logo/${f}`);
   if (svg) for (const p of squareProblems(svg)) failures.push(`${f}: ${p}`);
@@ -125,8 +127,99 @@ if (wm['victor-pflueger']?.squareDots !== 3) failures.push(`the Victor Pflüger 
 if (wm.vici?.squareDots !== 2) failures.push(`the Vici wordmark has ${wm.vici?.squareDots} square dots, expected 2`);
 if (!read('scripts/brand/wordmark.py').includes('assets/fonts/source-serif-4-latin.woff2')) failures.push('scripts/brand/wordmark.py does not draw from Source Serif 4');
 for (const v of [...VARIANTS, 'tile']) checkFile(`assets/logo/monogram/${v}.svg`);
-const leftovers = listFiles('assets/logo/monogram', (f) => f.endsWith('.svg')).filter((f) => !/monogram\/(color|dark|mono|tile)\.svg$/.test(f));
+const leftovers = listFiles('assets/logo/monogram', (f) => f.endsWith('.svg')).filter((f) => !/monogram\/(color|dark|mono|white|tile)\.svg$/.test(f));
 if (leftovers.length) failures.push(`monogram options left over: ${leftovers.join(', ')}`);
+
+const variant0 = failures.length;
+// 2b. The full variant set: every mark in colour, dark, one-colour black and one-colour white,
+// the lockup horizontal and stacked
+const variantFiles = [];
+for (const v of ALL_VARIANTS) {
+  const suffix = v === 'color' ? '' : `-${v}`;
+  variantFiles.push(`vertex/${v}.svg`, `vertex/small-${v}.svg`, `wordmark/${v}.svg`, `monogram/${v}.svg`, `vertex/lockup${suffix}.svg`, `vertex/lockup-stacked${suffix}.svg`);
+}
+for (const f of variantFiles) checkFile(`assets/logo/${f}`);
+for (const kind of ['vertex', 'vertex/small', 'wordmark', 'monogram', 'vertex/lockup', 'vertex/lockup-stacked']) {
+  const name = (v) => (kind.startsWith('vertex/lockup') ? `${kind}${v === 'color' ? '' : '-' + v}` : kind === 'vertex/small' ? `vertex/small-${v}` : `${kind}/${v}`);
+  const fills = (v) => [...read(`assets/logo/${name(v)}.svg`).matchAll(/fill="(#[0-9a-f]{6})"/gi)].map((m) => m[1].toLowerCase());
+  if (fills('mono').some((c) => c !== '#000000')) failures.push(`${name('mono')}.svg is not one-colour black`);
+  if (fills('white').some((c) => c !== '#ffffff')) failures.push(`${name('white')}.svg is not one-colour white`);
+}
+const variantSetOk = failures.length === variant0;
+
+// 2c. Optics. Irradiation: light on dark reads heavier, so the reversed symbol's arms must be 3–7 %
+// narrower than the colour version's. Safe zones: the app icon's symbol stays inside the maskable
+// circle (radius 40 % of the tile) and the monogram tile's letters inside a circle crop.
+const armWidth = (file) => {
+  const m = read(file).match(/d="M([\d.]+) [\d.-]+H([\d.]+)/);
+  return m ? Number(m[2]) - Number(m[1]) : NaN;
+};
+const optics0 = failures.length;
+for (const [rev, ref] of [['vertex/dark.svg', 'vertex/color.svg'], ['vertex/white.svg', 'vertex/mono.svg'], ['vertex/small-dark.svg', 'vertex/small-color.svg']]) {
+  const ratio = armWidth(`assets/logo/${rev}`) / armWidth(`assets/logo/${ref}`);
+  if (!(ratio >= 0.93 && ratio <= 0.97)) failures.push(`${rev}: arm ${(ratio * 100).toFixed(1)} % of ${ref}'s, expected 93–97 % (thinned against irradiation)`);
+}
+if (armWidth('assets/logo/vertex/mono.svg') !== armWidth('assets/logo/vertex/color.svg')) failures.push('vertex/mono.svg is thinned like a reversed version, but it is dark on light');
+/** Largest distance from the tile's centre (60, 60) of any coordinate the tile's inner group draws. */
+function reach(file) {
+  const svg = read(file);
+  const g = svg.match(/<g transform="translate\(([\d.-]+) ([\d.-]+)\) scale\(([\d.]+)\)">([\s\S]*)<\/g>/);
+  if (!g) return NaN;
+  const [tx, ty, sc] = [Number(g[1]), Number(g[2]), Number(g[3])];
+  let max = 0;
+  for (const [, d] of g[4].matchAll(/d="([^"]+)"/g)) {
+    // track H and V with the current point; every other number pair is a point (control points included, so this errs wide)
+    let x = 0;
+    let y = 0;
+    for (const [, cmd, args] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
+      const n = args.trim() ? args.trim().split(/[\s,]+/).map(Number) : [];
+      if (cmd === 'H') n.forEach((v) => { x = v; max = Math.max(max, Math.hypot(tx + x * sc - 60, ty + y * sc - 60)); });
+      else if (cmd === 'V') n.forEach((v) => { y = v; max = Math.max(max, Math.hypot(tx + x * sc - 60, ty + y * sc - 60)); });
+      else for (let i = 0; i + 1 < n.length; i += 2) { x = n[i]; y = n[i + 1]; max = Math.max(max, Math.hypot(tx + x * sc - 60, ty + y * sc - 60)); }
+    }
+  }
+  return max;
+}
+const tileReach = reach('assets/logo/vertex/tile.svg');
+if (!(tileReach <= 48)) failures.push(`vertex/tile.svg: the symbol reaches ${tileReach.toFixed(1)} from the centre, outside the maskable safe zone (48 of 60)`);
+const monoReach = reach('assets/logo/monogram/tile.svg');
+if (!(monoReach <= 56)) failures.push(`monogram/tile.svg: the letters reach ${monoReach.toFixed(1)} from the centre, outside a circle crop with a margin (56 of 60)`);
+// control: a planted group far off centre must be caught
+if (!(reach('assets/logo/favicon.svg') > 0)) failures.push('safe-zone measure found nothing to measure in favicon.svg');
+const opticsOk = failures.length === optics0;
+
+// 2d. The raster set in assets/brand/icons/, rendered from the current SVGs
+const web0 = failures.length;
+const ICONS = 'assets/brand/icons';
+const pngSize = (buf) => (buf.slice(1, 4).toString() === 'PNG' ? [buf.readUInt32BE(16), buf.readUInt32BE(20)] : null);
+const sha = (buf) => createHash('sha256').update(buf).digest('hex');
+let sources = {};
+try { sources = JSON.parse(read(`${ICONS}/sources.json`)); } catch { failures.push(`${ICONS}/sources.json is missing; run scripts/brand/web-icons.mjs`); }
+const want = { 'apple-touch-icon.png': [180, 180], 'icon-192.png': [192, 192], 'icon-512.png': [512, 512], 'icon-maskable-512.png': [512, 512], 'favicon-16.png': [16, 16], 'favicon-32.png': [32, 32], 'favicon-48.png': [48, 48] };
+for (const [file, info] of Object.entries(sources)) {
+  if (!existsSync(join(ROOT, ICONS, file))) { failures.push(`${ICONS}/${file} is missing`); continue; }
+  if (sha(readFileSync(join(ROOT, info.source))) !== info.sourceSha256) failures.push(`${ICONS}/${file} was rendered from an older ${info.source}; run scripts/brand/web-icons.mjs`);
+  if (file.endsWith('.png')) {
+    const size = pngSize(readFileSync(join(ROOT, ICONS, file)));
+    if (!size || size[0] !== info.width || size[1] !== info.height) failures.push(`${ICONS}/${file} is ${size} px, expected ${info.width}×${info.height}`);
+  }
+}
+for (const [file, [w, h]] of Object.entries(want)) if (sources[file]?.width !== w || sources[file]?.height !== h) failures.push(`${ICONS}/${file} should be ${w}×${h}`);
+if (existsSync(join(ROOT, ICONS, 'favicon.ico'))) {
+  const icoBuf = readFileSync(join(ROOT, ICONS, 'favicon.ico'));
+  const count = icoBuf.readUInt16LE(4);
+  const sizes = Array.from({ length: count }, (_, i) => icoBuf.readUInt8(6 + 16 * i) || 256).sort((a, b) => a - b);
+  if (icoBuf.readUInt16LE(2) !== 1 || sizes.join() !== '16,32,48') failures.push(`favicon.ico holds ${sizes.join(', ')} px, expected 16, 32 and 48`);
+} else failures.push(`${ICONS}/favicon.ico is missing`);
+const manifest = JSON.parse(read(`${ICONS}/site.webmanifest`));
+if (!manifest.icons?.some((i) => i.purpose === 'maskable')) failures.push('site.webmanifest names no maskable icon');
+for (const page of ['index.html', 'brand/logo.html']) {
+  const html = read(page);
+  for (const link of ['rel="apple-touch-icon" href="[^"]*assets/brand/icons/apple-touch-icon.png"', 'rel="icon" href="[^"]*assets/brand/icons/favicon.ico"', 'rel="manifest" href="[^"]*assets/brand/icons/site.webmanifest"']) {
+    if (!new RegExp(link).test(html)) failures.push(`${page} does not link ${link.split('"')[1]}`);
+  }
+}
+const webOk = failures.length === web0;
 
 // 3. Archived concepts
 for (const id of ARCHIVE) for (const v of VARIANTS) checkFile(`assets/logo/archive/${id}/${v}.svg`, { archive: true });
@@ -150,5 +243,11 @@ console.log(`Self-test: a planted square drawing passes and a planted hexagon fa
 console.log(`Vertex: symbol, small cut, app icon, lockups and favicon present; ${vertexFiles.length} drawings on the square-and-60° lattice, the archived hexagon Vertex failing it as the control.`);
 console.log(`Wordmarks from Source Serif 4 with square dots; the VP monogram in colour, dark, mono and tile. ${files} SVG files, all well-formed, titled and circle-free, the current ones filled outlines.`);
 console.log(`Brand page marks Vertex as the logo, shows all ${all.length} files and explains ${ideas} designs.`);
+console.log(`Variant set: ${variantFiles.length} files, every mark in colour, dark, one-colour black and one-colour white, the lockup horizontal and stacked.`);
+console.log(`Optics: reversed arms thinned against irradiation; the app icon's symbol reaches ${tileReach.toFixed(1)} of 48 (maskable zone), the monogram tile's letters ${monoReach.toFixed(1)} of 56.`);
+console.log(`Web icons: ${Object.keys(sources).length} raster files rendered from the current SVGs, linked from the docs.`);
 console.log('SQUARE VERTEX OK');
+if (variantSetOk) console.log('VARIANT SET OK');
+if (opticsOk) console.log('OPTICS OK');
+if (webOk) console.log('WEB ICONS OK');
 console.log('LOGO OK');

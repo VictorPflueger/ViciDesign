@@ -8,7 +8,10 @@
   <meta name="description" content="Every change to Vici, newest first: what each release adds, changes and removes.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#250010">
+  <link rel="icon" href="assets/brand/icons/favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/icons/apple-touch-icon.png">
+  <link rel="manifest" href="assets/brand/icons/site.webmanifest">
   <link rel="stylesheet" href="dist/vici.css">
   <link rel="stylesheet" href="assets/docs/docs.css">
   <script>try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
@@ -59,6 +62,7 @@
 <li>Nothing moves on by itself (How it works guide, Presenting step by step; prototype brief item 5; the vici skill). No step, section, chapter or slide of a page built with Vici opens without a click, a key or a clicker: Play, Pause and Replay that walk the steps, autoplay, countdowns such as &quot;Next in 10 s&quot; and timers that press Next are banned, and the rules that described Play are gone. Rebate Hunter 8's &quot;Playing. Next, step 2 … in 10 s&quot; bar is the pattern: a visitor who looked away came back to another screen, and a presenter raced the page while talking. <code>--vc-step-fill</code> now shows only how far the agent's work on a step has got.</li>
 <li><code>autoAdvanceProblems()</code> (<code>scripts/lib/advance.mjs</code>) reports such a walk: a Play or Pause button, the pause icon, &quot;Playing&quot; in the bar, a countdown to the next step and code named for autoplay or auto-advance. The vici skill's <code>check-page.mjs</code> runs it on every page and its own scripts, and <code>scripts/check-advance.mjs</code> proves it on planted walks and clean controls, then holds the starters and the guide page to it.</li>
 <li>Victor's marks drawn for 2.0: Vertex's nodes are squares instead of hexagons, its arms run at exactly 60° and stop a gap short of each node, with a wider gap under the rose goal. A small cut (<code>vertex/small-*.svg</code>) with solid nodes takes over under 48 px and draws the band's inline mark; the app icon and favicon sit on a square merlot tile. The wordmarks are Source Serif 4 outlines with square dots instead of Bricolage Grotesque with hexagon dots, and the VP monogram (<code>monogram/*.svg</code>) replaces the five hexagon options. Vertex in hexagons moves to <code>archive/vertex-hex/</code>. <code>scripts/check-logo.mjs</code> fails on any edge off the square-and-60° lattice.</li>
+<li>The logo set measured against modern logo standards (<code>history/logo/AUDIT.md</code>) and completed: a stacked lockup, one-colour black and white versions of every mark, reversed versions thinned against irradiation, the app icon inside the maskable safe zone, a larger full stop on the monogram tile, and <code>assets/brand/icons/</code> with <code>favicon.ico</code>, the Apple touch icon, manifest icons and PNG lockups for email and Office, which the docs link. The Logo page's minimum sizes and grounds follow the tests.</li>
 </ul>
 <h3 id="fixed-review-of-2-0-7-december-2026">Fixed (review of 2.0, 7 December 2026)</h3>
 <ul>
