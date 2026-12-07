@@ -67,7 +67,7 @@
     </div>
   </div>
   <div class="doc-demo__code doc-brief__text">
-    <details><summary>Read the brief (90 lines)</summary><pre><code id="prototype-brief"># Brief: build a prototype with Vici
+    <details><summary>Read the brief (91 lines)</summary><pre><code id="prototype-brief"># Brief: build a prototype with Vici
 
 You are building a prototype, demo, challenge or showcase for Victor Pflüger with Vici, his design system: https://victorpflueger.github.io/ViciDesign/
 
@@ -110,6 +110,7 @@ Work in the prototype's folder, with ViciDesign cloned beside it, in a POSIX she
    Done when the first view at 1280 × 720 shows the band, the claim with its figure, the key figures, the first exhibit and the decision bar.
 4. Let the decisions move the figures. A decision changes a key figure through Vici.figure(el, text), which draws the highlighter across the figure it changed, and the presenter's script points at the figure as it moves. Done when every decision moves a key figure and the guide explains every figure.
 5. Keep the rules Victor's reviews taught Vici:
+   - Nothing moves on by itself. No step, section, chapter or slide opens without a click, a key or a clicker: no Play, Pause or Replay button that walks the steps, no autoplay, no countdown such as &quot;Next in 10 s&quot; and no timer that presses Next. Where the story runs on between two steps, the bar's primary action names the next one. check-page.mjs reports a walk: https://victorpflueger.github.io/ViciDesign/components/guide.html#no-auto-advance
    - A person approves everything the agent prepares, such as a payment or a message, before it leaves the page, and the prototype logs who approved what.
    - Where a live run with a model can start, &quot;You are interacting with an AI system&quot; stands beside the control in a vc-tag--feature tag while the run lasts, and the control carries data-vc-live. A replay that calls no model needs no notice: https://victorpflueger.github.io/ViciDesign/guidelines/principles.html#ai
    - What the AI generated, suggested or summarised carries the AI's mark: the info colour and the sparkle icon, as vc-callout--ai draws them.
@@ -265,7 +266,7 @@ Nothing moves the user to the next step, section, chapter or slide on its own. B
   <li>The claim: one sentence in the serif that says what the screen shows, its figure under the highlighter, and under it one sentence on what the prototype does and whether its data is real.</li>
   <li>The key figures, at the top right beside the claim.</li>
   <li>The exhibits, in the order of the story. Each has its number and caption over an ink rule, one point and the rest grey, and its source line. What the AI generated, suggested or summarised carries the AI's mark, the info colour and the sparkle, and nothing the agent prepares leaves the page until a person approves it. Records appear by name, never by the ids of the data, as <a href="../guidelines/writing.html#names-not-ids">Names, not record ids</a> sets out, and short forms and names the room doesn't know get their words, as <a href="../guidelines/writing.html#short-forms">Short forms and unfamiliar names</a> sets out. Where a live run with a model can start, “You are interacting with an AI system” stands beside the control and stays while the run lasts, as <a href="../guidelines/principles.html#ai">Every live run says it is an AI</a> sets out. Where the run starts by itself when the guide closes, that control says live in its name, such as “Run it live”, and stands after the steps, where nobody takes it for the way to start.</li>
-  <li>The decision bar, wherever the story waits for a person: “Your turn”, what to decide in words and what that changes, and the one primary action. It stays in view however long the exhibits grow, and never covers what it asks about: at a decision, every option, doing nothing included, shows in full above it at 1280&nbsp;×&nbsp;720. A story whose steps show at once can play them by itself and stop where a person acts, as <a href="../components/guide.html#steps">Presenting step by step</a> sets out.</li>
+  <li>The decision bar, wherever the story waits for a person: “Your turn”, what to decide in words and what that changes, and the one primary action. It stays in view however long the exhibits grow, and never covers what it asks about: at a decision, every option, doing nothing included, shows in full above it at 1280&nbsp;×&nbsp;720. The page never moves on to the next step by itself: no Play button, autoplay or countdown, as <a href="../components/guide.html#no-auto-advance">Presenting step by step</a> sets out.</li>
   <li>Where a run ends in a document, a <a href="../components/report.html">report</a> to download: it prints as a deck on A4 landscape with the prototype's footer on every page, and leaves as an HTML file of its own.</li>
   <li>The byline at the end of the page. A single screen that doesn't scroll carries it in its foot, <code>vc-screen__foot</code>, instead.</li>
 </ol>
