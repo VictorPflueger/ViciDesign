@@ -254,3 +254,5 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   CHECK: node rework/gates/artefacts.mjs addresses
   EXPECT: EVERY 1.X ADDRESS RESOLVES
   EVIDENCE: automatic-evidence=v1; definition-sha256=ddfd2ce11e37a00c0595bf49c2ed25d94ddfc0c25b7fd815d6c8e99f6fb4d7af; exit=0; EXPECT=matched; output-sha256=7ef41f42f9863fc8ccd260de0813f81a4e939c2f5257a8ff24ac635339776227; output-bytes=77; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1679bd3a9085/17 entries
+
+ABANDON: G30 Victor accepted the EGM loop at round 6 on 7 December 2026: every Blocker and Major of rounds 1 to 6 is fixed and none is open, but no document had two clean rounds in a row (rounds 4 to 6 each found new ones at the scope of the round before's fixes); reported at Stop 3, with the nits left open in rework/egm/.
