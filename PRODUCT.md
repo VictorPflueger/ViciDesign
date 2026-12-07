@@ -56,7 +56,7 @@ A one-person system. Every surface built with it says Victor built it, and every
 ## Evidence on Hand
 
 - Vici 1.x as it stands, evidence of what Vici is for and not a model for what it becomes: hexagons in place of circles ("cells, not circles"), merlot `#250010` with eight pastel families, Bricolage Grotesque, Inter and JetBrains Mono, flat pastel grounds. Live at `https://victorpflueger.github.io/ViciDesign/`.
-- The 2.0 diagnosis in `V2_PLAN.md` (Appendix A) and the Phase 1 baseline in `REWORK.md`.
+- The 2.0 diagnosis in `history/V2_PLAN.md` (Appendix A) and the Phase 1 baseline in `history/REWORK.md`.
 - Victor's portfolio lists 13 prototypes on its Prototypes page (the site's address is `website` in `src/brand/profile.json`). Their public repositories, such as Duty Radar and Sovereignty Assessment, are the only source of specimen data. Dispatch Lab's guide is the reference for the How it works guide.
 - Victor's portrait, the Vertex logo, the wordmarks and monograms; other brands' profile logos in `assets/marks/`.
 - There are no testimonials, usage figures, clients or outside adopters. Nothing of the kind may be invented.

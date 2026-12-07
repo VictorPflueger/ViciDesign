@@ -171,7 +171,7 @@ Square keys in the order of the six colour-blind-safe series; from the seventh o
 
 **Gates met while Vici 2.0 was rebuilt Of 53, after the evidence run of each task, Tasks 4 to 15**
 
-Source: the evidence runs in `rework/GATES.md`, 3 December 2026.
+Source: the evidence runs in `history/rework/GATES.md`, 3 December 2026.
 
 ### Anatomy
 

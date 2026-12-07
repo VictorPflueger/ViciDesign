@@ -224,7 +224,7 @@ export const CHARTS = {
     const lx = x(tasks.length - 1), ly = y(met.at(-1));
     out += `<rect x="${n1(lx - 4)}" y="${n1(ly - 4)}" width="8" height="8" style="fill:var(--vc-data-point)"/>`;
     out += `<text class="vc-chart__axis" x="${n1(lx + 12)}" y="${n1(ly + 4)}" style="fill:var(--vc-data-point);font-weight:600">${met.at(-1)} of ${total}</text>`;
-    return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">Gates met while Vici 2.0 was rebuilt</p><p class="vc-chart__subtitle">Of ${total}, after the evidence run of each task, Tasks ${tasks[0]} to ${tasks.at(-1)}</p></figcaption><div class="vc-chart__plot"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Line chart: gates met rise from ${met[0]} after Task ${tasks[0]} to ${met.at(-1)} after Task ${tasks.at(-1)}, of ${total}.">${out}</svg></div><p class="vc-chart__source">Source: the evidence runs in <code>rework/GATES.md</code>, 3 December 2026.</p></figure>`;
+    return `<figure class="vc-chart"><figcaption><p class="vc-chart__title">Gates met while Vici 2.0 was rebuilt</p><p class="vc-chart__subtitle">Of ${total}, after the evidence run of each task, Tasks ${tasks[0]} to ${tasks.at(-1)}</p></figcaption><div class="vc-chart__plot"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Line chart: gates met rise from ${met[0]} after Task ${tasks[0]} to ${met.at(-1)} after Task ${tasks.at(-1)}, of ${total}.">${out}</svg></div><p class="vc-chart__source">Source: the evidence runs in <code>history/rework/GATES.md</code>, 3 December 2026.</p></figure>`;
   },
 
   // The same series as a sparkline: the line and its faint ground in grey, the latest reading a square in the
