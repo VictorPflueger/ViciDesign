@@ -93,12 +93,12 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=375950a006e7660cfb732da26afdadecf707a77be60c60e303e4e4466c648fff; output-bytes=173; shell=/bin/sh; cwd=/home/claude/vicidesign; path=bd3d793f670d/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=a408fbab44f8154a84d120febc1bc3df5e1500c2ee377f794ee83628357c8196; output-bytes=173; shell=/bin/sh; cwd=/home/claude/vicidesign; path=bd3d793f670d/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=5e6561ca28dac5588838370e44c1401f420a5941a905e0d77eff122480355330; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=bd3d793f670d/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f2ada6cd68bc885cffbd1c9f812de6c6860abd74c40426ecad7218577d94e7ef; exit=0; EXPECT=matched; output-sha256=fa8d1bea07326bc33b739a88a77a00f91081a34385ffc5e9aae4e6c42d6a8344; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=bd3d793f670d/17 entries
 
 - [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node rework/gates/records.mjs health
@@ -215,7 +215,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G44: no built page links to the published docs or to a root-absolute path, so the site works from disk and on GitHub Pages
   CHECK: node rework/gates/artefacts.mjs relative-links
   EXPECT: DOCS LINKS RELATIVE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=ec1d65781ca596b6d090327968864f51dbba341580a8fd7cc22381cf0417631c; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=bd3d793f670d/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=0c80a3741d2b94abfd375924413c18705cb8ddf0fe3fd6f62f5ff64725e7695b; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=bd3d793f670d/17 entries
 
 - [x] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
   CHECK: node rework/gates/artefacts.mjs specimens
