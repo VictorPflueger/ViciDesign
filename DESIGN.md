@@ -1119,10 +1119,11 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 
 ### Breakpoints
 
-Every width and height `dist/vici.css` queries, 14 media and container queries, with the blocks whose rules hold under each; Layout says what changes at the main ones.
+Every width and height `dist/vici.css` queries, 15 media and container queries, with the blocks whose rules hold under each; Layout says what changes at the main ones.
 
 | Query | Blocks |
 | --- | --- |
+| `@container bars-axis (max-width: 11rem)` | `.vc-bars` |
 | `@media (max-width: 359px)` | `.vc-header` |
 | `@media (max-width: 479px)` | `.vc-bars`, `.vc-pagination` |
 | `@container (max-width: 33.25rem)` | `.vc-ring` |

@@ -37,9 +37,10 @@
     .cover__in,
     .close { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--vc-space-6); }
     .cover__in { grid-column: 2; align-self: start; position: sticky; top: var(--vc-band-height); box-sizing: border-box; min-height: calc(100dvh - var(--vc-band-height)); gap: var(--vc-space-8); padding: var(--vc-space-12) var(--_g) var(--vc-space-12) 0; }
-    /* The cover is a deck's title slide: its claim grows past the type ramp's top step to fill the merlot field
-       (up to 96 px), and keeps to 11 characters a line so that it stays a block beside the exhibit. */
-    .cover .vc-claim { margin: 0; max-width: 11ch; font-size: clamp(2.25rem, 0.25rem + 6vw, 6rem); line-height: 1.04; hyphens: auto; }
+    /* The cover is a deck's title slide: its claim takes the type ramp's 6xl (62 px at most, the brief's
+       "about 58 px"), and keeps to 12 characters a line so that it stays a block of three or four lines beside
+       the exhibit, with the exhibit's point row in the first view. */
+    .cover .vc-claim { margin: 0; max-width: 12ch; font-size: var(--vc-font-size-6xl); line-height: 1.04; hyphens: auto; }
     .cover p,
     .close p { max-width: 36ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
     .work { grid-column: 3 / 5; display: grid; grid-template-columns: subgrid; align-content: start; padding-block: var(--vc-space-8); }
@@ -190,8 +191,8 @@
       <div class="vc-cluster">
         <!-- Replace the address with your own -->
         <a class="vc-button vc-button--lg" href="mailto:hello@example.com"><span class="vc-icon vc-icon--mail" aria-hidden="true"></span>Write an email</a>
-        <a class="vc-button vc-button--ghost vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me"><!-- @platform-mark linkedin -->LinkedIn</a>
-        <a class="vc-button vc-button--ghost vc-button--lg" href="https://github.com/VictorPflueger" rel="me"><!-- @platform-mark github -->GitHub</a>
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://www.linkedin.com/in/victorpflueger" rel="me"><!-- @platform-mark linkedin -->LinkedIn</a>
+        <a class="vc-button vc-button--secondary vc-button--lg" href="https://github.com/VictorPflueger" rel="me"><!-- @platform-mark github -->GitHub</a>
       </div>
     </section>
   </main>

@@ -14,7 +14,7 @@ The merlot strip at the top of every screen, 60 px high and merlot in both them
 <header class="vc-header" style="position:relative">
   <div class="vc-header__inner">
     <a class="vc-header__brand" href="#band"><span class="vc-icon vc-icon--grid" aria-hidden="true"></span>Vici</a>
-    <nav class="vc-header__nav" aria-label="Sections">
+    <nav class="vc-header__nav" aria-label="The prototype's sections">
       <a href="#band">Start</a>
       <a href="#band">Guidelines</a>
       <a href="#band" aria-current="page">Components</a>
@@ -58,7 +58,7 @@ On a prototype screen the band carries the run instead of sections: the tool's n
 The pages of the current section, beside the content: the section's name in the serif over an ink rule, its pages as rows between hairlines, and the page on show under the highlighter. A group can fold away in a native `<details>`.
 
 ```html
-<nav class="vc-sidenav" aria-label="Components" style="max-width:16rem">
+<nav class="vc-sidenav" aria-label="Components, an example" style="max-width:16rem">
   <div>
     <p class="vc-sidenav__title">Components</p>
     <ul>
