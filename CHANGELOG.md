@@ -18,6 +18,11 @@ breaking changes to class names or token names bump the major version.
   what-if now opens, on a click or Enter, from the change to every figure it moves (the block from 0 to 2, its
   layer from 0 to 25, the overall from 66.7 to 75) and says what the sum leaves out (three layers without
   evidence). No check: which figures a what-if moves only the prototype's own engine knows.
+- From Sovereignty Assessment 2.2.0: an agent's open question says what its answer could change (prototype brief
+  item 5). The prototype proposed "levers" that only filled in what no source named, and its review read them as
+  findings. An open question now says what is unknown and how far the answer could move each key figure, best
+  and worst ("Overall 92 → at most 100; it can't fall"); a gap is never proposed as a change, and approving the
+  question asks someone to clarify it. No check: what an answer could change only the prototype's engine knows.
 
 ### Changed
 
