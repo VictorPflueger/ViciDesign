@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 // The craft floor that Hallmark's audit of the landing starter found in the stylesheet (Task 19), held for every
 // file in src/css. Each rule names the audit's gate:
-//   10a  a transition moves only paint and transform: never width, height, an offset (top, right, bottom, left,
-//        inset) or `all`, which make the browser lay the page out again on every frame;
+//   10a  a transition moves only what DESIGN.md's Paint Only Rule names: colour, background, a border's colour,
+//        an outline's or a text decoration's colour, fill, stroke, opacity, visibility, shadow, transform, translate,
+//        scale and rotate, and the discrete display, overlay and content-visibility of an entry or exit; never a
+//        size, an offset, a padding, a margin, a gap, a type size or `all`, which make the browser lay the page out
+//        again on every frame;
 //   34   no 100vw: on a desk the scrollbar is part of the viewport's width, so a box that wide makes the page
 //        scroll sideways (a fixed or top-layer box takes 100 % of the viewport instead);
 //   67   no capitals set by the stylesheet and no tracking past 0.03em: labels, captions and table heads are the
@@ -17,7 +20,9 @@ import { join } from 'node:path';
 import { listFiles, read } from './lib/files.mjs';
 import { cssRules, splitTop } from './lib/shape.mjs';
 
-const LAYOUT_PROPS = /^(?:all|(?:(?:min|max)-)?(?:width|height|block-size|inline-size)|top|right|bottom|left|inset(?:-[a-z-]+)?)$/;
+// What a transition may move (the Paint Only Rule), and the words of a transition that name no property.
+const PAINT_PROPS = /^(?:none|initial|inherit|unset|revert(?:-layer)?|color|background(?:-color)?|border(?:-(?:top|right|bottom|left|block|inline)(?:-(?:start|end))?)?-color|outline-color|text-decoration-color|fill|stroke|opacity|visibility|box-shadow|transform|translate|scale|rotate|display|overlay|content-visibility)$/;
+const NOT_PROPERTY = /^(?:-?[\d.]+m?s|ease(?:-in|-out|-in-out)?|linear|step-start|step-end|allow-discrete|normal|(?:cubic-bezier|steps|linear|var)\(.*\))$/i;
 const TRACKED_ALLOWED = ['.vc-avatar'];             // initials: two capitals, never a label
 const MEASURE_ALLOWED = ['.vc-exhibit__source'];   // one line of small type under an exhibit
 const MEASURE_MAX = 75;
@@ -38,8 +43,8 @@ export function craftProblems(css, file = 'stylesheet') {
     for (const [prop, val] of rule.declarations) {
       if (prop !== 'transition' && prop !== 'transition-property') continue;
       for (const part of splitTop(val)) {
-        const name = splitTop(part, ' ')[0]?.toLowerCase();
-        if (name && LAYOUT_PROPS.test(name)) problems.push(`${file}: ${rule.selector} transitions ${name}, which lays the page out on every frame (10a)`);
+        const name = splitTop(part.trim(), ' ').find((word) => word && !NOT_PROPERTY.test(word))?.toLowerCase();
+        if (name && !PAINT_PROPS.test(name)) problems.push(`${file}: ${rule.selector} transitions ${name}: only paint and transform move, never what lays the page out (10a)`);
       }
     }
   }
@@ -99,6 +104,13 @@ const planted = [
   ['.a { transition-property: top; }', /transitions top/],
   ['.a::details-content { transition: block-size 300ms, content-visibility 300ms allow-discrete; }', /transitions block-size/],
   ['.a { transition: max-inline-size 200ms; }', /transitions max-inline-size/],
+  // Task 22, EGM round 4 (design-4-12): only what the Paint Only Rule names may move, so a padding, a margin, a gap, a
+  // type size or a border's width fails as width does.
+  ['.a { transition: padding 200ms; }', /transitions padding/],
+  ['.a { transition: opacity 150ms, margin-inline-start 200ms; }', /transitions margin-inline-start/],
+  ['.a { transition-property: gap; }', /transitions gap/],
+  ['.a { transition: font-size 200ms; }', /transitions font-size/],
+  ['.a { transition: border-width 150ms; }', /transitions border-width/],
   ['.a { width: calc(100vw - 2rem); }', /100vw/],
   ['.a { text-transform: uppercase; }', /capitals/],
   ['.a { font-variant-caps: all-small-caps; }', /small capitals/],
@@ -115,6 +127,9 @@ const planted = [
 const clean = [
   '.a { transition: opacity 200ms, translate 200ms, background-color 150ms; }',
   '.a { transition: transform var(--vc-duration-base) var(--vc-ease-enter); }',
+  '.a { transition: none; }',
+  '.a { transition: color 150ms, text-decoration-color 150ms, box-shadow 200ms, visibility 0s, scale 200ms, rotate 200ms; }',
+  '.a { transition: opacity 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete; }',
   '.a { width: 100%; height: 100dvh; }',
   '.vc-avatar { text-transform: uppercase; letter-spacing: 0.02em; }',
   '.a { letter-spacing: var(--vc-tracking-heading); }',

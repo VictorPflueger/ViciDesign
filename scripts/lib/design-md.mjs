@@ -270,7 +270,20 @@ export function designReference({ tokensCss, css, icons, places, pages }) {
   const firstSize = (q) => { const m = q.match(/(\d+(?:\.\d+)?)(px|em|rem)/); return m ? Number(m[1]) * (m[2] === 'px' ? 1 : 16) : 0; };
   const queryRows = [...queries].filter(([, b]) => b.size).sort(([a], [b]) => firstSize(a) - firstSize(b) || a.localeCompare(b))
     .map(([q, b]) => cellRow(`| ${code(q)} | ${[...b].sort().map(code).join(', ')} |`));
+  // A utility, a class the utilities layer styles and no other layer, is shown in Layout & spacing's Utility classes,
+  // wherever else pages happen to use it.
+  const layersOf = new Map();
+  for (const rule of rules) {
+    const layer = (rule.context.find((c) => /^@layer\b/.test(c)) || '').replace(/^@layer\s+/, '').trim();
+    for (const m of rule.selector.matchAll(/\.(vc-[a-z0-9_-]+)/g)) {
+      const b = blockOf(m[1]);
+      if (!layersOf.has(b)) layersOf.set(b, new Set());
+      layersOf.get(b).add(layer);
+    }
+  }
+  const utility = (block) => layersOf.get(block)?.size === 1 && layersOf.get(block).has('vici.utilities');
   const pageOf = (block) => {
+    if (utility(block)) return '[Utility classes](guidelines/layout.html#utility-classes)';
     const place = places.get(block);
     const page = place && pages[place.page];
     return page ? `[${page.title}](${page.path}${place.hash ? `#${place.hash}` : ''})` : '[A–Z](components/classes.html)';
