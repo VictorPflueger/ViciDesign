@@ -93,7 +93,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=d8d05569681c0548063710c1d776ce9cd4752631ecd8bd2f4b276e1a1caf1eb6; output-bytes=173; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1679bd3a9085/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=e381573e668ac22e7ab235394d67dfdc43bf3bc5ea67999ff456999f25e2350c; exit=0; EXPECT=matched; output-sha256=1ac260f2e4dca0311f2bc97769876ff531e07ed53e16be7fde69ac0a3416e263; output-bytes=173; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1679bd3a9085/17 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node rework/gates/records.mjs changed-checks
@@ -215,7 +215,7 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G44: no built page links to the published docs or to a root-absolute path, so the site works from disk and on GitHub Pages
   CHECK: node rework/gates/artefacts.mjs relative-links
   EXPECT: DOCS LINKS RELATIVE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=5a3d59d3715a2734e73e374be405ba6e7d5b379b7c62bb580a25e1d9f8506c9e; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1679bd3a9085/17 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=c298e0992db1bab6967a7e77200275e7e7e0fdca66afedea3366760c63e94274; exit=0; EXPECT=matched; output-sha256=b0c241f9bf9ec1457d395ad0eae491f70eea4d05bafb7a13d9741db4bf36ad02; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1679bd3a9085/17 entries
 
 - [x] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
   CHECK: node rework/gates/artefacts.mjs specimens
