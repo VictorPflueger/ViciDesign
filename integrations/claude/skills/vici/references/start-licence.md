@@ -11,7 +11,7 @@ On this page: [In short](#in-short) · [Full text](#full-text)
 | What | Where | Terms |
 | --- | --- | --- |
 | Code, tokens, icons, docs and starters | `dist/`, `src/`, `scripts/` and the rest | MIT. Use them in your own projects, commercial or not, and keep the copyright and permission notice. |
-| Victor Pflüger's name, portrait, logo, monogram options and wordmarks | `assets/brand/`, `assets/logo/`, `src/brand/`, `scripts/lib/logos.mjs` | All rights reserved. If you build on Vici, use your own name, photo and logo. |
+| Victor Pflüger's name, portrait, logo, monogram and wordmarks | `assets/brand/`, `assets/logo/`, `src/brand/`, `scripts/lib/logos.mjs` | All rights reserved. If you build on Vici, use your own name, photo and logo. |
 | Source Serif 4, Source Sans 3, Source Code Pro | `assets/fonts/` | SIL Open Font License 1.1, by their authors |
 | LinkedIn's [in] logo, GitHub's Invertocat | `assets/marks/` | Their owners' trademarks, used unchanged and only to link to profiles |
 

@@ -88,7 +88,7 @@ const REQUIRED = {
   // Exhibits and charts keeps the address of 1.x's Data visualisation.
   'guidelines/data-viz.html': ['the-exhibit', 'one-point', 'forms', 'palettes', 'rules', 'two-scales'],
   'guidelines/accessibility.html': ['focus', 'keyboard-patterns', 'semantics-checklist'],
-  'brand/logo.html': ['symbol', 'lockup', 'app-icon-and-favicon', 'wordmark', 'monogram', 'monogram-ligature', 'monogram-stem', 'monogram-cell', 'monogram-seal', 'monogram-initials', 'monogram-compare', 'usage', 'earlier-concepts'],
+  'brand/logo.html': ['which-file', 'symbol', 'lockup', 'app-icon-and-favicon', 'wordmark', 'monogram', 'usage', 'earlier-concepts'],
   'brand/profile-links.html': ['every-surface', 'byline', 'byline-several', 'byline-anywhere', 'in-footers-and-contact-sections', 'personal-site', 'other-brands-logos', 'link-rules', 'portrait'],
   'components/report.html': ['pages', 'printing', 'file', 'content', 'check'],
   'components/guide.html': ['title-pattern', 'chapters', 'copy-rules', 'content-format', 'german-example', 'behaviour', 'opening', 'presenting', 'key-figures', 'check'],

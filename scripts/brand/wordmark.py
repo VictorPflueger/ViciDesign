@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Outline the Vici wordmarks from Bricolage Grotesque (OFL) into src/brand/wordmarks.json.
+"""Outline the Vici wordmarks from Source Serif 4 (OFL) into src/brand/wordmarks.json.
 
 Run once whenever the wordmark text or weight changes:
     pip install fonttools brotli uharfbuzz skia-pathops shapely
     python3 scripts/brand/wordmark.py
 
-Dots on i, j and umlauts are swapped for flat-top hexagons of equal visual weight,
-so the wordmark follows the same rule as the rest of the system. All contours are merged
+Dots on i, j and umlauts are swapped for squares of equal visual weight, the square
+nodes of Square Vertex, so the wordmark follows the same rule as the rest of the system. All contours are merged
 into one outline without overlaps. The typeface's ink traps (hairline slits where an arm
 meets a stem, which help at text sizes) are filled: at logo sizes they read as cracks.
 
 A spec with "point": true keeps its full stop out of the outline and records the stop's
-centre and size instead, so the logo generator can draw it as a hexagon in its own colour
-(the "Initials" monogram: VP followed by a hexagon point).
+centre and size instead, so the logo generator can draw it as a square in its own colour
+(the monogram: VP followed by the rosé goal node as its full stop).
 """
 import json
 import math
@@ -31,13 +31,13 @@ import io
 INK_TRAP = 10   # font units: slits narrower than twice this are filled
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-FONT = ROOT / "scripts/brand/fonts/bricolage-grotesque-latin.woff2"  # the wordmarks' source only; Vici 2.0 no longer ships it
+FONT = ROOT / "assets/fonts/source-serif-4-latin.woff2"  # Vici's display face, variable in wght and opsz
 OUT = ROOT / "src/brand/wordmarks.json"
 
 WORDMARKS = {
-    "victor-pflueger": {"text": "Victor Pflüger", "wght": 600, "opsz": 96, "tracking": -12},
-    "vici": {"text": "Vici", "wght": 650, "opsz": 96, "tracking": -10},
-    "initials": {"text": "VP.", "wght": 700, "opsz": 96, "tracking": -6, "point": True},
+    "victor-pflueger": {"text": "Victor Pflüger", "wght": 600, "opsz": 60, "tracking": -8},
+    "vici": {"text": "Vici", "wght": 650, "opsz": 60, "tracking": -6},
+    "initials": {"text": "VP.", "wght": 650, "opsz": 60, "tracking": -30, "point": True},
 }
 
 
@@ -70,11 +70,10 @@ def bounds(contour):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def hexagon(cx, cy, d):
-    """Flat-top hexagon with the visual weight of a dot of diameter d (font units, y up)."""
-    h = 0.97 * d
-    s = h / math.sqrt(3)
-    pts = [(cx + s * math.cos(math.radians(a)), cy + s * math.sin(math.radians(a))) for a in range(0, 360, 60)]
+def square(cx, cy, d):
+    """Square with the visual weight of a dot of diameter d (font units, y up)."""
+    s = 0.9 * d / 2
+    pts = [(cx - s, cy - s), (cx + s, cy - s), (cx + s, cy + s), (cx - s, cy + s)]
     return [("moveTo", (pts[0],))] + [("lineTo", (p,)) for p in pts[1:]] + [("closePath", ())]
 
 
@@ -168,7 +167,7 @@ def build(spec):
             w, h = x1 - x0, y1 - y0
             is_dot = y0 > xheight * 0.92 and w < upem * 0.2 and h < upem * 0.2 and abs(w - h) < 0.35 * max(w, h)
             if is_dot:
-                c = hexagon((x0 + x1) / 2, (y0 + y1) / 2, max(w, h))
+                c = square((x0 + x1) / 2, (y0 + y1) / 2, max(w, h))
                 dots += 1
             for op, args in c:
                 getattr(tpen, op)(*args)
@@ -178,6 +177,7 @@ def build(spec):
     # union of every contour: overlaps inside glyphs (and between tightly tracked letters) vanish
     outline = simplify(merged, fix_winding=True, clockwise=True)
     outline, traps = fill_ink_traps(outline)
+    x0, y0, x1, y1 = outline.bounds
     svg = SVGPathPen(None)
     outline.draw(svg)
     d = svg.getCommands()
@@ -193,8 +193,9 @@ def build(spec):
         "ascender": font["hhea"].ascent,
         "descender": font["hhea"].descent,
         "advance": x,
-        "hexDots": dots,
+        "squareDots": dots,
         "inkTrapsFilled": traps,
+        "bbox": [round(x0, 1), round(y0, 1), round(x1, 1), round(y1, 1)],
         "d": d,
     }
 
@@ -203,7 +204,7 @@ def main():
     out = {key: build(spec) for key, spec in WORDMARKS.items()}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in out.items():
-        print(f"{k}: '{v['text']}' advance={v['advance']} hexDots={v['hexDots']} pathlen={len(v['d'])}")
+        print(f"{k}: '{v['text']}' advance={v['advance']} squareDots={v['squareDots']} pathlen={len(v['d'])}")
 
 
 if __name__ == "__main__":

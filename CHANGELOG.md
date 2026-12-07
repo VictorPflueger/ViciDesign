@@ -3,6 +3,15 @@
 All notable changes to Vici are listed here. Versions follow [Semantic Versioning](https://semver.org/):
 breaking changes to class names or token names bump the major version.
 
+## Unreleased
+
+- Victor's marks drawn for 2.0: Vertex's nodes are squares instead of hexagons, its arms run at exactly 60° and
+  stop a gap short of each node, with a wider gap under the rose goal. A small cut (`vertex/small-*.svg`) with
+  solid nodes takes over under 48 px and draws the band's inline mark; the app icon and favicon sit on a square
+  merlot tile. The wordmarks are Source Serif 4 outlines with square dots instead of Bricolage Grotesque with
+  hexagon dots, and the VP monogram (`monogram/*.svg`) replaces the five hexagon options. Vertex in hexagons
+  moves to `archive/vertex-hex/`. `scripts/check-logo.mjs` fails on any edge off the square-and-60° lattice.
+
 ## 2.0.0 (4 December 2026)
 
 Vici rebuilt from the ground up as a consulting exhibit: white paper, merlot `#250010` as ink and as the band,
