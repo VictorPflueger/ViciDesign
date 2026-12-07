@@ -89,13 +89,29 @@ export function spriteIds(html) {
  */
 export const HOOKS = new Set(['vc-logo', 'vc-wordmark', 'vc-byline__label', 'vc-live__key', 'vc-live__research', 'vc-live__forget', 'vc-live__start']);
 
+/** Names Vici's scripts use that are no class: the key vici-theme.js and vici.js keep the reader's theme under. */
+export const SCRIPT_KEYS = new Set(['vc-theme']);
+
+/**
+ * The whole vc- names a script's code writes out (comments left out): classes as `vc-…` and custom properties as
+ * `--vc-…`. A name the script finishes while it runs ('vc-tag--' + tone, `vc-icon--${icon}`) ends in - or _ before
+ * the rest is added, so it is left out, as is a sprite id after # and a data-vc- attribute.
+ */
+export function scriptNames(code) {
+  const text = code.replace(/\/\*[\s\S]*?\*\//g, ' ');
+  return {
+    classes: new Set([...text.matchAll(/(?<![\w#-])(vc-[a-z0-9_-]*[a-z0-9])(?![\w-]|\$\{)/g)].map((m) => m[1]).filter((n) => !SCRIPT_KEYS.has(n))),
+    properties: new Set([...text.matchAll(/(--vc-[a-z0-9-]*[a-z0-9])(?![\w-]|\$\{)/g)].map((m) => m[1])),
+  };
+}
+
 /**
  * The vc- names a page uses that the Vici whose stylesheet is `css` doesn't have, so a replacement that made a name
  * neither version has (vc-bg-grid from vc-bg-honeycomb) or a typo shows up: the classes in its class attributes and in
  * the selectors of its styles, the custom properties its styles declare, every custom property it reads with
- * var(), and the sprite ids it names (spriteIds()) that the stylesheet draws no icon for. A 1.x name is left to
- * legacyNameProblems(), which says what replaces it. A name a script builds while it runs isn't seen, nor a class a
- * script adds by name.
+ * var(), the whole names its scripts write out (scriptNames()), and the sprite ids it names (spriteIds()) that the
+ * stylesheet draws no icon for. A 1.x name is left to legacyNameProblems(), which says what replaces it. A name a
+ * script puts together while it runs isn't seen.
  */
 export function unknownNameProblems(html, css, renamed = RENAMED) {
   const known = shippedNames(css);
@@ -109,6 +125,9 @@ export function unknownNameProblems(html, css, renamed = RENAMED) {
   for (const m of styles.matchAll(/\.(vc-[a-z0-9_-]+)/g)) classes.add(m[1]);
   const properties = new Set([...styles.matchAll(/(--vc-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
   for (const m of html.matchAll(/var\(\s*(--vc-[a-z0-9-]+)/g)) properties.add(m[1]);
+  const scripts = scriptNames([...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n'));
+  for (const c of scripts.classes) classes.add(c);
+  for (const p of scripts.properties) properties.add(p);
   // An icon is in the sprite when the stylesheet draws it too: #vc-check beside --vc-svg-check.
   const sprites = [...spriteIds(html)].filter((id) => !known.properties.has(`--vc-svg-${id.slice(3)}`) && !own(renamed.icons).some(([from]) => `vc-${from}` === id));
   return [

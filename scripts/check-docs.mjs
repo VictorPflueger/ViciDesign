@@ -666,6 +666,47 @@ ${byline}</body></html>`);
 <link rel="stylesheet" href="vici/dist/vici.min.css"><script src="vici/dist/vici.js" defer></script></head><body><main><p>A page.</p></main></body></html>`);
     expect('a missing file in vici/ goes unnamed, or a file there is read', run([join(dir, 'vicifiles.html'), '--vici', ROOT, '--website']),
       (r) => /^✗ linked files:\n {4}vici\/assets\/fonts\/inter-latin\.woff2: the page links it, but/m.test(r.out) && !/vici\.min\.css|vici\.js/.test(r.out) && /^✓ names from Vici 1\.x$/m.test(r.out));
+    // Task 22, EGM round 5. Comments count for nothing in the page's own code either: a name in a stylesheet's or a
+    // script's comment, block or line, inline or in a linked file, is no use of it (skill-5-10, mig-5-8).
+    writeFileSync(join(dir, 'quietcode.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Quiet code</title>
+<link rel="stylesheet" href="quietcode.css"><script src="quietcode.js" defer></script>
+<style>/* .vc-hex { clip-path: none; } */ .note { color: var(--vc-text); }</style>
+<script>// document.body.classList.add('vc-honeycomb');
+/* el.style.color = 'var(--vc-coral-500)'; */</script></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'quietcode.css'), '/* .vc-tile { color: var(--vc-coral-500); } */\n.ok { color: var(--vc-text); }\n');
+    writeFileSync(join(dir, 'quietcode.js'), "// document.body.classList.add('vc-tile');\n/* el.style.setProperty('--vc-grid-span', '2'); */\nconst ok = 1; // vc-stat__vlaue\n");
+    expect('a name in a comment of the page\'s own code counts as a use', run([join(dir, 'quietcode.html'), '--vici', ROOT, '--website']),
+      (r) => /^✓ names from Vici 1\.x$/m.test(r.out) && /^✓ names Vici [\w.]+ doesn't have$/m.test(r.out));
+    // A whole name in the page's own script code is a name too: a class it adds or looks for and a custom property it
+    // sets that this Vici lacks are named, while a name the script finishes as it runs, a sprite id and Vici's
+    // storage key are not (skill-5-7, mig-5-17).
+    writeFileSync(join(dir, 'scriptnames.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Script names</title>
+<script src="scriptnames.js" defer></script></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'scriptnames.js'), "const tone = 'info'; const icon = 'check'; const box = document.querySelector('.vc-card');\n"
+      + "box.classList.add('vc-stat__vlaue');\nbox.style.setProperty('--vc-grid-span', '2');\n"
+      + "box.className = 'vc-tag vc-tag--' + tone;\nbox.innerHTML = `<span class=\"vc-icon vc-icon--${icon}\"></span>`;\n"
+      + "const kept = localStorage.getItem('vc-theme'); const sprite = 'vici/dist/vici-icons.svg#vc-check';\n");
+    expect('a whole name in a script that this Vici lacks goes unnamed, or a name the script finishes is named', run([join(dir, 'scriptnames.html'), '--vici', ROOT, '--website']),
+      (r) => /^ {4}scriptnames\.js: uses \.vc-stat__vlaue, which this Vici doesn't have$/m.test(r.out)
+        && /^ {4}scriptnames\.js: uses --vc-grid-span, which this Vici doesn't have$/m.test(r.out)
+        && !/vc-tag--|vc-icon--|vc-theme|\.vc-check|\.vc-card\b/.test(r.out));
+    // The page's own copy of Vici and the clone are one release: a page whose vici/dist/tokens.json names another
+    // version would be held to rules that aren't its own, so the check says so and fails (skill-5-20).
+    mkdirSync(join(dir, 'rel/vici/dist'), { recursive: true });
+    writeFileSync(join(dir, 'rel/page.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Release</title>
+<link rel="stylesheet" href="vici/dist/vici.min.css"></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'rel/vici/dist/vici.min.css'), '');
+    writeFileSync(join(dir, 'rel/vici/dist/tokens.json'), '{ "version": "1.0.0" }');
+    const cloneVersion = JSON.parse(read('package.json')).version;
+    const v = cloneVersion.replace(/\./g, '\\.');
+    expect('a page whose vici/ is another release than the clone passes', run([join(dir, 'rel/page.html'), '--vici', ROOT, '--website']),
+      (r) => r.status === 1 && new RegExp(`^✗ Vici release:\\n {4}the page's vici/ is Vici 1\\.0\\.0 \\(vici/dist/tokens\\.json\\), the clone is ${v}`, 'm').test(r.out));
+    writeFileSync(join(dir, 'rel/vici/dist/tokens.json'), JSON.stringify({ version: cloneVersion }));
+    expect('a page whose vici/ is the clone\'s release is held to another', run([join(dir, 'rel/page.html'), '--vici', ROOT, '--website']),
+      (r) => new RegExp(`^✓ Vici release ${v}$`, 'm').test(r.out));
+    // A page is an HTML file: anything else stops with status 2 instead of being read as a script (skill-5-21).
+    writeFileSync(join(dir, 'notes.txt'), 'localStorage is never used here.\n');
+    expect('a page that is no HTML file does not stop with status 2', run([join(dir, 'notes.txt'), '--vici', ROOT]), (r) => r.status === 2 && /HTML/.test(r.err));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

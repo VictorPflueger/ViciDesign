@@ -87,14 +87,22 @@ const page = pages[0];
 if (!page) stop(USAGE);
 if (!existsSync(page)) stop(`${page}: no such file`);
 if (statSync(page).isDirectory()) stop(`${page} is a folder: name the page's HTML file. ${USAGE}`);
+if (!/\.html?$/i.test(page)) stop(`${page} is no HTML file: name the page's .html or .htm file. ${USAGE}`);
 const website = flag('--website');
 const storageAllow = (option('--storage-allow') || '').split(',').map((s) => s.trim().replace(/^(?:\.\/)+/, '')).filter(Boolean);
 const clone = resolve(option('--vici') || process.env.VICI_DIR || join(dirname(resolve(page)), '..', 'ViciDesign'));
 if (!existsSync(join(clone, 'scripts/lib/byline.mjs'))) {
   stop(`No ViciDesign clone at ${clone}. Clone the release beside the page's folder or pass --vici <path>.`);
 }
-// Every check reads the page without its HTML comments, so markup commented out during a move counts for none of them.
-const markup = readFileSync(page, 'utf8').replace(/<!--[\s\S]*?-->/g, ' ');
+// Every check reads the page without its comments, so code commented out during a move counts for none of them: its
+// HTML comments, the comments in its <style> elements and style attributes (/* */) and in its <script> elements
+// (// and /* */), strings kept as they are. The page's own files are read the same way (follow(), below).
+const cssCode = (text) => text.replace(/\/\*[\s\S]*?\*\//g, ' ');
+const markup = readFileSync(page, 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, ' ')
+  .replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, open, code, close) => open + jsCode(code) + close)
+  .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, open, code, close) => open + cssCode(code) + close)
+  .replace(/(\sstyle\s*=\s*)(["'])([\s\S]*?)\2/gi, (m, pre, quote, code) => pre + quote + cssCode(code) + quote);
 const version = (() => { try { return JSON.parse(readFileSync(join(clone, 'package.json'), 'utf8')).version; } catch { return null; } })();
 
 // The page's own stylesheets and scripts: linked by a relative path, not from another site or from a vici/ folder,
@@ -146,7 +154,9 @@ function follow(src, from, by) {
   if (!existsSync(path)) { missingFiles.push(`${named(path)}: ${by}, but there is no such file`); return; }
   const text = readFileSync(path, 'utf8');
   const css = /\.css$/i.test(path);
-  ownFiles.push({ src: named(path), text, css, html: css ? `<style>${text}</style>` : `<script>${text}</script>` });
+  // Read without its comments, as the page is.
+  const code = css ? cssCode(text) : jsCode(text);
+  ownFiles.push({ src: named(path), code, css, html: css ? `<style>${code}</style>` : `<script>${code}</script>` });
   for (const next of css ? cssImports(text) : jsImports(text)) follow(next, dirname(path), `${named(path)} imports it`);
 }
 for (const m of markup.matchAll(/<link\b[^>]*>/gi)) if (/\brel\s*=\s*["']?[^"'>]*\bstylesheet\b/i.test(m[0])) follow((m[0].match(/\bhref\s*=\s*["']?([^"'\s>]+)/i) || [])[1], pageDir, 'the page links it');
@@ -196,7 +206,7 @@ const CHECKS = [
   ['exhibits', 'exhibit.mjs', 'exhibitProblems', true, onPage],
   ['counts', 'counts.mjs', 'countProblems', true, onPage],
   ['storage', 'storage.mjs', 'storageProblems', !website, (check) => check(
-    { [basename(page)]: markup, ...Object.fromEntries(ownFiles.filter((f) => !f.css).map((f) => [f.src, f.text])) },
+    { [basename(page)]: markup, ...Object.fromEntries(ownFiles.filter((f) => !f.css).map((f) => [f.src, f.code])) },
     { allow: storageAllow },
   )],
   ['security policy', 'policy.mjs', 'policyProblems', hasPolicy, onPage],
@@ -209,7 +219,26 @@ const CHECKS = [
   ['report', 'report.mjs', 'reportProblems', holds('vc-report'), onPage],
 ];
 
+// The release of the page's own copy of Vici: the version in dist/tokens.json of the vici/ folder its first link into
+// one leads to. The clone's rules are that release's only when the two match.
+const viciLink = [...markup.matchAll(/<(?:link|script)\b[^>]*>/gi)]
+  .map((m) => (m[0].match(/(?<![\w-])(?:href|src)\s*=\s*["']?([^"'\s>]+)/i) || [])[1])
+  .find((src) => RELATIVE(src) && IN_VICI(src));
+const pageRelease = (() => {
+  if (!viciLink) return null;
+  const at = viciLink.search(/(?:^|\/)vici\//);
+  const file = resolve(pageDir, at === 0 ? 'vici/' : `${viciLink.slice(0, at + 1)}vici/`, 'dist/tokens.json');
+  try { return { version: JSON.parse(readFileSync(file, 'utf8')).version, file: named(file) }; } catch { return null; }
+})();
+
 let failed = 0;
+if (pageRelease?.version && version) {
+  if (pageRelease.version === version) console.log(`✓ Vici release ${version}`);
+  else {
+    failed++;
+    console.log(`✗ Vici release:\n    the page's vici/ is Vici ${pageRelease.version} (${pageRelease.file}), the clone is ${version} (${clone}): check the page with a clone of its release (--vici), or bring its vici/ to ${version}`);
+  }
+}
 if (missingFiles.length) { failed++; console.log(`✗ linked files:\n${missingFiles.map((p) => `    ${p}`).join('\n')}`); }
 else console.log('✓ linked files');
 for (const [name, file, fn, applies, runCheck] of CHECKS) {

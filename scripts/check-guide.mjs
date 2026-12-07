@@ -90,6 +90,13 @@ const costSaid = costPage.replace('<p class="vc-stat__value">€0.38</p><p class
 const costProblems = guideProblems(costSaid);
 if (costSaid === costPage) selfFailures.push('the session-cost control changed nothing');
 else if (costProblems.length) selfFailures.push(`a session cost that says what a live run would cost and that the replay is free was rejected: ${costProblems.join('; ')}`);
+// A report's byline, on its last page, is the report's, not the page's: a report in <main> before the guide passes,
+// while the page's own byline before the guide still fails ('guide after the byline' above) (skill-5-23).
+const pageByline = (good.match(/<p class="vc-byline"[\s\S]*?<\/p>/) || [''])[0];
+const reportFirst = good.replace(/(<main\b[^>]*>)/, `$1<article class="vc-report" id="planted-report" lang="en-GB" data-theme="light"><section class="vc-report__page">${pageByline}</section></article>`);
+const reportProblems = guideProblems(reportFirst);
+if (!pageByline || reportFirst === good) selfFailures.push('the report control changed nothing');
+else if (reportProblems.length) selfFailures.push(`a report whose own byline comes before the guide was rejected: ${reportProblems.join('; ')}`);
 // And a page with one complete guide per language passes.
 const twoProblems = guideProblems(twoLanguages);
 if (twoLanguages.split('class="vc-dialog vc-guide"').length !== 3) selfFailures.push('the two-language page has no second guide');

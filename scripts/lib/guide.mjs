@@ -61,12 +61,33 @@ export function guideProblems(html) {
   return [...guide, ...keyFigureProblems(html)];
 }
 
+/**
+ * The page with each report's markup blanked out, at the same length: a report (.vc-report) carries a byline of its own
+ * on its last page, which is the report's, not the page's.
+ */
+function withoutReports(html) {
+  let out = html;
+  for (let from = 0; ;) {
+    const re = /<([a-z][a-z0-9-]*)\b[^>]*\bclass="(?:[^"]*\s)?vc-report(?:\s[^"]*)?"[^>]*>/gi;
+    re.lastIndex = from;
+    const m = re.exec(out);
+    if (!m) return out;
+    // The element ends where its own tag closes: count that tag opening and closing after its start.
+    const tags = new RegExp(`<(/?)${m[1]}\\b[^>]*>`, 'gi');
+    tags.lastIndex = m.index + m[0].length;
+    let end = out.length;
+    for (let depth = 1, t; (t = tags.exec(out));) if (!(depth += t[1] ? -1 : 1)) { end = tags.lastIndex; break; }
+    out = out.slice(0, m.index) + ' '.repeat(end - m.index) + out.slice(end);
+    from = end;
+  }
+}
+
 function guideOnly(html) {
   const dialogs = [...html.matchAll(/<dialog\b([^>]*\bclass="[^"]*\bvc-guide\b[^"]*"[^>]*)>([\s\S]*?)<\/dialog>/g)];
   if (!dialogs.length) return ['no How it works guide'];
   // With scripting off the guide's chapters stand in the page where its markup sits (overlays.css), so the
-  // markup comes before the byline, which stays at the end of the page.
-  const byline = html.search(/<[a-z]+\b[^>]*\bclass="[^"]*\bvc-byline\b/);
+  // markup comes before the page's byline, which stays at the end of the page; a report's own byline doesn't count.
+  const byline = withoutReports(html).search(/<[a-z]+\b[^>]*\bclass="[^"]*\bvc-byline\b/);
   const order = dialogs.filter((d) => byline >= 0 && d.index > byline).map((d) => {
     const id = (d[1].match(/\bid="([^"]+)"/) || [])[1] || '?';
     return `guide "${id}" comes after the byline: put its markup before the byline, so that with scripting off its chapters don't stand after it`;
