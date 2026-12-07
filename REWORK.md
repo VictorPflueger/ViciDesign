@@ -1127,6 +1127,20 @@ Round 5 (7 December 2026, in a new chat), the same configuration with six fresh 
 | The migration guide | mig-4-10: a "?" line has no meaning a reader can act on. | Major | Fixed, round 4: what prints it, what it does to PAGE OK, how to clear it. |
 | The migration guide | mig-4-11: the kinds of page that decide `--website`, storage and the guide are undefined. | Major | Fixed, round 4: each defined, with its starters and the smallest guide. |
 | The migration guide | mig-4-12: `--vici` is never defined, and the roll-back's use of it can't pass. | Major | Fixed, round 4: three options in step 2; the roll-back says what a 1.x page can't run. |
+| The Vici skill | skill-5-1: step 5's struck-through value: who writes the `<s>`, when, and what Undo does. | Major | Fixed, round 5: the page writes it the first time a value moves; Undo back to the start removes it. |
+| The Vici skill | skill-5-2: the run checks' imports were given from the page's folder, not `../check-run.mjs`'s. | Major | Fixed, round 5: the imports as the script writes them. |
+| The Vici skill | skill-5-3: which text wins for a 1.x page, the skill's commands or the migration guide's. | Major | Fixed, round 5: the guide's, said where the precedence is. |
+| The Vici skill | skill-5-4: the 1.x order swapped and left out steps without saying so. | Major | Fixed, round 5: the migration guide in full, with step 5 and step 8 here placed in it. |
+| The Vici skill | skill-5-5: nothing said how to read a page's release, and a newer one was downgraded. | Major | Fixed, round 5: the release read first, a rule for each case; the check fails another release (skill-5-20). |
+| The Vici skill | skill-5-6: surfaces outside the table, "website", Streamlit and reviews had no rule. | Major | Fixed, round 5: a website defined, the closest row for the rest, HTML only, reviews run steps 7 and 8. |
+| The Vici skill | skill-5-7: names in script code were never checked, and the search missed `.join()`. | Major | Fixed, round 5: in code, test first (`scriptNames()`); built names found by reading every `vc-` line. |
+| The Vici skill | skill-5-10: "names in a script's or a stylesheet's own comments still count" was false for `/* */`. | Blocker | Fixed, round 5: in code, test first: comments count for nothing, in the page and its files. |
+| The Vici skill | skill-5-17: the header said the names checks read attributes in no quotes. | Blocker | Fixed, round 5: double quotes for five checks, single too for the rest. |
+| The Vici skill | skill-5-19: "each theme sets every colour token": the ramps are shared by both themes. | Blocker | Fixed, round 5: every colour role; a ramp stays the same in both. |
+| The Vici skill | skill-5-20: nothing checked that the clone is the page's release. | Major | Fixed, round 5: in code, test first: the Vici release line. |
+| The Vici skill | skill-5-21: storage the check can't see (handlers, `javascript:`, workers, frames) went unlisted. | Major | Fixed, round 5: listed with what to do; a page that is no HTML file stops with status 2, test first. |
+| The Vici skill | skill-5-22: "every decision moves a key figure" can't hold for Leave them; Undo's mark. | Major | Fixed, round 5: decisions that change what a figure counts; Undo marks as the starter does. |
+| The Vici skill | skill-5-23: a report's byline before the guide failed the guide's order. | Major | Fixed, round 5: in code, test first: a report's own byline doesn't count. |
 
 ## Overrides
 

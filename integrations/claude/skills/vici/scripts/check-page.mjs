@@ -7,32 +7,37 @@
 // --vici=<clone>), else the one in VICI_DIR, else ../ViciDesign beside the page's own folder, where the agent brief
 // clones it. A folder is a clone when it holds scripts/lib/byline.mjs.
 //
-// What it reads. The page without its HTML comments: every check gets the page so, and markup commented out counts
-// for none of them. Then the page's own files: the stylesheets (a <link> whose rel names stylesheet) and scripts
-// (<script src>) it links by a relative path, then every stylesheet those files and the page's <style> elements reach
-// by a relative @import, and every module the scripts and the page's inline scripts reach by an import, an export
-// from or an import() whose path, in quotes or backquotes, starts with ./ or ../, file after file. Imports are read
-// from the code outside its comments (// and /* */ in a script, /* */ in a stylesheet). It leaves out an address on
-// another site, one that starts with /, and anything after ? or #. A file in a folder named vici/ is Vici's own: it
-// is not read, but a link to one that isn't there is named (a link of any rel, a script or an image). Each file is
-// named by its path from the page's folder, without a leading ./. It doesn't open another page of the site or see
-// what a script builds while it runs (a name such as 'vc-' + name, a class a template fills in such as
-// `vc-icon--${icon}`, or a module it imports from a computed path): run it once for each HTML file, and search the
-// scripts for names they put together. Names in a script's or a stylesheet's own comments still count.
-// Quotes: the names checks, the policy check, the AI notice check and the part checks' triggers read attributes in
-// double, single or no quotes; the byline, writing, guide, exhibit and count checks read attributes in double
-// quotes, as Vici's markup writes them, so write a page's attributes in double quotes.
+// What it reads. The page, an .html or .htm file, without its comments: its HTML comments, the /* */ comments in its
+// <style> elements and style attributes, and the // and /* */ comments in its <script> elements, strings kept as they
+// are. Every check gets the page so, and code commented out counts for none of them. Then the page's own files: the
+// stylesheets (a <link> whose rel names stylesheet) and scripts (<script src>) it links by a relative path, then every
+// stylesheet those files and the page's <style> elements reach by a relative @import, and every module the scripts and
+// the page's inline scripts reach by an import, an export from or an import() whose path, in quotes or backquotes,
+// starts with ./ or ../, file after file, each read without its comments too. It leaves out an address on another
+// site, one that starts with /, and anything after ? or #. A file in a folder named vici/ is Vici's own: it is not
+// read, but a link to one that isn't there is named (a link of any rel, a script or an image). Each file is named by
+// its path from the page's folder, without a leading ./. It doesn't open another page of the site, a worker or a
+// frame, or see what a script builds while it runs (a name such as 'vc-' + name, a class a template fills in such as
+// `vc-icon--${icon}`, or a module it imports from a computed path): run it once for each HTML file, and read the
+// scripts' vc- strings for names they put together.
+// Quotes: the byline, writing, guide, exhibit and count checks read attributes in double quotes, as Vici's markup
+// writes them; the other checks also read single quotes. So write a page's attributes in double quotes.
 //
 // What it runs, one line each, in this order:
+//   Vici release                   when the page links a vici/ folder whose dist/tokens.json names a version: fails
+//                                  unless the clone's package.json names the same, so the page is held to its own
+//                                  release's rules
 //   linked files                   each file the page links or a file imports that isn't there, a file in vici/ too
 //   names from Vici 1.x            each 1.x class, custom property or sprite id (#vc-<icon> in a <use> or after .svg#)
 //                                  the page or one of its own files uses, with what replaces it
-//   names Vici <version> doesn't have  each other vc- class in the page's class attributes or styles, each --vc- custom
-//                                  property its styles declare or anything reads with var(), and each sprite id, that
-//                                  the clone's dist/vici.css lacks: a typo, or a name a replacement made up. vc- and
-//                                  --vc- are Vici's: a page's own class or property under them is reported too. The
-//                                  classes Vici reads without styling them pass: vc-logo, vc-wordmark, vc-byline__label
-//                                  and the live-run dialog's vc-live__key, __research, __forget and __start.
+//   names Vici <version> doesn't have  each other vc- class in the page's class attributes, styles or scripts, each
+//                                  --vc- custom property its styles declare, its scripts write out or anything reads
+//                                  with var(), and each sprite id, that the clone's dist/vici.css lacks: a typo, or a
+//                                  name a replacement made up. A script's whole names count, not one it finishes while
+//                                  it runs. vc- and --vc- are Vici's: a page's own class or property under them is
+//                                  reported too. The classes Vici reads without styling them pass: vc-logo,
+//                                  vc-wordmark, vc-byline__label and the live-run dialog's vc-live__key, __research,
+//                                  __forget and __start; and so does vc-theme, the key the theme is kept under.
 //   byline, writing                on every page
 //   How it works guide             on every page but a website, which --website marks and which has none
 //   AI notice, exhibits, counts    on every page
@@ -52,12 +57,13 @@
 //
 // Output: "✓ <check>" when it passes; "✗ <check>:" followed by each problem on a line of its own, indented four spaces,
 // a problem in one of the page's own files starting with the file's path; "? <check>: …" when the clone can't run the
-// check (it lacks the file or the function, the file fails to load, or the check stops with an error, with the
-// reason), which fails the page too: a "?" means the clone is not the release the page uses. The last line reads
-// PAGE OK, or "<n> check(s) failed".
+// check (it lacks the file or the function, as a clone of another release does, the file fails to load, or the check
+// stops with an error), with the reason, which fails the page too. The last line reads PAGE OK, or "<n> check(s)
+// failed".
 // Exit status: 0 with PAGE OK; 1 when a check failed or couldn't run; 2, with a line on stderr, when no page or more
-// than one is given, the page doesn't exist or is a folder, an option is unknown, --vici or --storage-allow has no
-// value, --website has one, or no clone is found.
+// than one is given, the page doesn't exist, is a folder or is no .html or .htm file, an option is unknown, --vici or
+// --storage-allow has no value, --website has one, or no clone is found. A path in --vici or VICI_DIR is read from
+// the folder the check runs in; the default clone from the page's folder.
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
