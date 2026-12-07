@@ -301,7 +301,7 @@ export function designReference({ tokensCss, css, icons, places, pages }) {
     '',
     '### Colours by theme',
     '',
-    `The ${themed.length} custom properties each theme sets, from \`dist/vici-tokens.css\`: the light theme on \`:root\` and \`[data-theme='light']\`; night when the system prefers dark and the page doesn't name light, and on \`[data-theme='dark']\`. Each value is resolved to its colour, with the primitive it reads in brackets.`,
+    `The ${themed.length} custom properties each theme sets, from \`dist/vici-tokens.css\`: the light theme on \`:root\` and \`[data-theme='light']\`; night when the system prefers dark and the page doesn't name light, and on \`[data-theme='dark']\`; the night values are also always those of the band (\`.vc-band\`, \`.vc-header\`), the brand footer and the guide's header, and \`.vc-surface-inverse\` takes one set or the other (Using Vici, Themes). Each value is resolved to its colour, with the primitive it reads in brackets.`,
     '',
     '| Property | Light | Night |',
     '| --- | --- | --- |',
