@@ -57,6 +57,10 @@
 <h1>Changelog</h1>
 <p>All notable changes to Vici are listed here. Versions follow <a href="https://semver.org/">Semantic Versioning</a>: breaking changes to class names or token names bump the major version.</p>
 <h2 id="unreleased">Unreleased</h2>
+<h3 id="rules-from-the-prototypes-reviews">Rules from the prototypes' reviews</h3>
+<ul>
+<li>From Sovereignty Assessment 2.2.0: a key figure's name means one thing to a stranger (How it works guide, Key figures; prototype brief item 5). 2.1.0's rule that a key figure never contradicts the screen wasn't enough: a second review read &quot;Weakest critical link: level 4 of 4&quot; beside a block at 0 as a contradiction, because &quot;critical&quot; reads as &quot;at risk&quot;. A figure now names the part it covers in words without an everyday second meaning, &quot;Weakest essential block&quot;, and names those parts on its tile, &quot;all 5 essential blocks at level 4&quot;. No check: whether a word has a second meaning takes reading.</li>
+</ul>
 <h3 id="changed">Changed</h3>
 <ul>
 <li>Nothing moves on by itself (How it works guide, Presenting step by step; prototype brief item 5; the vici skill). No step, section, chapter or slide of a page built with Vici opens without a click, a key or a clicker: Play, Pause and Replay that walk the steps, autoplay, countdowns such as &quot;Next in 10 s&quot; and timers that press Next are banned, and the rules that described Play are gone. Rebate Hunter 8's &quot;Playing. Next, step 2 … in 10 s&quot; bar is the pattern: a visitor who looked away came back to another screen, and a presenter raced the page while talking. <code>--vc-step-fill</code> now shows only how far the agent's work on a step has got.</li>
@@ -103,7 +107,7 @@
 <li>The Power BI, Streamlit, Python and Tailwind exports are regenerated: grey with one point by default, ink and paper, the six series and Vici's faces where the tool can use them.</li>
 <li><code>check-tokens</code>, <code>check-fonts</code>, <code>check-render</code>, <code>check-callout</code>, <code>check-docs</code>, <code>check-guide</code> and <code>check-integrations</code> follow the new rules, and none of them is weakened.</li>
 </ul>
-<h3 id="rules-from-the-prototypes-reviews">Rules from the prototypes' reviews</h3>
+<h3 id="rules-from-the-prototypes-reviews-x">Rules from the prototypes' reviews</h3>
 <p>Rules learned from reviews of Victor's prototypes after 1.0.0. They reached 1.x pages through copies of main and are released here: 2.0 keeps each with its check, in the new look. The honeycomb two of them mention went with the hexagons.</p>
 <ul>
 <li>From Sovereignty Assessment 2.1.0: in a simulation the cost tile's label says what its figure is (How it works guide, Key figures; Build a prototype, Key figures; prototype brief item 3). Three cold reads of the prototype, in English and German, took &quot;Session cost ≈ €0.62 for a live run&quot; for money spent at first glance, though each answered that the replay was free once it read the note. The label now reads &quot;A live run would cost&quot; over the estimate, with &quot;this replay: €0&quot; under it, and a live run shows its measured cost under &quot;Session cost&quot;, the figure's name; the example on Build a prototype follows it. <code>keyFigureProblems(html)</code> checks the same words as before.</li>
