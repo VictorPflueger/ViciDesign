@@ -105,7 +105,7 @@ Tokens come in three layers: primitives hold the raw values, semantic tokens giv
 | `--vc-night-6` | `#4d2834` |  |
 | `--vc-night-7` | `#67444e` |  |
 | `--vc-night-8` | `#937178` |  |
-| `--vc-night-highlight` | `#573333` |  |
+| `--vc-night-highlight` | `#622b31` |  |
 | `--vc-night-info` | `#152b46` |  |
 | `--vc-night-success` | `#12311f` |  |
 | `--vc-night-warning` | `#3d2401` |  |
@@ -352,7 +352,7 @@ Tokens come in three layers: primitives hold the raw values, semantic tokens giv
 | `--vc-surface-raised` | `#2d0617` | `{color.night.3}` |
 | `--vc-surface-hover` | `#350f1f` | `{color.night.4}` |
 | `--vc-surface-pressed` | `#3f1927` | `{color.night.5}` |
-| `--vc-surface-selected` | `#573333` | `{color.night.highlight}` |
+| `--vc-surface-selected` | `#622b31` | `{color.night.highlight}` |
 | `--vc-surface-inverse` | `#f3eceb` | `{color.neutral.100}` |
 | `--vc-scrim` | `#090103` | `{color.night.0}` |
 | `--vc-text` | `#faf5f5` | `{color.neutral.50}` |
@@ -377,7 +377,7 @@ Tokens come in three layers: primitives hold the raw values, semantic tokens giv
 | `--vc-on-band` | `#faf5f5` | `{color.neutral.50}` |
 | `--vc-on-band-muted` | `#d6c9c6` | `{color.neutral.300}` |
 | `--vc-point` | `#f2bdb8` | `{color.merlot.300}` |
-| `--vc-highlight` | `#573333` | `{color.night.highlight}` |
+| `--vc-highlight` | `#622b31` | `{color.night.highlight}` |
 | `--vc-marker` | `#c77d74` | `{color.merlot.500}` |
 | `--vc-info-bg` | `#152b46` | `{color.night.info}` |
 | `--vc-info-border` | `#2f6197` | `{color.blue.700}` |

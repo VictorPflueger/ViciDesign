@@ -35,7 +35,7 @@ Two roses come from Vertex's goal node, and each has one job.
 <button type="button" class="vc-button vc-attention">Approve the merge</button>
 ```
 
-Neither rose fills a button, a card or a panel: a pressed control fills with ink. The highlighter is a hard-edged band behind the line, drawn as a background gradient, the one gradient in Vici that colours words. It prints, and in a Windows contrast theme it becomes the system's mark colour. In the dark theme it deepens to `#573333` behind light words.
+Neither rose fills a button, a card or a panel: a pressed control fills with ink. The highlighter is a hard-edged band behind the line, drawn as a background gradient, the one gradient in Vici that colours words. It prints, and in a Windows contrast theme it becomes the system's mark colour. In the dark theme it deepens to `#622b31` behind light words.
 
 ## Palette
 
@@ -85,7 +85,7 @@ Dark-theme grounds: night.1 is dark paper (#13060b), night.2 the band (#250010)
 
 Tints for the dark theme's highlighter and status grounds
 
-highlight `#573333`, info `#152b46`, success `#12311f`, warning `#3d2401`, danger `#451c18`
+highlight `#622b31`, info `#152b46`, success `#12311f`, warning `#3d2401`, danger `#451c18`
 
 ## Colour coding
 
@@ -144,7 +144,7 @@ Danger has to read as danger at a glance, so nothing else may look like it, and 
 | `danger-solid` `info-solid` | 0.08 | 0.202 | 0.236 |
 | `warning-solid` `success-solid` | 0.08 | 0.563 | 0.087 |
 | `info-solid` `success-solid` | 0.08 | 0.222 | 0.096 |
-| `surface-selected` `danger-bg` | 0.04 | 0.067 | 0.081 |
+| `surface-selected` `danger-bg` | 0.04 | 0.067 | 0.084 |
 | `point` `danger-text` | 0.06 | 0.084 | 0.069 |
 | Lightness of `danger-solid` and `success-solid` | 0.08 | 0.186 | 0.217 |
 
@@ -171,7 +171,7 @@ Components never read a ramp directly. They read semantic tokens, which point to
 | `--vc-surface-raised` | Menus, dialogs, toasts | `#ffffff` | `#2d0617` |
 | `--vc-surface-hover` | Hover state of neutral items | `#faf5f5` | `#350f1f` |
 | `--vc-surface-pressed` | Pressed state of neutral items | `#f3eceb` | `#3f1927` |
-| `--vc-surface-selected` | Selected rows and items | `#f3cfc9` | `#573333` |
+| `--vc-surface-selected` | Selected rows and items | `#f3cfc9` | `#622b31` |
 | `--vc-surface-inverse` | Tooltips and inverted chips | `#250010` | `#f3eceb` |
 | `--vc-scrim` | Dialog backdrop (used at 55%) | `#250010` | `#090103` |
 
@@ -215,7 +215,7 @@ Components never read a ramp directly. They read semantic tokens, which point to
 | `--vc-on-band` | Text and icons on the band | `#faf5f5` | `#faf5f5` |
 | `--vc-on-band-muted` | Quieter text on the band | `#d6c9c6` | `#d6c9c6` |
 | `--vc-point` | The one marked datum in an exhibit, and its value | `#5c1230` | `#f2bdb8` |
-| `--vc-highlight` | The highlighter on words and the current row | `#f3cfc9` | `#573333` |
+| `--vc-highlight` | The highlighter on words and the current row | `#f3cfc9` | `#622b31` |
 | `--vc-marker` | Vertex's goal node: the tracker's underline | `#c77d74` | `#c77d74` |
 
 ### Component helpers
@@ -244,7 +244,7 @@ Text needs 4.5:1 against its ground; large text and the edges of controls, focus
 | `text-subtle` on `surface` | Aa 5.85:1 AA | Aa 8.25:1 AAA |
 | `text-link` on `bg` | Aa 7.91:1 AAA | Aa 13.77:1 AAA |
 | `on-accent` on `accent` | Aa 19.33:1 AAA | Aa 17.90:1 AAA |
-| `text` on `highlight` | Aa 13.42:1 AAA | Aa 10.09:1 AAA |
+| `text` on `highlight` | Aa 13.42:1 AAA | Aa 10.18:1 AAA |
 | `on-band` on `band` | Aa 17.90:1 AAA | Aa 17.90:1 AAA |
 | `point` on `bg` | Aa 13.26:1 AAA | Aa 12.04:1 AAA |
 | `accent-text` on `surface` | Aa 13.26:1 AAA | Aa 12.04:1 AAA |

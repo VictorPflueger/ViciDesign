@@ -126,6 +126,10 @@
   min-width: 0;
 }
 .doc--wide { --doc-article-max: 62rem; }
+/* Running text keeps a measure of about 68 characters, inside an article that is wider for its tables and demos. */
+.doc-article > :is(p, ul, ol:not([class]), dl, blockquote) { max-width: 68ch; }
+/* Code in the docs wraps rather than scroll, so a long command or address shows whole; Copy still copies it as written. */
+.doc-article .vc-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* From 1200 px the article and On this page sit side by side as one group, centred in the main column
    (.doc-main's justify-content). The article's column stops at its reading width, so extra space goes around
@@ -191,7 +195,7 @@
   margin-bottom: var(--vc-space-4);
 }
 .doc-hero { margin-bottom: var(--vc-space-10); }
-.doc-hero .vc-lead { max-width: 44rem; margin: 0; }
+.doc-hero .vc-lead { max-width: 68ch; margin: 0; }
 .doc-article > h2 {
   margin-top: var(--vc-space-16);
   padding-top: var(--vc-space-6);
@@ -211,7 +215,7 @@
 .doc-article > p,
 .doc-article > ul,
 .doc-article > ol,
-.doc-section > p { max-width: 44rem; }
+.doc-section > p { max-width: 68ch; }
 .doc-article p { line-height: var(--vc-leading-relaxed); }
 .doc-article > p code,
 .doc-article li code { font-size: max(0.86em, var(--vc-font-size-xs)); }
@@ -255,7 +259,7 @@
   font-size: var(--vc-font-size-md);
   font-variant-numeric: tabular-nums;
 }
-.doc-steps p { margin: 0; max-width: 44rem; }
+.doc-steps p { margin: 0; max-width: 68ch; }
 @media (max-width: 40rem) { .doc-steps > li { grid-template-columns: minmax(0, 1fr); } }
 /* Steps that carry code (Move from 1.x): the name over what to do, so a command keeps the column's whole width. */
 .doc-steps--stacked > li { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-3); }
@@ -888,10 +892,12 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 /* ---------------------------------------------------------------- home */
 /* The home page is an exhibit page in the article's wide column: the claim with its marked words, the lede and two
    actions, then the starters and the parts as numbered exhibits. */
-.doc-home-cover { padding-block: var(--vc-space-6) var(--vc-space-4); }
+.doc-home-cover { padding-block: 0 var(--vc-space-4); }
+/* The starters follow the cover closely, so Exhibit 1's point is in view on a projector's 1280 × 720. */
+.doc-home-cover + h2 { margin-top: var(--vc-space-8); }
 .doc-home-cover .vc-claim { margin: 0 0 var(--vc-space-5); }
-.doc-home-cover .vc-lead { max-width: 44rem; margin: 0; }
-.doc-home-actions { display: flex; flex-wrap: wrap; gap: var(--vc-space-3); margin: var(--vc-space-8) 0 0; }
+.doc-home-cover .vc-lead { max-width: 68ch; margin: 0; }
+.doc-home-actions { display: flex; flex-wrap: wrap; gap: var(--vc-space-3); margin: var(--vc-space-6) 0 0; }
 .doc-article > .vc-exhibit { margin-block: var(--vc-space-6) var(--vc-space-4); }
 /* Classes A–Z: a letter strip of 40 px targets under the lead; names as text, not chips, a block's own row in ink
    and its modifiers and parts set in under it, the block's name greyed. */
@@ -914,6 +920,30 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 
 /* class names in a table cell read as a list of names, without a chip around each */
 .doc-parts td code { display: inline; padding: 0; border: 0; background: none; }
+/* On a phone each family is a block, as in the starters' exhibit: its name and count on one line, its classes under them. */
+@media (max-width: 40rem) {
+  .doc-parts table,
+  .doc-parts :is(tbody, tfoot) { display: block; min-width: 0; }
+  .doc-parts thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .doc-parts :is(tbody, tfoot) tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--vc-space-1) var(--vc-space-4);
+    padding: var(--vc-space-3);
+    border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+  }
+  .doc-parts tbody tr.is-point { background: var(--vc-highlight); }
+  .doc-parts :is(tbody, tfoot) :is(th, td) { display: block; padding: 0; border: 0; }
+  .doc-parts :is(tbody, tfoot) td:not(.vc-num) { grid-row: 2; grid-column: 1 / -1; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+  .doc-parts :is(tbody, tfoot) td.vc-num { grid-row: 1; grid-column: 2; }
+}
 
 /* Layout's 12-column demo: each child a grey cell naming its span */
 .doc-span-grid { --vc-grid-gap: var(--vc-space-2); }

@@ -64,7 +64,7 @@ The light theme reads like paper: white, merlot ink, warm grey rules and one ros
 | Ink | `--vc-text` | `#250010` | `#faf5f5` |
 | The band | `--vc-band` | `#250010` | `#250010` |
 | The point | `--vc-point` | `#5c1230` | `#f2bdb8` |
-| The highlighter | `--vc-highlight` | `#f3cfc9` | `#573333` |
+| The highlighter | `--vc-highlight` | `#f3cfc9` | `#622b31` |
 | The marker | `--vc-marker` | `#c77d74` | `#c77d74` |
 
 Every role, with its contrast in both themes, is on [Colour, Semantic tokens](guidelines-colour.md#semantic-tokens).

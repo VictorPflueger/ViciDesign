@@ -33,7 +33,7 @@ Every token is referred to by **semantic role**, not by its hex value. Type refe
 | `rule` | Hairline borders | `#e7ddda` (`border-subtle`) | `#3f1927` (`border-subtle`) |
 | `rule-solid` | Stronger borders, baselines | `#d6c9c6` (`border`) | `#4d2834` (`border`) |
 | `accent` | Focal / 1–2 max per diagram | `#5c1230` (`point`, merlot 800) | `#f2bdb8` (`point`) |
-| `accent-tint` | Fill for accent-bordered boxes | `#f3cfc9` (`highlight`, the highlighter) | `#573333` (`highlight`) |
+| `accent-tint` | Fill for accent-bordered boxes | `#f3cfc9` (`highlight`, the highlighter) | `#622b31` (`highlight`) |
 | `link` | HTTP/API calls, external arrows | `#8f2f42` (`text-link`, merlot 700) | `#f3cfc9` (`text-link`) |
 
 > **Brand palette source:** Vici's semantic tokens, light and dark, as `dist/tokens.json` holds them. The accent is the point, never the rose marker `#c77d74`: the marker reads about 3:1 on paper, too faint for a label, so in a diagram it is only a mark (the band's underline in Vici). `accent-tint` is the highlighter, opaque: a focal box sits under it as a marked figure does in an exhibit. The band itself is merlot `#250010` in both themes, with `#faf5f5` on it.

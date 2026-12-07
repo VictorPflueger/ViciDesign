@@ -229,7 +229,20 @@
 
   // Copy feedback, once vici.js reports the result: copy buttons say Copied or Copy failed for a moment, with the
   // icon to match, then return to their own label; swatches and icons confirm with a toast.
+  // A polite live region says the result too, as a changed button name alone isn't announced everywhere.
+  var copyStatus = null;
+  function announce(text) {
+    if (!copyStatus) {
+      copyStatus = document.createElement('p');
+      copyStatus.className = 'vc-visually-hidden';
+      copyStatus.setAttribute('role', 'status');
+      document.body.appendChild(copyStatus);
+    }
+    copyStatus.textContent = '';
+    window.setTimeout(function () { copyStatus.textContent = text; }, 50);
+  }
   function showCopied(btn, ok) {
+    announce(ok ? 'Copied' : 'Copy failed: your browser blocked the clipboard.');
     var icon = btn.querySelector('.vc-icon');
     var label = btn.lastChild;
     if (!label || label.nodeType !== 3) return;

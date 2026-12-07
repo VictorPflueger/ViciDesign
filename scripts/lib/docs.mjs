@@ -658,15 +658,20 @@ ${rows}
       const rows = families.map((page) => {
         const list = blocks(page);
         const shown = list.slice(0, 5).map((c) => `<code>${c}</code>`).join(', ');
-        return `<tr><th scope="row"><a href="{{root}}${page.path}">${esc(page.meta.title)}</a></th><td>${shown}${list.length > 5 ? ` and ${list.length - 5} more` : ''}</td><td class="vc-num">${list.length}</td></tr>`;
+        // the point: Exhibits, the family 2.0 brought, as the caption says
+        const point = page.path === 'components/exhibits.html' ? ' class="is-point"' : '';
+        return `<tr role="row"${point}><th scope="row" role="rowheader"><a href="{{root}}${page.path}">${esc(page.meta.title)}</a></th><td role="cell">${shown}${list.length > 5 ? ` and ${list.length - 5} more` : ''}</td><td role="cell" class="vc-num">${list.length}</td></tr>`;
       });
       const total = families.reduce((sum, page) => sum + blocks(page).length, 0);
-      return `<figure class="vc-exhibit">
-  <figcaption><span class="vc-exhibit__no">Exhibit ${esc(n.trim() || '1')}</span> ${families.length} families of parts, each on a page of its own</figcaption>
-  <div class="vc-table-wrap"><table class="vc-table doc-parts">
-    <thead><tr><th scope="col">Family</th><th scope="col">Its blocks, the most shown first</th><th scope="col" class="vc-num">Blocks</th></tr></thead>
-    <tbody>${rows.join('')}</tbody>
-    <tfoot><tr><th scope="row">All</th><td>Every class, its modifiers and parts included, on <a href="{{root}}components/classes.html">Classes A–Z</a></td><td class="vc-num">${total}</td></tr></tfoot>
+      // On a phone each row becomes a block (docs.css): the family and its count on one line, its classes under them,
+      // so the table names its roles itself, as the starters' exhibit does.
+      if (!families.some((p) => p.path === 'components/exhibits.html')) throw new Error('@parts-exhibit: no Exhibits page to mark as the point');
+      return `<figure class="vc-exhibit doc-parts">
+  <figcaption><span class="vc-exhibit__no">Exhibit ${esc(n.trim() || '1')}</span> ${families.length} families of parts, each on a page of its own; Exhibits is new in 2.0</figcaption>
+  <div class="vc-table-wrap"><table class="vc-table" role="table">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Family</th><th scope="col" role="columnheader">Its main classes, the most used first</th><th scope="col" role="columnheader" class="vc-num">Classes</th></tr></thead>
+    <tbody role="rowgroup">${rows.join('')}</tbody>
+    <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">All</th><td role="cell">Every class, its modifiers and parts included, on <a href="{{root}}components/classes.html">Classes A–Z</a></td><td role="cell" class="vc-num">${total}</td></tr></tfoot>
   </table></div>
   <p class="vc-exhibit__source">Source: <code>dist/vici.css</code>, each block counted on the page that shows it most.</p>
 </figure>`;
