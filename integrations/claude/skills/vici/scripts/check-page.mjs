@@ -9,7 +9,10 @@
 //
 // What it reads. The page, an .html or .htm file, without its comments: its HTML comments, the /* */ comments in its
 // <style> elements and style attributes, and the // and /* */ comments in its <script> elements, strings kept as they
-// are. Every check gets the page so, and code commented out counts for none of them. Then the page's own files: the
+// are. Every check gets the page so, and code commented out counts for none of them. The checks that read markup (the
+// byline, writing, guide, exhibits, counts and the parts, and what finds a part) also leave out the code of its inline
+// scripts, so a template in one is no markup; the names, storage, policy and AI notice checks read it. What a script
+// writes into the page while it runs is read by none of them. Then the page's own files: the
 // stylesheets (a <link> whose rel names stylesheet) and scripts (<script src>) it links by a relative path, then every
 // stylesheet those files and the page's <style> elements reach by a relative @import, and every module the scripts and
 // the page's inline scripts reach by an import, an export from or an import() whose path, in quotes or backquotes,
@@ -27,7 +30,8 @@
 //   Vici release                   when the page links a vici/ folder whose dist/tokens.json names a version: fails
 //                                  unless the clone's package.json names the same, so the page is held to its own
 //                                  release's rules
-//   linked files                   each file the page links or a file imports that isn't there, a file in vici/ too
+//   linked files                   each file the page links or a file imports that isn't there, or is a folder; a file
+//                                  in vici/ too
 //   names from Vici 1.x            each 1.x class, custom property or sprite id (#vc-<icon> in a <use> or after .svg#)
 //                                  the page or one of its own files uses, with what replaces it
 //   names Vici <version> doesn't have  each other vc- class in the page's class attributes, styles or scripts, each
@@ -103,12 +107,21 @@ if (!existsSync(join(clone, 'scripts/lib/byline.mjs'))) {
 // Every check reads the page without its comments, so code commented out during a move counts for none of them: its
 // HTML comments, the comments in its <style> elements and style attributes (/* */) and in its <script> elements
 // (// and /* */), strings kept as they are. The page's own files are read the same way (follow(), below).
+// A slash opens a regular expression where an expression starts: at the start, after one of these characters, or
+// after a keyword such as return or typeof, as the storage check reads it (scripts/lib/storage.mjs).
+const REGEX_AFTER = /(?:^|[(,=:[!&|?{};+\-*%<>~^]|\breturn|\btypeof|\bcase|\bdo|\belse|\bin|\bof|\bvoid|\bdelete|\bnew|\bthrow|\byield|\bawait)\s*$/;
+// Only the end of the code kept so far decides, so a long script isn't read again for every slash.
+const startsExpression = (code) => { const t = code.trimEnd(); return REGEX_AFTER.test(t.length > 64 ? ` ${t.slice(-64)}` : t); };
 const cssCode = (text) => text.replace(/\/\*[\s\S]*?\*\//g, ' ');
 const markup = readFileSync(page, 'utf8')
   .replace(/<!--[\s\S]*?-->/g, ' ')
   .replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, open, code, close) => open + jsCode(code) + close)
   .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, open, code, close) => open + cssCode(code) + close)
   .replace(/(\sstyle\s*=\s*)(["'])([\s\S]*?)\2/gi, (m, pre, quote, code) => pre + quote + cssCode(code) + quote);
+// What the page's scripts write while it runs is no markup: the checks that read markup (byline, writing, guide,
+// exhibits, counts and the parts) get the page with the code of its inline scripts left out, so a template in one
+// counts for none of them. The names, storage, policy and AI notice checks read the scripts too.
+const markupOnly = markup.replace(/(<script\b[^>]*>)[\s\S]*?(<\/script>)/gi, '$1 $2');
 const version = (() => { try { return JSON.parse(readFileSync(join(clone, 'package.json'), 'utf8')).version; } catch { return null; } })();
 
 // The page's own stylesheets and scripts: linked by a relative path, not from another site or from a vici/ folder,
@@ -122,16 +135,15 @@ const named = (path) => relative(pageDir, path).split(sep).join('/');
 /** A script's code with its comments blanked: strings, template literals and regular expressions are kept as they are. */
 function jsCode(text) {
   let out = '';
-  let last = ''; // the last character of code kept that isn't white space
   for (let i = 0; i < text.length;) {
     const c = text[i];
     const n = text[i + 1];
     if (c === '/' && n === '/') { const end = text.indexOf('\n', i); i = end < 0 ? text.length : end; continue; }
     if (c === '/' && n === '*') { const end = text.indexOf('*/', i + 2); i = end < 0 ? text.length : end + 2; out += ' '; continue; }
     const quote = c === '"' || c === "'" || c === '`';
-    // A slash where an expression starts opens a regular expression, which may hold a quote.
-    const regex = c === '/' && (last === '' || '(,=:[!&|?{};+-*%<>~^'.includes(last));
-    if (!quote && !regex) { out += c; if (!/\s/.test(c)) last = c; i++; continue; }
+    // A regular expression may hold a quote, which then opens no string.
+    const regex = c === '/' && startsExpression(out);
+    if (!quote && !regex) { out += c; i++; continue; }
     let j = i + 1;
     for (let inClass = false; j < text.length; j++) {
       if (text[j] === '\\') { j++; continue; }
@@ -140,8 +152,9 @@ function jsCode(text) {
       else if (regex && text[j] === ']') inClass = false;
       else if (text[j] === c && !inClass) break;
     }
+    // A string or a regular expression is an operand, so a slash after it divides: it ends in a quote or a slash and
+    // its flags, none of which REGEX_AFTER takes.
     out += text.slice(i, j + 1);
-    last = c; // a string or a regular expression is an operand: a slash after it divides
     i = j + 1;
   }
   return out;
@@ -158,6 +171,7 @@ function follow(src, from, by) {
   if (seen.has(path)) return;
   seen.add(path);
   if (!existsSync(path)) { missingFiles.push(`${named(path)}: ${by}, but there is no such file`); return; }
+  if (statSync(path).isDirectory()) { missingFiles.push(`${named(path)}: ${by}, but it is a folder`); return; }
   const text = readFileSync(path, 'utf8');
   const css = /\.css$/i.test(path);
   // Read without its comments, as the page is.
@@ -184,14 +198,15 @@ for (const m of markup.matchAll(/<(link|script|img|source)\b[^>]*>/gi)) {
   if (!existsSync(path)) missingFiles.push(`${named(path)}: the page links it, but Vici's folder has no such file (Move from 1.x lists the files 2.0 renamed or dropped)`);
 }
 
-// The vc- classes in the page's class attributes, in double or single quotes.
-const classes = [...markup.matchAll(/(?<![\w-])class\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].flatMap((m) => (m[1] ?? m[2]).split(/\s+/));
+// The vc- classes in the page's class attributes, in double or single quotes, outside its scripts.
+const classes = [...markupOnly.matchAll(/(?<![\w-])class\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].flatMap((m) => (m[1] ?? m[2]).split(/\s+/));
 const holds = (part) => classes.some((c) => c === part || c.startsWith(`${part}__`) || c.startsWith(`${part}--`));
 // The policy check's own rule (policiesOf() in policy.mjs): http-equiv in matching quotes or none.
 const hasPolicy = /<meta\b[^>]*http-equiv\s*=\s*(["']?)Content-Security-Policy\1(?=[\s/>])/i.test(markup);
 
 // Each check reads the page, and some the files it links: [name, file, function, applies?, run(check)].
 const onPage = (check) => check(markup);
+const onMarkup = (check) => check(markupOnly);
 const withFiles = (check) => [...check(markup), ...ownFiles.flatMap((f) => check(f.html).map((p) => `${f.src}: ${p}`))];
 let stylesheet = null;
 const CHECKS = [
@@ -201,28 +216,28 @@ const CHECKS = [
     if (stylesheet === null) throw new Error('this clone has no dist/vici.css');
     return [...check(markup, stylesheet), ...ownFiles.flatMap((f) => check(f.html, stylesheet).map((p) => `${f.src}: ${p}`))];
   }],
-  ['byline', 'byline.mjs', 'bylineProblems', true, onPage],
-  ['writing', 'writing.mjs', 'writingProblems', true, onPage],
+  ['byline', 'byline.mjs', 'bylineProblems', true, onMarkup],
+  ['writing', 'writing.mjs', 'writingProblems', true, onMarkup],
   ['How it works guide', 'guide.mjs', 'guideProblems', !website, (check) => [
-    ...check(markup),
+    ...check(markupOnly),
     // The attribute itself: a header button's data-vc-guide-open is no guide.
-    ...(/\sdata-vc-guide(?![\w-])/.test(markup) ? [] : ['the page has no How it works guide (data-vc-guide): a prototype, demo, challenge or showcase adds one; only a website passes --website']),
+    ...(/\sdata-vc-guide(?![\w-])/.test(markupOnly) ? [] : ['the page has no How it works guide (data-vc-guide): a prototype, demo, challenge or showcase adds one; only a website passes --website']),
   ]],
   ['AI notice', 'ai.mjs', 'aiNoticeProblems', true, onPage],
-  ['exhibits', 'exhibit.mjs', 'exhibitProblems', true, onPage],
-  ['counts', 'counts.mjs', 'countProblems', true, onPage],
+  ['exhibits', 'exhibit.mjs', 'exhibitProblems', true, onMarkup],
+  ['counts', 'counts.mjs', 'countProblems', true, onMarkup],
   ['storage', 'storage.mjs', 'storageProblems', !website, (check) => check(
     { [basename(page)]: markup, ...Object.fromEntries(ownFiles.filter((f) => !f.css).map((f) => [f.src, f.code])) },
     { allow: storageAllow },
   )],
   ['security policy', 'policy.mjs', 'policyProblems', hasPolicy, onPage],
-  ['risk matrix', 'risk.mjs', 'riskMatrixProblems', holds('vc-risk'), onPage],
-  ['horizon strip', 'horizon.mjs', 'horizonProblems', holds('vc-horizon'), onPage],
-  ['framework view', 'framework.mjs', 'frameworkProblems', holds('vc-framework'), onPage],
-  ['ring', 'ring.mjs', 'ringProblems', holds('vc-ring'), onPage],
-  ['live-run dialog', 'live.mjs', 'liveDialogProblems', holds('vc-live'), onPage],
-  ['drop zone', 'dropzone.mjs', 'dropzoneProblems', holds('vc-dropzone'), onPage],
-  ['report', 'report.mjs', 'reportProblems', holds('vc-report'), onPage],
+  ['risk matrix', 'risk.mjs', 'riskMatrixProblems', holds('vc-risk'), onMarkup],
+  ['horizon strip', 'horizon.mjs', 'horizonProblems', holds('vc-horizon'), onMarkup],
+  ['framework view', 'framework.mjs', 'frameworkProblems', holds('vc-framework'), onMarkup],
+  ['ring', 'ring.mjs', 'ringProblems', holds('vc-ring'), onMarkup],
+  ['live-run dialog', 'live.mjs', 'liveDialogProblems', holds('vc-live'), onMarkup],
+  ['drop zone', 'dropzone.mjs', 'dropzoneProblems', holds('vc-dropzone'), onMarkup],
+  ['report', 'report.mjs', 'reportProblems', holds('vc-report'), onMarkup],
 ];
 
 // The release of the page's own copy of Vici: the version in dist/tokens.json of the vici/ folder its first link into

@@ -528,7 +528,8 @@ for (const f of [`${SKILL_DIR}/SKILL.md`, `${PLUGIN_DIR}/README.md`].filter((x) 
 // matches a file with or without a leading ./; and a page in a subfolder leaves ../vici/ and commented-out links
 // unread and names a missing linked file on a line of its own. Every check reads the page without its comments, a
 // class a template builds is no name, options and pages are checked, imports in comments are no imports, and a file
-// missing from vici/ is named (Task 22, EGM round 4).
+// missing from vici/ is named (Task 22, EGM round 4). A template in an inline script is no markup, and a regular
+// expression after a keyword such as return is one (round 6).
 let checkPageRuns = 0;
 {
   const script = join(ROOT, SKILL_DIR, 'scripts/check-page.mjs');
@@ -708,6 +709,28 @@ ${byline}</body></html>`);
     // A page is an HTML file: anything else stops with status 2 instead of being read as a script (skill-5-21).
     writeFileSync(join(dir, 'notes.txt'), 'localStorage is never used here.\n');
     expect('a page that is no HTML file does not stop with status 2', run([join(dir, 'notes.txt'), '--vici', ROOT]), (r) => r.status === 2 && /HTML/.test(r.err));
+    // Task 22, EGM round 6. What a page's script writes while it runs is no markup: a template in an inline script
+    // is read by none of the checks that read markup, so its part's check doesn't run on it and its title on a list
+    // item fails no writing rule (skill-6-2). The names checks still read the script.
+    writeFileSync(join(dir, 'templates.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Templates</title></head><body><main><p>A page.</p><div id="areas"></div></main>
+<script>const areas = [{ status: 'watch', name: 'Cost', source: 'ai' }];
+document.getElementById('areas').innerHTML = areas.map((area) => \`<div class="vc-framework"><section class="vc-framework__area" data-status="\${area.status}" data-source="\${area.source}"><li class="vc-item" title="\${area.name}">\${area.name}</li></section></div>\`).join('');
+document.body.classList.add('vc-tile');</script></body></html>`);
+    expect('a template in an inline script is read as markup by the part and writing checks, or its names go unread', run([join(dir, 'templates.html'), '--vici', ROOT, '--website']),
+      (r) => !/framework view/.test(r.out) && /^✓ writing$/m.test(r.out) && /^ {4}uses \.vc-tile from 1\.x/m.test(r.out));
+    // A regular expression after return, typeof or another keyword is read as one, as the storage check reads it, so
+    // a quote inside it opens no string and a name in the comment after it counts for nothing (skill-6-20).
+    writeFileSync(join(dir, 'keyword.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Keyword</title>
+<script src="keyword.js" defer></script></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'keyword.js'), "function quoted(s) { return /'/.test(s); }\n// document.body.classList.add('vc-tile');\nconst kind = typeof /\"/;\n");
+    expect('a name in a comment after a regular expression that follows return counts as a use', run([join(dir, 'keyword.html'), '--vici', ROOT, '--website']),
+      (r) => /^✓ names from Vici 1\.x$/m.test(r.out) && /^✓ names Vici [\w.]+ doesn't have$/m.test(r.out));
+    // A link that leads to a folder is named under linked files, and the run still ends on its count (skill-5-24, skill-6-19).
+    mkdirSync(join(dir, 'styles'), { recursive: true });
+    writeFileSync(join(dir, 'folderlink.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Folder link</title>
+<link rel="stylesheet" href="styles/"></head><body><main><p>A page.</p></main></body></html>`);
+    expect('a link to a folder stops the script, or goes unnamed', run([join(dir, 'folderlink.html'), '--vici', ROOT, '--website']),
+      (r) => r.status === 1 && !r.err && /^✗ linked files:\n {4}styles: the page links it, but it is a folder$/m.test(r.out) && /check\(s\) failed$/.test(r.out.trim()));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -747,6 +770,6 @@ console.log(`${redirects.length} moved addresses keep a redirect page to their s
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
 console.log(`llms.txt, the prototype brief, the Vici skill and DESIGN.md: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
-console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too) and in what they @import and import, names a class, custom property or sprite id the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file (a leading ./ either way), leaves ../vici/ and commented-out links unread and names a missing linked file on its own line, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page, a --vici without its path, an unknown option, a second page or a folder, says in a line when the clone lacks a check, reads the page without its comments (markup, a byline and a guide in one count for nothing, a button's data-vc-guide-open is no guide), leaves a class a template builds alone, follows no import in a comment but a backquoted import(), and names a missing file in vici/ without reading the files there.`);
+console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too) and in what they @import and import, names a class, custom property or sprite id the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file (a leading ./ either way), leaves ../vici/ and commented-out links unread and names a missing linked file on its own line, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page, a --vici without its path, an unknown option, a second page or a folder, says in a line when the clone lacks a check, reads the page without its comments (markup, a byline and a guide in one count for nothing, a button's data-vc-guide-open is no guide), leaves a class a template builds alone, follows no import in a comment but a backquoted import(), names a missing file in vici/ without reading the files there, reads no template in an inline script as markup, and takes a regular expression after return for one.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');
