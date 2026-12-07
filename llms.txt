@@ -11,6 +11,8 @@ Every page built with Vici keeps these:
 
 To build a prototype, demo, challenge or showcase, read the brief first: https://victorpflueger.github.io/ViciDesign/start/prototype-brief.md
 
+For a Claude project that designs and builds with Vici, the project instructions say which skill leads each phase: https://victorpflueger.github.io/ViciDesign/start/project-instructions.md
+
 ## Get Vici
 
 In a terminal, in an empty folder for the page:
@@ -34,7 +36,7 @@ Each starter is a whole page. From a clone of the repository beside your page, t
 
 - [Getting started](https://victorpflueger.github.io/ViciDesign/start/getting-started.html): Copy a starter, put Vici beside it in a vici/ folder, open it and replace its content. Or add Vici to a page you already have.
 - [Starters](https://victorpflueger.github.io/ViciDesign/start/starters.html): Four whole pages to start from: an app prototype, a demo of figures, a blank prototype under a strict security policy and a personal website. What each holds, and what to keep and what to replace.
-- [Build a prototype](https://victorpflueger.github.io/ViciDesign/start/prototypes.html): The brief for an agent that builds a prototype, demo, challenge or showcase for Victor, and the rules behind it: who it is for, the byline, the talk track, key figures, the screen as an exhibit from top to bottom, what is never kept, the partner review and the checks.
+- [Build a prototype](https://victorpflueger.github.io/ViciDesign/start/prototypes.html): The brief for an agent that builds a prototype, demo, challenge or showcase for Victor, the instructions for a Claude project that builds with Vici, and the rules behind them: who it is for, the byline, the talk track, key figures, the screen as an exhibit from top to bottom, what is never kept, the partner review and the checks.
 - [Theming](https://victorpflueger.github.io/ViciDesign/start/theming.html): Light and dark themes, the theme toggle, theme islands such as the band, and how to override tokens without fighting the cascade.
 - [Integrations](https://victorpflueger.github.io/ViciDesign/start/integrations.html): Vici's palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, generated from the same tokens, grey with one point; and the vici plugin, which teaches Claude to build with Vici.
 - [Token reference](https://victorpflueger.github.io/ViciDesign/start/tokens.html): Every design token as a CSS custom property with its value, generated from src/tokens/tokens.json at build time: primitives, the two themes and the component values.

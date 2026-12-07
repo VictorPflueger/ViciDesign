@@ -33,6 +33,7 @@ export function renderLlms({ docsUrl, version, repo, sections, pages, starters, 
   out.push('- A prototype, demo, challenge or showcase opens with its How it works guide.');
   out.push('- Class names start with `vc-`, custom properties with `--vc-`.', '');
   out.push(`To build a prototype, demo, challenge or showcase, read the brief first: ${url('start/prototype-brief.md')}`, '');
+  out.push(`For a Claude project that designs and builds with Vici, the project instructions say which skill leads each phase: ${url('start/project-instructions.md')}`, '');
 
   out.push('## Get Vici', '');
   out.push('In a terminal, in an empty folder for the page:', '');

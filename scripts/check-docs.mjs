@@ -93,7 +93,7 @@ const REQUIRED = {
   'components/report.html': ['pages', 'printing', 'file', 'content', 'check'],
   'components/guide.html': ['title-pattern', 'chapters', 'copy-rules', 'content-format', 'german-example', 'behaviour', 'opening', 'presenting', 'key-figures', 'check'],
   // What every prototype, demo and tech showcase needs, with the agent brief.
-  'start/prototypes.html': ['agent-brief', 'audience', 'three-things', 'key-figures', 'page-structure', 'partner-review', 'before-you-share'],
+  'start/prototypes.html': ['agent-brief', 'claude-project', 'audience', 'three-things', 'key-figures', 'page-structure', 'partner-review', 'before-you-share'],
   // The sections the How it works guide is built from.
   'components/actions.html': ['button', 'icon-button', 'link', 'segmented-control', 'attention'],
   'components/overlays.html': ['dialog', 'drawer', 'live-run', 'menu', 'popover', 'tooltip'],
@@ -458,7 +458,7 @@ function agentTextProblems(f, text, { ids = idsOf, exists = (rel) => existsSync(
 }
 // The Vici skill (integrations/claude/skills/vici/SKILL.md) and DESIGN.md, the design contract agents and tools read,
 // are held to the same rule as llms.txt and the brief.
-const agentFiles = ['llms.txt', 'start/prototype-brief.md', `${SKILL_DIR}/SKILL.md`, 'DESIGN.md'];
+const agentFiles = ['llms.txt', 'start/prototype-brief.md', 'start/project-instructions.md', `${SKILL_DIR}/SKILL.md`, 'DESIGN.md'];
 let agentLinks = 0;
 for (const f of agentFiles) {
   if (!existsSync(join(ROOT, f))) { failures.push(`${f} is missing`); continue; }
@@ -769,7 +769,7 @@ console.log(`The move from 1.x: the ${NAMES_1X.classes.length} classes, ${NAMES_
 console.log(`${redirects.length} moved addresses keep a redirect page to their successor (3 planted mistakes caught first), and no page links to one.`);
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
-console.log(`llms.txt, the prototype brief, the Vici skill and DESIGN.md: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
+console.log(`llms.txt, the prototype brief, the project instructions, the Vici skill and DESIGN.md: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
 console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too) and in what they @import and import, names a class, custom property or sprite id the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file (a leading ./ either way), leaves ../vici/ and commented-out links unread and names a missing linked file on its own line, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page, a --vici without its path, an unknown option, a second page or a folder, says in a line when the clone lacks a check, reads the page without its comments (markup, a byline and a guide in one count for nothing, a button's data-vc-guide-open is no guide), leaves a class a template builds alone, follows no import in a comment but a backquoted import(), names a missing file in vici/ without reading the files there, reads no template in an inline script as markup, and takes a regular expression after return for one.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');
