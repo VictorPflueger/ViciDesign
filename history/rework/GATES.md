@@ -93,17 +93,17 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G18: the committed tree, exported fresh, rebuilds to its own generated files, so none was edited by hand
   CHECK: node history/rework/gates/fresh-build.mjs
   EXPECT: FRESH BUILD MATCHES
-  EVIDENCE: automatic-evidence=v1; definition-sha256=2a9dbd9a16a68c0da3a7099ae427db1f6ef3dd9ebe4905bf4193bf5a3c127f91; exit=0; EXPECT=matched; output-sha256=368a674e26394b2fa65ebb2fb01a632ac26fc952556c580f470c4380cf313262; output-bytes=173; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=2a9dbd9a16a68c0da3a7099ae427db1f6ef3dd9ebe4905bf4193bf5a3c127f91; exit=0; EXPECT=matched; output-sha256=38fad15a2f93badb572c0b342707d54f00e8b83a425fc64b847ca691021f89d8; output-bytes=173; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
 - [x] G19: every check script changed since main is listed in REWORK.md with its reason
   CHECK: node history/rework/gates/records.mjs changed-checks
   EXPECT: CHANGED CHECKS LISTED
   EVIDENCE: automatic-evidence=v1; definition-sha256=003c2e2caa69f5ad43be9385843a8f9820c84e2acc8e4d957e4d9c09806e5a67; exit=0; EXPECT=matched; output-sha256=0ef1dfa3d888a4fa1604e8bcff86df71742e96eea676245de63212c35fb82041; output-bytes=91; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
-- [ ] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
+- [x] G20: Impeccable's Design Health Score in Phase 7 beats the Phase 1 baseline on every reviewed page
   CHECK: node history/rework/gates/records.mjs health
   EXPECT: HEALTH SCORES BEAT BASELINE
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=675fd1ba97df12139ec296c4a3738b248a39044e06dc4d0d828395658d8976d5; exit=0; EXPECT=matched; output-sha256=fd3dca582b4c555727b09ad9630890d969b662608ef897125218945fb8596492; output-bytes=233; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
 - [ ] G21: the Phase 7 steve-jobs-design-review verdict for the home page and Getting started is INSANELY GREAT
   CHECK: node history/rework/gates/records.mjs jobs
@@ -123,10 +123,10 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
 - [x] G24: every final score and verdict in REWORK.md came from running the named skill on the rendered pages during the final verification, as its summary there shows
   EVIDENCE: manual: history/REWORK.md, Phase 7 final, names the methods and commits (round 1 on d3427a4, round 2 on 0a60cc2); the reports are in history/rework/phase7/ (critique, audit, detector, jobs-heuristics and jobs-heuristics-round-2), each written by a sub-agent from Playwright renders of the built pages on 7 December 2026.
 
-- [ ] G25: Impeccable's finish reviewer said ship on the four specimens and the four Phase 7 surfaces, or its open items are listed
+- [x] G25: Impeccable's finish reviewer said ship on the four specimens and the four Phase 7 surfaces, or its open items are listed
   CHECK: node history/rework/gates/records.mjs finish
   EXPECT: FINISH REVIEW ACCOUNTED FOR
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1920b17b659b5ca4eeaf866595ad8c41edcc2603af1ed05e785aca42912e4ea0; exit=0; EXPECT=matched; output-sha256=ec1237a19718fdab3096628e6c377fd412b2b8332a5bdb64f873bad786a3343e; output-bytes=87; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
 - [x] G26: every unslop checklist item on the four starters and the home page passes or is answered with an approved choice
   CHECK: node history/rework/gates/records.mjs unslop
@@ -204,23 +204,23 @@ Scope: Vici 2.0 meets the Definition of done in the ground-up brief: a new world
   EXPECT: RECORDS IN HISTORY
   EVIDENCE: automatic-evidence=v1; definition-sha256=2b564f66929ae8f411b1cfaafe7fd5b447c7edf55596fd8d582ba51b22f38b9f; exit=0; EXPECT=matched; output-sha256=78416fe3ffa6b2bd7756eaeb651f60c7e3b1357c46636f7924959c6398a93866; output-bytes=70; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
-- [ ] G42: the pull request from rework/ground-up is open against main, ready for review and not merged
+- [x] G42: the pull request from rework/ground-up is open against main, ready for review and not merged
   CHECK: node history/rework/gates/artefacts.mjs pr
   EXPECT: PULL REQUEST READY, NOT MERGED
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6414e90907c01e809953e9b21b800bf07e99b1a653f6c8699ed79662841c9d92; exit=0; EXPECT=matched; output-sha256=648b4c5289e673b6e738795c8173cc1e4d3d35601b7e46ee90ccf5a5b216da05; output-bytes=146; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
-- [ ] G43: Victor saw screenshots in light and dark at every stop
-  EVIDENCE: pending
+- [x] G43: Victor saw screenshots in light and dark at every stop
+  EVIDENCE: manual: Stop 1 and Stop 2 as recorded in history/REWORK.md (specimens with light and dark shots, rework/specimens/shots/); Stop 3 on 7 December 2026: before-and-after shots in light and dark in PR #58's body (history/rework/phase7/shots/) and attached to the project thread's Stop 3 message.
 
 - [x] G44: no built page links to the published docs or to a root-absolute path, so the site works from disk and on GitHub Pages
   CHECK: node history/rework/gates/artefacts.mjs relative-links
   EXPECT: DOCS LINKS RELATIVE
-  EVIDENCE: automatic-evidence=v1; definition-sha256=99f8e0baf63046345253c06d26b93994936843ba7597cd02f80d960c4d87204b; exit=0; EXPECT=matched; output-sha256=b0c241f9bf9ec1457d395ad0eae491f70eea4d05bafb7a13d9741db4bf36ad02; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=99f8e0baf63046345253c06d26b93994936843ba7597cd02f80d960c4d87204b; exit=0; EXPECT=matched; output-sha256=f2a752ae0219cdf23e0044baefe358b6a3330d08d1d6d999306b0f916d8c770a; output-bytes=103; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
-- [ ] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
+- [x] G45: the four specimens of the chosen direction, rebuilt on the real system, and the challenger's four are in rework/specimens/ with light and dark screenshots
   CHECK: node history/rework/gates/artefacts.mjs specimens
   EXPECT: SPECIMENS PRESENT
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=13ecbd664db71bc13869e2e413cbe21590765e27dbb255f836699ff239021beb; exit=0; EXPECT=matched; output-sha256=a24ec9e08c5c10d3fad59377ec829ff8ee233b00c78242e5d0de4623db565945; output-bytes=133; shell=/bin/sh; cwd=/home/claude/vicidesign; path=1de66b9c98f8/16 entries
 
 - [x] G46: nothing that Fixed keeps changed without Victor's approval: the marks, the byline's required parts and the guide's content and behaviour
   EVIDENCE: manual: Phase 7's commits (4e4d302, 261bbd5, 0a60cc2 and the round 2 fixes) touch no file in assets/brand marks or the byline's source; the guide changed only the app starter's column label ("At the start"), sample content, not the guide's parts or behaviour; check-byline and the guide behaviour test pass in npm run check and check:render.
