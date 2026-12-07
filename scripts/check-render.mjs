@@ -110,10 +110,16 @@ let searchClear = 0;
       const context = await browser.newContext({ viewport: { width: 600, height: 300 }, colorScheme });
       const page = await context.newPage();
       await page.goto(pathToFileURL(join(dir, 'search.html')).href, { waitUntil: 'load' });
+      // Only the field's end, where the clear button sits: the value's glyphs can carry coloured fringes where a
+      // browser anti-aliases text by subpixel (Chromium 141 on CI did), which aren't the clear button.
+      const end = async (sel) => {
+        const box = await page.locator(sel).boundingBox();
+        return page.screenshot({ clip: { x: box.x + box.width - 48, y: box.y, width: 48, height: box.height } });
+      };
       await page.locator('#field').hover();
-      const field = await blue(page, await page.locator('#field').screenshot());
+      const field = await blue(page, await end('#field'));
       await page.locator('#control').hover();
-      const control = await blue(page, await page.locator('#control').screenshot());
+      const control = await blue(page, await end('#control'));
       await context.close();
       if (field > 0) failures.push(`search field (${colorScheme}): ${field} blue pixels, the browser's own clear button, not the set's close icon`);
       else searchClear++;
