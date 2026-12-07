@@ -38,6 +38,12 @@ breaking changes to class names or token names bump the major version.
   glossary)` (`scripts/lib/shortforms.mjs`) reports a short form that isn't written out where it first appears, or
   that the prototype's glossary lacks; `check-page.mjs` runs it on every page, and `scripts/check-shortforms.mjs`
   proves it on planted pages first.
+- From Sovereignty Assessment 2.2.0: two panels say what they are (How it works guide, Presenting step by step;
+  prototype brief item 5). The review asked what the right-hand side of the screen showed. Where a screen pairs a
+  stage with a story, each panel now carries a label of its own (`data-vc-panel`, `vc-panel-label`), and one
+  sentence at the first step says once how they relate (`data-vc-relation`). `panelProblems(html)`
+  (`scripts/lib/panels.mjs`) reports a panel without its label, two with the same one, and a relation said never or
+  twice; `check-page.mjs` runs it where a page has panels, and `scripts/check-panels.mjs` proves it first.
 
 ### Changed
 

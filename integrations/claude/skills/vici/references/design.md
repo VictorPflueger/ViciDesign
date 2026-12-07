@@ -962,7 +962,7 @@ The custom properties a component reads that are no token, so a page sets them o
 
 ### Blocks
 
-Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and variants (`--`), the states written onto them (attributes, `.is-` classes and the states of controls, on the block, on a part or variant, or on an element in it), and a section of the docs that shows its markup. One class is left out: `.vc-js`, which `vici.js` sets on `<html>` while it runs, so its rules apply only with the script.
+Every class `dist/vici.css` styles, 151 blocks with their parts (`__`) and variants (`--`), the states written onto them (attributes, `.is-` classes and the states of controls, on the block, on a part or variant, or on an element in it), and a section of the docs that shows its markup. One class is left out: `.vc-js`, which `vici.js` sets on `<html>` while it runs, so its rules apply only with the script.
 
 | Block | Parts | Variants | States | Shown on |
 | --- | --- | --- | --- | --- |
@@ -1045,6 +1045,7 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-nowrap` | — | — | — | [Utility classes](guidelines-layout.md#utility-classes) |
 | `.vc-num` | — | — | — | [How it works guide](components-guide.md) |
 | `.vc-pagination` | `__gap`, `__page`, `__step` | — | `__page[aria-current='page']`, `__step[aria-disabled='true']` | [Navigation](components-navigation.md#pagination) |
+| `.vc-panel-label` | — | — | — | [How it works guide](components-guide.md#two-panels) |
 | `.vc-platform-mark` | — | — | — | [Byline and profile links](brand-profile-links.md#byline) |
 | `.vc-popover` | — | — | `:popover-open` | [Overlays](components-overlays.md#popover) |
 | `.vc-presence` | — | `--away`, `--busy`, `--online` | — | [Content](components-content.md#avatar) |

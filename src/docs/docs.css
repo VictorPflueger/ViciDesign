@@ -1068,3 +1068,7 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 
 /* A command that wraps keeps its continuation indented, so it never reads as a new command (Getting started). */
 .doc-line { display: block; padding-inline-start: 2ch; text-indent: -2ch; }
+/* The two-panels example on the guide page: a stage and a story side by side. */
+.doc-panels { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--vc-space-4); margin: var(--vc-space-4) 0; }
+.doc-panels > section { padding: var(--vc-space-3) var(--vc-space-4); border: 1px solid var(--vc-border-subtle); }
+.doc-panels p { margin: 0; }

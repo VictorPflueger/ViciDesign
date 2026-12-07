@@ -2,7 +2,7 @@
 
 # Classes A–Z
 
-Every class in `dist/vici.css`, 553 in all, with the page and section that show it. Each one is shown somewhere. Search finds each by its name.
+Every class in `dist/vici.css`, 554 in all, with the page and section that show it. Each one is shown somewhere. Search finds each by its name.
 
 On this page: [A](#letter-a) · [B](#letter-b) · [C](#letter-c) · [D](#letter-d) · [E](#letter-e) · [F](#letter-f) · [G](#letter-g) · [H](#letter-h) · [I](#letter-i) · [J](#letter-j) · [L](#letter-l) · [M](#letter-m) · [N](#letter-n) · [P](#letter-p) · [R](#letter-r) · [S](#letter-s) · [T](#letter-t) · [V](#letter-v) · [W](#letter-w)
 
@@ -458,6 +458,7 @@ On this page: [A](#letter-a) · [B](#letter-b) · [C](#letter-c) · [D](#letter-
 | `vc-pagination__gap` | [Navigation, Pagination](components-navigation.md#pagination) |
 | `vc-pagination__page` | [Navigation, Pagination](components-navigation.md#pagination) |
 | `vc-pagination__step` | [Navigation, Pagination](components-navigation.md#pagination) |
+| `vc-panel-label` | [How it works guide, Two panels say what they are](components-guide.md#two-panels) |
 | `vc-platform-mark` | [Byline and profile links, Byline](brand-profile-links.md#byline) |
 | `vc-popover` | [Overlays, Popover](components-overlays.md#popover) |
 | `vc-presence` | [Content, Avatar](components-content.md#avatar) |

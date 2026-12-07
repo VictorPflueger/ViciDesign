@@ -50,6 +50,8 @@
 //   short forms                    on every page: every short form, such as DVDV, written out where it first appears in the
 //                                  page as served (guidelines/writing.html#short-forms-check); a prototype in steps also
 //                                  calls shortFormProblems() on each step with its glossary
+//   two panels                     where the page marks panels (data-vc-panel): each has its label (vc-panel-label), and
+//                                  their relation is said once (data-vc-relation; components/guide.html#two-panels)
 //   nothing moves on by itself     on every page and its own scripts: no Play or Pause button, pause icon, "Playing" bar,
 //                                  countdown to the next step or code named for autoplay or auto-advance
 //                                  (components/guide.html#no-auto-advance)
@@ -237,6 +239,7 @@ const CHECKS = [
   ['counts', 'counts.mjs', 'countProblems', true, onMarkup],
   ['unknowns', 'provisional.mjs', 'provisionalProblems', true, onMarkup],
   ['short forms', 'shortforms.mjs', 'shortFormProblems', true, onMarkup],
+  ['two panels', 'panels.mjs', 'panelProblems', /\sdata-vc-panel(?![\w-])/.test(markupOnly), onMarkup],
   ['nothing moves on by itself', 'advance.mjs', 'autoAdvanceProblems', true, withFiles],
   ['storage', 'storage.mjs', 'storageProblems', !website, (check) => check(
     { [basename(page)]: markup, ...Object.fromEntries(ownFiles.filter((f) => !f.css).map((f) => [f.src, f.code])) },
