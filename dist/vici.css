@@ -3530,8 +3530,8 @@
   /* ---------- Stepper: square markers joined by rails ----------
      Done steps fill with ink and show a tick, the current step takes the highlighter inside an ink edge,
      steps to come are a grey outline. On the band the stepper is the run's tracker (band.css).
-     --vc-step-fill (0 to 1) on a step fills its rail towards the next step: a prototype that plays
-     its steps by itself shows how far the current one has been read. */
+     --vc-step-fill (0 to 1) on a step fills its rail towards the next step: how far the agent's work
+     on the current step has got. It never counts down to a step that opens by itself. */
   .vc-stepper {
     --_m: 2rem;
     --_rail: to right;
