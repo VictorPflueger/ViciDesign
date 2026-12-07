@@ -1,0 +1,127 @@
+{
+  "stop": 1,
+  "note": "Specimens for Stop 1, built on specimen stylesheets before the system existed. The chosen direction, Exhibit, is rebuilt on dist/vici.css (system: true) in Phase 4, Task 11, under exhibit/system/; the guide is part of the screen's page, as in a real prototype.",
+  "candidates": [
+    "abfahrt",
+    "exhibit"
+  ],
+  "direction": "exhibit",
+  "challenger": "abfahrt",
+  "seed": "seed:a0b6b42433796f24",
+  "specimens": [
+    {
+      "kind": "docs",
+      "direction": "abfahrt",
+      "html": "abfahrt/docs.html",
+      "light": "shots/abfahrt-docs-1440-light.png",
+      "dark": "shots/abfahrt-docs-1440-dark.png",
+      "system": false
+    },
+    {
+      "kind": "screen",
+      "direction": "abfahrt",
+      "html": "abfahrt/screen.html",
+      "light": "shots/abfahrt-screen-1440-light.png",
+      "dark": "shots/abfahrt-screen-1440-dark.png",
+      "system": false,
+      "projector": {
+        "light": "shots/abfahrt-screen-1280-light.png",
+        "dark": "shots/abfahrt-screen-1280-dark.png"
+      }
+    },
+    {
+      "kind": "guide",
+      "direction": "abfahrt",
+      "html": "abfahrt/guide.html",
+      "light": "shots/abfahrt-guide-1440-light.png",
+      "dark": "shots/abfahrt-guide-1440-dark.png",
+      "system": false
+    },
+    {
+      "kind": "hero",
+      "direction": "abfahrt",
+      "html": "abfahrt/landing.html",
+      "light": "shots/abfahrt-landing-1440-light.png",
+      "dark": "shots/abfahrt-landing-1440-dark.png",
+      "system": false
+    },
+    {
+      "kind": "docs",
+      "direction": "exhibit",
+      "html": "exhibit/docs.html",
+      "light": "shots/exhibit-docs-1440-light.png",
+      "dark": "shots/exhibit-docs-1440-dark.png",
+      "system": false
+    },
+    {
+      "kind": "screen",
+      "direction": "exhibit",
+      "html": "exhibit/screen.html",
+      "light": "shots/exhibit-screen-1440-light.png",
+      "dark": "shots/exhibit-screen-1440-dark.png",
+      "system": false,
+      "projector": {
+        "light": "shots/exhibit-screen-1280-light.png",
+        "dark": "shots/exhibit-screen-1280-dark.png"
+      }
+    },
+    {
+      "kind": "guide",
+      "direction": "exhibit",
+      "html": "exhibit/guide.html",
+      "light": "shots/exhibit-guide-1440-light.png",
+      "dark": "shots/exhibit-guide-1440-dark.png",
+      "system": false
+    },
+    {
+      "kind": "hero",
+      "direction": "exhibit",
+      "html": "exhibit/landing.html",
+      "light": "shots/exhibit-landing-1440-light.png",
+      "dark": "shots/exhibit-landing-1440-dark.png",
+      "system": false
+    },
+    {
+      "kind": "docs",
+      "direction": "exhibit",
+      "html": "exhibit/system/docs.html",
+      "light": "shots/exhibit-system-docs-1440-light.png",
+      "dark": "shots/exhibit-system-docs-1440-dark.png",
+      "system": true
+    },
+    {
+      "kind": "screen",
+      "direction": "exhibit",
+      "html": "exhibit/system/screen.html",
+      "light": "shots/exhibit-system-screen-1440-light.png",
+      "dark": "shots/exhibit-system-screen-1440-dark.png",
+      "system": true,
+      "projector": {
+        "light": "shots/exhibit-system-screen-1280-light.png",
+        "dark": "shots/exhibit-system-screen-1280-dark.png"
+      },
+      "decided": {
+        "note": "at 1280 x 720 after Approve merge: the button pressed with its check, the bar naming the choice, the cut figure moved and marked",
+        "light": "shots/exhibit-system-screen-decided-1280-light.png",
+        "dark": "shots/exhibit-system-screen-decided-1280-dark.png"
+      }
+    },
+    {
+      "kind": "guide",
+      "direction": "exhibit",
+      "html": "exhibit/system/screen.html",
+      "light": "shots/exhibit-system-guide-1440-light.png",
+      "dark": "shots/exhibit-system-guide-1440-dark.png",
+      "system": true
+    },
+    {
+      "kind": "hero",
+      "direction": "exhibit",
+      "html": "exhibit/system/landing.html",
+      "light": "shots/exhibit-system-hero-1440-light.png",
+      "dark": "shots/exhibit-system-hero-1440-dark.png",
+      "system": true
+    }
+  ],
+  "chosen": "3 December 2026, at Stop 1"
+}

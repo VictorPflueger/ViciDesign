@@ -7,6 +7,7 @@
 //   - the summary that opens the numbers behind a risk matrix or a horizon strip;
 //   - the live-run dialog's acknowledgement, whose label reaches above and below its text, measured with
 //     one line of text, as a wide dialog draws it;
+//   - a ring's station as a button, whose words may be two short lines;
 // in the light and the dark scheme. The small size (--sm modifiers, 32 px) is left out, as Density allows it
 // on data-heavy screens. Self-test: the same controls with their reach taken away must be caught, so the
 // check can fail. Needs Playwright with Chromium: `npm i -D playwright && npx playwright install chromium`.
@@ -31,13 +32,14 @@ function loadPlaywright() {
 
 const { chromium } = loadPlaywright();
 const browser = await chromium.launch(process.getuid?.() === 0 ? { args: ['--no-sandbox'] } : {});
-const PAGES = ['components/actions.html', 'components/forms.html', 'components/data.html', 'components/overlays.html'];
+const PAGES = ['components/actions.html', 'components/forms.html', 'components/data.html', 'components/overlays.html', 'components/framework.html'];
 const TARGETS = [
   ['a segmented option', '.vc-segmented:not([class*="--sm"]) input'],
   ['a switch', '.vc-switch:not([class*="--sm"])'],
   ['a slider', '.vc-slider:not([class*="--sm"])'],
   ['the numbers\' summary', '.vc-risk__numbers > summary'],
   ['the acknowledgement', '.vc-live__ack'],
+  ['a ring station', 'button.vc-ring__cell'],
 ];
 const failures = [];
 const counts = Object.fromEntries(TARGETS.map(([name]) => [name, 0]));
@@ -49,7 +51,7 @@ async function measure(file, scheme, { reach = true } = {}) {
     // Self-test: take the reach away, as the controls were drawn before.
     await page.evaluate(() => {
       const sheet = new CSSStyleSheet();
-      sheet.replaceSync('.vc-segmented input { inset: 0 !important } .vc-switch { padding-block: 0 !important; margin-block: 0 !important } .vc-slider { height: 28px !important; margin: 0 !important } .vc-risk__numbers > summary { padding-block: 0 !important; margin-block: 0 !important } .vc-live__ack { padding-block: 0 !important; margin-block: 0 !important }');
+      sheet.replaceSync('.vc-segmented input { inset: 0 !important } .vc-switch { padding-block: 0 !important; margin-block: 0 !important } .vc-slider { height: 28px !important; margin: 0 !important } .vc-risk__numbers > summary { padding-block: 0 !important; margin-block: 0 !important } .vc-live__ack { padding-block: 0 !important; margin-block: 0 !important } button.vc-ring__cell { min-height: 0 !important }');
       document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
     });
   }

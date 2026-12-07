@@ -34,10 +34,7 @@
     min-height: 8.5rem;
     padding: var(--vc-space-5) var(--vc-space-6);
     border: var(--vc-stroke-thick) dashed var(--vc-border-strong);
-    border-radius: var(--vc-radius-lg);
     background-color: var(--vc-bg-subtle);
-    background-image: var(--vc-honeycomb-pattern);
-    background-size: var(--vc-honeycomb-pattern-size);
     color: var(--vc-text-muted);
     font-size: var(--vc-font-size-sm);
     line-height: var(--vc-leading-snug);
@@ -46,26 +43,27 @@
     transition: border-color var(--vc-duration-quick) var(--vc-ease-standard),
       background-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-dropzone__target > .vc-cell { margin-bottom: var(--vc-space-1); }
+  .vc-dropzone__target > .vc-icon { width: 1.5rem; height: 1.5rem; margin-bottom: var(--vc-space-1); }
   .vc-dropzone__target:hover { border-color: var(--vc-accent); color: var(--vc-text); }
   .vc-dropzone__input:focus-visible + .vc-dropzone__target {
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
     outline-offset: 2px;
     border-color: var(--vc-accent);
   }
-  /* While files are dragged over it, the edge turns solid and the zone takes the soft accent. */
+  /* While files are dragged over it, the dashed grey edge turns to solid ink: the change shows in shape
+     as well as colour. */
   .vc-dropzone[data-dragging] .vc-dropzone__target {
     border-style: solid;
     border-color: var(--vc-accent);
-    background-color: var(--vc-accent-soft);
-    color: var(--vc-on-accent-soft);
+    background-color: var(--vc-surface-pressed);
+    color: var(--vc-text);
   }
   .vc-dropzone__title {
     color: var(--vc-text);
     font-size: var(--vc-font-size-md);
     font-weight: var(--vc-weight-semibold);
   }
-  .vc-dropzone[data-dragging] .vc-dropzone__title { color: var(--vc-on-accent-soft); }
+  .vc-dropzone[data-dragging] .vc-dropzone__title { color: var(--vc-text); }
   .vc-dropzone__browse {
     color: var(--vc-text-link);
     text-decoration: underline;
@@ -105,8 +103,7 @@
     align-items: center;
     gap: var(--vc-space-1) var(--vc-space-3);
     padding: var(--vc-space-2) var(--vc-space-2) var(--vc-space-2) var(--vc-space-3);
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-md);
+    border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-surface);
   }
   .vc-dropzone__file > .vc-icon:first-child { color: var(--vc-text-muted); }

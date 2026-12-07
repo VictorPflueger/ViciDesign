@@ -1,17 +1,17 @@
 /* ==========================================================================
    Content — card, accordion, list, divider, tag, badge, avatar, byline,
-   platform logo, timeline, honeycomb tile, code block
+   platform logo, timeline, code block. Square boxes on flat paper, hairline
+   rules; status tints only where a status is meant, the rest in greys.
    ========================================================================== */
 
 @layer vici.components {
-  /* ---------- Card ---------- */
+  /* ---------- Card: a ruled panel ---------- */
   .vc-card {
     position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-lg);
+    border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-surface);
     color: var(--vc-text);
     overflow: hidden;
@@ -41,7 +41,7 @@
     justify-content: space-between;
     gap: var(--vc-space-3);
     padding: var(--vc-space-4) var(--vc-space-5);
-    border-bottom: 1px solid var(--vc-border-subtle);
+    border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle);
   }
   .vc-card__header > * { margin: 0; }
   .vc-card__title {
@@ -62,31 +62,22 @@
     align-items: center;
     gap: var(--vc-space-2);
     padding: var(--vc-space-3) var(--vc-space-5);
-    border-top: 1px solid var(--vc-border-subtle);
+    border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle);
   }
-  .vc-card--elevated {
-    border-color: transparent;
-    box-shadow: var(--vc-shadow-md);
-  }
+  /* A grey panel without a rule, for a group that needs a ground rather than an edge */
   .vc-card--flat {
     border-color: transparent;
     background: var(--vc-bg-subtle);
   }
-  .vc-card--tinted {
-    border-color: transparent;
-    background: var(--vc-accent-soft);
-    color: var(--vc-on-accent-soft);
-  }
+  /* The whole card is one link: its edge darkens and its title underlines on hover; no lift, no shadow */
   .vc-card--interactive {
-    transition:
-      translate var(--vc-duration-base) var(--vc-ease-standard),
-      box-shadow var(--vc-duration-base) var(--vc-ease-standard),
-      border-color var(--vc-duration-base) var(--vc-ease-standard);
+    transition: border-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  .vc-card--interactive:hover {
-    translate: 0 -2px;
-    border-color: var(--vc-border);
-    box-shadow: var(--vc-shadow-lg);
+  .vc-card--interactive:hover { border-color: var(--vc-border-strong); }
+  .vc-card--interactive:hover .vc-card__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
   .vc-card--interactive:has(.vc-card__link:focus-visible) {
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
@@ -112,22 +103,21 @@
 
   /* ---------- Accordion (native details/summary) ---------- */
   .vc-accordion {
-    interpolate-size: allow-keywords;
-    border-top: 1px solid var(--vc-border);
+    border-top: var(--vc-stroke-thin) solid var(--vc-border);
   }
   .vc-accordion > details {
-    border-bottom: 1px solid var(--vc-border);
+    border-bottom: var(--vc-stroke-thin) solid var(--vc-border);
   }
   .vc-accordion summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--vc-space-4);
-    padding: var(--vc-space-4) var(--vc-space-2);
+    min-height: var(--vc-control-md);
+    padding: var(--vc-space-3) var(--vc-space-2);
     font-weight: var(--vc-weight-semibold);
     list-style: none;
     cursor: pointer;
-    border-radius: var(--vc-radius-sm);
   }
   .vc-accordion summary::-webkit-details-marker { display: none; }
   .vc-accordion summary::after {
@@ -140,25 +130,23 @@
     transition: rotate var(--vc-duration-base) var(--vc-ease-standard);
   }
   .vc-accordion details[open] > summary::after { rotate: 180deg; }
-  .vc-accordion summary:hover { color: var(--vc-accent-text); }
+  .vc-accordion summary:hover { background: var(--vc-surface-hover); }
   .vc-accordion summary:focus-visible {
     outline: var(--vc-stroke-focus) solid var(--vc-focus);
-    outline-offset: -2px;
+    outline-offset: calc(-1 * var(--vc-stroke-focus));
   }
   .vc-accordion__content {
     padding: 0 var(--vc-space-2) var(--vc-space-5);
     color: var(--vc-text-muted);
   }
   .vc-accordion__content > :last-child { margin-bottom: 0; }
-  .vc-accordion details::details-content {
-    block-size: 0;
-    overflow: hidden;
-    transition: block-size var(--vc-duration-slow) var(--vc-ease-standard), content-visibility var(--vc-duration-slow) allow-discrete;
+  /* An item opens at once, at its full height, and its words fade in as they rise 4 px: opacity and translate,
+     never its height, which would lay the page out on every frame. */
+  .vc-accordion details[open] > .vc-accordion__content {
+    animation: vc-pop-in var(--vc-duration-base) var(--vc-ease-enter);
   }
-  .vc-accordion details[open]::details-content { block-size: auto; }
-  /* its own rule: a selector list containing an unknown pseudo-element would be dropped whole */
   @media (prefers-reduced-motion: reduce) {
-    .vc-accordion details::details-content { transition: none; }
+    .vc-accordion details[open] > .vc-accordion__content { animation: none; }
   }
   .vc-accordion--boxed {
     display: grid;
@@ -166,14 +154,13 @@
     border-top: 0;
   }
   .vc-accordion--boxed > details {
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-lg);
+    border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-surface);
   }
   .vc-accordion--boxed summary { padding-inline: var(--vc-space-4); }
   .vc-accordion--boxed .vc-accordion__content { padding-inline: var(--vc-space-4); }
 
-  /* ---------- Lists ---------- */
+  /* ---------- Lists: square bullets in the text colour, as the base lists have ---------- */
   .vc-list {
     margin: 0 0 var(--vc-space-4);
     padding-inline-start: 1.4em;
@@ -184,27 +171,27 @@
   .vc-list > li::before {
     content: '';
     position: absolute;
-    inset-inline-start: -1.1em;
-    top: calc((1lh - 0.55em) / 2);
-    width: 0.635em;
-    height: 0.55em;
-    background: var(--_bullet, var(--vc-merlot-500));
-    clip-path: var(--vc-hex);
+    inset-inline-start: -1em;
+    top: calc((1lh - 0.34em) / 2);
+    width: 0.34em;
+    height: 0.34em;
+    background: currentColor;
   }
+  /* Hollow squares, for a list that sits beside a filled one */
   .vc-list--ring > li::before {
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
+    top: calc((1lh - 0.42em) / 2);
+    width: 0.42em;
+    height: 0.42em;
+    border: 1.5px solid currentColor;
+    background: none;
   }
   .vc-list--check > li::before {
     width: 1.05em;
     height: 1.05em;
     inset-inline-start: -1.35em;
     top: calc((1lh - 1.05em) / 2);
+    border: 0;
     background: var(--vc-success-text);
-    clip-path: none;
     mask: var(--vc-svg-check) center / contain no-repeat;
   }
   .vc-list--plain { padding-inline-start: 0; }
@@ -214,16 +201,16 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-lg);
+    border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-surface);
     overflow: hidden;
   }
-  .vc-list-group > li + li { border-top: 1px solid var(--vc-border-subtle); }
+  .vc-list-group > li + li { border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
   .vc-list-item {
     display: flex;
     align-items: center;
     gap: var(--vc-space-3);
+    min-height: var(--vc-control-md);
     padding: var(--vc-space-3) var(--vc-space-4);
     color: var(--vc-text);
     text-decoration: none;
@@ -244,7 +231,7 @@
     text-decoration: none;
   }
   a.vc-list-item:focus-visible,
-  button.vc-list-item:focus-visible { outline-offset: -2px; }
+  button.vc-list-item:focus-visible { outline-offset: calc(-1 * var(--vc-stroke-focus)); }
   .vc-list-item__text {
     display: flex;
     flex: 1;
@@ -268,30 +255,22 @@
     color: var(--vc-text-subtle);
     font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-semibold);
-    letter-spacing: var(--vc-tracking-caps);
-    text-transform: uppercase;
   }
   .vc-divider::before,
   .vc-divider::after {
     content: '';
     flex: 1;
     height: 1px;
-    background: var(--vc-border-subtle);
+    background: var(--vc-border);
   }
   hr.vc-divider {
     display: block;
     height: 1px;
     border: 0;
-    background: var(--vc-border-subtle);
+    background: var(--vc-border);
   }
   hr.vc-divider::before,
   hr.vc-divider::after { display: none; }
-  .vc-divider--hex > span {
-    width: 0.81rem;
-    height: 0.7rem;
-    background: var(--vc-merlot-300);
-    clip-path: var(--vc-hex);
-  }
   .vc-divider--vertical {
     display: inline-block;
     align-self: stretch;
@@ -303,18 +282,20 @@
   .vc-divider--vertical::before,
   .vc-divider--vertical::after { display: none; }
 
-  /* ---------- Tag: static label (hex capsule) ---------- */
+  /* ---------- Tag: a static label ----------
+     Grey for a category, a quiet tint for a status, an ink outline for a mark the screen carries
+     (SIMULATION, LIVE), ink for one that must stand out. The word carries the meaning, never the colour. */
   .vc-tag {
-    --_h: 1.5rem;
     --_bg: var(--vc-neutral-bg);
     --_fg: var(--vc-neutral-text);
-    position: relative;
-    isolation: isolate;
+    --_bd: transparent;
     display: inline-flex;
     align-items: center;
     gap: 0.35em;
-    min-height: var(--_h);
-    padding: 0.2em calc(var(--_h) * 0.28868 + 0.45rem);
+    min-height: 1.5rem;
+    padding: 0.15em 0.5rem;
+    border: var(--vc-stroke-thin) solid var(--_bd);
+    background: var(--_bg);
     color: var(--_fg);
     font-size: var(--vc-font-size-xs);
     font-weight: var(--vc-weight-semibold);
@@ -323,39 +304,31 @@
     white-space: nowrap;
     vertical-align: middle;
   }
-  /* In a cluster, a tag wider than the whole row (a phone at a large text size) wraps inside its
-     capsule instead of being cut off. Tables and headers keep tags on one line. */
+  /* In a cluster, a tag wider than the whole row (a phone at a large text size) wraps inside its box
+     instead of being cut off. Tables and headers keep tags on one line. */
   .vc-cluster .vc-tag {
     max-width: 100%;
     white-space: normal;
   }
-  .vc-tag::before {
-    --_p: calc(var(--_h) * 0.28868);
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--_bg);
-    clip-path: polygon(var(--_p) 0%, calc(100% - var(--_p)) 0%, 100% 50%, calc(100% - var(--_p)) 100%, var(--_p) 100%, 0% 50%);
-  }
   .vc-tag > .vc-icon { width: 1.1em; height: 1.1em; }
-  .vc-tag--lg { --_h: 1.875rem; font-size: var(--vc-font-size-sm); }
-  .vc-tag--sm { --_h: 1.25rem; font-size: var(--vc-font-size-2xs); }
-  .vc-tag--accent { --_bg: var(--vc-accent-soft); --_fg: var(--vc-on-accent-soft); }
-  .vc-tag--solid { --_bg: var(--vc-accent); --_fg: var(--vc-on-accent); }
+  .vc-tag--lg {
+    min-height: 1.875rem;
+    padding-inline: 0.65rem;
+    font-size: var(--vc-font-size-sm);
+  }
+  /* the small tag is a smaller box; its words stay at the 13 px floor */
+  .vc-tag--sm {
+    min-height: 1.25rem;
+    padding: 0.05em 0.375rem;
+  }
+  .vc-tag--accent { --_bg: transparent; --_fg: var(--vc-text); --_bd: var(--vc-text); }
+  .vc-tag--solid { --_bg: var(--vc-accent); --_fg: var(--vc-on-accent); --_bd: var(--vc-accent); }
   .vc-tag--info { --_bg: var(--vc-info-bg); --_fg: var(--vc-info-text); }
   .vc-tag--success { --_bg: var(--vc-success-bg); --_fg: var(--vc-success-text); }
   .vc-tag--warning { --_bg: var(--vc-warning-bg); --_fg: var(--vc-warning-text); }
   .vc-tag--danger { --_bg: var(--vc-danger-bg); --_fg: var(--vc-danger-text); }
-  .vc-tag--feature { --_bg: var(--vc-feature-bg); --_fg: var(--vc-feature-text); }
-  .vc-tag--merlot { --_bg: var(--vc-merlot-100); --_fg: var(--vc-merlot-900); }
-  .vc-tag--coral { --_bg: var(--vc-coral-100); --_fg: var(--vc-coral-900); }
-  .vc-tag--apricot { --_bg: var(--vc-apricot-100); --_fg: var(--vc-apricot-900); }
-  .vc-tag--honey { --_bg: var(--vc-honey-100); --_fg: var(--vc-honey-900); }
-  .vc-tag--sage { --_bg: var(--vc-sage-100); --_fg: var(--vc-sage-900); }
-  .vc-tag--teal { --_bg: var(--vc-teal-100); --_fg: var(--vc-teal-900); }
-  .vc-tag--fjord { --_bg: var(--vc-fjord-100); --_fg: var(--vc-fjord-900); }
-  .vc-tag--lilac { --_bg: var(--vc-lilac-100); --_fg: var(--vc-lilac-900); }
+  /* AI-made or experimental, as the AI notice beside a live run (check-ai) */
+  .vc-tag--feature { --_bg: var(--vc-info-bg); --_fg: var(--vc-info-text); }
   .vc-tag__remove {
     --_h: 1.125rem;
     margin-inline-end: -0.25rem;
@@ -363,43 +336,33 @@
   }
   .vc-tag__remove > .vc-icon { width: 0.75rem; height: 0.75rem; }
 
-  /* ---------- Badge: counts and dots (hexagon / hex capsule) ---------- */
+  /* ---------- Badge: counts and dots, square ---------- */
   .vc-badge {
     --_h: 1.25rem;
-    --_p: calc(var(--_h) * 0.28868);
     --_bg: var(--vc-accent);
     --_fg: var(--vc-on-accent);
-    position: relative;
-    isolation: isolate;
     display: inline-grid;
     place-items: center;
-    min-width: calc(var(--_h) * 1.1547);
+    min-width: var(--_h);
     height: var(--_h);
-    padding: 0 var(--_p);
+    padding: 0 0.3rem;
+    background: var(--_bg);
     color: var(--_fg);
-    font-size: 0.6875rem;
-    font-weight: var(--vc-weight-bold);
+    font-size: var(--vc-font-size-xs);
+    font-weight: var(--vc-weight-semibold);
     font-variant-numeric: tabular-nums;
     line-height: 1;
     white-space: nowrap;
     vertical-align: middle;
   }
-  .vc-badge::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--_bg);
-    clip-path: polygon(var(--_p) 0%, calc(100% - var(--_p)) 0%, 100% 50%, calc(100% - var(--_p)) 100%, var(--_p) 100%, 0% 50%);
-  }
-  .vc-badge--soft { --_bg: var(--vc-accent-soft); --_fg: var(--vc-on-accent-soft); }
+  .vc-badge--soft { --_bg: var(--vc-neutral-bg); --_fg: var(--vc-neutral-text); }
   .vc-badge--info { --_bg: var(--vc-info-solid); --_fg: var(--vc-info-on-solid); }
   .vc-badge--success { --_bg: var(--vc-success-solid); --_fg: var(--vc-success-on-solid); }
   .vc-badge--warning { --_bg: var(--vc-warning-solid); --_fg: var(--vc-warning-on-solid); }
   .vc-badge--danger { --_bg: var(--vc-danger-solid); --_fg: var(--vc-danger-on-solid); }
-  .vc-badge--feature { --_bg: var(--vc-feature-solid); --_fg: var(--vc-feature-on-solid); }
+  .vc-badge--feature { --_bg: var(--vc-info-solid); --_fg: var(--vc-info-on-solid); }
   .vc-badge--neutral { --_bg: var(--vc-neutral-solid); --_fg: var(--vc-neutral-on-solid); }
-  .vc-badge--lg { --_h: 1.5rem; font-size: var(--vc-font-size-xs); }
+  .vc-badge--lg { --_h: 1.5rem; }
   .vc-badge--dot {
     --_h: 0.625rem;
     padding: 0;
@@ -409,41 +372,33 @@
     position: relative;
     display: inline-grid;
   }
+  /* on an avatar or an icon: a ring of the page's colour keeps the badge apart from what it sits on */
   .vc-badge-anchor > .vc-badge {
     position: absolute;
     top: 0;
     right: 0;
     z-index: 1;
     translate: 30% -25%;
-  }
-  .vc-badge-anchor > .vc-badge::before {
-    --_q: calc((var(--_h) + 4px) * 0.28868);
-    content: '';
-    position: absolute;
-    inset: -2px -2.3094px;
-    z-index: -2;
-    background: var(--vc-badge-ring, var(--vc-bg));
-    clip-path: polygon(var(--_q) 0%, calc(100% - var(--_q)) 0%, 100% 50%, calc(100% - var(--_q)) 100%, var(--_q) 100%, 0% 50%);
+    box-shadow: 0 0 0 2px var(--vc-badge-ring, var(--vc-bg));
   }
 
-  /* ---------- Avatar: hexagon portrait or initials ---------- */
+  /* ---------- Avatar: a square portrait or initials, with the name beside it ---------- */
   .vc-avatar {
     /* any height with --vc-avatar-size; the size modifiers below take precedence */
-    --_h: var(--vc-avatar-size, var(--vc-cell-lg));
-    --_bg: var(--vc-merlot-200);
-    --_fg: var(--vc-merlot-950);
+    --_h: var(--vc-avatar-size, var(--vc-control-md));
+    --_bg: var(--vc-neutral-bg);
+    --_fg: var(--vc-neutral-text);
     position: relative;
     display: inline-grid;
     place-items: center;
     flex: none;
-    width: calc(var(--_h) * 1.1547);
+    width: var(--_h);
     height: var(--_h);
     overflow: hidden;
     background: var(--_bg);
     color: var(--_fg);
-    clip-path: var(--vc-hex);
     font-family: var(--vc-font-text);
-    font-size: calc(var(--_h) * 0.36);
+    font-size: max(calc(var(--_h) * 0.36), var(--vc-font-size-xs));
     font-weight: var(--vc-weight-semibold);
     letter-spacing: 0.02em;
     line-height: 1;
@@ -461,17 +416,11 @@
   .vc-avatar--lg { --_h: 3.5rem; }
   .vc-avatar--xl { --_h: 5rem; }
   .vc-avatar--2xl { --_h: 7.5rem; }
-  .vc-avatar--fjord { --_bg: var(--vc-fjord-200); --_fg: var(--vc-fjord-950); }
-  .vc-avatar--sage { --_bg: var(--vc-sage-200); --_fg: var(--vc-sage-950); }
-  .vc-avatar--honey { --_bg: var(--vc-honey-200); --_fg: var(--vc-honey-950); }
-  .vc-avatar--lilac { --_bg: var(--vc-lilac-200); --_fg: var(--vc-lilac-950); }
-  .vc-avatar--teal { --_bg: var(--vc-teal-200); --_fg: var(--vc-teal-950); }
-  .vc-avatar--apricot { --_bg: var(--vc-apricot-200); --_fg: var(--vc-apricot-950); }
-  .vc-avatar--coral { --_bg: var(--vc-coral-200); --_fg: var(--vc-coral-950); }
-  .vc-avatar--solid { --_bg: var(--vc-accent); --_fg: var(--vc-on-accent); }   /* merlot by day, blush at night */
-  .vc-avatar--more { --_bg: var(--vc-neutral-bg); --_fg: var(--vc-neutral-text); text-transform: none; }
+  .vc-avatar--solid { --_bg: var(--vc-accent); --_fg: var(--vc-on-accent); }
+  .vc-avatar--more { text-transform: none; }
 
-  /* Presence: small hexagon with a separating ring */
+  /* Presence: a small square at the avatar's corner, its state in its shape as well as its colour:
+     offline (default) is an outline, online a filled square, away a half-filled one, busy one with a bar. */
   .vc-avatar-wrap {
     position: relative;
     display: inline-grid;
@@ -481,60 +430,37 @@
     --_h: 0.75rem;
     --_c: var(--vc-neutral-solid);
     position: absolute;
-    right: 8%;
-    bottom: 0;
-    width: calc(var(--_h) * 1.1547);
+    right: -2px;
+    bottom: -2px;
+    width: var(--_h);
     height: var(--_h);
-    isolation: isolate;
+    border: 2px solid var(--_c);
+    background: var(--vc-bg);
+    box-shadow: 0 0 0 2px var(--vc-presence-ring, var(--vc-bg));
   }
-  .vc-presence::before,
-  .vc-presence::after {
-    content: '';
-    position: absolute;
-    clip-path: var(--vc-hex);
+  .vc-presence--online { --_c: var(--vc-success-solid); background: var(--_c); }
+  .vc-presence--away {
+    --_c: var(--vc-warning-text);
+    background: linear-gradient(to right, var(--_c) 50%, var(--vc-bg) 50%);
   }
-  .vc-presence::before {
-    inset: -2px -2.3094px;
-    z-index: -1;
-    background: var(--vc-presence-ring, var(--vc-bg));
-  }
-  /* The state shows in the shape as well as the colour: offline (default) is a ring,
-     online a solid cell, away a half-filled cell, busy a cell with a bar. */
-  .vc-presence::after {
-    inset: 0;
-    background: var(--_c);
-    clip-path: polygon(evenodd, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      35% 22%, 65% 22%, 78% 50%, 65% 78%, 35% 78%, 22% 50%, 35% 22%);
-  }
-  .vc-presence--online { --_c: var(--vc-sage-500); }
-  .vc-presence--online::after { clip-path: var(--vc-hex); }
-  .vc-presence--away { --_c: var(--vc-honey-500); }
-  .vc-presence--away::after {
-    clip-path: polygon(evenodd, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      50% 22%, 65% 22%, 78% 50%, 65% 78%, 50% 78%, 50% 22%);
-  }
-  .vc-presence--busy { --_c: var(--vc-coral-500); }
-  .vc-presence--busy::after {
-    clip-path: polygon(evenodd, 25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      22% 38%, 78% 38%, 78% 62%, 22% 62%, 22% 38%);
+  .vc-presence--busy {
+    --_c: var(--vc-danger-solid);
+    background: linear-gradient(var(--_c), var(--_c)) center / 100% 2px no-repeat, var(--vc-bg);
   }
 
-  /* Avatar group: a honeycomb strip — neighbours nest along their slanted edges */
+  /* Avatar group: squares that overlap by a quarter, each kept apart by a ring of the page's colour */
   .vc-avatar-group {
     --_h: var(--vc-avatar-group-size, 2.5rem);
     display: inline-flex;
-    align-items: flex-start;
-    padding-bottom: calc(var(--_h) / 2 + 1px);
+    align-items: center;
   }
-  .vc-avatar-group > .vc-avatar { --_h: var(--vc-avatar-group-size, 2.5rem); }
-  .vc-avatar-group > * + * {
-    margin-inline-start: calc(var(--_h) * -0.28868 + 1.732px);
+  .vc-avatar-group > .vc-avatar {
+    --_h: var(--vc-avatar-group-size, 2.5rem);
+    box-shadow: 0 0 0 2px var(--vc-avatar-ring, var(--vc-bg));
   }
-  .vc-avatar-group > :nth-child(even) {
-    translate: 0 calc(50% + 1px);
-  }
+  .vc-avatar-group > * + * { margin-inline-start: calc(var(--_h) * -0.25); }
 
-  /* ---------- Byline: "Built by", a hexagon portrait, the name and profile links ---------- */
+  /* ---------- Byline: "Built by", the portrait, the name and the profile links ---------- */
   .vc-byline {
     display: inline-flex;
     flex-wrap: wrap;
@@ -553,10 +479,11 @@
     color: var(--vc-text);
     font-weight: var(--vc-weight-semibold);
   }
+  /* the name's link is a target of at least 40 px */
   a.vc-byline__person {
-    margin: calc(var(--vc-space-1) * -1);
-    padding: var(--vc-space-1);
-    border-radius: var(--vc-radius-sm);
+    min-height: var(--vc-control-md);
+    margin-block: calc(var(--vc-space-1) * -1);
+    padding-block: var(--vc-space-1);
     text-decoration: none;
   }
   a.vc-byline__person:hover .vc-byline__name {
@@ -574,20 +501,20 @@
   }
   .vc-byline__links > a:not(.vc-byline__icon) { color: var(--vc-text-link); }
   .vc-byline__links > a:not(.vc-byline__icon):hover { color: var(--vc-text-link-hover); }
-  /* icon-only profile link: at least 24 × 24 px to hit, the logo at its 21 px minimum */
+  /* icon-only profile link (the website's globe): a 40 px target that takes a tint on hover */
   .vc-byline__icon {
     display: inline-grid;
     place-items: center;
-    min-width: 1.5rem;
-    min-height: 1.5rem;
-    border-radius: var(--vc-radius-sm);
+    min-width: var(--vc-control-md);
+    min-height: var(--vc-control-md);
+    color: var(--vc-text);
+    transition: background-color var(--vc-duration-quick) var(--vc-ease-standard);
   }
-  /* hover: a bar under the logo, never a tile around it (other brands' logos get no frame) */
-  .vc-byline__icon:hover { box-shadow: inset 0 -2px 0 var(--vc-border-strong); }
+  .vc-byline__icon:hover { background: var(--vc-surface-hover); color: var(--vc-text); }
 
   /* ---------- Platform logo (GitHub, LinkedIn …): the owner's file, unchanged ----------
-     Other brands' logos are exempt from the hexagon rule and keep their own colours:
-     black on light surfaces, white on dark ones. Never merlot, never pastel. */
+     Other brands' logos keep their own colours: black on light surfaces, white on dark ones.
+     Never merlot, never a tint. */
   .vc-platform-mark {
     display: inline-block;
     flex: none;
@@ -602,9 +529,10 @@
   /* image logos (LinkedIn's PNG) come in black and turn white in the dark theme */
   img.vc-platform-mark { filter: var(--vc-platform-mark-filter, none); }
 
-  /* ---------- Timeline: hexagon markers on a rail ---------- */
+  /* ---------- Timeline: square markers on a rail ----------
+     A step to come is an outline, a step done is filled with ink, the current step is the rose. */
   .vc-timeline {
-    --_m: 1rem;
+    --_m: 0.875rem;
     position: relative;
     margin: 0;
     padding: 0;
@@ -612,53 +540,48 @@
   }
   .vc-timeline > li {
     position: relative;
-    padding: 0 0 var(--vc-space-8) calc(var(--_m) * 1.1547 + var(--vc-space-5));
+    padding: 0 0 var(--vc-space-8) calc(var(--_m) + var(--vc-space-5));
   }
+  .vc-timeline > li + li { margin-top: 0; }
   .vc-timeline > li:last-child { padding-bottom: 0; }
   .vc-timeline > li::before {
     content: '';
     position: absolute;
-    top: calc(var(--_m) + 4px);
-    bottom: 0;
-    left: calc(var(--_m) * 1.1547 / 2 - 1px);
-    width: 2px;
+    top: calc(0.25rem + var(--_m) + 4px);
+    bottom: 4px;
+    left: calc(var(--_m) / 2 - 1px);
+    width: var(--vc-stroke-thick);
     background: var(--vc-border);
   }
   .vc-timeline > li:last-child::before { display: none; }
   .vc-timeline > li::after {
     content: '';
     position: absolute;
-    top: 0.1rem;
+    top: 0.25rem;
     left: 0;
-    width: calc(var(--_m) * 1.1547);
+    width: var(--_m);
     height: var(--_m);
-    background: var(--vc-border-strong);
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
+    border: var(--vc-stroke-thick) solid var(--vc-border-strong);
+    background: var(--vc-bg);
   }
   .vc-timeline > .vc-timeline__item--done::after {
-    background: var(--vc-merlot-500);
-    clip-path: var(--vc-hex);
+    border-color: var(--vc-text);
+    background: var(--vc-text);
   }
   .vc-timeline > .vc-timeline__item--current::after {
-    background: var(--vc-accent);
-    clip-path: var(--vc-hex);
+    border-color: var(--vc-text);
+    background: var(--vc-marker);
   }
-  .vc-timeline > .vc-timeline__item--done::before { background: var(--vc-merlot-300); }
+  .vc-timeline > .vc-timeline__item--done::before { background: var(--vc-text); }
+  /* the date is a figure: tabular, quiet, in sentence case */
   .vc-timeline__date {
     display: block;
     margin-bottom: var(--vc-space-1);
-    color: var(--vc-accent-text);
-    font-size: var(--vc-font-size-xs);
-    font-weight: var(--vc-weight-semibold);
-    letter-spacing: var(--vc-tracking-caps);
-    text-transform: uppercase;
+    color: var(--vc-text-muted);
+    font-size: var(--vc-font-size-sm);
     font-variant-numeric: tabular-nums;
   }
-  /* Inter whatever the element, so an h3 title for the outline looks like the paragraph in the demo */
+  /* the text face whatever the element, so an h3 title for the outline looks like the paragraph in the demo */
   .vc-timeline__title {
     margin: 0 0 var(--vc-space-1);
     font-family: var(--vc-font-text);
@@ -673,81 +596,10 @@
     font-size: var(--vc-font-size-sm);
   }
 
-  /* ---------- Honeycomb tile (use inside .vc-honeycomb) ---------- */
-  .vc-tile {
-    --_bg: var(--vc-accent-soft);
-    --_fg: var(--vc-on-accent-soft);
-    /* headings and muted text inside a tile take the tile's ink, whatever the page theme */
-    --vc-text: var(--_fg);
-    --vc-text-muted: var(--_fg);
-    position: relative;
-    display: grid;
-    place-content: center;
-    gap: 0.25rem;
-    padding: 0 17%;
-    background: var(--_bg);
-    color: var(--_fg);
-    clip-path: var(--vc-hex);
-    /* the label scales down with small cells (the honeycomb sets --_h) */
-    font-size: clamp(var(--vc-font-size-2xs), calc(var(--_h, 9rem) * 0.13), var(--vc-font-size-sm));
-    font-weight: var(--vc-weight-semibold);
-    line-height: 1.25;
-    text-align: center;
-    text-decoration: none;
-    transition: background-color var(--vc-duration-base) var(--vc-ease-standard), color var(--vc-duration-base) var(--vc-ease-standard);
-  }
-  .vc-tile > .vc-icon {
-    justify-self: center;
-    width: 1.6em;
-    height: 1.6em;
-    margin-bottom: 0.15rem;
-  }
-  .vc-tile small {
-    font-size: var(--vc-font-size-xs);
-    font-weight: var(--vc-weight-regular);
-    opacity: 0.85;
-  }
-  a.vc-tile:hover,
-  a.vc-tile:focus-visible {
-    --_bg: var(--vc-accent);
-    --_fg: var(--vc-on-accent);
-    outline: none;
-    text-decoration: none;
-  }
-  a.vc-tile.vc-tile--solid:hover,
-  a.vc-tile.vc-tile--solid:focus-visible { --_bg: var(--vc-accent-hover); }
-  /* focus: a hexagon ring inside the tile, in the tile's text colour, so it shows on every
-     fill and never overlaps the neighbouring cells */
-  .vc-tile::after {
-    content: '';
-    position: absolute;
-    inset: 5px 5.7735px;
-    background: currentColor;
-    opacity: 0;
-    pointer-events: none;
-    clip-path: polygon(evenodd,
-      25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-      calc(25% + 1.1547px) 2px, 2.3094px 50%, calc(25% + 1.1547px) calc(100% - 2px),
-      calc(75% - 1.1547px) calc(100% - 2px), calc(100% - 2.3094px) 50%,
-      calc(75% - 1.1547px) 2px, calc(25% + 1.1547px) 2px);
-  }
-  .vc-tile:focus-visible::after { opacity: 1; }
-  .vc-tile--solid { --_bg: var(--vc-accent); --_fg: var(--vc-on-accent); }
-  .vc-tile--ghost { --_bg: var(--vc-bg-subtle); --_fg: var(--vc-text-muted); }
-  .vc-tile--merlot { --_bg: var(--vc-merlot-100); --_fg: var(--vc-merlot-900); }
-  .vc-tile--coral { --_bg: var(--vc-coral-100); --_fg: var(--vc-coral-900); }
-  .vc-tile--apricot { --_bg: var(--vc-apricot-100); --_fg: var(--vc-apricot-900); }
-  .vc-tile--honey { --_bg: var(--vc-honey-100); --_fg: var(--vc-honey-900); }
-  .vc-tile--sage { --_bg: var(--vc-sage-100); --_fg: var(--vc-sage-900); }
-  .vc-tile--teal { --_bg: var(--vc-teal-100); --_fg: var(--vc-teal-900); }
-  .vc-tile--fjord { --_bg: var(--vc-fjord-100); --_fg: var(--vc-fjord-900); }
-  .vc-tile--lilac { --_bg: var(--vc-lilac-100); --_fg: var(--vc-lilac-900); }
-
-  /* ---------- Code block ---------- */
+  /* ---------- Code block: a ruled box with the file's name over the code ---------- */
   .vc-code {
     margin: 0 0 var(--vc-space-4);
-    border: 1px solid var(--vc-border-subtle);
-    border-radius: var(--vc-radius-lg);
+    border: var(--vc-stroke-thin) solid var(--vc-border);
     background: var(--vc-bg-sunken);
     overflow: hidden;
   }
@@ -756,17 +608,16 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--vc-space-2);
-    min-height: 2.5rem;
-    padding: 0 var(--vc-space-2) 0 var(--vc-space-4);
-    border-bottom: 1px solid var(--vc-border-subtle);
-    color: var(--vc-text-muted);
-    font-family: var(--vc-font-mono);
-    font-size: var(--vc-font-size-xs);
+    min-height: var(--vc-control-md);
+    padding: 0 var(--vc-space-1) 0 var(--vc-space-4);
+    border-bottom: var(--vc-stroke-thin) solid var(--vc-border);
+    color: var(--vc-text);
+    font-size: var(--vc-font-size-sm);
+    font-weight: var(--vc-weight-semibold);
   }
   .vc-code > pre {
     margin: 0;
     border: 0;
-    border-radius: 0;
     background: transparent;
   }
 }

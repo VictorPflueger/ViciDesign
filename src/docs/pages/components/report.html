@@ -5,11 +5,11 @@ section: Components
 order: 10
 icon: memo
 layout: wide
-description: The document a run ends in: a cover and pages that read as sheets on screen, print on A4 with the prototype's footer on every page and leave as an HTML file of their own.
+description: The document a run ends in: a cover and pages that read as sheets on screen, print on A4 landscape with the prototype's footer on every page and leave as an HTML file of their own.
 -->
 <header class="doc-hero">
   <h1>Report</h1>
-  <p class="vc-lead">The document a run ends in. On screen its pages are sheets of paper; printed or saved as PDF they run on A4, and every page carries the prototype's footer: what made it, where to find it, who built it and the page number.</p>
+  <p class="vc-lead">The document a run ends in. On screen its pages are landscape sheets of paper; printed or saved as PDF they run on A4 landscape, as a deck, and every page carries the prototype's footer: what made it, where to find it, who built it and the page number.</p>
 </header>
 
 <h2 id="pages">Pages</h2>
@@ -18,7 +18,7 @@ description: The document a run ends in: a cover and pages that read as sheets o
 <!-- demo -->
 <article class="vc-report" id="demo-report" lang="en-GB" data-theme="light" data-vc-footer-start="Created with PESTEL Challenger&#10;https://victorpflueger.github.io/PESTEL-challenger/" data-vc-footer-end="Built by Victor Pflüger · page " data-vc-footer-of=" of ">
   <section class="vc-report__page vc-report__cover" aria-labelledby="demo-report-title">
-    <p class="vc-report__brand"><span class="vc-cell vc-cell--sm vc-cell--lilac" aria-hidden="true"><span class="vc-icon vc-icon--radar"></span></span>PESTEL Challenger</p>
+    <p class="vc-report__brand"><span class="vc-icon vc-icon--radar" aria-hidden="true"></span>PESTEL Challenger</p>
     <div class="vc-report__heading">
       <h3 class="vc-report__title" id="demo-report-title">Kestrel Valves: the outside forces, challenged</h3>
       <p class="vc-report__subtitle">Six dimensions rated, three under pressure, and what the team will do about each.</p>
@@ -32,32 +32,26 @@ description: The document a run ends in: a cover and pages that read as sheets o
     </dl>
   </section>
   <section class="vc-report__page" aria-labelledby="demo-report-summary">
-    <h4 id="demo-report-summary">Management summary</h4>
+    <h4 id="demo-report-summary">The chosen responses cut what is at stake to <mark>€1.1&nbsp;m a year</mark></h4>
     <p>Three of six dimensions are under pressure. The largest threat is the carbon price on castings: about €1.9&nbsp;million a year at stake, of which the chosen responses leave €0.6&nbsp;million.</p>
-    <table class="vc-table">
-      <caption>Before and after the responses, estimated</caption>
-      <thead><tr><th scope="col">Figure</th><th scope="col" class="vc-num">Before</th><th scope="col" class="vc-num">After</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">At stake a year</th><td class="vc-num">€3.4&nbsp;m</td><td class="vc-num">€1.1&nbsp;m</td></tr>
-        <tr><th scope="row">Dimensions under pressure</th><td class="vc-num">3 of 6</td><td class="vc-num">1 of 6</td></tr>
-        <tr><th scope="row">Readiness</th><td class="vc-num">41 of 100</td><td class="vc-num">68 of 100</td></tr>
-      </tbody>
-    </table>
+    <figure class="vc-exhibit">
+      <figcaption><span class="vc-exhibit__no">Exhibit 1</span>Before and after the responses, estimated</figcaption>
+      <table class="vc-table">
+        <thead><tr><th scope="col">Figure</th><th scope="col" class="vc-num">Before</th><th scope="col" class="vc-num">After</th></tr></thead>
+        <tbody>
+          <tr class="is-point"><th scope="row">At stake a year</th><td class="vc-num">€3.4&nbsp;m</td><td class="vc-num">€1.1&nbsp;m</td></tr>
+          <tr><th scope="row">Dimensions under pressure</th><td class="vc-num">3 of 6</td><td class="vc-num">1 of 6</td></tr>
+          <tr><th scope="row">Readiness</th><td class="vc-num">41 of 100</td><td class="vc-num">68 of 100</td></tr>
+        </tbody>
+      </table>
+      <p class="vc-exhibit__source">Source: the agents' estimates from the inputs on the cover, for a fictional company; code computed every total.</p>
+    </figure>
   </section>
   <section class="vc-report__page" aria-labelledby="demo-report-about">
     <h4 id="demo-report-about">About this report</h4>
     <p>Public information only: never enter confidential, personal or otherwise protected data. The figures are estimates the agents made from the inputs above; code computed every score and total.</p>
     <p>Created with PESTEL Challenger, <a href="https://victorpflueger.github.io/PESTEL-challenger/">victorpflueger.github.io/PESTEL-challenger</a>.</p>
-    <p class="vc-byline">
-      <span class="vc-byline__label">Built by</span>
-      <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
-        <span class="vc-avatar vc-avatar--xs"><img src="{{root}}assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
-        <span class="vc-byline__name">Victor Pflüger</span>
-        <img class="vc-platform-mark" src="{{root}}assets/marks/linkedin.png" alt="" width="840" height="779">
-        <span class="vc-visually-hidden"> on LinkedIn</span>
-      </a>
-      <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
-    </p>
+    <!-- @byline -->
   </section>
   <footer class="vc-report__footer"><span>Created with PESTEL Challenger · https://victorpflueger.github.io/PESTEL-challenger/</span><span>Built by Victor Pflüger</span></footer>
 </article>
@@ -70,7 +64,7 @@ description: The document a run ends in: a cover and pages that read as sheets o
 <pre><code>let undo = null;
 addEventListener('beforeprint', () => { if (report.isConnected) undo = Vici.report.prepare(report); });
 addEventListener('afterprint', () => { if (undo) undo(); undo = null; });</code></pre>
-<p>The pages run on A4 with margins of 16&nbsp;mm and 20&nbsp;mm at the foot. The footer's words live on the report, in its own language, and Vici writes them into the page's margin boxes:</p>
+<p>The pages run on A4 landscape with margins of 14&nbsp;mm at the top, 16&nbsp;mm at the sides and 18&nbsp;mm at the foot. The footer's words live on the report, in its own language, and Vici writes them into the page's margin boxes:</p>
 <div class="vc-table-wrap">
 <table class="vc-table">
   <caption>The footer's words, as attributes of the report</caption>
@@ -87,7 +81,7 @@ addEventListener('afterprint', () => { if (undo) undo(); undo = null; });</code>
 <p>The notice is for a report that must say something on every page, such as a run that stopped before it was done.</p>
 
 <h2 id="file">A file of its own</h2>
-<p><code>Vici.report.html(report, { title })</code> returns the report as an HTML file that opens anywhere, offline, and prints with the same footer. The file holds the report's markup with absolute links, the title as its <code>h1</code> and every other heading moved up as far, its pictures as data, the page's style rules that reach the report and the footer's words. Headings look the same at any level, so the file reads as the page did. It holds no script and a policy that loads nothing, so it can travel by email. Web fonts stay out: a page under a strict policy cannot read their files, so the file names Inter and falls back to the reader's own fonts. Without a script it cannot mark itself for Chrome 131 to 147, which print its fixed footer beside the margin boxes.</p>
+<p><code>Vici.report.html(report, { title })</code> returns the report as an HTML file that opens anywhere, offline, and prints with the same footer. The file holds the report's markup with absolute links, the title as its <code>h1</code> and every other heading moved up as far, its pictures as data, the page's style rules that reach the report and the footer's words. Headings look the same at any level, so the file reads as the page did. It holds no script and a policy that loads nothing, so it can travel by email. Web fonts stay out: a page under a strict policy cannot read their files, so the file names Source Sans 3 and falls back to the reader's own fonts. Without a script it cannot mark itself for Chrome 131 to 147, which print its fixed footer beside the margin boxes. The file's <code>&lt;body&gt;</code> is <code>.vc-report-file</code>: the page's ground with room around the sheets on screen, none in print.</p>
 <pre><code>const file = new Blob([Vici.report.html(report)], { type: 'text/html' });
 const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(file), download: 'report.html' });
 link.click();
@@ -96,7 +90,7 @@ URL.revokeObjectURL(link.href);</code></pre>
 <h2 id="content">What goes in it</h2>
 <ul>
   <li>The cover says what the report is about, when it was made, whether the run was simulated or live and in which language, and which model and setting a live run used.</li>
-  <li>What the AI wrote, suggested or estimated keeps its lilac tag, and every estimate says what it rests on. A simulated company says it is fictional on the cover.</li>
+  <li>What the AI wrote, suggested or estimated keeps its AI tag, and every estimate says what it rests on. A simulated company says it is fictional on the cover.</li>
   <li>Where people can type or upload, the report repeats “Public information only: never enter confidential, personal or otherwise protected data.”</li>
   <li>A fact about the world shows its source and the date it was read. A run without research says once that the model's knowledge ends at its training cutoff.</li>
   <li>Nothing needs a pointer: no buttons or fields, no tooltips that hold facts, no closed <code>details</code>, since closed content would not print. A chart has its numbers in a table beside it.</li>

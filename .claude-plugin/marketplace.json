@@ -1,0 +1,26 @@
+{
+  "name": "vicidesign",
+  "owner": {
+    "name": "Victor Pflüger",
+    "url": "https://github.com/VictorPflueger"
+  },
+  "metadata": {
+    "description": "Victor Pflüger's design system Vici, as a Claude plugin."
+  },
+  "plugins": [
+    {
+      "name": "vici",
+      "source": "./integrations/claude",
+      "description": "Vici, Victor Pflüger's design system: build prototypes, demos, challenges, showcases and websites with its stylesheet, tokens, components, byline and How it works guide.",
+      "category": "design",
+      "keywords": [
+        "design-system",
+        "vici",
+        "prototypes",
+        "html",
+        "css",
+        "tokens"
+      ]
+    }
+  ]
+}

@@ -4,9 +4,9 @@
 //   node scripts/palette.mjs            -> print the palette
 //   node scripts/palette.mjs --write    -> update the "color" group in src/tokens/tokens.json
 //
-// Merlot is anchored on the brand base #250010 and the four colours of the original mood palette
-// (#5c1230, #8f2f42, #c77d74, #f3ebe7). The other families share one lightness ladder so that
-// "step 200" means the same visual weight in every hue.
+// Merlot is anchored on the brand base #250010 (ink and band), #5c1230 (the exhibit's point), #8f2f42 (links),
+// #c77d74 (Vertex's goal node, the marker) and #f3cfc9 (the highlighter). The status families share one
+// lightness ladder so that "step 200" means the same visual weight in every hue.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,7 @@ import { hexToOklch, oklchToHex, over } from './lib/color.mjs';
 
 export const STEPS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
 
-// Shared lightness/chroma ladder for the pastel families (chroma is scaled per family).
+// Shared lightness/chroma ladder for the status families (chroma is scaled per family).
 const LADDER = {
   50: [0.977, 0.014],
   100: [0.948, 0.032],
@@ -31,30 +31,26 @@ const LADDER = {
 
 // hue = OKLCH hue angle, chroma = multiplier on the ladder, drift = hue shift towards the darks.
 const FAMILIES = {
-  coral: { hue: 33, chroma: 1.0, drift: -6, role: 'Danger, errors, destructive actions, negative trends' },
-  apricot: { hue: 62, chroma: 0.95, drift: -8, role: 'Categories and data series, warm highlights' },
-  honey: { hue: 92, chroma: 0.9, drift: -14, role: 'Warnings, attention, pending; rating cells' },
-  sage: { hue: 148, chroma: 0.72, drift: 4, role: 'Success, positive, done' },
-  teal: { hue: 196, chroma: 0.78, drift: 4, role: 'Categories and data series, calm accents' },
-  fjord: { hue: 248, chroma: 0.82, drift: 6, role: 'Information, neutral notices' },
-  lilac: { hue: 306, chroma: 0.85, drift: 4, role: 'AI-generated, experimental or new' },
+  red: { hue: 33, chroma: 1.0, drift: -6, role: 'Danger, errors, destructive actions, negative trends' },
+  amber: { hue: 80, chroma: 0.95, drift: -12, role: 'Warnings, attention, pending; a data series' },
+  green: { hue: 152, chroma: 0.8, drift: 4, role: 'Success, positive, done; a data series' },
+  blue: { hue: 248, chroma: 0.9, drift: 6, role: 'Information, neutral notices; a data series' },
 };
 
 // Merlot: brand ramp, anchored on exact hex values; the remaining steps are interpolated in OKLCH.
-const MERLOT_ANCHORS = { 950: '#250010', 800: '#5c1230', 700: '#8f2f42', 500: '#c77d74' };
+const MERLOT_ANCHORS = { 950: '#250010', 800: '#5c1230', 700: '#8f2f42', 500: '#c77d74', 200: '#f3cfc9' };
 const MERLOT_LIGHT = {
-  // pastel end: blush pinks, hue ~12, low chroma
-  50: [0.975, 0.012, 14],
-  100: [0.944, 0.028, 13],
-  200: [0.9, 0.048, 13],
-  300: [0.84, 0.068, 16],
+  // light end: the goal node's rose, hue ~25, low chroma (200 is anchored on the highlighter)
+  50: [0.975, 0.01, 25],
+  100: [0.945, 0.022, 25],
+  300: [0.845, 0.062, 25],
 };
 
-// Linen neutrals: warm greys that drift from cream (#f3ebe7) to a wine-tinted near-black.
+// Paper neutrals: white paper, then greys tinted towards merlot, down to a wine-tinted near-black.
 const NEUTRAL = {
   0: [1, 0, 0],
-  50: [0.979, 0.0055, 55],
-  100: 'ANCHOR:#f3ebe7',
+  50: [0.974, 0.005, 25],
+  100: [0.948, 0.008, 22],
   200: [0.905, 0.012, 40],
   300: [0.845, 0.015, 30],
   400: [0.73, 0.017, 20],
@@ -105,13 +101,12 @@ function neutral() {
   return out;
 }
 
-// Night: dark-theme surfaces derived from the base colour. Counts up from the deepest shade;
-// night.2 IS the base colour. The accent tint is merlot pastel over the base. The status tints
-// are each family's 900 step at 90 % over the base: a pastel at low opacity would turn every
-// tint into the same red-brown on merlot, while the deep family shade keeps its hue readable.
+// Night: the dark theme's grounds. Counts up from the deepest shade; night.1 is dark paper (#13060b)
+// and night.2 IS the base colour, the band. The status tints are each family's 900 step at 90 %
+// over dark paper, so each keeps its hue readable.
 const NIGHT = {
-  0: [0.1, 0.035, 357],
-  1: [0.135, 0.055, 357],
+  0: [0.1, 0.03, 357],
+  1: 'ANCHOR:#13060b',
   2: 'ANCHOR:#250010',
   3: [0.205, 0.066, 357.5],
   4: [0.238, 0.064, 358],
@@ -124,13 +119,12 @@ const NIGHT = {
 function night(p) {
   const out = {};
   for (const [s, v] of Object.entries(NIGHT)) out[s] = typeof v === 'string' ? v.replace('ANCHOR:', '') : oklchToHex(v);
-  const base = out['2'];
-  out.accent = over(p.merlot['300'], 0.2, base);
-  out.info = over(p.fjord['900'], 0.9, base);
-  out.success = over(p.sage['900'], 0.9, base);
-  out.warning = over(p.honey['900'], 0.9, base);
-  out.danger = over(p.coral['900'], 0.9, base);
-  out.feature = over(p.lilac['900'], 0.9, base);
+  const paper = out['1'];
+  out.highlight = over(p.merlot['500'], 0.38, paper);
+  out.info = over(p.blue['900'], 0.9, paper);
+  out.success = over(p.green['900'], 0.9, paper);
+  out.warning = over(p.amber['900'], 0.9, paper);
+  out.danger = over(p.red['900'], 0.9, paper);
   return out;
 }
 
@@ -143,10 +137,10 @@ export function buildPalette() {
 }
 
 export const FAMILY_ROLES = {
-  merlot: 'Brand, primary actions, selection, text',
+  merlot: 'Ink and band, the point, links, the marker (500) and the highlighter (200)',
   ...Object.fromEntries(Object.entries(FAMILIES).map(([k, v]) => [k, v.role])),
-  neutral: 'Linen neutrals: canvas, surfaces, borders, muted text',
-  night: 'Dark-theme surfaces built on the base colour (night.2 = #250010)',
+  neutral: 'Paper neutrals: white paper, rules, muted text, the grey of the data',
+  night: 'Dark-theme grounds: night.1 is dark paper (#13060b), night.2 the band (#250010)',
 };
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];

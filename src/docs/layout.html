@@ -2,13 +2,12 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+{{headExtra}}  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="generator" content="vici-build">
   <title>{{pageTitle}}</title>
   <meta name="description" content="{{description}}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbf7f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#250010" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#250010">
   <link rel="icon" href="{{root}}assets/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{root}}dist/vici.css">
   <link rel="stylesheet" href="{{root}}assets/docs/docs.css">
@@ -26,9 +25,12 @@
         </button>
         <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-nav">Open navigation</span>
       </span>
-      <a class="vc-header__brand doc-brand" href="{{root}}index.html" aria-label="Vici Design System, home">{{logo}}<span class="vc-tag vc-tag--sm vc-tag--accent doc-version">v{{version}}</span></a>
+      <a class="vc-header__brand doc-brand" href="{{root}}index.html" aria-label="Vici, home">{{logo}}</a>
       <nav class="vc-header__nav doc-header__nav" aria-label="Sections">{{headernav}}</nav>
       <div class="vc-header__actions">
+        <button type="button" class="doc-search-open" data-doc-search-open aria-haspopup="dialog" aria-keyshortcuts="/">
+          <span class="vc-icon vc-icon--search" aria-hidden="true"></span><span class="doc-search-open__label">Search<span class="doc-search-open__more"> pages, classes and tokens</span></span><kbd class="doc-search-open__key" aria-hidden="true">/</kbd>
+        </button>
         <span class="vc-tooltip-anchor">
           <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="doc-tip-theme">
             <span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span>
@@ -39,12 +41,11 @@
       </div>
     </div>
   </header>
+  {{here}}
 
   <div class="doc-shell">
     <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
-      <nav class="vc-sidenav">
-{{sidebar}}
-      </nav>
+      {{sidebar}}
     </aside>
     <div class="doc-scrim" data-doc-close-sidebar hidden></div>
 
@@ -61,9 +62,26 @@
     <div class="vc-container vc-container--wide">
       <div class="vc-footer__bottom">
         {{byline}}
-        <span>Vici Design System v{{version}} · code under the <a href="{{root}}start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
+        <span>Vici Design System v{{version}} · <a href="{{root}}llms.txt">llms.txt</a> for agents · code under the <a href="{{root}}start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
       </div>
     </div>
   </footer>
+
+  <dialog class="vc-dialog doc-search" id="doc-search" aria-labelledby="doc-search-label" data-doc-index="{{root}}assets/docs/search-index.js" data-doc-root="{{root}}">
+    <div class="doc-search__head">
+      <label class="doc-search__label" id="doc-search-label" for="doc-search-field">Search the docs</label>
+      <span class="vc-tooltip-anchor">
+        <button type="button" class="vc-icon-button" data-vc-close aria-labelledby="doc-tip-search-close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-search-close">Close</span>
+      </span>
+    </div>
+    <div class="doc-search__field">
+      <span class="vc-icon vc-icon--search" aria-hidden="true"></span>
+      <input class="vc-input" id="doc-search-field" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="doc-search-results" aria-describedby="doc-search-status" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="vc-stat, --vc-highlight or colour">
+    </div>
+    <p class="doc-search__status" id="doc-search-status" role="status">A page, a section, a class or a token, by its name.</p>
+    <ul class="doc-search__results" id="doc-search-results" role="listbox" aria-label="Results"></ul>
+    <p class="doc-search__none" hidden>Every class is listed on <a href="{{root}}components/classes.html">Classes A–Z</a>, and every token on <a href="{{root}}start/tokens.html#all-tokens">Tokens</a>.</p>
+  </dialog>
 </body>
 </html>

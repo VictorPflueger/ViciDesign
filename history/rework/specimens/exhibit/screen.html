@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duty Radar · Exhibit specimen</title>
+<link rel="stylesheet" href="exhibit.css">
+<style>
+  body { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; height: 100vh; min-height: 600px; }
+  .band { gap: 18px; padding: 0 24px; white-space: nowrap; }
+  .tracker a, .tracker span { padding: 0 10px; }
+  .tracker [aria-current]::after { left: 10px; right: 10px; }
+  .app-name { display: flex; align-items: center; gap: 10px; font: 700 1.125rem/1 var(--text); }
+  .app-icon { display: grid; place-items: center; width: 30px; height: 30px; background: var(--band-ink); color: var(--band); }
+  .app-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+  .tracker .n { font-variant-numeric: tabular-nums; color: var(--band-ink-2); font-weight: 400; }
+  .tracker [aria-current] .n { color: var(--band-ink); }
+
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; padding: 28px 28px 22px; border-bottom: 1px solid var(--line); }
+  .head h1 { font-size: 2.25rem; line-height: 1.12; max-width: 30ch; }
+  .head .sub { margin-top: 10px; color: var(--ink-2); max-width: 70ch; }
+  .figures { display: flex; }
+  .figure { all: unset; cursor: pointer; display: grid; gap: 3px; padding: 2px 22px; border-left: 1px solid var(--line); min-width: 150px; }
+  .figure:hover .val { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .figure .lbl { font: 600 0.8125rem/1.2 var(--text); color: var(--ink-2); }
+  .figure .val { font: 600 2.125rem/1.05 var(--claim); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+  .figure .val small { font: 400 1rem/1 var(--text); color: var(--ink-2); }
+  .figure .sub2 { font: 400 0.8125rem/1.25 var(--text); color: var(--ink-3); }
+
+  main { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; padding: 26px 28px; overflow: auto; }
+  .bars { display: grid; grid-template-columns: 15rem 1fr 5.5rem; row-gap: 18px; column-gap: 16px; align-items: center; position: relative; }
+  .bars .opt { font-weight: 600; }
+  .bars .opt small { display: block; font-weight: 400; color: var(--ink-3); font-size: 0.8125rem; line-height: 1.3; }
+  .track { position: relative; height: 30px; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 33.333%); }
+  .bar { position: absolute; inset: 0 auto 0 0; background: var(--data); }
+  .bar.is-point { background: var(--point); }
+  .bars .v { text-align: right; font: 600 1.25rem/1 var(--claim); font-variant-numeric: tabular-nums lining-nums; }
+  .bars .v.is-point { color: var(--point); }
+  .axis { display: grid; grid-template-columns: 15rem 1fr 5.5rem; column-gap: 16px; margin-top: 6px; font-size: 0.8125rem; color: var(--ink-3); }
+  .axis .ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .note { margin-top: 14px; font-size: 0.9375rem; color: var(--ink-2); max-width: 70ch; }
+  .compare td:first-child { color: var(--ink-2); font-weight: 600; font-size: 0.9375rem; width: 8.5rem; }
+  .compare th span { display: block; font-weight: 400; color: var(--ink-3); }
+  .items { margin: 0; padding: 0 0 0 1.1em; }
+
+  .turn { display: flex; align-items: center; gap: 14px; padding: 14px 28px; border-top: 1px solid var(--ink); background: var(--bg-2); }
+  .turn p { margin-right: auto; color: var(--ink-2); }
+  .turn p strong { display: block; font: 600 1.25rem/1.2 var(--claim); color: var(--ink); }
+  footer.strip { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 4px 28px; border-top: 1px solid var(--line); font-size: 0.875rem; color: var(--ink-3); }
+  @media (max-width: 1360px) { .tracker a, .tracker span { font-size: 0.875rem; padding: 0 8px; } .tracker [aria-current]::after { left: 8px; right: 8px; } .band { gap: 14px; } }
+  @media (max-height: 800px) { .head { padding: 18px 28px 14px; } .head h1 { font-size: 1.875rem; } main { padding-top: 18px; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <span class="app-name"><span class="app-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5H20L14 12.5V18.5L10 20V12.5Z"/></svg></span>Duty Radar</span>
+  <span class="sticker">SIMULATION</span>
+  <nav class="tracker" aria-label="The run">
+    <span><span class="n">1</span> The target</span><span><span class="n">2</span> It reads</span><span><span class="n">3</span> Asked twice</span><span aria-current="step"><span class="n">4</span> It prices</span><span><span class="n">5</span> You decide</span>
+  </nav>
+  <span class="spacer"></span>
+  <span class="lang" role="group" aria-label="Language"><button type="button" aria-pressed="true">EN</button><button type="button" aria-pressed="false" lang="de">DE</button></span>
+  <button type="button" class="band-button"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>How it works</button>
+  <button type="button" class="band-button" aria-label="Dark theme" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+</header>
+
+<section class="head" aria-label="This step">
+  <div>
+    <h1>Merging the two reports saves businesses <mark>up to €1.51m a year</mark>.</h1>
+    <p class="sub">An AI agent read 31 laws and found two monthly reports that ask the same businesses for the same four items. It prices three ways to handle them; a person decides. This is a replay: no model is called.</p>
+  </div>
+  <div class="figures">
+    <button type="button" class="figure" data-vc-kpi="Asked twice"><span class="lbl">Asked twice</span><span class="val">203 <small>of 745</small></span><span class="sub2">duties in clusters</span></button>
+    <button type="button" class="figure" data-vc-kpi="Relief at stake a year"><span class="lbl">Relief at stake a year</span><span class="val"><small>up to</small> €1.51m</span><span class="sub2">assumed: 22,217 file both</span></button>
+    <button type="button" class="figure" data-vc-kpi="Reporting duties cut"><span class="lbl">Reporting duties cut</span><span class="val">0 <small>of 107</small></span><span class="sub2">a third of 320</span></button>
+  </div>
+</section>
+
+<main>
+  <figure class="exhibit">
+    <figcaption><span class="no">Exhibit 4.1</span>Net relief a year by option, in € million</figcaption>
+    <div class="bars" role="img" aria-label="Net relief a year: merge up to 1.51, register lookup up to 1.45, keep both 0, in € million">
+      <span class="opt">Merge<small>The production survey's own report is repealed; its data travels with the monthly trade and services report.</small></span><span class="track"><span class="bar is-point" style="width:100%"></span></span><span class="v is-point">€1.51m</span>
+      <span class="opt">Register lookup<small>The monthly trade and services report applies only where the data cannot be retrieved from the business register.</small></span><span class="track"><span class="bar" style="width:96.3%"></span></span><span class="v">€1.45m</span>
+      <span class="opt">Keep both<small>Nothing changes.</small></span><span class="track"></span><span class="v">€0</span>
+    </div>
+    <div class="axis" aria-hidden="true"><span></span><span class="ticks"><span>0</span><span>0.5</span><span>1.0</span><span>1.5</span></span><span></span></div>
+    <p class="note">Register lookup nets businesses' €1.85m a year against the administration's €0.39m a year of lookups; connecting the register costs €0.25m once.</p>
+    <p class="source">Source: the federal compliance-cost method (Destatis guide, February 2026): €38.60 an hour, 10 minutes a report, 12 reports a year. At most 22,217 businesses can file both (public counts for 2025); the figures assume all of them do.</p>
+  </figure>
+
+  <figure class="exhibit">
+    <figcaption><span class="no">Exhibit 4.2</span>Two monthly reports, four items asked in both</figcaption>
+    <table class="table compare">
+      <thead><tr><th scope="col"><span class="visually-hidden">Compared</span></th><th scope="col">§ 11 HdlDlStatG<span>Trade and services statistics act</span></th><th scope="col">§ 9 ProdGewStatG<span>Production statistics act</span></th></tr></thead>
+      <tbody>
+        <tr><td>Who files</td><td>Businesses</td><td>Businesses</td></tr>
+        <tr><td>How often</td><td>Monthly</td><td>Monthly</td></tr>
+        <tr><td>Sent to</td><td colspan="2">The statistical offices of the Länder</td></tr>
+        <tr class="is-point"><td>Asked in both</td><td colspan="2"><ul class="items"><li>Company master data</li><li>Number of persons employed</li><li>Turnover</li><li>Sector</li></ul></td></tr>
+      </tbody>
+    </table>
+    <p class="source">Source: the laws as gesetze-im-internet.de published them on 19 November 2026: consolidated texts, not the official version.</p>
+  </figure>
+</main>
+
+<div class="turn" role="region" aria-label="Your turn">
+  <p><strong>Your turn</strong>Choose what goes into the dossier. Only your decision moves the key figures.</p>
+  <button type="button" class="btn">Approve merge</button>
+  <button type="button" class="btn secondary">Approve register lookup</button>
+  <button type="button" class="btn secondary">Keep both</button>
+</div>
+
+<footer class="strip">
+  <p class="byline"><span>Built by</span><a class="person" href="https://www.linkedin.com/in/victorpflueger" rel="author"><img class="portrait" src="../../../../assets/brand/portrait-96.jpg" alt="" width="28" height="28"><span class="who">Victor Pflüger</span><img class="li li-light" src="../../../../assets/marks/linkedin.png" alt="" height="18"><img class="li li-dark" src="../../../../assets/marks/linkedin-white.png" alt="" height="18"><span class="visually-hidden"> on LinkedIn</span></a><a class="site" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website" title="Website"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></a></p>
+  <span>A replay of the agent's run: no model is called</span>
+</footer>
+</body>
+</html>

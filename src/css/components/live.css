@@ -61,7 +61,6 @@
     font-weight: var(--vc-weight-medium);
     list-style: none;
     cursor: pointer;
-    border-radius: var(--vc-radius-sm);
   }
   .vc-live__advanced > summary::-webkit-details-marker { display: none; }
   .vc-live__advanced > summary::after {
@@ -106,15 +105,18 @@
   /* What the page found that is usually private, before the run. */
   .vc-live__warning ul { margin: var(--vc-space-1) 0 0; padding-inline-start: 1.2em; }
 
-  /* The estimate: cost and time with these settings, announced when they change. */
+  /* The estimate: cost and time with these settings, announced when they change. It stands between two
+     hairlines, as a key figure does, its figures in tabular numerals. */
   .vc-live__estimate {
     margin: 0;
-    padding: var(--vc-space-3) var(--vc-space-4);
-    border-radius: var(--vc-radius-lg);
-    background: var(--vc-bg-subtle);
+    padding: var(--vc-space-3) 0;
+    border-block: var(--vc-stroke-thin) solid var(--vc-border);
     color: var(--vc-text);
   }
-  .vc-live__estimate strong { font-variant-numeric: tabular-nums; }
+  .vc-live__estimate strong {
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--vc-weight-semibold);
+  }
 
   /* The footer: the AI notice first, the start button at the end. */
   .vc-live__footer {

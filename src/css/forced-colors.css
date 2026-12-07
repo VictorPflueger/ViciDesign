@@ -1,8 +1,8 @@
 /* ==========================================================================
    Forced colours: Windows contrast themes and similar modes.
    The browser then paints text, borders and backgrounds with a few system colours and drops
-   background colours. Vici draws its hexagons, icons, check marks and focus rings with
-   background colours, so this layer repaints them in system colours:
+   background colours and gradients. Vici draws its icons, check marks, focus rings, bullets and the
+   highlighter with backgrounds, so this layer repaints them in system colours:
      CanvasText  shapes and outlines        Highlight / HighlightText  selected, current, focus
      GrayText    disabled                   Canvas                     knob and gaps
    ========================================================================== */
@@ -14,7 +14,8 @@
     .vc-icon,
     .vc-checkbox::after,
     .vc-chip > input,
-    .vc-step--done .vc-step__marker::after {
+    .vc-menu__item[aria-checked='true']::after,
+    .vc-list--check > li::before {
       /* Firefox doesn't know preserve-parent-color: there the marks are plain text colour */
       forced-color-adjust: none;
       background-color: CanvasText;
@@ -23,92 +24,110 @@
       .vc-icon,
       .vc-checkbox::after,
       .vc-chip > input,
-      .vc-step--done .vc-step__marker::after {
+      .vc-menu__item[aria-checked='true']::after,
+      .vc-list--check > li::before {
         forced-color-adjust: preserve-parent-color;
         background-color: currentColor;
       }
     }
-    /* the step number behind a done check stays hidden */
-    .vc-step--done .vc-step__marker {
-      forced-color-adjust: none;
-      color: transparent;
-    }
-
-    /* Filled icon buttons keep a hexagon outline, so they still read as buttons */
-    .vc-icon-button--soft::before,
-    .vc-icon-button--solid::before,
-    .vc-icon-button--floating::before,
-    .vc-icon-button--outline::before,
-    .vc-icon-button--outline:hover::before {
-      forced-color-adjust: none;
-      background-color: ButtonText;
-      clip-path: polygon(evenodd,
-        25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-        calc(25% + 0.8660px) 1.5px, 1.7321px 50%, calc(25% + 0.8660px) calc(100% - 1.5px),
-        calc(75% - 0.8660px) calc(100% - 1.5px), calc(100% - 1.7321px) 50%,
-        calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
-    }
-
-    /* Outlined hexagon parts */
+    /* Parts drawn with a fill alone */
     :where(ul:not([class]):not(nav ul, header ul, footer ul, menu ul), .vc-prose ul) > li::before,
-    .vc-list > li::before,
-    .vc-divider--hex > span,
-    .vc-timeline > li::after,
-    .vc-presence::after,
-    .vc-badge--dot::after,
-    .vc-radio > input,
-    :where(input[type='radio']),
-    .vc-rating > label::before,
-    .vc-rating > .vc-rating__cell::before,
-    .vc-step__marker::before,
-    .vc-guide__path > li::before,
-    .vc-carousel__dots > button::before {
+    .vc-list:not(.vc-list--ring, .vc-list--check) > li::before,
+    .vc-badge--dot,
+    .vc-carousel__dots > button::before,
+    .vc-timeline > li::before,
+    .vc-timeline > .vc-timeline__item--done::after {
       forced-color-adjust: none;
       background-color: CanvasText;
     }
 
+    /* Steps, the timeline and presence keep their state in their shape: an outline to come, a filled
+       square done, the current one in the highlight colours */
+    .vc-step--done .vc-step__marker {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: transparent;
+    }
+    .vc-step--done .vc-step__marker::after {
+      forced-color-adjust: none;
+      background-color: HighlightText;
+    }
+    .vc-step--current .vc-step__marker {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+    .vc-timeline > .vc-timeline__item--current::after {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+    /* A sequence's point keeps its square filled, in the Mark colour the highlighter takes */
+    .vc-exhibit .vc-timeline > li.is-point::after {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: Mark;
+    }
+    .vc-presence {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: Canvas;
+      box-shadow: 0 0 0 2px Canvas;
+    }
+    .vc-presence--online { background-color: CanvasText; }
+    .vc-presence--away { background: linear-gradient(to right, CanvasText 50%, Canvas 50%); }
+    .vc-presence--busy { background: linear-gradient(CanvasText, CanvasText) center / 100% 2px no-repeat, Canvas; }
+
+    /* A checked radio keeps its dot: the ring of page colour inside the border stays */
+    .vc-radio > input:checked {
+      forced-color-adjust: none;
+      border-color: Highlight;
+      background-color: Highlight;
+      box-shadow: inset 0 0 0 0.25rem Canvas;
+    }
+
+    /* The band's marks and icons: the band loses its merlot for the theme's Canvas, so Vertex, the wordmark
+       and the band's icons, drawn in the band's light text colour, take CanvasText (Vertex's goal node keeps
+       its own colour). */
+    :is(.vc-band, .vc-header, .vc-guide > .vc-dialog__header) {
+      --vc-text: CanvasText;
+      --vc-on-band: CanvasText;
+    }
+
+    /* An exhibit's bars lose their grey and their point colour with the background: each bar is drawn in
+       CanvasText, the point's in Highlight, so the bars keep their lengths and the point stays the one marked. */
+    .vc-bars__bar {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    .vc-bars__row.is-point .vc-bars__bar {
+      forced-color-adjust: none;
+      background-color: Highlight;
+    }
+
     /* Selected, checked and current parts */
-    .vc-radio > input:checked,
-    :where(input[type='radio']):checked,
     .vc-rating:not(:has(label:hover)) > label:has(~ input:checked)::before,
     .vc-rating:not(:has(label:hover)) > input:checked + label::before,
     .vc-rating > .vc-rating__cell--on::before,
     .vc-rating > label:hover::before,
     .vc-rating > label:has(~ label:hover)::before,
-    .vc-step--current .vc-step__marker::before,
-    .vc-step--done .vc-step__marker::before,
     .vc-carousel__dots > button[aria-current='true']::before,
-    .vc-timeline > .vc-timeline__item--done::after,
-    .vc-timeline > .vc-timeline__item--current::after,
     .vc-header__nav a[aria-current]::after,
-    .vc-sidenav a[aria-current='page']::before,
-    .vc-tabs__list > [role='tab'][aria-selected='true']::after,
-    .vc-menu__item[aria-checked='true']::after {
+    :is(.vc-band, .vc-header) .vc-step--current::before,
+    .vc-tabs__list > [role='tab'][aria-selected='true']::after {
       forced-color-adjust: none;
       background-color: Highlight;
     }
-    .vc-step--done .vc-step__marker::after { background-color: HighlightText; }
-    .vc-step--current .vc-step__marker {
+    /* The page on show in a side navigation and the guide's chapter on show: their highlighter becomes
+       the highlight colours */
+    .vc-sidenav a[aria-current='page'],
+    .vc-guide__rail .vc-step--current .vc-step__button {
       forced-color-adjust: none;
+      background-color: Highlight;
       color: HighlightText;
     }
-
-    /* Focus rings drawn on pseudo-elements */
-    .vc-icon-button::after,
-    .vc-pagination__page::after,
-    .vc-pagination__step::after,
-    .vc-radio::before,
-    .vc-switch::before,
-    .vc-chip::after,
-    .vc-rating > label::after,
-    .vc-carousel__dots > button::after,
-    .vc-tile::after,
-    .vc-tabs--capsule .vc-tabs__list > [role='tab']::after,
-    .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::after {
-      forced-color-adjust: none;
-      background-color: Highlight;
-    }
-    :where(input[type='radio']):focus-visible { background-color: Highlight; }
 
     /* Switch: track in CanvasText (Highlight when on), knob in Canvas */
     .vc-switch > input {
@@ -134,7 +153,6 @@
       --vc-track: CanvasText;
     }
     .vc-progress,
-    .vc-progress-hex,
     :where(progress, meter) {
       forced-color-adjust: none;
       --_fill: Highlight;
@@ -146,6 +164,8 @@
     .vc-spinner,
     .vc-button > .vc-spinner {
       forced-color-adjust: none;
+      border-color: color-mix(in srgb, CanvasText 25%, Canvas);
+      border-top-color: CanvasText;
       color: CanvasText;
     }
 
@@ -158,11 +178,15 @@
       forced-color-adjust: none;
       color: HighlightText;
     }
-    .vc-pagination__page[aria-current='page']::before,
-    .vc-chip[aria-pressed='true']::before,
-    .vc-chip[aria-selected='true']::before,
-    .vc-chip:has(input:checked)::before,
-    .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true']::before {
+    .vc-pagination__page[aria-current='page'],
+    .vc-tabs--capsule .vc-tabs__list > [role='tab'][aria-selected='true'] {
+      border-color: Highlight;
+      background-color: Highlight;
+    }
+    .vc-chip[aria-pressed='true'],
+    .vc-chip[aria-selected='true'],
+    .vc-chip:has(input:checked) {
+      border-color: Highlight;
       background-color: Highlight;
     }
     .vc-button[aria-pressed='true'],
@@ -174,7 +198,6 @@
     }
 
     /* Shapes that only exist as a fill get an outline, so the control stays recognisable */
-    .vc-chip,
     .vc-tag,
     .vc-badge:not(.vc-badge--dot),
     .vc-stat__delta,
@@ -185,37 +208,29 @@
     }
     .vc-chip:focus-visible { outline: 2px solid Highlight; }
 
-    /* Cells, honeycomb tiles and avatars are hexagons made of a fill alone, and clip-path cuts
-       off any outline: a 1.5 px hexagon ring inside the shape keeps the honeycomb visible */
-    .vc-cell { position: relative; }
-    .vc-cell::before,
-    .vc-tile::before,
-    .vc-avatar::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      forced-color-adjust: none;
-      background-color: CanvasText;
-      pointer-events: none;
-      clip-path: polygon(evenodd,
-        25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%,
-        calc(25% + 0.8660px) 1.5px, 1.7321px 50%, calc(25% + 0.8660px) calc(100% - 1.5px),
-        calc(75% - 0.8660px) calc(100% - 1.5px), calc(100% - 1.7321px) 50%,
-        calc(75% - 0.8660px) 1.5px, calc(25% + 0.8660px) 1.5px);
+    /* Avatars are squares of a fill alone: an outline keeps them visible */
+    .vc-avatar {
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
     }
 
-    /* The ring's cells draw their edge and face as two filled hexagons: the edge in the text colour,
-       the face in the page colour, a chosen or focused cell's edge in the highlight colour. A cell
-       under pressure keeps its wider edge, and every state keeps its mark and word. */
-    .vc-ring__centre::before,
-    .vc-ring__cell::before { forced-color-adjust: none; background-color: CanvasText; }
-    .vc-ring__centre::after,
-    .vc-ring__cell::after,
-    button.vc-ring__cell:hover::after { forced-color-adjust: none; background-color: Canvas; }
-    .vc-ring__cell[aria-pressed='true']::before,
-    .vc-ring__cell[aria-current='true']::before,
-    button.vc-ring__cell:focus-visible::before { background-color: Highlight; }
+    /* The ring's stations: a square in the text colour, hollow with nothing to report and filled with a
+       state (whose mark and word stay), the leader in the text colour, and the name of the station on
+       show in the Mark colours, as the highlighter becomes. The orbit is a border and keeps itself. */
+    .vc-ring__cell::before { forced-color-adjust: none; border-color: CanvasText; background-color: Canvas; }
+    .vc-ring__cell[data-status]::before { background-color: CanvasText; }
+    .vc-ring__cell::after { forced-color-adjust: none; background-color: CanvasText; }
+    .vc-ring__cell:is([aria-pressed='true'], [aria-current='true']) .vc-ring__name {
+      forced-color-adjust: none;
+      background: Mark;
+      color: MarkText;
+    }
+
+    /* A framework item a card points at loses its highlighter fill: a frame in the highlight colour keeps it */
+    .vc-item[aria-current='true'] {
+      outline: var(--vc-stroke-thick) solid Highlight;
+      outline-offset: calc(-1 * var(--vc-stroke-thick));
+    }
 
     /* The drop zone keeps its dashed edge in the text colour and turns it to the highlight colour
        while files are dragged over it or its input has the focus; a refused file keeps its word. */
@@ -224,6 +239,21 @@
     .vc-dropzone__input:focus-visible + .vc-dropzone__target { border-color: Highlight; }
     .vc-dropzone__file[data-state='refused'],
     .vc-dropzone__file[data-state='warning'] { border: 2px solid CanvasText; }
+    /* The risk matrix: its bands lose their tints, so each cell keeps an outline and its score; an issue
+       stays an ink square with its number in the page colour, hollow after an answer, and the issue a
+       card points at takes the highlight colours. */
+    .vc-risk__cell { outline: 1px solid CanvasText; outline-offset: -1px; }
+    .vc-risk__marker {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: CanvasText;
+      color: Canvas;
+    }
+    .vc-risk__marker--residual { background-color: Canvas; color: CanvasText; }
+    .vc-risk__marker[aria-current='true'] { border-color: Highlight; background-color: Highlight; color: HighlightText; }
+    .vc-risk__key > li::before { forced-color-adjust: none; border-color: CanvasText; background-color: Canvas; }
+    .vc-risk__key > [data-size]::before { background-color: CanvasText; }
+
     /* The horizon strip's lanes lose their fill: an outline keeps each lane, and the arrow under them
        takes the text colour. */
     .vc-horizon__lane { outline: 1px solid CanvasText; outline-offset: -1px; }
@@ -237,8 +267,15 @@
       forced-color-adjust: none;
       filter: none;
       padding: 2px;
-      background-color: #fff;
-      border-radius: 2px;
+      background-color: var(--vc-neutral-0);
+    }
+
+    /* The highlighter is a background, which forced colours remove: a marked word takes the system's
+       Mark colours instead, so the point stays marked */
+    :where(mark, .vc-mark) {
+      forced-color-adjust: none;
+      background: Mark;
+      color: MarkText;
     }
   }
 }

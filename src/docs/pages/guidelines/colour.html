@@ -4,48 +4,67 @@ section: Guidelines
 order: 3
 icon: drop
 layout: wide
-description: The merlot base colour, eight pastel families, colour coding rules, semantic tokens for light and dark, and measured contrast ratios.
+description: White paper, merlot ink, one rose highlighter for the point and warm greys for the rest; the palette, colour coding, semantic tokens for light and dark, and measured contrast.
 -->
 <header class="doc-hero">
   <h1>Colour</h1>
-  <p class="vc-lead">One deep base colour, eight pastel families and a set of linen neutrals. All ramps are generated in OKLCH, so a step number means the same visual weight in every hue. Every text and UI pairing is checked against WCAG 2.2 AA on each build.</p>
+  <p class="vc-lead">White paper, merlot ink, warm greys for everything that is not the point, and <mark>one rose highlighter for the point</mark>. The build measures every pair of colour and ground against WCAG 2.2 AA in both themes.</p>
 </header>
 
-<h2>The base colour</h2>
+<h2 id="the-base-colour">The base colour</h2>
 <div class="vc-grid vc-grid--2" style="align-items: stretch">
-  <div style="display:grid;align-content:end;min-height:13rem;padding:var(--vc-space-6);border-radius:var(--vc-radius-lg);border:1px solid var(--vc-border);background:#250010;color:#f3ebe7">
-    <p class="vc-caption" style="color:#f4b9bb">Merlot 950, the base</p>
-    <p class="vc-h2" style="margin:0;color:#fbf7f5">#250010</p>
-    <p style="margin:var(--vc-space-2) 0 0;color:#d6c9c6;font-size:var(--vc-font-size-sm)">oklch(0.172 0.070 357) · rgb(37 0 16)</p>
+  <div class="doc-base-colour">
+    <p class="vc-caption">Merlot 950, Vertex's colour</p>
+    <p class="vc-h2">#250010</p>
+    <p class="doc-base-colour__values">oklch(0.172 0.070 357) · rgb(37 0 16)</p>
   </div>
   <div>
-    <p>A near-black wine. It does three jobs:</p>
+    <p>A near-black wine, the colour Vertex is drawn in. It does three jobs:</p>
     <ul>
-      <li><strong>Ink</strong> in the light theme: headings, body text and icons (contrast <!-- @ratio text bg light --> on the linen canvas).</li>
-      <li><strong>Action</strong> in the light theme: the fill of primary buttons, checked controls and the selected page in pagination.</li>
-      <li><strong>Canvas</strong> in the dark theme: the page background itself, with lighter wine surfaces stacked on top.</li>
+      <li>It is the ink of the light theme: every word, heading and icon, at <!-- @ratio text bg light --> on white paper.</li>
+      <li>It is the band, the 60&nbsp;px strip across the top of every screen and docs page, merlot in both themes.</li>
+      <li>It fills the one primary action and every pressed or checked control.</li>
     </ul>
-    <p>The ramp around it is anchored on five hand-picked mood colours: <code>#250010</code>, <code>#5c1230</code>, <code>#8f2f42</code>, <code>#c77d74</code> and the linen <code>#f3ebe7</code>. They are steps 950, 800, 700, 500 and neutral-100. The steps in between are interpolated in OKLCH.</p>
+    <p>Its ramp is anchored on five steps: 950 <code>#250010</code> the ink, 800 <code>#5c1230</code> the point, 700 <code>#8f2f42</code> links and focus, 500 <code>#c77d74</code> the marker and 200 <code>#f3cfc9</code> the highlighter. The steps between are interpolated in OKLCH.</p>
   </div>
 </div>
 
-<h2>Palette</h2>
-<p>Click a swatch to copy its hex value. Steps 100–300 of every chromatic family are pastels: OKLCH lightness of at least 0.83 and chroma between 0.015 and 0.10, which the build verifies.</p>
+<h2 id="the-two-roses">The highlighter and the marker</h2>
+<p>Two roses come from Vertex's goal node, and each has one job.</p>
+<ul>
+  <li>The highlighter (<code>--vc-highlight</code>, <code>#f3cfc9</code>) sits behind words and rows: the figure in a claim, a key figure a decision changed, the row that is an exhibit's point, the page on show in a side navigation, the chapter on show in the guide. Put the words in <code>&lt;mark&gt;</code> or <code>.vc-mark</code>.</li>
+  <li>The marker (<code>--vc-marker</code>, <code>#c77d74</code> in both themes) draws marks: the 3&nbsp;px line under the band's current step, the underline of the selected tab, the outline round the action a person takes next, the current point on a timeline.</li>
+</ul>
+<!-- demo center -->
+<p style="margin:0">Merging the two reports saves businesses <mark>up to €1.51m a year</mark>.</p>
+<button type="button" class="vc-button vc-attention">Approve the merge</button>
+<!-- /demo -->
+<p>Neither rose fills a button, a card or a panel: a pressed control fills with ink. The highlighter is a hard-edged band behind the line, drawn as a background gradient, the one gradient in Vici that colours words. It prints, and in a Windows contrast theme it becomes the system's mark colour. In the dark theme it deepens to <code>#622b31</code> behind light words.</p>
+
+<h2 id="palette">Palette</h2>
+<p>Every family is a ramp from 50, the lightest, to 950, the darkest, computed in OKLCH by <code>scripts/palette.mjs</code>. Merlot carries the brand, the four status families carry meaning, neutral is a warm grey tinted with merlot, and night holds the dark theme's grounds. Click a swatch to copy its value.</p>
 <!-- @palette -->
 
-<h2>Colour coding</h2>
-<p>Colour carries meaning in Vici. Use each family for its own job, and the interface becomes readable at a glance.</p>
+<h2 id="colour-coding">Colour coding</h2>
+<p>Colour means something in Vici, so each colour has one job and appears only where that job is.</p>
 <!-- @status-colors -->
-<h3>Rules</h3>
+<ul>
+  <li>Merlot writes the words, fills the band and fills the one primary action in a view.</li>
+  <li>The point colour (<code>--vc-point</code>: merlot 800, rose in the dark theme) marks the one figure an exhibit is about.</li>
+  <li>Blue carries neutral information, and with the sparkle it marks what an AI generated.</li>
+  <li>Red is for errors, destructive actions and figures that went the wrong way, and for nothing else.</li>
+  <li>Amber marks warnings and what is pending, and fills rating cells.</li>
+  <li>Green marks success, completion and figures that went the right way.</li>
+</ul>
 <div class="doc-dos">
   <div class="doc-do">
     <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
     <div class="doc-do__stage">
       <span class="vc-tag vc-tag--success"><span class="vc-icon vc-icon--check" aria-hidden="true"></span>Approved</span>
       <span class="vc-tag vc-tag--danger"><span class="vc-icon vc-icon--close" aria-hidden="true"></span>Rejected</span>
-      <span class="vc-tag vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>AI summary</span>
+      <span class="vc-tag vc-tag--warning"><span class="vc-icon vc-icon--clock" aria-hidden="true"></span>Pending</span>
     </div>
-    <p>Pair status colours with an icon and a word. Meaning must survive greyscale, colour blindness and a projector.</p>
+    <p>Pair a status colour with an icon and a word. The meaning has to survive greyscale, colour blindness and a projector.</p>
   </div>
   <div class="doc-dont">
     <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
@@ -59,11 +78,11 @@ description: The merlot base colour, eight pastel families, colour coding rules,
   <div class="doc-do">
     <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
     <div class="doc-do__stage">
-      <span class="vc-tag vc-tag--fjord">Procurement</span>
-      <span class="vc-tag vc-tag--teal">Logistics</span>
-      <span class="vc-tag vc-tag--apricot">Finance</span>
+      <span class="vc-tag">Procurement</span>
+      <span class="vc-tag">Logistics</span>
+      <span class="vc-tag">Finance</span>
     </div>
-    <p>For categories such as departments, projects or topics, prefer teal, apricot, fjord and blush, then lilac and honey. Coral and sage stay reserved for status.</p>
+    <p>Name a category in words, in a neutral tag. Where an exhibit compares categories, its series colours tell them apart.</p>
   </div>
   <div class="doc-dont">
     <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
@@ -71,44 +90,32 @@ description: The merlot base colour, eight pastel families, colour coding rules,
       <span class="vc-tag vc-tag--danger">Marketing</span>
       <span class="vc-tag vc-tag--success">Sales</span>
     </div>
-    <p>Don't use coral or sage for categories next to status information. A red “Marketing” label reads as an error.</p>
+    <p>Don't give a category a status colour. A red “Marketing” reads as an error.</p>
   </div>
 </div>
-<ul>
-  <li><strong>Merlot</strong> is the brand and the primary action. Use one solid merlot button per view.</li>
-  <li><strong>Lilac</strong> marks anything an AI generated, suggested or summarised, plus experimental features.</li>
-  <li><strong>Coral</strong> is reserved for errors, destructive actions and negative trends. It sits further towards orange than merlot, so the two are never confused.</li>
-  <li><strong>Honey</strong> marks warnings and pending states. It is also the colour of filled rating cells.</li>
-  <li><strong>Sage</strong> marks success, completion and positive trends.</li>
-  <li><strong>Fjord</strong> carries neutral information. Teal and apricot are for categories and data only.</li>
-</ul>
 
 <h3 id="status-separation">Status colours stay apart</h3>
-<p>Danger has to read as danger at a glance, so nothing else may look like it. The build measures how far apart colours are in OKLab (ΔOK) and fails when danger comes too close to merlot or to another status colour, in either theme. Danger and success must also stay apart for people who can't tell red from green, so they differ in lightness as well as hue; the “Red-green” values are measured on simulated protanopia and deuteranopia.</p>
-<!-- @separation-table -->
-<p>When two colours come too close, move one of them along its own ramp, lighter or darker, rather than changing its hue: a family keeps its meaning only while it keeps its colour. That is why, in the light theme, accent text uses merlot 800 while links stay on merlot 700: one step darker keeps it clear of danger's coral.</p>
+<p>Danger has to read as danger at a glance, so nothing else may look like it, and the point must never look like an error. The build measures how far apart colours are in OKLab (ΔOK) and fails when danger comes too close to merlot, to the point or to another status colour, in either theme. Danger and success also differ in lightness, so they stay apart for people who can't tell red from green; the red-green values are measured on simulated protanopia and deuteranopia.</p>
+<!-- @separation-table 1 -->
+<p>When two colours come too close, move one along its own ramp, lighter or darker, rather than changing its hue: a family keeps its meaning only while it keeps its colour.</p>
 
-<h2>Proportions</h2>
-<p>A Vici screen is mostly paper. As a rule of thumb, use about 70&nbsp;% linen neutrals, 20&nbsp;% merlot (text and one strong action) and 10&nbsp;% pastel for meaning and highlights. Pastels lose their effect when they cover everything.</p>
-<p>Atmosphere comes from flat pastel grounds, such as a blush panel behind a page's introduction or a sage band behind a result. Vici doesn't use blurred gradients, glows or mesh backgrounds: they make a page look generated, and they lower the contrast of anything placed on them.</p>
-<div class="doc-palette-band" role="img" aria-label="Proportions: 70 percent neutrals, 20 percent merlot, 10 percent pastels" style="height:2.75rem">
-  <span style="flex:70;background:var(--vc-neutral-100)"></span><span style="flex:20;background:var(--vc-merlot-950)"></span><span style="flex:4;background:var(--vc-merlot-200)"></span><span style="flex:3;background:var(--vc-lilac-200)"></span><span style="flex:3;background:var(--vc-sage-200)"></span>
-</div>
+<h2 id="proportions">Proportions</h2>
+<p>A Vici screen is mostly paper. Merlot writes the words, fills the band and the one primary action; greys draw the rules and every bar that is not the point; the point is marked once per exhibit, its bar in merlot or its words under the rose highlighter. A status colour appears only where there is a status to report. Grounds are flat: no soft gradients, glows or blurred backdrops (see <a href="{{root}}guidelines/form.html#surfaces">Form</a>).</p>
 
-<h2>Semantic tokens</h2>
-<p>Components never reference a ramp directly. They use semantic tokens, which point to different primitives in each theme. When you write your own CSS, use these too.</p>
+<h2 id="semantic-tokens">Semantic tokens</h2>
+<p>Components never read a ramp directly. They read semantic tokens, which point to different steps in each theme, and so should the CSS you write.</p>
 <!-- @semantic-colors -->
 
-<h2>Contrast</h2>
-<p>Measured by the build from the actual token values. Normal text needs 4.5:1, large text and UI boundaries (input borders, focus rings, chart marks) need 3:1. Body text in Vici exceeds 7:1 (AAA) in both themes.</p>
-<!-- @contrast-table -->
+<h2 id="contrast">Contrast</h2>
+<p>Text needs 4.5:1 against its ground; large text and the edges of controls, focus rings and chart marks need 3:1. Body text reaches 7:1 (AAA) in both themes.</p>
+<!-- @contrast-table 2 -->
 
-<h2>The dark theme</h2>
-<p>Dark mode isn't an inverted light mode. The base colour becomes the canvas, and elevation is shown by lighter wine surfaces rather than by shadows. Text turns to linen. Primary buttons switch to a pastel blush fill with merlot text, which keeps the brand recognisable at night. Status backgrounds become the deepest shade of their family, a dark green or a dark blue, with pastel text. Alerts stay calm instead of glaring, and the colour code still reads at a glance.</p>
+<h2 id="the-dark-theme">The dark theme</h2>
+<p>In the dark theme the paper turns merlot-black, <code>#13060b</code>, and the words light, while the band keeps its merlot, so the top of a screen looks the same at night. The point and the links turn rose, the highlighter deepens behind light words, and the primary button inverts to a light fill with merlot words. Status grounds turn dark with light words, so an alert stays calm instead of glaring, and the shadow deepens to the night's black.</p>
 <!-- demo split center -->
 <button class="vc-button">Primary</button>
 <button class="vc-button vc-button--secondary">Secondary</button>
 <span class="vc-tag vc-tag--info">Info</span>
 <span class="vc-tag vc-tag--warning">Pending</span>
-<span class="vc-avatar vc-avatar--sm">AB</span>
+<span>A <mark>marked</mark> figure</span>
 <!-- /demo -->

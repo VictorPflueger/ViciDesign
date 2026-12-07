@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Vici · Abfahrt specimen</title>
+<link rel="stylesheet" href="abfahrt.css">
+<style>
+  .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr) 220px; gap: 48px; max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  .side { padding: 28px 0; border-right: 1px solid var(--line); }
+  .side h2 { font: 700 1.125rem/1 var(--board); margin: 0 0 12px; }
+  .side ul { list-style: none; margin: 0; padding: 0; }
+  .side a { display: flex; align-items: center; min-height: 40px; padding: 0 12px; margin-right: 16px; border-radius: 3px; color: var(--ink); text-decoration: none; font-weight: 500; }
+  .side a:hover { background: var(--bg-2); }
+  .side a[aria-current] { background: var(--now); color: var(--now-ink); font-weight: 600; }
+  article { padding: 40px 0 64px; max-width: 72ch; }
+  article h1 { font-size: 3rem; letter-spacing: -0.015em; }
+  .lead { font-size: 1.25rem; line-height: 1.5; color: var(--ink-2); margin: 12px 0 36px; max-width: 58ch; }
+  article h2 { font-size: 1.75rem; margin: 40px 0 8px; }
+  article p + p { margin-top: 12px; }
+  .stepline { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: start; margin: 0; padding: 0; list-style: none; }
+  .stepline > li { display: contents; }
+  .stepline .sq { margin-top: 2px; }
+  .stepline h2 { font: 700 1.375rem/1.2 var(--board); margin: 0; }
+  .stepline .body { padding-bottom: 28px; }
+  .stepline .body > p { color: var(--ink-2); margin-top: 4px; }
+  .starters { margin-top: 14px; }
+  .starters td:last-child { text-align: right; width: 1%; white-space: nowrap; }
+  .copy { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--bg); color: var(--ink); font: 500 0.875rem/1 var(--text); cursor: pointer; }
+  .copy:hover { border-color: var(--ink); }
+  .guide-yes { font-weight: 600; }
+  .codeblock { margin-top: 12px; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+  .codeblock .bar { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 14px; height: 44px; background: var(--bg-2); border-bottom: 1px solid var(--line); font: 600 0.875rem/1 var(--board); color: var(--ink-2); }
+  .codeblock .bar .copy { height: 34px; border: 0; background: transparent; }
+  .codeblock pre { margin: 0; padding: 14px; font-size: 0.875rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tk-tag { color: var(--link); } .tk-attr { color: var(--ink-2); } .tk-str { color: var(--ok); }
+  .toc { padding: 40px 0; }
+  .toc h2 { font: 600 0.875rem/1.2 var(--text); color: var(--ink-2); margin-bottom: 10px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .toc a { display: block; padding: 6px 12px; color: var(--ink-2); text-decoration: none; font-size: 0.9375rem; }
+  .toc a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--ink); margin-left: -2px; }
+  .sitefoot { border-top: 2px solid var(--ink); margin-top: 24px; }
+  .sitefoot .in { max-width: 1440px; margin: 0 auto; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 0.875rem; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<header class="rail">
+  <a class="brand" href="#" aria-label="Vici, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24.55 15.48 73.84 69.63" width="31.81" height="30" aria-hidden="true" focusable="false" class="vc-logo"><path d="M35.86 32.71 L56.58 68.59" fill="none" style="stroke:var(--logo-ink)" stroke-width="6.2" stroke-linecap="butt"/><path d="M63.42 68.59 L79 41.6" fill="none" style="stroke:var(--logo-ink)" stroke-width="6.2" stroke-linecap="butt"/><polygon points="41.45,33.78 34,38.08 26.55,33.78 26.55,25.18 34,20.88 41.45,25.18" style="fill:var(--logo-ink)"/><path d="M67.45 78.82 L60 83.12 L52.55 78.82 L52.55 70.22 L60 65.92 L67.45 70.22 Z M63.45 76.51 L60 78.5 L56.55 76.51 L56.55 72.53 L60 70.54 L63.45 72.53 Z" style="fill:var(--logo-ink)" fill-rule="evenodd"/><path d="M96.39 35.48 L86 41.48 L75.61 35.48 L75.61 23.48 L86 17.48 L96.39 23.48 Z M92.39 33.17 L86 36.86 L79.61 33.17 L79.61 25.79 L86 22.1 L92.39 25.79 Z" style="fill:#c77d74" fill-rule="evenodd"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -712 1560 720" width="47.67" height="22" role="img" class="vc-wordmark"><title>Vici</title><path d="M222.25 0.0H397.0L613.0 -660.0H465.5L312.25 -113.75H309.25L153.75 -660.0H6.0ZM1100.0 13.75Q1162.75 13.75 1207.875 -3.875Q1253.0 -21.5 1281.375 -52.75Q1309.75 -84.0 1321.125 -124.375Q1332.5 -164.75 1328.25 -209.5L1202.75 -216.5Q1205.75 -185.75 1197.0 -156.375Q1188.25 -127.0 1165.5 -108.375Q1142.75 -89.75 1102.25 -89.75Q1063.75 -89.75 1035.75 -109.125Q1007.75 -128.5 992.5 -167.375Q977.25 -206.25 977.25 -263.75Q977.25 -308.5 986.125 -339.625Q995.0 -370.75 1011.0 -390.75Q1027.0 -410.75 1048.5 -420.0Q1070.0 -429.25 1095.25 -429.25Q1125.5 -429.25 1147.75 -416.625Q1170.0 -404.0 1182.0 -378.875Q1194.0 -353.75 1192.75 -315.75L1311.5 -326.5Q1318.0 -382.0 1296.75 -429.75Q1275.5 -477.5 1225.875 -507.5Q1176.25 -537.5 1097.0 -537.5Q1030.5 -537.5 982.0 -515.5Q933.5 -493.5 902.375 -454.125Q871.25 -414.75 856.0 -364.5Q840.75 -314.25 840.75 -257.25Q840.75 -200.5 856.0 -151.375Q871.25 -102.25 903.0 -65.0Q934.75 -27.75 983.875 -7.0Q1033.0 13.75 1100.0 13.75ZM649.0 0.0H784.5V-523.5H649.0ZM1376.0 0.0H1511.5V-523.5H1376.0ZM807.8148803710938 -637.5 762.0324096679688 -716.7974853515625H670.4675903320312L624.6851196289062 -637.5L670.4675903320312 -558.2025146484375H762.0324096679688ZM1534.8148193359375 -637.5 1489.032470703125 -716.7974853515625H1397.467529296875L1351.6851806640625 -637.5L1397.467529296875 -558.2025146484375H1489.032470703125Z" style="fill:currentColor"/></svg></a>
+  <nav aria-label="Sections"><a href="#" aria-current="true">Start</a><a href="#">Guidelines</a><a href="#">Components</a><a href="#">Brand</a></nav>
+  <span class="spacer"></span>
+  <label class="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span class="visually-hidden">Search</span><input type="search" placeholder="Search pages, classes and tokens"><kbd>/</kbd></label>
+  <button type="button" class="rail-button" aria-label="Dark theme" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7z" fill="currentColor"/></svg></button>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="Start">
+    <h2>Start</h2>
+    <ul>
+      <li><a href="#" aria-current="page">Getting started</a></li>
+      <li><a href="#">Build a prototype</a></li>
+      <li><a href="#">Tokens and theming</a></li>
+      <li><a href="#">Integrations</a></li>
+      <li><a href="#">Moving from 1.x</a></li>
+    </ul>
+  </nav>
+
+  <article>
+    <h1>Getting started</h1>
+    <p class="lead">Copy a starter, open it, replace its content. The byline and the How it works guide are already in it, so the page is signed and explains itself from the first minute.</p>
+
+    <ol class="stepline">
+      <li><span class="sq">1</span><div class="body">
+        <h2 id="pick">Copy a starter</h2>
+        <p>Each one is a complete page with Vici in a <code>vici/</code> folder beside it.</p>
+        <table class="board starters">
+          <caption class="visually-hidden">The four starters</caption>
+          <thead><tr><th scope="col">Starter</th><th scope="col">For</th><th scope="col">Opens with</th><th scope="col"><span class="visually-hidden">Copy</span></th></tr></thead>
+          <tbody>
+            <tr><td class="name">App</td><td>A prototype screen with a sidebar</td><td class="guide-yes">How the prototype works</td><td><button type="button" class="copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M5 16H3V3h13v2"/></svg>Copy</button></td></tr>
+            <tr><td class="name">Dashboard</td><td>A demo of figures and charts</td><td class="guide-yes">How the demo works</td><td><button type="button" class="copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M5 16H3V3h13v2"/></svg>Copy</button></td></tr>
+            <tr><td class="name">Blank</td><td>A prototype you lay out yourself</td><td class="guide-yes">How the prototype works</td><td><button type="button" class="copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M5 16H3V3h13v2"/></svg>Copy</button></td></tr>
+            <tr><td class="name">Landing</td><td>A personal website</td><td>No guide: websites don't get one</td><td><button type="button" class="copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M5 16H3V3h13v2"/></svg>Copy</button></td></tr>
+          </tbody>
+        </table>
+      </div></li>
+      <li><span class="sq">2</span><div class="body">
+        <h2 id="open">Open it</h2>
+        <p>Double-click <code>index.html</code>. It loads nothing from another server, so it works offline and under a strict content security policy.</p>
+      </div></li>
+      <li><span class="sq">3</span><div class="body">
+        <h2 id="replace">Replace the content</h2>
+        <p>Keep the byline. Write the guide's chapters: what it does first, how it works second, how to present it last.</p>
+      </div></li>
+    </ol>
+
+    <h2 id="existing">Add Vici to an existing page</h2>
+    <p>Two lines in the page's head, from a copy in <code>vici/</code>:</p>
+    <div class="codeblock">
+      <div class="bar"><span>index.html</span><button type="button" class="copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="1"/><path d="M5 16H3V3h13v2"/></svg>Copy</button></div>
+      <pre><code><span class="tk-tag">&lt;link</span> <span class="tk-attr">rel</span>=<span class="tk-str">"stylesheet"</span> <span class="tk-attr">href</span>=<span class="tk-str">"vici/vici.min.css"</span><span class="tk-tag">&gt;</span>
+<span class="tk-tag">&lt;script</span> <span class="tk-attr">src</span>=<span class="tk-str">"vici/vici.js"</span> <span class="tk-attr">defer</span><span class="tk-tag">&gt;&lt;/script&gt;</span></code></pre>
+    </div>
+  </article>
+
+  <nav class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol>
+      <li><a href="#pick" aria-current="true">Copy a starter</a></li>
+      <li><a href="#open">Open it</a></li>
+      <li><a href="#replace">Replace the content</a></li>
+      <li><a href="#existing">Add Vici to an existing page</a></li>
+    </ol>
+  </nav>
+</div>
+
+<footer class="sitefoot"><div class="in">
+  <p class="byline"><span>Built by</span><a class="person" href="https://www.linkedin.com/in/victorpflueger" rel="author"><img class="portrait" src="../../../../assets/brand/portrait-96.jpg" alt="" width="28" height="28"><span class="who">Victor Pflüger</span><img class="li li-light" src="../../../../assets/marks/linkedin.png" alt="" height="18"><img class="li li-dark" src="../../../../assets/marks/linkedin-white.png" alt="" height="18"><span class="visually-hidden"> on LinkedIn</span></a><a class="site" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website" title="Website"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></a></p>
+  <span>Vici 2.0 · code under the MIT licence; Victor Pflüger's name, logo and portrait are reserved</span>
+</div></footer>
+</body>
+</html>

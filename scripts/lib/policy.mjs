@@ -7,9 +7,9 @@
 // handler written into the markup. So the page has none of them, because whatever the browser blocks is a
 // feature that silently isn't there.
 
-/** The policy a page's meta tags carry: the content of each Content-Security-Policy meta. */
+/** The policy a page's meta tags carry: the content of each Content-Security-Policy meta, its http-equiv quoted or not. */
 export function policiesOf(html) {
-  return [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<meta\b[^>]*http-equiv\s*=\s*["']Content-Security-Policy["'][^>]*>/gi)]
+  return [...html.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<meta\b[^>]*http-equiv\s*=\s*(["']?)Content-Security-Policy\1(?=[\s/>])[^>]*>/gi)]
     .map((m) => (m[0].match(/\bcontent\s*=\s*"([^"]*)"/i) || m[0].match(/\bcontent\s*=\s*'([^']*)'/i) || [])[1] ?? '');
 }
 
@@ -37,8 +37,11 @@ export function policyProblems(html) {
     const sources = d[kind] || d['default-src'];
     if (!sources) { problems.push(`the policy sets neither ${kind} nor default-src`); continue; }
     const loose = sources.filter((s) => LOOSE.includes(s.toLowerCase()));
-    if (loose.length) problems.push(`${kind} lets in ${loose.join(' ')}`);
+    if (loose.length && d[kind]) problems.push(`${kind} lets in ${loose.join(' ')}`);
   }
+  // Every directive the policy leaves unset (connect-src, frame-src, img-src …) falls back to default-src.
+  const looseDefault = (d['default-src'] || []).filter((s) => LOOSE.includes(s.toLowerCase()));
+  if (looseDefault.length) problems.push(`default-src lets in ${looseDefault.join(' ')}`);
   const markup = html.replace(/<!--[\s\S]*?-->/g, ' ');
   for (const m of markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const attrs = m[1];

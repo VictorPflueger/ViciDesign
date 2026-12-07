@@ -10,6 +10,8 @@ export const SEPARATION = [
   ['warning-solid', 'success-solid', 0.08, false],
   ['info-solid', 'success-solid', 0.08, false],
   ['surface-selected', 'danger-bg', 0.04, false],
+  // The exhibit's point must never read as an error value.
+  ['point', 'danger-text', 0.06, false],
 ];
 // danger-solid and success-solid must also differ this much in OKLCH lightness, so they stay
 // apart for anyone who can't tell red from green.

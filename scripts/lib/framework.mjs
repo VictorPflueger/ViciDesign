@@ -4,7 +4,7 @@
 //
 // A framework view (components/framework.html) shows the areas of a strategy framework and the items in
 // them. Every item carries its state with a mark and a word, never with colour alone: an entered item an
-// ink hexagon and a word for screen readers, an item the AI wrote "AI", an item the challenge added
+// ink square and a word for screen readers, an item the AI wrote "AI", an item the challenge added
 // "Added", a challenged item its fault in words, an addressed item "Addressed", a removed item "Removed".
 // An area with a state (under pressure, on watch, addressed, or completed by the AI) shows it the same
 // way, as a tag with a mark and a word under its title. The prototype hands this function the HTML a

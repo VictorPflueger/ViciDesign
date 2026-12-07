@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Band — the merlot strip at the top of a prototype screen or a docs page.
+   .vc-header is the band with the page's brand, sections and actions;
+   .vc-band is the bare strip. Merlot in both themes: the build gives both
+   the dark theme's tokens (a dark island, like the brand footer), so every
+   component inside reads on the merlot without a rule of its own.
+   The current section and the run's current step carry the rose mark along
+   the band's bottom edge, as a deck's tracker marks the section on show.
+   ========================================================================== */
+
+@layer vici.components {
+  .vc-band,
+  .vc-header {
+    /* the hairline a control draws on the merlot: the band's words, faded into it */
+    --_band-rule: color-mix(in oklab, var(--vc-on-band) 32%, var(--vc-band));
+    background: var(--vc-band);
+    color: var(--vc-on-band);
+  }
+  .vc-band {
+    display: flex;
+    align-items: center;
+    gap: var(--vc-space-4);
+    min-height: var(--vc-band-height);
+    padding-inline: var(--vc-gutter, clamp(1rem, 4vw, 2.5rem));
+  }
+
+  /* Controls on the band draw their edge in the band's hairline, so they read as controls on the
+     merlot; filled and pressed controls keep the band's words as their fill. */
+  :is(.vc-band, .vc-header) .vc-icon-button,
+  :is(.vc-band, .vc-header) :is(.vc-button--secondary, .vc-button--outline) { --_bd: var(--_band-rule); }
+  :is(.vc-band, .vc-header) .vc-segmented {
+    border-color: var(--_band-rule);
+    background: transparent;
+  }
+
+  /* ---------- The tracker: a stepper on the band ----------
+     The run's steps in a row as high as the band, each its number and its name; no rails, no cells.
+     The current step takes the band's words and the rose mark; the others stay muted. Where the
+     steps don't fit (a phone, or long German names at 1024 px), they scroll sideways inside the band,
+     and vici.js keeps the current one in view: the steps take the room the band has left (a basis of
+     0), so they never push its actions onto a second row, and keep at least 10 rem, the width of a step,
+     so where less is left (a phone) they move to a row of their own instead. */
+  :is(.vc-band, .vc-header) .vc-stepper {
+    flex: 1 1 0%;
+    align-self: stretch;
+    flex-direction: row;
+    gap: 0;
+    min-width: min(100%, 10rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  :is(.vc-band, .vc-header) .vc-step {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--vc-space-2);
+    padding-inline: var(--vc-space-3);
+    text-align: start;
+  }
+  :is(.vc-band, .vc-header) .vc-step::after { content: none; }
+  :is(.vc-band, .vc-header) .vc-step__marker {
+    width: auto;
+    height: auto;
+    border: 0;
+    background: none;
+    color: var(--vc-on-band-muted);
+    font-size: var(--vc-font-size-sm);
+    font-weight: var(--vc-weight-medium);
+  }
+  :is(.vc-band, .vc-header) .vc-step__marker::before,
+  :is(.vc-band, .vc-header) .vc-step__marker::after { content: none; }
+  :is(.vc-band, .vc-header) .vc-step__label {
+    color: var(--vc-on-band-muted);
+    font-size: var(--vc-font-size-md);
+    font-weight: var(--vc-weight-semibold);
+    white-space: nowrap;
+  }
+  :is(.vc-band, .vc-header) .vc-step--current :is(.vc-step__marker, .vc-step__label),
+  :is(.vc-band, .vc-header) .vc-step__button:hover :is(.vc-step__marker, .vc-step__label) { color: var(--vc-on-band); }
+  :is(.vc-band, .vc-header) .vc-step__hint { display: none; }
+  :is(.vc-band, .vc-header) .vc-step__button { align-self: stretch; }
+
+  /* The rose mark: along the bottom edge of the current section and the current step */
+  /* On a phone the steps that aren't current show their number alone (their names stay for screen readers),
+     so the whole run fits the band without a step cut at its edge. */
+  @media (max-width: 47.99em) {
+    :is(.vc-band, .vc-header) .vc-step:not(.vc-step--current) .vc-step__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    :is(.vc-band, .vc-header) .vc-step:not(.vc-step--current) { padding-inline: var(--vc-space-2); }
+  }
+  :is(.vc-band, .vc-header) .vc-step--current::before,
+  .vc-header__nav a:is([aria-current='page'], [aria-current='true'])::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--vc-space-3);
+    bottom: 0;
+    height: var(--vc-tracker-mark);
+    background: var(--vc-marker);
+  }
+}

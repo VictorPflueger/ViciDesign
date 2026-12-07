@@ -1,0 +1,13 @@
+{
+  "$description": "Docs addresses of 1.x whose page moved in 2.0. The build writes a redirect page at each: it sends the reader on at once to the page and section in \"to\", says why in \"note\", and links there for a browser that doesn't follow the refresh. No section, search or llms.txt lists it, and check-docs fails on a page that links to a moved address. \"title\" is the old page's title.",
+  "guidelines/hexagon.html": {
+    "to": "guidelines/form.html#corners",
+    "title": "Hexagon geometry",
+    "note": "Vici 2.0 has no hexagons: every corner is square, and the few round parts are listed on Form."
+  },
+  "guidelines/elevation.html": {
+    "to": "guidelines/form.html#shadow",
+    "title": "Elevation & surfaces",
+    "note": "Surfaces, the one shadow and the layers are part of Form in Vici 2.0."
+  }
+}

@@ -58,17 +58,17 @@ description: The areas of a strategy framework, such as a SWOT's four fields, a 
 <!-- /demo -->
 
 <h2 id="states">States</h2>
-<p>An item has a source and, once challenged or answered, a status. Its mark shows the status if there is one, otherwise the source; its words name both. Lilac marks what the AI wrote, coral what the challenge questions, sage what a chosen answer addresses, and a quiet grey what a chosen answer removes.</p>
+<p>An item has a source and, once challenged or answered, a status. Its mark shows the status if there is one, otherwise the source; its words name both. What the AI wrote or the challenge added keeps the AI notice's quiet tint across its row; a challenged item has the danger frame all round, as a field in error does; an addressed one takes the success colour in its mark; and what a chosen answer removes turns quiet and struck through.</p>
 <div class="vc-table-wrap">
   <table class="vc-table">
     <caption>Item states</caption>
     <thead><tr><th scope="col">State</th><th scope="col">Markup</th><th scope="col">Mark</th><th scope="col">Word</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Entered</th><td><code>data-source="entered"</code></td><td>A small ink hexagon</td><td>In the legend, and for screen readers in a <code>.vc-visually-hidden</code> word</td></tr>
-      <tr><th scope="row">Written by the AI</th><td><code>data-source="ai"</code></td><td>Sparkle, lilac fill</td><td>"AI"</td></tr>
-      <tr><th scope="row">Added by the challenge</th><td><code>data-source="added"</code></td><td>Plus, lilac fill</td><td>"Added"</td></tr>
-      <tr><th scope="row">Challenged</th><td><code>data-status="challenged"</code></td><td>Warning, coral edge</td><td>The fault in words, such as "Misfiled" or "Not distinctive"</td></tr>
-      <tr><th scope="row">Addressed</th><td><code>data-status="addressed"</code></td><td>Check, sage edge</td><td>"Addressed", or the tool's own word for it, such as "Adapted"; the old value struck through beside the new one in the notes</td></tr>
+      <tr><th scope="row">Entered</th><td><code>data-source="entered"</code></td><td>A small ink square</td><td>In the legend, and for screen readers in a <code>.vc-visually-hidden</code> word</td></tr>
+      <tr><th scope="row">Written by the AI</th><td><code>data-source="ai"</code></td><td>Sparkle; the row in the AI notice's tint</td><td>"AI"</td></tr>
+      <tr><th scope="row">Added by the challenge</th><td><code>data-source="added"</code></td><td>Plus; the row in the AI notice's tint</td><td>"Added"</td></tr>
+      <tr><th scope="row">Challenged</th><td><code>data-status="challenged"</code></td><td>Warning; the danger frame all round</td><td>The fault in words, such as "Misfiled" or "Not distinctive"</td></tr>
+      <tr><th scope="row">Addressed</th><td><code>data-status="addressed"</code></td><td>Check, in the success colour</td><td>"Addressed", or the tool's own word for it, such as "Adapted"; the old value struck through beside the new one in the notes</td></tr>
       <tr><th scope="row">Removed</th><td><code>data-status="removed"</code></td><td>Minus, grey, the text struck through</td><td>"Removed"; it shows where the change is compared and is gone from the framework after the change</td></tr>
     </tbody>
   </table>
@@ -87,7 +87,7 @@ description: The areas of a strategy framework, such as a SWOT's four fields, a 
 <!-- /demo -->
 
 <h2 id="area-states">Areas with a state</h2>
-<p>A canvas judges whole blocks as well as items: a block whose issues reach the medium band or worse is under pressure, one with low issues only is on watch, and one a chosen answer changed is addressed. <code>data-status="pressure"</code>, <code>"watch"</code> or <code>"addressed"</code> on the <code>.vc-framework__area</code> draws the coral, honey or sage edge, and a tag in <code>.vc-framework__states</code> under the title carries the mark and the words, such as "2 issues · high", so the state never rests on colour alone. <code>data-source="ai"</code> says the AI completed the area, with a lilac "AI" tag beside it.</p>
+<p>A canvas judges whole blocks as well as items: a block whose issues reach the medium band or worse is under pressure, one with low issues only is on watch, and one a chosen answer changed is addressed. <code>data-status="pressure"</code>, <code>"watch"</code> or <code>"addressed"</code> on the <code>.vc-framework__area</code> widens the area's ink hairline and gives it the danger, warning or success colour, and a tag in <code>.vc-framework__states</code> under the title carries the mark and the words, such as "2 issues · high", so the state never rests on colour alone. <code>data-source="ai"</code> says the AI completed the area, with the AI tag beside it.</p>
 <!-- demo -->
 <div class="vc-framework vc-framework--3">
   <section class="vc-framework__area" data-status="pressure" aria-labelledby="fw-costs">
@@ -131,8 +131,8 @@ description: The areas of a strategy framework, such as a SWOT's four fields, a 
 <!-- /demo -->
 
 <h2 id="ring">A ring around a centre</h2>
-<p>A PESTEL looks at one company from six sides. <code>.vc-ring</code> puts the company in the centre and the six areas around it as flat-top hexagons, clockwise from the top, so the room sees at a glance which sides are under pressure. Each cell takes the states of an area, with the same marks and words: <code>data-status="pressure"</code>, <code>"watch"</code> or <code>"addressed"</code> tints the hexagon coral, honey or sage, and <code>.vc-ring__state</code> carries the mark and the word. A cell with nothing to report shows its name and a note, such as how many factors it holds.</p>
-<p>The order of the markup is the layout: the centre first, then the six cells clockwise from the top. The grid places them by that order, so a page under a strict security policy needs no style attribute. When a list beside the ring shows one area at a time, the cells are buttons and <code>aria-pressed="true"</code> marks the one shown; it takes the accent edge. <code>--vc-ring-cell</code> sets the height of a cell (8.5&nbsp;rem by default; on phones the ring takes the width of the screen). The figure's caption names the ring and holds the area legend.</p>
+<p>A PESTEL looks at one company from six sides. <code>.vc-ring</code> puts the company in the centre and the six areas around it as stations on a hairline orbit, the one drawn circle in Vici: each station a square joined by a leader to its words, three down each side, clockwise from the top right, so the room sees at a glance which sides are under pressure. A station takes the states of an area with the same marks and words: <code>data-status="pressure"</code>, <code>"watch"</code> or <code>"addressed"</code> fills its square in the danger, warning or success colour, and <code>.vc-ring__state</code> carries the mark and the word. A station with nothing to report shows its name and a note, such as how many factors it holds.</p>
+<p>The order of the markup is the layout: the centre first, then the six stations clockwise from the top right, so a page under a strict security policy needs no style attribute. When a list beside the ring shows one area at a time, the stations are buttons and <code>aria-pressed="true"</code> marks the one shown; its name stands under the highlighter. <code>--vc-ring-size</code> sets the orbit's diameter (16&nbsp;rem unless set); where the orbit and both columns of words don't fit, the ring becomes a list. The figure's caption names the ring and holds the legend.</p>
 <!-- demo -->
 <figure class="vc-ring">
   <ol class="vc-ring__cells">
@@ -156,20 +156,20 @@ description: The areas of a strategy framework, such as a SWOT's four fields, a 
 <!-- /demo -->
 <div class="vc-table-wrap">
   <table class="vc-table">
-    <caption>Ring cell states</caption>
-    <thead><tr><th scope="col">State</th><th scope="col">Markup</th><th scope="col">Hexagon</th><th scope="col">Mark and word</th></tr></thead>
+    <caption>Station states</caption>
+    <thead><tr><th scope="col">State</th><th scope="col">Markup</th><th scope="col">Square</th><th scope="col">Mark and word</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Nothing to report</th><td>no <code>data-status</code></td><td>Surface face, grey edge</td><td>None; the name and a note</td></tr>
-      <tr><th scope="row">Under pressure</th><td><code>data-status="pressure"</code></td><td>Coral face, wide coral edge</td><td>Warning, "Under pressure"</td></tr>
-      <tr><th scope="row">On watch</th><td><code>data-status="watch"</code></td><td>Honey face and edge</td><td>Eye, "Watch"</td></tr>
-      <tr><th scope="row">Addressed</th><td><code>data-status="addressed"</code></td><td>Sage face and edge</td><td>Check, "Addressed" or the tool's own word</td></tr>
-      <tr><th scope="row">Shown in the list</th><td><code>aria-pressed="true"</code> on a button cell</td><td>Wide accent edge</td><td>The state's own mark and word stay</td></tr>
+      <tr><th scope="row">Nothing to report</th><td>no <code>data-status</code></td><td>Paper, grey edge</td><td>None; the name and a note</td></tr>
+      <tr><th scope="row">Under pressure</th><td><code>data-status="pressure"</code></td><td>Filled in the danger colour</td><td>Warning, "Under pressure"</td></tr>
+      <tr><th scope="row">On watch</th><td><code>data-status="watch"</code></td><td>Filled in the warning colour</td><td>Eye, "Watch"</td></tr>
+      <tr><th scope="row">Addressed</th><td><code>data-status="addressed"</code></td><td>Filled in the success colour</td><td>Check, "Addressed" or the tool's own word</td></tr>
+      <tr><th scope="row">Shown in the list</th><td><code>aria-pressed="true"</code> on a button station</td><td>Its name under the highlighter</td><td>The state's own mark and word stay</td></tr>
     </tbody>
   </table>
 </div>
 
 <h2 id="pointing">Pointing at items</h2>
-<p>When a card elsewhere on the screen is selected, such as an issue or a strategy, set <code>aria-current="true"</code> on the items it concerns, or on a whole area. They take the accent outline, so the room sees which items the card is about.</p>
+<p>When a card elsewhere on the screen is selected, such as an issue or a strategy, set <code>aria-current="true"</code> on the items it concerns, or on a whole area. An item is then the current row and carries the highlighter; an area's rule becomes the rose mark, as the band marks the section on show. The room sees which items the card is about.</p>
 
 <h2 id="compact">Tight spaces</h2>
 <p>At 1280&nbsp;×&nbsp;720 a framework of four areas leaves little height for each item. <code>.vc-framework--compact</code> shows every closed item's first line only; opening it shows the rest. The state words stay visible either way. Where one area alone is short of room, such as a canvas block whose neighbours have space to spare, <code>.vc-framework__area--compact</code> on that area does the same for its items only, so it shows more of them before it has to hide any.</p>

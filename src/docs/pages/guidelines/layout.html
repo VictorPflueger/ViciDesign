@@ -4,39 +4,102 @@ nav: Layout & spacing
 section: Guidelines
 order: 6
 icon: layout
-description: The 4 px grid, spacing scale, containers, breakpoints and the layout primitives: stack, cluster, grid, split and honeycomb.
+description: How a screen reads from top to bottom, the 4 px grid and its spacing scale, containers and breakpoints, and the layout primitives: stack, cluster, grid, split and the screen.
 -->
 <header class="doc-hero">
   <h1>Layout &amp; spacing</h1>
-  <p class="vc-lead">Everything sits on a 4&nbsp;px grid. A handful of layout primitives (stack, cluster, grid, split) cover almost every arrangement, so a page is built from intent rather than from margins.</p>
+  <p class="vc-lead">A Vici screen reads from top to bottom like a page of a deck: <mark>the claim, the exhibits that prove it, then the decision</mark>. Everything sits on a 4&nbsp;px grid, and four layout primitives place it.</p>
 </header>
 
-<h2>Spacing scale</h2>
-<p>A token's number is its multiple of 4&nbsp;px: <code>--vc-space-4</code> is 16&nbsp;px. Small steps separate related things, large steps separate sections.</p>
+<h2 id="the-screen">A screen, top to bottom</h2>
+<p>Every prototype's screen keeps one order, so a partner who has presented one finds their way around the next:</p>
+<ol>
+  <li>The band, 60&nbsp;px of merlot (<code>--vc-band-height</code>): the prototype's name, SIMULATION or LIVE, the run's steps with the current one marked, How it works and the theme.</li>
+  <li>The claim on the left with one sentence of account under it, and two to four key figures on the right.</li>
+  <li>The exhibits: two side by side at 7:5 on a desk, one above the other on a phone.</li>
+  <li>The decision bar, <code>.vc-turn</code>, wherever the story waits for a person.</li>
+  <li>The byline, in a strip at the foot of the screen.</li>
+</ol>
+<figure class="doc-diagram">
+  <div class="doc-diagram__scroll">
+  <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="screen-top-to-bottom-title screen-top-to-bottom-desc">
+    <title id="screen-top-to-bottom-title">A prototype screen, top to bottom</title>
+    <desc id="screen-top-to-bottom-desc">Duty Radar's screen at 1280 by 720 pixels, drawn to scale: the band across the top, the claim on the left with the key figures on the right, two exhibits side by side at seven to five, the decision bar across the screen and the byline in a strip at the foot.</desc>
+    <rect x="0" y="0" width="640" height="360" style="fill: var(--vc-bg)"/>
+    <rect x="0" y="0" width="640" height="32" style="fill: var(--vc-band)"/>
+    <text x="16" y="21" font-size="14" class="doc-diagram__name" style="fill: var(--vc-on-band)">Band</text>
+    <text x="60" y="21" font-size="13" class="doc-diagram__code" style="fill: var(--vc-on-band-muted)">vc-header</text>
+    <text x="624" y="21" font-size="13" text-anchor="end" style="fill: var(--vc-on-band-muted)">name, SIMULATION, steps, How it works, theme</text>
+    <rect x="16" y="40" width="284" height="44" style="fill: var(--vc-highlight); stroke: var(--vc-point)"/>
+    <text x="28" y="58" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Claim</text>
+    <text x="28" y="76" font-size="13" class="doc-diagram__code" style="fill: var(--vc-point)">vc-claim</text>
+    <text x="100" y="76" font-size="13" style="fill: var(--vc-text)">its figure marked</text>
+    <rect x="376" y="68" width="248" height="44" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="388" y="86" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Key figures</text>
+    <text x="388" y="104" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-figures</text>
+    <text x="476" y="104" font-size="13" style="fill: var(--vc-text-muted)">two to four</text>
+    <rect x="16" y="128" width="344" height="164" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="28" y="148" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Exhibit n.1</text>
+    <line x1="28" y1="156" x2="348" y2="156" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="28" y="176" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-exhibit</text>
+    <text x="116" y="176" font-size="13" style="fill: var(--vc-text-muted)">7 of 12</text>
+    <rect x="28" y="188" width="236" height="12" style="fill: var(--vc-data-point)"/>
+    <rect x="28" y="208" width="220" height="12" style="fill: var(--vc-data-rest)"/>
+    <rect x="28" y="228" width="80" height="12" style="fill: var(--vc-data-rest)"/>
+    <line x1="28" y1="264" x2="348" y2="264" style="stroke: var(--vc-border-subtle)"/>
+    <text x="28" y="282" font-size="13" style="fill: var(--vc-text-muted)">Source line</text>
+    <rect x="380" y="128" width="244" height="164" style="fill: var(--vc-bg); stroke: var(--vc-border)"/>
+    <text x="392" y="148" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Exhibit n.2</text>
+    <line x1="392" y1="156" x2="612" y2="156" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="392" y="176" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-exhibit</text>
+    <text x="480" y="176" font-size="13" style="fill: var(--vc-text-muted)">5 of 12</text>
+    <line x1="392" y1="196" x2="612" y2="196" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="216" x2="612" y2="216" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="236" x2="612" y2="236" style="stroke: var(--vc-border-subtle)"/>
+    <line x1="392" y1="264" x2="612" y2="264" style="stroke: var(--vc-border-subtle)"/>
+    <text x="392" y="282" font-size="13" style="fill: var(--vc-text-muted)">Source line</text>
+    <line x1="0" y1="300" x2="640" y2="300" style="stroke: var(--vc-text); stroke-width: 2"/>
+    <text x="16" y="326" font-size="14" class="doc-diagram__name" style="fill: var(--vc-text)">Your turn</text>
+    <text x="96" y="326" font-size="13" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-turn</text>
+    <rect x="536" y="308" width="88" height="24" style="fill: var(--vc-accent)"/>
+    <text x="580" y="325" font-size="13" text-anchor="middle" class="doc-diagram__name" style="fill: var(--vc-on-accent)">Approve</text>
+    <line x1="0" y1="340" x2="640" y2="340" style="stroke: var(--vc-border-subtle)"/>
+    <text x="16" y="355" font-size="13" style="fill: var(--vc-text-muted)">Built by Victor Pflüger</text>
+    <text x="624" y="355" font-size="13" text-anchor="end" class="doc-diagram__code" style="fill: var(--vc-text-muted)">vc-byline</text>
+  </svg>
+  </div>
+  <figcaption>Duty Radar's screen at step 4, measured at 1280&nbsp;×&nbsp;720 and drawn to scale.</figcaption>
+</figure>
+<p>At 1280&nbsp;×&nbsp;720, a projector's resolution, the claim, the key figures, both exhibits with their source lines, the decision bar and the byline are all in view; on a shorter screen the decision bar and the byline stay in view while the exhibits scroll. <a href="#screen"><code>vc-screen</code></a> lays a screen out this way, and <a href="{{root}}start/prototypes.html#page-structure">Build a prototype</a> says what goes into each part.</p>
+<p>A docs page follows the same band. Below it, the section's pages run down the left, the article takes up to 54&nbsp;rem (62&nbsp;rem on a wide page, such as Colour), and from 1200&nbsp;px On this page lists the article's sections on the right.</p>
+
+<h2 id="spacing-scale">Spacing scale</h2>
+<p>A token's number is its multiple of 4&nbsp;px: <code>--vc-space-4</code> is 16&nbsp;px. <code>--vc-space-hair</code>, 2&nbsp;px, is for the finest gaps. Small steps keep related things together, large steps separate sections.</p>
 <!-- @spacing-scale -->
 <div class="vc-table-wrap">
 <table class="vc-table vc-table--compact">
-  <thead><tr><th scope="col">Range</th><th scope="col">Use</th></tr></thead>
+  <caption>Which step for which gap</caption>
+  <thead><tr><th scope="col">Steps</th><th scope="col">Use</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>1</code>–<code>2</code></th><td>Icon to label, inside chips and badges</td></tr>
-    <tr><th scope="row"><code>3</code>–<code>4</code></th><td>Between controls in a group, padding of compact components</td></tr>
-    <tr><th scope="row"><code>5</code>–<code>6</code></th><td>Card padding, gaps in grids</td></tr>
+    <tr><th scope="row"><code>1</code>–<code>2</code></th><td>Icon to label, inside chips and tags</td></tr>
+    <tr><th scope="row"><code>3</code>–<code>4</code></th><td>Between controls in a group, the padding of compact parts</td></tr>
+    <tr><th scope="row"><code>5</code>–<code>6</code></th><td>The padding of a card, the gaps of a grid</td></tr>
     <tr><th scope="row"><code>8</code>–<code>12</code></th><td>Between groups within a section</td></tr>
-    <tr><th scope="row"><code>16</code>–<code>32</code></th><td>Between page sections</td></tr>
+    <tr><th scope="row"><code>16</code>–<code>32</code></th><td>Between the sections of a page</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Containers and breakpoints</h2>
+<h2 id="containers-and-breakpoints">Containers and breakpoints</h2>
 <div class="vc-grid vc-grid--2">
   <div class="vc-table-wrap">
   <table class="vc-table vc-table--compact">
     <caption>Containers (<code>.vc-container</code>)</caption>
-    <thead><tr><th scope="col">Modifier</th><th scope="col" class="vc-num">Max width</th></tr></thead>
+    <thead><tr><th scope="col">Modifier</th><th scope="col" class="vc-num">Widest</th></tr></thead>
     <tbody>
       <tr><th scope="row"><code>--prose</code></th><td class="vc-num"><!-- @token container.prose --></td></tr>
       <tr><th scope="row"><code>--narrow</code></th><td class="vc-num"><!-- @token container.narrow --></td></tr>
-      <tr><th scope="row">(default)</th><td class="vc-num"><!-- @token container.content --></td></tr>
+      <tr><th scope="row">(none)</th><td class="vc-num"><!-- @token container.content --></td></tr>
       <tr><th scope="row"><code>--wide</code></th><td class="vc-num"><!-- @token container.wide --></td></tr>
     </tbody>
   </table>
@@ -55,9 +118,10 @@ description: The 4 px grid, spacing scale, containers, breakpoints and the layou
   </table>
   </div>
 </div>
-<p>Containers add fluid side gutters (16–40&nbsp;px, <code>--vc-gutter</code>). Custom properties can't be used inside media queries, so the breakpoints are documented values. They are also exported to <code>dist/tokens.json</code> and the Tailwind theme.</p>
+<p>Containers add side gutters that grow with the window, from 16 to 40&nbsp;px (<code>--vc-gutter</code>); the band and the decision bar use the same gutters, so their content lines up with the page's. Custom properties can't be read inside media queries, so the breakpoints are values to copy; <code>dist/tokens.json</code> and the Tailwind theme carry them too.</p>
+<p>Some parts change their layout below a width of their own. Below 480&nbsp;px a bar's label stands above its track. Below 900&nbsp;px the guide's list of chapters becomes a strip of numbered squares. On a phone, the run's steps scroll inside the band with the current one in view, and a wide table scrolls inside <code>.vc-table-wrap</code>. Every page reflows at 320&nbsp;px without scrolling sideways.</p>
 
-<h2>Layout primitives</h2>
+<h2 id="layout-primitives">Layout primitives</h2>
 <h3>Stack: vertical rhythm</h3>
 <!-- demo stack -->
 <div class="vc-stack" style="--vc-stack-gap: var(--vc-space-3)">
@@ -69,15 +133,27 @@ description: The 4 px grid, spacing scale, containers, breakpoints and the layou
 <h3>Cluster: things in a row that wrap</h3>
 <!-- demo block -->
 <div class="vc-cluster">
-  <span class="vc-tag vc-tag--fjord">Procurement</span>
-  <span class="vc-tag vc-tag--teal">Supply chain</span>
-  <span class="vc-tag vc-tag--lilac">GenAI</span>
-  <span class="vc-tag vc-tag--honey">Operations</span>
-  <span class="vc-tag vc-tag--sage">Power BI</span>
+  <span class="vc-tag">Procurement</span>
+  <span class="vc-tag">Supply chain</span>
+  <span class="vc-tag">Agentic AI</span>
+  <span class="vc-tag">Operations</span>
+  <span class="vc-tag">Power BI</span>
 </div>
 <!-- /demo -->
 <h3>Grid: responsive columns</h3>
-<p><code>.vc-grid</code> fits as many columns as there is room for, never narrower than <code>--vc-grid-min</code>. <code>.vc-grid--2/3/4</code> fix the number of columns and collapse on small screens. <code>.vc-grid-12</code> with <code>.vc-span-1…12</code> gives a classic 12-column grid from 768&nbsp;px.</p>
+<p><code>.vc-grid</code> fits as many columns as there is room for, none narrower than <code>--vc-grid-min</code>. <code>.vc-grid--2</code>, <code>--3</code> and <code>--4</code> fix the number of columns and collapse on small screens. <code>.vc-grid-12</code> gives a 12-column grid from 768&nbsp;px, where <code>.vc-span-1</code> to <code>.vc-span-12</code> set how many columns a child takes; below 768&nbsp;px every child takes the full width.</p>
+<!-- demo block -->
+<div class="vc-grid-12 doc-span-grid">
+  <div class="vc-span-12">12</div>
+  <div class="vc-span-6">6</div><div class="vc-span-6">6</div>
+  <div class="vc-span-4">4</div><div class="vc-span-8">8</div>
+  <div class="vc-span-3">3</div><div class="vc-span-9">9</div>
+  <div class="vc-span-2">2</div><div class="vc-span-10">10</div>
+  <div class="vc-span-5">5</div><div class="vc-span-7">7</div>
+  <div class="vc-span-11">11</div><div class="vc-span-1">1</div>
+</div>
+<!-- /demo -->
+<p><code>.vc-section</code> gives a band of the page its space above and below (<code>--vc-section-space</code>), <code>.vc-flow</code> spaces running content by <code>--vc-flow-space</code> without a flex box, and <code>.vc-center</code> centres anything in both directions.</p>
 <!-- demo block -->
 <div class="vc-grid" style="--vc-grid-min: 9rem; --vc-grid-gap: var(--vc-space-3)">
   <div class="vc-card vc-card--flat"><div class="vc-card__body">One</div></div>
@@ -86,37 +162,81 @@ description: The 4 px grid, spacing scale, containers, breakpoints and the layou
   <div class="vc-card vc-card--flat"><div class="vc-card__body">Four</div></div>
 </div>
 <!-- /demo -->
-<h3>Split: sidebar and main</h3>
-<p><code>.vc-split</code> puts a side pane (<code>--vc-split-side</code>, default 18rem) next to a fluid main pane and stacks them when the main pane would get too narrow. No media query needed.</p>
+<h3>Split: side and main</h3>
+<p><code>.vc-split</code> puts a side pane (<code>--vc-split-side</code>, 18&nbsp;rem unless you set it) beside a main pane that takes the rest, and stacks them when the main pane would get too narrow. No media query needed.</p>
 <!-- demo block -->
 <div class="vc-split" style="--vc-split-side: 12rem; --vc-split-gap: var(--vc-space-4)">
-  <div class="vc-card vc-card--tinted"><div class="vc-card__body">Side</div></div>
-  <div class="vc-card vc-card--flat"><div class="vc-card__body">Main content takes the remaining width and wraps below the side pane on narrow screens.</div></div>
+  <div class="vc-card vc-card--flat"><div class="vc-card__body">Side</div></div>
+  <div class="vc-card"><div class="vc-card__body">The main pane takes the remaining width and wraps below the side pane on narrow screens.</div></div>
+</div>
+<!-- /demo -->
+<h3 id="screen">Screen: a prototype on one screen</h3>
+<p><code>.vc-screen</code> lays out a prototype's single screen in the order above: the band, then <code>.vc-screen__main</code> with the claim and its key figures in <code>.vc-screen__head</code>, the exhibits in <code>.vc-screen__body</code> and the decision bar, then the byline in <code>.vc-screen__foot</code>. On a desk the screen is as high as the window, and only the exhibits scroll, inside the body, which <code>vici.js</code> makes reachable by keyboard while it scrolls. From 1200&nbsp;px two exhibits stand side by side at 7:5, and <code>--vc-screen-split</code> sets another split, such as <code>minmax(0, 5fr) minmax(0, 7fr)</code>; narrower, where bars would have no room, they stand one above the other. A lone exhibit takes the body's width. Narrower than 1000&nbsp;px or lower than 600&nbsp;px the screen flows as a page, and the foot comes last. The app, dashboard and blank starters are built on it; put the class on <code>&lt;body&gt;</code>.</p>
+<!-- demo flush -->
+<div class="vc-screen" style="height: 32rem">
+  <div class="vc-header" style="position: relative">
+    <div class="vc-header__inner">
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--truck" aria-hidden="true"></span>Freight audit</span>
+      <span class="vc-tag vc-tag--lg">SIMULATION</span>
+    </div>
+  </div>
+  <div class="vc-screen__main">
+    <div class="vc-screen__head">
+      <div>
+        <h4 class="vc-claim">Fuel surcharges are <mark>€21,300</mark>.</h4>
+        <p>An AI agent checked 312 synthetic carrier invoices against their contracts.</p>
+      </div>
+      <div class="vc-figures">
+        <div class="vc-stat" data-vc-kpi="Money recovered"><span class="vc-stat__label">Money recovered</span><span class="vc-stat__value">€12,400</span><span class="vc-stat__note">of €48,200 flagged</span></div>
+      </div>
+    </div>
+    <div class="vc-screen__body">
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 3.1</span>Overcharges flagged by kind of charge, in euros</figcaption>
+        <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Overcharges flagged: fuel surcharge €21,300, waiting time €14,900, extra services €8,400, rates above the contract €3,600">
+          <div class="vc-bars__row is-point"><span class="vc-bars__label">Fuel surcharge</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 71"></span></span><span class="vc-bars__value">€21,300</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Waiting time</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 49.7"></span></span><span class="vc-bars__value">€14,900</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Extra services</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 28"></span></span><span class="vc-bars__value">€8,400</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Rate above the contract</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 12"></span></span><span class="vc-bars__value">€3,600</span></div>
+          <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>10,000</span><span>20,000</span><span>30,000</span></div>
+        </div>
+        <p class="vc-exhibit__source">Source: the sample's 312 synthetic invoices and the four carrier contracts they are checked against.</p>
+      </figure>
+    </div>
+    <div class="vc-turn" role="region" aria-label="Your turn">
+      <p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong>Dispute the fuel surcharges?</p>
+      <button type="button" class="vc-button">Dispute €21,300</button>
+    </div>
+  </div>
+  <div class="vc-screen__foot">
+    <!-- @byline -->
+    <span>Sample data</span>
+  </div>
 </div>
 <!-- /demo -->
 
-<h2>Utility classes</h2>
-<p>Single-purpose classes for the cases where a component would be too much. They live in the last cascade layer, so they win over component styles.</p>
+<h2 id="utility-classes">Utility classes</h2>
+<p>Single-purpose classes for when a component would be too much. They sit in the last cascade layer, so they win over the components' styles.</p>
 <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+  <caption>The utility classes</caption>
   <thead><tr><th scope="col">Classes</th><th scope="col">Effect</th></tr></thead>
   <tbody>
-    <tr><td><code>.vc-display</code> <code>.vc-h1</code>…<code>.vc-h6</code> <code>.vc-lead</code> <code>.vc-caption</code></td><td>Text styles, independent of the element (see <a href="{{root}}guidelines/typography.html#text-styles">Typography</a>)</td></tr>
-    <tr><td><code>.vc-text-xs</code> <code>-sm</code> <code>-md</code> <code>-lg</code></td><td>Font size from the type scale</td></tr>
-    <tr><td><code>.vc-text-muted</code> <code>.vc-text-subtle</code> <code>.vc-text-accent</code></td><td>Secondary, tertiary and brand-coloured text</td></tr>
+    <tr><td><code>.vc-display</code> <code>.vc-h1</code>…<code>.vc-h6</code> <code>.vc-lead</code> <code>.vc-caption</code></td><td>Text styles on any element (see <a href="{{root}}guidelines/typography.html#text-styles">Typography</a>)</td></tr>
+    <tr><td><code>.vc-text-xs</code> <code>.vc-text-sm</code> <code>.vc-text-md</code> <code>.vc-text-lg</code></td><td>A size from the type scale</td></tr>
+    <tr><td><code>.vc-text-muted</code> <code>.vc-text-subtle</code> <code>.vc-text-accent</code></td><td>Secondary, tertiary and accent text</td></tr>
     <tr><td><code>.vc-mono</code> <code>.vc-tabular</code> <code>.vc-medium</code> <code>.vc-semibold</code></td><td>Monospace, tabular figures, weights</td></tr>
     <tr><td><code>.vc-balance</code> <code>.vc-truncate</code> <code>.vc-nowrap</code> <code>.vc-align-center</code> <code>.vc-align-end</code></td><td>Balanced wrapping, one line with an ellipsis, no wrapping, alignment</td></tr>
-    <tr><td><code>.vc-prose</code></td><td>Long-form text: line length, rhythm, hexagon bullets</td></tr>
-    <tr><td><code>.vc-surface</code> <code>.vc-surface-subtle</code></td><td>Card and subtle backgrounds</td></tr>
-    <tr><td><code>.vc-surface-inverse</code></td><td>A section in the opposite theme: dark on a light page, light on a dark one</td></tr>
-    <tr><td><code>.vc-tint-merlot</code> … <code>.vc-tint-lilac</code></td><td>Pastel section; stays light in both themes (see <a href="{{root}}start/theming.html#pastel-sections">Theming</a>)</td></tr>
-    <tr><td><code>.vc-bg-honeycomb</code></td><td>Honeycomb line pattern</td></tr>
-    <tr><td><code>.vc-rounded</code> <code>.vc-border</code> <code>.vc-shadow-sm</code> <code>-md</code> <code>-lg</code></td><td>Radius, border and elevation</td></tr>
+    <tr><td><code>.vc-mark</code></td><td>The highlighter, on words that aren't a <code>&lt;mark&gt;</code></td></tr>
+    <tr><td><code>.vc-prose</code></td><td>Long-form text: line length, rhythm, square bullets</td></tr>
+    <tr><td><code>.vc-surface</code> <code>.vc-surface-subtle</code></td><td>The surface or the subtle ground</td></tr>
+    <tr><td><code>.vc-surface-inverse</code></td><td>A section in the other theme: dark on a light page, light on a dark one (see <a href="{{root}}start/theming.html#theme-islands">Theming</a>)</td></tr>
+    <tr><td><code>.vc-border</code> <code>.vc-shadow-lg</code></td><td>A rule round a box; the shadow of what floats (see <a href="{{root}}guidelines/form.html#shadow">Form</a>)</td></tr>
     <tr><td><code>.vc-hide</code> <code>.vc-hide-mobile</code> <code>.vc-hide-desktop</code></td><td>Hide always, below 768&nbsp;px, or from 768&nbsp;px</td></tr>
-    <tr><td><code>.vc-when-light</code> <code>.vc-when-dark</code></td><td>Show only in one page theme, e.g. the moon and sun of a theme toggle</td></tr>
+    <tr><td><code>.vc-when-light</code> <code>.vc-when-dark</code></td><td>Show only in one page theme, such as the moon and the sun of a theme toggle</td></tr>
     <tr><td><code>.vc-visually-hidden</code> <code>.vc-skip-link</code></td><td>Text for screen readers only; a skip link that appears on focus</td></tr>
   </tbody>
 </table></div>
 
-<h2>Density</h2>
-<p>Components default to a comfortable density: 40&nbsp;px controls and 16–20&nbsp;px card padding. For data-heavy screens, use the small control size (<code>--sm</code> modifiers, 32&nbsp;px), <code>.vc-table--compact</code> and a <code>--vc-space-3</code> grid gap. Don't go below 32&nbsp;px for anything clickable on a touch screen. 44&nbsp;px is the comfortable minimum for touch targets.</p>
-<p>At the default size every target takes at least 40&nbsp;px each way, also where the control draws smaller: a segmented option's radio covers the control's padding around it, a switch's label reaches above and below its track, a slider's box is centred on its thumb, the summary that opens a chart's numbers and the live-run dialog's acknowledgement reach above and below their line. Each gives the extra space back to the layout. <code>scripts/check-targets.mjs</code> measures them.</p>
+<h2 id="density">Density</h2>
+<p>Parts default to a comfortable density: 40&nbsp;px controls and 20&nbsp;px of padding in a card. For a screen full of data, use the small size of a control (the <code>--sm</code> modifiers, 32&nbsp;px), <code>.vc-table--compact</code> and a grid gap of <code>--vc-space-3</code>. Nothing clickable on a touch screen goes below 32&nbsp;px, and 44&nbsp;px is the comfortable minimum for a finger.</p>
+<p>At the default size every target takes at least 40&nbsp;px each way, also where the control draws smaller: a segmented option's radio covers the control's padding around it, a switch's label reaches above and below its track, a slider's box is centred on its thumb, and the summary that opens a chart's numbers and the live-run dialog's acknowledgement reach above and below their line. Each gives the extra space back to the layout. <code>scripts/check-targets.mjs</code> measures them.</p>

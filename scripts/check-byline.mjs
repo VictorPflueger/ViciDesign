@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// The byline rule: every documentation page and every starter says that Victor Pflüger built it.
+// The byline rule: every documentation page, redirect pages included, and every starter says that Victor Pflüger built it.
 // Each one carries a "Built by" byline that names him and links to his LinkedIn profile and to his
 // website, both with rel="author", and the website link has an accessible name. The Streamlit helper
 // writes the same two links. Addresses come from src/brand/profile.json. A self-test first proves
 // that the checker catches planted mistakes.
-import { read, sitePages } from './lib/files.mjs';
+import { read, sitePages, redirectPages } from './lib/files.mjs';
 import { bylineProblems, profile } from './lib/byline.mjs';
 
 // Prototypes import the rule from scripts/lib/byline.mjs; this export stays for older imports.
@@ -37,7 +37,8 @@ if (process.argv.includes('--self-test')) {
 
 // ------------------------------------------------------------------ real files
 const failures = [];
-const pages = sitePages();
+const redirects = redirectPages();
+const pages = [...sitePages(), ...redirects];
 for (const page of pages) {
   const problems = bylineProblems(read(page));
   if (problems.length) failures.push(`${page}: ${problems.join('; ')}`);
@@ -52,5 +53,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`Self-test caught ${Object.keys(planted).length}/${Object.keys(planted).length} planted mistakes.`);
-console.log(`${pages.length} pages and starters and the Streamlit helper carry the byline with both links.`);
+console.log(`${pages.length} pages and starters (${redirects.length} of them redirect pages) and the Streamlit helper carry the byline with both links.`);
 console.log('BYLINE OK');

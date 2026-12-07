@@ -3,298 +3,335 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Atlas · Vici app starter</title>
+  <title>Freight audit · Vici app starter</title>
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="{{root}}assets/logo/favicon.svg" type="image/svg+xml">
-  <!-- Vici: point these two lines at your copy of dist/ or at the CDN -->
+  <!-- Vici: point these lines at your copy of dist/ (vici/dist/ beside this page) -->
   <link rel="stylesheet" href="{{root}}dist/vici.css">
-  <script>try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="{{root}}dist/vici-theme.js"></script>
   <script src="{{root}}dist/vici.js" defer></script>
   <style>
-    /* Page-specific layout: app shell with a fixed sidebar */
-    .app { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: calc(100dvh - 4rem); }
-    .app__side { border-right: 1px solid var(--vc-border-subtle); padding: var(--vc-space-6) var(--vc-space-4); background: var(--vc-bg-subtle); }
-    .app__main { padding: var(--vc-space-8) clamp(1rem, 3vw, 2.5rem) var(--vc-space-16); min-width: 0; }
-    .app__title { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--vc-space-4); margin-bottom: var(--vc-space-6); }
-    .app__title h1 { margin: var(--vc-space-2) 0 0; font-size: var(--vc-font-size-4xl); }
-    @media (max-width: 899px) { .app { grid-template-columns: minmax(0, 1fr); } .app__side { display: none; } }
-    .app__credit { margin-top: var(--vc-space-12); padding-top: var(--vc-space-4); border-top: 1px solid var(--vc-border-subtle); }
+    /* The screen is vc-screen's. This page only sets its split: from 1200 px the agent's flags, Exhibit 3.2,
+       take the wider column. A row's decision is outlined and its review quieter still, so the decision bar keeps
+       the screen's one filled action. */
+    .vc-screen__body { --vc-screen-split: minmax(0, 5fr) minmax(0, 7fr); }
+    .flags .vc-chip-group { margin-bottom: var(--vc-space-3); }
+    .flags th small { display: block; color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
+    .flags td:last-child { white-space: nowrap; text-align: end; }
+    /* On a phone a flag keeps its invoice, what the agent suggests and your decision, one button above the other;
+       what it compared and how sure it is open with Review. */
+    @media (max-width: 47.99em) {
+      .flags tr > :is(:nth-child(2), :nth-child(4)) { display: none; }
+      .flags td:last-child { white-space: normal; }
+      .flags td:last-child > .vc-button { display: flex; width: 100%; justify-content: center; }
+      .flags td:last-child > .vc-button + .vc-button { margin-top: var(--vc-space-1); }
+    }
   </style>
 </head>
-<body>
+<body class="vc-screen">
   <a class="vc-skip-link" href="#main">Skip to content</a>
 
   <header class="vc-header">
     <div class="vc-header__inner">
-      <a class="vc-header__brand" href="#"><span class="vc-cell vc-cell--sm vc-cell--solid" aria-hidden="true"><span class="vc-icon vc-icon--honeycomb"></span></span>Atlas</a>
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--truck" aria-hidden="true"></span>Freight audit</span>
+      <!-- SIMULATION while it replays or simulates; LIVE when it runs on a real model -->
       <span class="vc-tag vc-tag--lg">SIMULATION</span>
-      <nav class="vc-header__nav" aria-label="Main">
-        <a href="#" aria-current="page">Exceptions</a>
-        <a href="#">Suppliers</a>
-        <a href="#">Agents</a>
-        <a href="#">Reports</a>
-      </nav>
+      <ol class="vc-stepper" aria-label="The run">
+        <li class="vc-step vc-step--done"><span class="vc-step__marker">1</span><span class="vc-step__label">It reads</span></li>
+        <li class="vc-step vc-step--done"><span class="vc-step__marker">2</span><span class="vc-step__label">It compares</span></li>
+        <li class="vc-step vc-step--current" aria-current="step"><span class="vc-step__marker">3</span><span class="vc-step__label">You decide</span></li>
+      </ol>
       <div class="vc-header__actions">
         <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-vc-guide-open="guide"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
         <span class="vc-tooltip-anchor">
           <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
           <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
         </span>
-        <span class="vc-badge-anchor">
-          <span class="vc-tooltip-anchor">
-            <button type="button" class="vc-icon-button" aria-labelledby="tip-notifications"><span class="vc-icon vc-icon--bell" aria-hidden="true"></span></button>
-            <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-notifications">Notifications, 3 unread</span>
-          </span>
-          <span class="vc-badge vc-badge--danger" aria-hidden="true">3</span>
-        </span>
-        <span class="vc-tooltip-anchor">
-          <button type="button" class="vc-icon-button" popovertarget="account-menu" aria-haspopup="menu" aria-labelledby="tip-account"><span class="vc-avatar vc-avatar--sm" aria-hidden="true">VP</span></button>
-          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-account">Account</span>
-        </span>
-        <div class="vc-menu" id="account-menu" popover role="menu" aria-label="Account">
-          <p class="vc-menu__label" role="presentation">Victor Pflüger</p>
-          <button type="button" class="vc-menu__item" role="menuitem"><span class="vc-icon vc-icon--user" aria-hidden="true"></span>Profile</button>
-          <button type="button" class="vc-menu__item" role="menuitem"><span class="vc-icon vc-icon--settings" aria-hidden="true"></span>Settings</button>
-          <hr class="vc-menu__divider">
-          <button type="button" class="vc-menu__item" role="menuitem"><span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span>Sign out</button>
-        </div>
-        <span class="vc-tooltip-anchor">
-          <button type="button" class="vc-icon-button vc-header__toggle" aria-expanded="false" aria-labelledby="tip-menu"><span class="vc-icon vc-icon--menu" aria-hidden="true"></span></button>
-          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-menu">Menu</span>
-        </span>
       </div>
     </div>
   </header>
 
-  <div class="app">
-    <aside class="app__side">
-      <nav class="vc-sidenav" aria-label="Workspace">
-        <div>
-          <p class="vc-sidenav__title">Workspace</p>
-          <ul>
-            <li><a href="#" aria-current="page"><span class="vc-icon vc-icon--warning" aria-hidden="true"></span>Exceptions <span class="vc-badge vc-badge--soft">128</span></a></li>
-            <li><a href="#"><span class="vc-icon vc-icon--briefcase" aria-hidden="true"></span>Suppliers</a></li>
-            <li><a href="#"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Agents</a></li>
-            <li><a href="#"><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Reports</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="vc-sidenav__title">Admin</p>
-          <ul>
-            <li><a href="#"><span class="vc-icon vc-icon--layers" aria-hidden="true"></span>Data sources</a></li>
-            <li><a href="#"><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>Access</a></li>
-            <li><a href="#"><span class="vc-icon vc-icon--settings" aria-hidden="true"></span>Settings</a></li>
-          </ul>
-        </div>
-      </nav>
-    </aside>
-
-    <main class="app__main" id="main" tabindex="-1">
-      <div class="app__title">
-        <div>
-          <nav class="vc-breadcrumb" aria-label="Breadcrumb">
-            <ol><li><a href="#">Workspace</a></li><li><span aria-current="page">Exceptions</span></li></ol>
-          </nav>
-          <h1>Invoice exceptions</h1>
-        </div>
-        <div class="vc-cluster">
-          <button type="button" class="vc-button vc-button--outline"><span class="vc-icon vc-icon--download" aria-hidden="true"></span>Export</button>
-          <button type="button" class="vc-button" data-vc-open="new-rule"><span class="vc-icon vc-icon--plus" aria-hidden="true"></span>New rule</button>
-        </div>
+  <main class="vc-screen__main" id="main" tabindex="-1">
+    <section class="vc-screen__head" aria-label="This step">
+      <div>
+        <h1 class="vc-claim">Fuel surcharges make up <mark>€21,300</mark> of the overcharges.</h1>
+        <p>An AI agent checked 312 synthetic carrier invoices against their contracts. A person decides what to dispute.</p>
       </div>
-
-      <div class="vc-alert vc-alert--feature" role="status" style="margin-bottom: var(--vc-space-6)">
-        <span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>
-        <div class="vc-alert__body"><p class="vc-alert__title">The matching agent ran at 06:00</p><p>It resolved 342 invoices automatically and left 128 for review. Suggestions are marked in lilac.</p></div>
-        <button type="button" class="vc-icon-button" data-vc-dismiss aria-label="Dismiss"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      <div class="vc-figures">
+        <button type="button" class="vc-stat" id="kpi-recovered" data-vc-kpi="Money recovered" aria-controls="panel-disputed"><span class="vc-stat__label">Money recovered</span><span class="vc-stat__value">€12,400</span><span class="vc-stat__note">of €48,200 flagged</span></button>
+        <button type="button" class="vc-stat" id="kpi-open" data-vc-kpi="Left to decide" aria-controls="panel-open"><span class="vc-stat__label">Left to decide</span><span class="vc-stat__value">10<span class="vc-stat__unit">of 14 flags</span></span><span class="vc-stat__note" id="kpi-open-note">€35,800 at stake</span></button>
+        <div class="vc-stat" data-vc-kpi="Detection to decision"><span class="vc-stat__label">Detection to decision</span><span class="vc-stat__value">6<span class="vc-stat__unit">min</span></span><span class="vc-stat__note">3 days by hand</span></div>
       </div>
+    </section>
 
-      <section class="vc-grid" style="--vc-grid-min: 14rem; margin-bottom: var(--vc-space-8)" aria-label="Key figures">
-        <article class="vc-stat" data-vc-kpi="Open exceptions">
-          <p class="vc-stat__label">Open exceptions</p>
-          <p class="vc-stat__value">128</p>
-          <p class="vc-stat__delta vc-stat__delta--down"><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>+23 since Monday</p>
-          <!-- @chart sparkline wave 1 -->
-        </article>
-        <article class="vc-stat" data-vc-kpi="Auto-resolved">
-          <p class="vc-stat__label">Auto-resolved</p>
-          <p class="vc-stat__value">72.8<span class="vc-stat__unit">%</span></p>
-          <p class="vc-stat__delta vc-stat__delta--up"><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>+4.1 pts</p>
-          <!-- @chart sparkline up 2 -->
-        </article>
-        <article class="vc-stat" data-vc-kpi="Value at risk">
-          <p class="vc-stat__label">Value at risk</p>
-          <p class="vc-stat__value">€ 418<span class="vc-stat__unit">k</span></p>
-          <p class="vc-stat__delta vc-stat__delta--up"><span class="vc-icon vc-icon--arrow-down" aria-hidden="true"></span>−€ 36k</p>
-          <!-- @chart sparkline down 3 -->
-        </article>
-      </section>
-
-      <div class="vc-tabs">
-        <div class="vc-tabs__list" role="tablist" aria-label="Exception views">
-          <button type="button" role="tab" id="t-open" aria-controls="p-open" aria-selected="true">Open <span class="vc-badge vc-badge--soft">128</span></button>
-          <button type="button" role="tab" id="t-mine" aria-controls="p-mine" aria-selected="false">Assigned to me</button>
-          <button type="button" role="tab" id="t-done" aria-controls="p-done" aria-selected="false">Resolved</button>
+    <div class="vc-screen__body" role="region" aria-label="Exhibits">
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 3.1</span>Overcharges flagged by kind of charge, in euros</figcaption>
+        <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Overcharges flagged by kind of charge: fuel surcharge €21,300, waiting time €14,900, extra services €8,400, rate above the contract €3,600.">
+          <div class="vc-bars__row is-point"><span class="vc-bars__label">Fuel surcharge<small>Above the 8&nbsp;% the contracts allow</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 71"></span></span><span class="vc-bars__value">€21,300</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Waiting time<small>Billed past the free hours</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 49.7"></span></span><span class="vc-bars__value">€14,900</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Extra services<small>Not agreed in the contract</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 28"></span></span><span class="vc-bars__value">€8,400</span></div>
+          <div class="vc-bars__row"><span class="vc-bars__label">Rate above the contract<small>Per kilometre or per pallet</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 12"></span></span><span class="vc-bars__value">€3,600</span></div>
+          <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>10,000</span><span>20,000</span><span>30,000</span></div>
         </div>
-        <div class="vc-tabs__panel" role="tabpanel" id="p-open" aria-labelledby="t-open" tabindex="0">
-          <div class="vc-cluster vc-cluster--between" style="margin-bottom: var(--vc-space-4)">
-            <div class="vc-chip-group" role="group" aria-label="Filter by reason">
-              <button type="button" class="vc-chip" aria-pressed="true"><span class="vc-icon vc-icon--check vc-chip__check" aria-hidden="true"></span>Price mismatch</button>
-              <button type="button" class="vc-chip" aria-pressed="false"><span class="vc-icon vc-icon--check vc-chip__check" aria-hidden="true"></span>Quantity</button>
-              <button type="button" class="vc-chip" aria-pressed="false"><span class="vc-icon vc-icon--check vc-chip__check" aria-hidden="true"></span>Missing PO</button>
-            </div>
-            <div class="vc-input-group" style="width: min(18rem, 100%)">
-              <span class="vc-icon vc-icon--search" aria-hidden="true"></span>
-              <input class="vc-input" type="search" placeholder="Search invoices" aria-label="Search invoices">
+        <p class="vc-exhibit__source">Source: the sample's 312 synthetic invoices, checked against four carrier contracts.</p>
+      </figure>
+
+      <figure class="vc-exhibit flags">
+        <figcaption><span class="vc-exhibit__no">Exhibit 3.2</span>The agent's 14 flags: what it compared, what it suggests and how sure it is</figcaption>
+        <div class="vc-chip-group" role="group" aria-label="Show one kind of charge">
+          <button type="button" class="vc-chip" aria-pressed="false" data-kind="fuel"><span class="vc-icon vc-icon--check vc-chip__check" aria-hidden="true"></span>Fuel surcharge</button>
+          <button type="button" class="vc-chip" aria-pressed="false" data-kind="waiting"><span class="vc-icon vc-icon--check vc-chip__check" aria-hidden="true"></span>Waiting time</button>
+          <button type="button" class="vc-chip" aria-pressed="false" data-kind="extra"><span class="vc-icon vc-icon--check vc-chip__check" aria-hidden="true"></span>Extra services</button>
+          <button type="button" class="vc-chip" aria-pressed="false" data-kind="rate"><span class="vc-icon vc-icon--check vc-chip__check" aria-hidden="true"></span>Rate above the contract</button>
+        </div>
+        <div class="vc-tabs">
+          <div class="vc-tabs__list" role="tablist" aria-label="The agent's flags">
+            <button type="button" role="tab" id="tab-open" aria-controls="panel-open" aria-selected="true">To decide <span class="vc-badge vc-badge--soft" id="count-open">10</span></button>
+            <button type="button" role="tab" id="tab-disputed" aria-controls="panel-disputed" aria-selected="false">Disputed <span class="vc-badge vc-badge--soft" id="count-disputed">4</span></button>
+          </div>
+          <div class="vc-tabs__panel" role="tabpanel" id="panel-open" aria-labelledby="tab-open" tabindex="0">
+            <div class="vc-table-wrap">
+              <table class="vc-table vc-table--compact">
+                <thead><tr><th scope="col">Invoice</th><th scope="col">What it compared</th><th scope="col" class="vc-num">It suggests</th><th scope="col">How sure</th><th scope="col"><span class="vc-visually-hidden">Your decision</span></th></tr></thead>
+                <tbody id="rows-open">
+                  <tr data-order="1" data-kind="fuel" data-amount="6200" data-why="The contract caps the fuel surcharge at 8&nbsp;% of the freight; this invoice bills 14&nbsp;%."><th scope="row">Hamburg to Munich<small>Fuel surcharge</small></th><td>14&nbsp;% billed, 8&nbsp;% allowed</td><td class="vc-num">Dispute €6,200</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Hamburg to Munich</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Hamburg to Munich</span></button></td></tr>
+                  <tr data-order="2" data-kind="fuel" data-amount="5100" data-why="The contract caps the fuel surcharge at 8&nbsp;% of the freight; this invoice bills 13&nbsp;%."><th scope="row">Bremen to Stuttgart<small>Fuel surcharge</small></th><td>13&nbsp;% billed, 8&nbsp;% allowed</td><td class="vc-num">Dispute €5,100</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Bremen to Stuttgart</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Bremen to Stuttgart</span></button></td></tr>
+                  <tr data-order="3" data-kind="fuel" data-amount="4400" data-why="The contract caps the fuel surcharge at 8&nbsp;% of the freight; this invoice bills 12&nbsp;%."><th scope="row">Duisburg to Leipzig<small>Fuel surcharge</small></th><td>12&nbsp;% billed, 8&nbsp;% allowed</td><td class="vc-num">Dispute €4,400</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Duisburg to Leipzig</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Duisburg to Leipzig</span></button></td></tr>
+                  <tr data-order="4" data-kind="fuel" data-amount="3300" data-why="The contract caps the fuel surcharge at 8&nbsp;% of the freight; this invoice bills 11.5&nbsp;%."><th scope="row">Hanover to Nuremberg<small>Fuel surcharge</small></th><td>11.5&nbsp;% billed, 8&nbsp;% allowed</td><td class="vc-num">Dispute €3,300</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Hanover to Nuremberg</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Hanover to Nuremberg</span></button></td></tr>
+                  <tr data-order="5" data-kind="fuel" data-amount="2300" data-why="The invoice bills 11&nbsp;%, above the 8&nbsp;% cap, but part of it falls in the previous month, when the cap was still 10&nbsp;%."><th scope="row">Cologne to Dresden<small>Fuel surcharge</small></th><td>11&nbsp;% billed, 8&nbsp;% allowed</td><td class="vc-num">Dispute €2,300</td><td>Medium</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Cologne to Dresden</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Cologne to Dresden</span></button></td></tr>
+                  <tr data-order="6" data-kind="waiting" data-amount="4100" data-why="The contract gives 2 free hours at each stop; the invoice bills 9 hours of waiting, and the driver's log shows 6."><th scope="row">Frankfurt to Berlin<small>Waiting time</small></th><td>9&nbsp;h billed, 2&nbsp;h free</td><td class="vc-num">Dispute €4,100</td><td>Medium</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Frankfurt to Berlin</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Frankfurt to Berlin</span></button></td></tr>
+                  <tr data-order="7" data-kind="waiting" data-amount="2800" data-why="The contract gives 2 free hours at each stop; the invoice bills 7 hours, and the delivery note shows no waiting."><th scope="row">Mannheim to Hamburg<small>Waiting time</small></th><td>7&nbsp;h billed, 2&nbsp;h free</td><td class="vc-num">Dispute €2,800</td><td>Medium</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Mannheim to Hamburg</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Mannheim to Hamburg</span></button></td></tr>
+                  <tr data-order="8" data-kind="extra" data-amount="3500" data-why="The invoice bills a tail lift on every delivery; the contract names no tail lift."><th scope="row">Stuttgart to Bremen<small>Extra services</small></th><td>Tail lift billed, not in the contract</td><td class="vc-num">Dispute €3,500</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Stuttgart to Bremen</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Stuttgart to Bremen</span></button></td></tr>
+                  <tr data-order="9" data-kind="extra" data-amount="2100" data-why="The invoice bills a weekend delivery; the order asked for none, but a note on the order may have allowed it."><th scope="row">Leipzig to Duisburg<small>Extra services</small></th><td>Weekend delivery billed, not ordered</td><td class="vc-num">Dispute €2,100</td><td>Low</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Leipzig to Duisburg</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Leipzig to Duisburg</span></button></td></tr>
+                  <tr data-order="10" data-kind="rate" data-amount="2000" data-why="The contract's rate for this lane is €1.75 a kilometre; the invoice bills €1.92."><th scope="row">Nuremberg to Hanover<small>Rate above the contract</small></th><td>€1.92 a&nbsp;km billed, €1.75 agreed</td><td class="vc-num">Dispute €2,000</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Nuremberg to Hanover</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve>Approve<span class="vc-visually-hidden"> the dispute of Nuremberg to Hanover</span></button></td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
-          <div class="vc-table-wrap">
-            <table class="vc-table" data-vc-sortable>
-              <thead>
-                <tr>
-                  <th scope="col"><button type="button" class="vc-table__sort">Invoice</button></th>
-                  <th scope="col"><button type="button" class="vc-table__sort">Supplier</button></th>
-                  <th scope="col" class="vc-num" aria-sort="descending"><button type="button" class="vc-table__sort">Amount (€)</button></th>
-                  <th scope="col">Reason</th>
-                  <th scope="col">Owner</th>
-                  <th scope="col"><span class="vc-visually-hidden">Actions</span></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td class="vc-mono">INV-20931</td><td>Nordlicht Logistik</td><td class="vc-num">48,210.00</td><td><span class="vc-tag vc-tag--sm vc-tag--danger">Price +6.2&nbsp;%</span></td><td><span class="vc-avatar vc-avatar--xs vc-avatar--fjord">AK</span></td><td><button type="button" class="vc-button vc-button--sm vc-button--secondary" onclick="Vici.toast({title:'Approved',message:'INV-20931 was released for payment.',tone:'success'})">Approve</button></td></tr>
-                <tr><td class="vc-mono">INV-20918</td><td>Rheinwerk Components</td><td class="vc-num">31,775.40</td><td><span class="vc-tag vc-tag--sm vc-tag--warning">Quantity 480/500</span></td><td><span class="vc-avatar vc-avatar--xs vc-avatar--sage">JS</span></td><td><button type="button" class="vc-button vc-button--sm vc-button--secondary">Review</button></td></tr>
-                <tr><td class="vc-mono">INV-20907</td><td>Kranich Software</td><td class="vc-num">12,400.00</td><td><span class="vc-tag vc-tag--sm vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>PO suggested</span></td><td><span class="vc-avatar vc-avatar--xs">VP</span></td><td><button type="button" class="vc-button vc-button--sm vc-button--secondary">Review</button></td></tr>
-                <tr><td class="vc-mono">INV-20899</td><td>Elbufer Facility</td><td class="vc-num">8,960.15</td><td><span class="vc-tag vc-tag--sm vc-tag--danger">Missing PO</span></td><td><span class="vc-avatar vc-avatar--xs vc-avatar--lilac">MR</span></td><td><button type="button" class="vc-button vc-button--sm vc-button--secondary">Review</button></td></tr>
-                <tr><td class="vc-mono">INV-20872</td><td>Alpenglanz Services</td><td class="vc-num">4,312.00</td><td><span class="vc-tag vc-tag--sm vc-tag--warning">Duplicate?</span></td><td><span class="vc-avatar vc-avatar--xs vc-avatar--honey">LB</span></td><td><button type="button" class="vc-button vc-button--sm vc-button--secondary">Review</button></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="vc-cluster vc-cluster--between" style="margin-top: var(--vc-space-4)">
-            <span class="vc-caption">Showing 1–5 of 128</span>
-            <nav class="vc-pagination" aria-label="Pagination">
-              <ul>
-                <li><a class="vc-pagination__step" role="link" aria-label="Previous page" aria-disabled="true"><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span></a></li>
-                <li><a class="vc-pagination__page" href="#" aria-current="page">1</a></li>
-                <li><a class="vc-pagination__page" href="#">2</a></li>
-                <li><a class="vc-pagination__page" href="#">3</a></li>
-                <li><span class="vc-pagination__gap" aria-hidden="true">…</span></li>
-                <li><a class="vc-pagination__page" href="#">26</a></li>
-                <li><a class="vc-pagination__step" href="#" aria-label="Next page"><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></a></li>
-              </ul>
-            </nav>
+          <div class="vc-tabs__panel" role="tabpanel" id="panel-disputed" aria-labelledby="tab-disputed" tabindex="0" hidden>
+            <div class="vc-table-wrap">
+              <table class="vc-table vc-table--compact">
+                <thead><tr><th scope="col">Invoice</th><th scope="col">What it compared</th><th scope="col" class="vc-num">It suggested</th><th scope="col">How sure</th><th scope="col"><span class="vc-visually-hidden">The case</span></th></tr></thead>
+                <tbody id="rows-disputed">
+                  <tr data-order="11" data-kind="waiting" data-amount="4600" data-why="The contract gives 2 free hours at each stop; the invoice bills 8 hours, and the driver's log shows 2."><th scope="row">Dresden to Cologne<small>Waiting time</small></th><td>8&nbsp;h billed, 2&nbsp;h free</td><td class="vc-num">Dispute €4,600</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Dresden to Cologne</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve hidden>Approve<span class="vc-visually-hidden"> the dispute of Dresden to Cologne</span></button></td></tr>
+                  <tr data-order="12" data-kind="waiting" data-amount="3400" data-why="The contract gives 2 free hours at each stop; the invoice bills 6 hours, and the driver's log shows 2."><th scope="row">Berlin to Frankfurt<small>Waiting time</small></th><td>6&nbsp;h billed, 2&nbsp;h free</td><td class="vc-num">Dispute €3,400</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Berlin to Frankfurt</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve hidden>Approve<span class="vc-visually-hidden"> the dispute of Berlin to Frankfurt</span></button></td></tr>
+                  <tr data-order="13" data-kind="extra" data-amount="2800" data-why="The invoice bills a pallet exchange on every delivery; the contract names no pallet exchange."><th scope="row">Munich to Hamburg<small>Extra services</small></th><td>Pallet exchange billed, not in the contract</td><td class="vc-num">Dispute €2,800</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Munich to Hamburg</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve hidden>Approve<span class="vc-visually-hidden"> the dispute of Munich to Hamburg</span></button></td></tr>
+                  <tr data-order="14" data-kind="rate" data-amount="1600" data-why="The contract's rate for this lane is €1.75 a kilometre; the invoice bills €1.88."><th scope="row">Stuttgart to Mannheim<small>Rate above the contract</small></th><td>€1.88 a&nbsp;km billed, €1.75 agreed</td><td class="vc-num">Dispute €1,600</td><td>High</td><td><button type="button" class="vc-button vc-button--ghost vc-button--sm" data-review>Review<span class="vc-visually-hidden"> Stuttgart to Mannheim</span></button> <button type="button" class="vc-button vc-button--secondary vc-button--sm" data-approve hidden>Approve<span class="vc-visually-hidden"> the dispute of Stuttgart to Mannheim</span></button></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
-        <div class="vc-tabs__panel" role="tabpanel" id="p-mine" aria-labelledby="t-mine" tabindex="0" hidden>
-          <div class="vc-empty">
-            <div class="vc-empty__art" aria-hidden="true"><span></span><span></span><span></span><span class="vc-icon vc-icon--check"></span></div>
-            <p class="vc-empty__title">Nothing assigned to you</p>
-            <p class="vc-empty__text">Exceptions you own will appear here.</p>
-          </div>
-        </div>
-        <div class="vc-tabs__panel" role="tabpanel" id="p-done" aria-labelledby="t-done" tabindex="0" hidden>
-          <ul class="vc-list-group">
-            <li><div class="vc-list-item"><span class="vc-cell vc-cell--sm vc-cell--success" aria-hidden="true"><span class="vc-icon vc-icon--check"></span></span><span class="vc-list-item__text"><span>INV-20855 · Nordlicht Logistik</span><span>Resolved by the agent · 06:02</span></span></div></li>
-            <li><div class="vc-list-item"><span class="vc-cell vc-cell--sm vc-cell--success" aria-hidden="true"><span class="vc-icon vc-icon--check"></span></span><span class="vc-list-item__text"><span>INV-20841 · Kranich Software</span><span>Approved by Anna Keller · yesterday</span></span></div></li>
-          </ul>
-        </div>
-      </div>
-      <footer class="app__credit">
-        <!-- Profile links: see Brand → Profile links in the Vici docs -->
-        <!-- @byline -->
-      </footer>
-    </main>
-  </div>
+        <p class="vc-exhibit__source">Source: as Exhibit 3.1; the agent's reasons and how sure it is come from the recorded run.</p>
+      </figure>
+    </div>
 
-  <dialog class="vc-dialog vc-dialog--drawer" id="new-rule" aria-labelledby="new-rule-title">
-    <form method="dialog" style="display: contents">
+    <div class="vc-turn" role="region" aria-label="Your turn">
+      <p class="vc-turn__text"><strong class="vc-turn__title">Your turn</strong><span id="turn-ask" aria-live="polite">Dispute the fuel surcharges? Only your decision moves Money recovered.</span></p>
+      <button type="button" class="vc-button" id="decide-dispute">Dispute €21,300</button>
+      <button type="button" class="vc-button vc-button--secondary" id="decide-leave">Leave them</button>
+      <button type="button" class="vc-button vc-button--secondary" id="undo" hidden>Undo</button>
+    </div>
+
+    <!-- The case behind Review: the script fills it from the flag's row. -->
+    <dialog class="vc-dialog vc-dialog--drawer" id="case" aria-labelledby="case-title">
       <header class="vc-dialog__header">
-        <h2 class="vc-dialog__title" id="new-rule-title">New matching rule</h2>
+        <h2 class="vc-dialog__title" id="case-title">The case</h2>
         <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
       </header>
       <div class="vc-dialog__body vc-stack">
-        <div class="vc-field">
-          <label class="vc-label" for="rule-name">Name</label>
-          <input class="vc-input" id="rule-name" placeholder="e.g. Freight within 2&nbsp;%">
+        <div class="vc-table-wrap">
+          <table class="vc-table vc-table--compact">
+            <caption id="case-kind">The charge</caption>
+            <tbody>
+              <tr><th scope="row">What it compared</th><td id="case-compared"></td></tr>
+              <tr><th scope="row">It suggests</th><td id="case-suggests"></td></tr>
+              <tr><th scope="row">How sure</th><td id="case-sure"></td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="vc-field">
-          <label class="vc-label" for="rule-tol">Price tolerance</label>
-          <div class="vc-slider-field"><input class="vc-slider" id="rule-tol" type="range" min="0" max="10" step="0.5" value="2"><output for="rule-tol">2</output></div>
-          <p class="vc-help">Percent above the purchase order price that is accepted automatically.</p>
+        <div class="vc-callout vc-callout--ai">
+          <span class="vc-callout__cell" aria-hidden="true"><span class="vc-icon vc-icon--sparkle"></span></span>
+          <div class="vc-callout__body"><p class="vc-callout__title">The agent's reason</p><p id="case-why"></p></div>
         </div>
-        <fieldset class="vc-fieldset">
-          <legend>Applies to</legend>
-          <label class="vc-radio"><input type="radio" name="rule-scope" checked> All suppliers</label>
-          <label class="vc-radio"><input type="radio" name="rule-scope"> Preferred suppliers only</label>
-        </fieldset>
-        <label class="vc-switch"><input type="checkbox" role="switch" checked> Let the agent suggest exceptions</label>
       </div>
       <footer class="vc-dialog__footer">
-        <button type="button" class="vc-button vc-button--ghost" data-vc-close>Cancel</button>
-        <button type="submit" class="vc-button" onclick="Vici.toast({title:'Rule created',message:'It applies from the next agent run.',tone:'success'})">Create rule</button>
+        <button type="button" class="vc-button vc-button--ghost" data-vc-close>Close</button>
+        <button type="button" class="vc-button" id="case-approve">Approve the dispute</button>
       </footer>
-    </form>
-  </dialog>
+    </dialog>
 
-  <!-- How it works: Vici's guide. vici.js builds the chapter rail and opens it once per browser tab. -->
-  <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}">
-    <header class="vc-dialog__header">
-      <h2 class="vc-dialog__title" id="guide-title">How the prototype works</h2>
-      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
-    </header>
-    <div class="vc-guide__chapters">
-      <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
-        <h3>Shows the 128 invoices the agent couldn't match</h3>
-        <p class="vc-guide__lead">Atlas is a sample prototype. Every morning an agent matches supplier invoices to their orders and leaves the rest for a person, who works through them on this page.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption>This morning's run</caption>
-          <tbody>
-            <tr><th scope="row">Invoices checked</th><td class="vc-num">470</td></tr>
-            <tr><th scope="row">Matched by the agent</th><td class="vc-num">342 (72.8&nbsp;%)</td></tr>
-            <tr><th scope="row">Left for a person</th><td class="vc-num">128</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
-        <h3>Three figures show what the agent took off your desk</h3>
-        <p class="vc-guide__lead">The agent compares each invoice with its purchase order and matches it, or leaves it here for a person with a reason. The three figures at the top say how this morning went.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption>Key figures</caption>
-          <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col" class="vc-num">This morning</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Open exceptions</th><td>Invoices the agent left for a person</td><td class="vc-num">128</td></tr>
-            <tr><th scope="row">Auto-resolved</th><td>Share of invoices the agent matched without help</td><td class="vc-num">72.8&nbsp;%</td></tr>
-            <tr><th scope="row">Value at risk</th><td>The amount on the open invoices</td><td class="vc-num">€&nbsp;418k</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="reasons" data-vc-nav="Why invoices stop">
-        <h3>Three reasons send an invoice to a person</h3>
-        <p class="vc-guide__lead">The agent compares each invoice with its purchase order. When the price, the quantity or the order itself doesn't match, the invoice lands here with that reason.</p>
-        <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
-          <caption>Reasons</caption>
-          <tbody>
-            <tr><th scope="row">Price mismatch</th><td>The invoice charges more than the order agreed.</td></tr>
-            <tr><th scope="row">Quantity</th><td>The invoice bills a different quantity than the order.</td></tr>
-            <tr><th scope="row">Missing PO</th><td>No purchase order matches the invoice.</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-      <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
-        <h3>Show it in five minutes</h3>
-        <p class="vc-guide__lead">Four steps, five minutes in all. Start on the exception list.</p>
-        <ol class="vc-guide__path">
-          <li><strong>Open the exception list.</strong> “Each morning the agent leaves only these for a person.” <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Read the lilac banner.</strong> “Lilac marks what the agent did: it matched 342 invoices without help.” <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Filter by Price mismatch.</strong> “Here a person decides whether a price difference is acceptable.” <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Open New rule.</strong> “A rule lets the agent settle this kind of difference by itself next time.” <span class="vc-guide__time">2 min</span></li>
-        </ol>
-      </section>
-    </div>
-    <footer class="vc-dialog__footer vc-guide__footer">
-      <span class="vc-guide__count"></span>
-      <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Back</button>
-      <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
-    </footer>
-  </dialog>
+    <!-- How it works: Vici's guide. vici.js builds the chapter rail and opens it once per browser tab. -->
+    <dialog class="vc-dialog vc-guide" id="guide" aria-labelledby="guide-title" data-vc-guide data-vc-guide-auto data-vc-guide-count="{n} of {total}" data-vc-guide-rail="Chapters">
+      <header class="vc-dialog__header">
+        <h2 class="vc-dialog__title" id="guide-title">How the prototype works</h2>
+        <button type="button" class="vc-icon-button" data-vc-close aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      </header>
+      <div class="vc-guide__chapters">
+        <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="What it does">
+          <h3>Finds <mark>€48,200</mark> billed beyond the contracts</h3>
+          <p class="vc-guide__lead">Freight audit is a sample prototype: an AI agent compares each carrier invoice with its contract and flags every charge the contract doesn't cover. A person decides which to dispute.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>This week's run</caption>
+            <tbody>
+              <tr><th scope="row">Invoices checked</th><td class="vc-num">312</td></tr>
+              <tr><th scope="row">Flagged by the agent</th><td class="vc-num">14</td></tr>
+              <tr><th scope="row">Overcharges flagged</th><td class="vc-num">€48,200</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
+          <h3>Three figures follow every decision</h3>
+          <p class="vc-guide__lead">The agent flags each overcharge, says what it compared and how sure it is, and disputes nothing until a person approves it. The figures move with every decision; press one to see what it counts.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>Key figures</caption>
+            <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col" class="vc-num">At the start</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Money recovered</th><td>Overcharges a person approved for dispute, out of the €48,200 the agent flagged</td><td class="vc-num">€12,400</td></tr>
+              <tr><th scope="row">Left to decide</th><td>Flags still waiting for a person, out of the agent's 14, and the money they hold</td><td class="vc-num">10 of 14</td></tr>
+              <tr><th scope="row">Detection to decision</th><td>From an invoice arriving to an approved dispute, the median; 3&nbsp;days by hand</td><td class="vc-num">6&nbsp;min</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="real" data-vc-nav="What is real">
+          <h3>Sample data and a recorded run</h3>
+          <p class="vc-guide__lead">This run replays the answers the agent gave before, so it calls no model and costs nothing. Nothing leaves the page.</p>
+          <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
+            <caption>Where the figures come from</caption>
+            <tbody>
+              <tr><th scope="row">Invoices and contracts</th><td>Synthetic: 312 invoices on 14 lanes, four carrier contracts</td></tr>
+              <tr><th scope="row">The agent's flags</th><td>Replayed from a recorded run, with its reasons and how sure it was</td></tr>
+              <tr><th scope="row">The sums</th><td>Computed on this page from the flags</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
+          <h3>Show it in five minutes</h3>
+          <p class="vc-guide__lead">Four steps, five minutes in all. Start on this screen.</p>
+          <ol class="vc-guide__path">
+            <li><strong>Point at the claim and Exhibit 3.1.</strong> “Fuel surcharges are the biggest overcharge: €21,300 above the 8&nbsp;% the contracts allow.” <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Press Fuel surcharge above Exhibit 3.2.</strong> “Five invoices, each with what the agent compared and how sure it is.” <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Review Hamburg to Munich.</strong> “The contract allows 8&nbsp;%, the carrier billed 14&nbsp;%, and the agent says why.” <span class="vc-guide__time">1 min</span></li>
+            <li><strong>Press Dispute €21,300.</strong> “Only a person decides, and Money recovered goes to €33,700.” <span class="vc-guide__time">2 min</span></li>
+          </ol>
+        </section>
+      </div>
+      <footer class="vc-dialog__footer vc-guide__footer">
+        <span class="vc-guide__count"></span>
+        <button type="button" class="vc-button vc-button--ghost" data-vc-guide-back><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>Back</button>
+        <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
+      </footer>
+    </dialog>
+  </main>
+
+  <footer class="vc-screen__foot">
+    <!-- Profile links: see Brand → Byline and profile links in the Vici docs -->
+    <!-- @byline -->
+    <span>Sample data: synthetic invoices and a replayed run, no model is called</span>
+  </footer>
+
+  <script>
+    // The decisions. Each flag is a row of Exhibit 3.2 with its amount and kind; a decision moves rows from To decide
+    // to Disputed, and Undo moves the last decision's rows back. The key figures follow, and Vici.figure() draws the
+    // highlighter across each figure a decision moved. It runs once vici.js has, so a chip is pressed before it reads it.
+    document.addEventListener('DOMContentLoaded', function () {
+      var open = document.getElementById('rows-open');
+      var done = document.getElementById('rows-disputed');
+      var ask = document.getElementById('turn-ask');
+      var dispute = document.getElementById('decide-dispute');
+      var leave = document.getElementById('decide-leave');
+      var undo = document.getElementById('undo');
+      var dialog = document.getElementById('case');
+      var ASK = ask.textContent;
+      var history = [];
+      var current = null;
+      var euros = function (n) { return '€' + n.toLocaleString('en-GB'); };
+      var rows = function (body) { return Array.prototype.slice.call(body.rows); };
+      var sum = function (list) { return list.reduce(function (s, r) { return s + Number(r.dataset.amount); }, 0); };
+      var name = function (row) { return row.cells[0].firstChild.textContent.trim(); };
+      var place = function (row, body) {
+        var after = rows(body).find(function (r) { return Number(r.dataset.order) > Number(row.dataset.order); });
+        body.insertBefore(row, after || null);
+        row.querySelector('[data-approve]').hidden = body === done;
+      };
+
+      function update(moved) {
+        var left = rows(open);
+        var fuel = sum(left.filter(function (r) { return r.dataset.kind === 'fuel'; }));
+        document.getElementById('count-open').textContent = left.length;
+        document.getElementById('count-disputed').textContent = done.rows.length;
+        document.getElementById('kpi-open-note').textContent = euros(sum(left)) + ' at stake';
+        if (moved && window.Vici) {
+          Vici.figure('kpi-recovered', euros(sum(rows(done))));
+          Vici.figure('kpi-open', String(left.length));
+        }
+        dispute.textContent = 'Dispute ' + euros(fuel);
+        dispute.hidden = leave.hidden = !fuel || history.some(function (h) { return h.bar; });
+        undo.hidden = !history.length;
+        ask.textContent = history.length ? history[history.length - 1].said : ASK;
+      }
+
+      function decide(moved, said, bar) {
+        moved.forEach(function (r) { place(r, done); });
+        history.push({ rows: moved, said: said + ' Nothing is sent.', bar: bar });
+        update(moved.length > 0);
+      }
+
+      // A flag approved from its row or from its case: the focus goes on to the next flag, or to Undo.
+      function approve(row, control) {
+        var next = row.nextElementSibling || row.previousElementSibling;
+        decide([row], 'Disputed: ' + euros(Number(row.dataset.amount)) + ', ' + name(row) + '.', false);
+        (next ? next.querySelector(control) : undo).focus();
+      }
+
+      dispute.addEventListener('click', function () {
+        var fuel = rows(open).filter(function (r) { return r.dataset.kind === 'fuel'; });
+        decide(fuel, 'Disputed: the fuel surcharges, ' + euros(sum(fuel)) + ' on ' + fuel.length + ' invoices.', true);
+        undo.focus();
+      });
+      leave.addEventListener('click', function () {
+        decide([], 'Left as billed: the fuel surcharges.', true);
+        undo.focus();
+      });
+      undo.addEventListener('click', function () {
+        var last = history.pop();
+        if (!last) return;
+        last.rows.forEach(function (r) { place(r, open); });
+        update(last.rows.length > 0);
+        (!dispute.hidden ? dispute : !undo.hidden ? undo : document.getElementById('main')).focus();
+      });
+
+      document.addEventListener('click', function (e) {
+        var row = e.target.closest('tr[data-order]');
+        if (row && e.target.closest('[data-approve]')) {
+          approve(row, '[data-approve]');
+        } else if (row && e.target.closest('[data-review]')) {
+          current = row;
+          document.getElementById('case-title').textContent = name(row);
+          document.getElementById('case-kind').textContent = row.cells[0].querySelector('small').textContent;
+          document.getElementById('case-compared').textContent = row.cells[1].textContent;
+          document.getElementById('case-suggests').textContent = row.cells[2].textContent;
+          document.getElementById('case-sure').textContent = row.cells[3].textContent;
+          document.getElementById('case-why').textContent = row.dataset.why;
+          document.getElementById('case-approve').hidden = row.parentNode === done;
+          dialog.showModal();
+        } else if (e.target.closest('.vc-chip[data-kind]')) {
+          // vici.js has pressed or released the chip: show the rows of every pressed kind, or all with none pressed.
+          var kinds = Array.prototype.slice.call(document.querySelectorAll('.vc-chip[data-kind][aria-pressed="true"]')).map(function (c) { return c.dataset.kind; });
+          rows(open).concat(rows(done)).forEach(function (r) { r.hidden = kinds.length > 0 && kinds.indexOf(r.dataset.kind) < 0; });
+        } else {
+          // A count opens what it counts: its tab, with the focus on the list.
+          var count = e.target.closest('button.vc-stat[aria-controls]');
+          var tab = count && document.querySelector('[role="tab"][aria-controls="' + count.getAttribute('aria-controls') + '"]');
+          if (tab) { tab.click(); document.getElementById(count.getAttribute('aria-controls')).focus(); }
+        }
+      });
+      document.getElementById('case-approve').addEventListener('click', function () {
+        dialog.close();
+        if (current && current.parentNode === open) approve(current, '[data-review]');
+      });
+    });
+  </script>
 </body>
 </html>

@@ -4,15 +4,15 @@ section: Components
 order: 1
 icon: zap
 layout: wide
-description: Buttons, hexagon icon buttons, toggle buttons, button groups, links and the segmented control.
+description: Buttons, icon buttons, toggle buttons, button groups, links, the segmented control and the attention cue.
 -->
 <header class="doc-hero">
   <h1>Actions</h1>
-  <p class="vc-lead">Buttons start things, links go places. Buttons are calm rectangles, and icon buttons are hexagon cells. A view should have one primary action.</p>
+  <p class="vc-lead">Buttons start things, links go places. Every button is square: the primary is ink on paper, the others outlined or bare, and a view has one primary action.</p>
 </header>
 
-<h2>Button</h2>
-<p>Use <code>&lt;button&gt;</code> for actions and <code>&lt;a class="vc-button"&gt;</code> only when it navigates. The primary button is filled with the base colour. In dark mode it turns into pastel blush with merlot text.</p>
+<h2 id="button">Button</h2>
+<p>Use <code>&lt;button&gt;</code> for an action and <code>&lt;a class="vc-button"&gt;</code> only when it goes somewhere. The primary fills with ink; secondary is outlined in ink, outline in a grey hairline, ghost shows a ground only on hover, and danger is for what destroys. In the dark theme the primary turns light, with ink text.</p>
 <!-- demo -->
 <button type="button" class="vc-button">Primary</button>
 <button type="button" class="vc-button vc-button--secondary">Secondary</button>
@@ -22,28 +22,37 @@ description: Buttons, hexagon icon buttons, toggle buttons, button groups, links
 <!-- /demo -->
 
 <h3>Sizes and icons</h3>
+<p>Buttons are 40&nbsp;px high, the size of a target. <code>--lg</code> makes 48&nbsp;px for a cover or a lone action; <code>--sm</code> makes 32&nbsp;px, only where a dense table needs it. An icon goes before the label, or after it when it says where the button leads.</p>
 <!-- demo -->
-<button type="button" class="vc-button vc-button--sm"><span class="vc-icon vc-icon--plus" aria-hidden="true"></span>Small</button>
-<button type="button" class="vc-button"><span class="vc-icon vc-icon--download" aria-hidden="true"></span>Medium</button>
-<button type="button" class="vc-button vc-button--lg">Large <span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span></button>
+<button type="button" class="vc-button vc-button--sm"><span class="vc-icon vc-icon--plus" aria-hidden="true"></span>Add</button>
+<button type="button" class="vc-button"><span class="vc-icon vc-icon--download" aria-hidden="true"></span>Download the dossier</button>
+<button type="button" class="vc-button vc-button--lg">Next: It prices <span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span></button>
 <!-- /demo -->
 
 <h3>States</h3>
+<p>A disabled button fades and takes no clicks. A busy one gets <code>aria-busy="true"</code> and the spinner, and its label says what is happening (“Saving…”). A toggle button keeps its state in <code>aria-pressed</code>; with <code>vici.js</code> loaded, a click flips it, and a pressed toggle fills with ink.</p>
 <!-- demo -->
 <button type="button" class="vc-button" disabled>Disabled</button>
 <button type="button" class="vc-button vc-button--secondary" aria-busy="true"><span class="vc-spinner" aria-hidden="true"></span>Saving…</button>
-<button type="button" class="vc-button vc-button--outline vc-button--toggle" aria-pressed="true"><span class="vc-icon vc-icon--eye" aria-hidden="true"></span>Preview on</button>
-<button type="button" class="vc-button vc-button--outline vc-button--toggle" aria-pressed="false">Toggle me</button>
+<button type="button" class="vc-button vc-button--outline vc-button--toggle" aria-pressed="true"><span class="vc-icon vc-icon--eye" aria-hidden="true"></span>Show sources</button>
+<button type="button" class="vc-button vc-button--outline vc-button--toggle" aria-pressed="false">Show assumptions</button>
 <!-- /demo -->
-<p>A toggle button keeps its state in <code>aria-pressed</code>. With <code>vici.js</code> loaded, clicking flips it. A busy button gets <code>aria-busy="true"</code> and a spinner; keep its label meaningful (“Saving…”).</p>
+
+<h3>A choice that shows it was made</h3>
+<p>Where buttons offer a choice, as in the <a href="{{root}}components/exhibits.html#decision-bar">decision bar</a>, give each a check: <code>&lt;span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"&gt;</code>. It shows only while its button is pressed, so the choice reads in a mark as well as in the fill. Keep the label, and say in words on the page what was chosen.</p>
+<!-- demo -->
+<button type="button" class="vc-button" aria-pressed="true"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Approve merge</button>
+<button type="button" class="vc-button vc-button--secondary" aria-pressed="false"><span class="vc-icon vc-icon--check vc-button__check" aria-hidden="true"></span>Keep both</button>
+<!-- /demo -->
 
 <h3>Full width and groups</h3>
+<p><code>--block</code> fills the width, for the one action of a narrow form. <code>.vc-button-group</code> joins buttons that belong together; give it <code>role="group"</code> and a name.</p>
 <!-- demo stack -->
-<button type="button" class="vc-button vc-button--block">Continue to payment</button>
-<div class="vc-button-group" role="group" aria-label="Time range">
-  <button type="button" class="vc-button vc-button--outline">Day</button>
-  <button type="button" class="vc-button vc-button--outline">Week</button>
-  <button type="button" class="vc-button vc-button--outline">Month</button>
+<button type="button" class="vc-button vc-button--block">Send the request</button>
+<div class="vc-button-group" role="group" aria-label="Laws shown">
+  <button type="button" class="vc-button vc-button--outline">All 31</button>
+  <button type="button" class="vc-button vc-button--outline">With duties</button>
+  <button type="button" class="vc-button vc-button--outline">Asked twice</button>
 </div>
 <!-- /demo -->
 
@@ -51,18 +60,19 @@ description: Buttons, hexagon icon buttons, toggle buttons, button groups, links
 <table class="vc-table vc-table--compact">
   <thead><tr><th scope="col">Class</th><th scope="col">Effect</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>.vc-button</code></th><td>Primary (accent fill), 40&nbsp;px high</td></tr>
-    <tr><th scope="row"><code>--secondary</code> · <code>--outline</code> · <code>--ghost</code> · <code>--danger</code></th><td>Emphasis variants</td></tr>
-    <tr><th scope="row"><code>--sm</code> · <code>--lg</code></th><td>32&nbsp;px · 48&nbsp;px</td></tr>
+    <tr><th scope="row"><code>.vc-button</code></th><td>The primary: ink, 40&nbsp;px high</td></tr>
+    <tr><th scope="row"><code>--secondary</code>, <code>--outline</code>, <code>--ghost</code>, <code>--danger</code></th><td>Less emphasis, or a destructive action</td></tr>
+    <tr><th scope="row"><code>--sm</code>, <code>--lg</code></th><td>32&nbsp;px and 48&nbsp;px</td></tr>
     <tr><th scope="row"><code>--block</code></th><td>Full width</td></tr>
-    <tr><th scope="row"><code>--toggle</code> + <code>aria-pressed</code></th><td>Two-state button</td></tr>
-    <tr><th scope="row"><code>.vc-button-group</code></th><td>Joins adjacent buttons</td></tr>
+    <tr><th scope="row"><code>--toggle</code> with <code>aria-pressed</code></th><td>A button with two states</td></tr>
+    <tr><th scope="row"><code>.vc-button__check</code></th><td>A check shown only while its button is pressed</td></tr>
+    <tr><th scope="row"><code>.vc-button-group</code></th><td>Joins buttons that belong together</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Icon button</h2>
-<p>An icon button is a hexagon cell. The element itself stays unclipped: <code>::before</code> paints the cell and <code>::after</code> draws the hexagonal focus ring. Always give it an <code>aria-label</code>.</p>
+<h2 id="icon-button">Icon button</h2>
+<p>A square cell around one icon, for a control whose icon says what it does. It always needs an <code>aria-label</code>, and a <a href="{{root}}components/overlays.html#tooltip">tooltip</a> that shows the same name. Its border is transparent, so a Windows contrast theme still outlines it.</p>
 <!-- demo -->
 <button type="button" class="vc-icon-button" aria-label="Search"><span class="vc-icon vc-icon--search" aria-hidden="true"></span></button>
 <button type="button" class="vc-icon-button vc-icon-button--soft" aria-label="Edit"><span class="vc-icon vc-icon--edit" aria-hidden="true"></span></button>
@@ -70,31 +80,36 @@ description: Buttons, hexagon icon buttons, toggle buttons, button groups, links
 <button type="button" class="vc-icon-button vc-icon-button--outline" aria-label="Filter"><span class="vc-icon vc-icon--filter" aria-hidden="true"></span></button>
 <button type="button" class="vc-icon-button vc-icon-button--sm" aria-label="Close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
 <button type="button" class="vc-icon-button vc-icon-button--lg vc-icon-button--soft" aria-label="Settings"><span class="vc-icon vc-icon--settings" aria-hidden="true"></span></button>
-<button type="button" class="vc-icon-button vc-icon-button--floating" aria-label="New report"><span class="vc-icon vc-icon--plus" aria-hidden="true"></span></button>
+<button type="button" class="vc-icon-button vc-icon-button--floating" aria-label="New run"><span class="vc-icon vc-icon--plus" aria-hidden="true"></span></button>
 <!-- /demo -->
-<p>Variants: default (ghost), <code>--soft</code>, <code>--solid</code>, <code>--outline</code>, <code>--floating</code>. Sizes: <code>--sm</code>, <code>--lg</code>. Pair icon-only buttons with a <a href="{{root}}components/overlays.html#tooltip">tooltip</a>.</p>
+<p>Variants: bare (the default), <code>--soft</code> on a grey ground, <code>--solid</code> in ink, <code>--outline</code> in a hairline, and <code>--floating</code>, 56&nbsp;px in ink with the float shadow, for the one action that floats over a page. Sizes: <code>--sm</code> (32&nbsp;px) and <code>--lg</code> (48&nbsp;px).</p>
 
-<h2>Link</h2>
-<p>Links in running text are underlined in merlot and need no class. Use <code>.vc-link</code> for standalone links such as “Read more”, and the external icon when a standalone link, a button or a clickable card leaves the site. Footer lists under a heading such as “Elsewhere” and profile links with the platform's logo already say where they lead and go without it.</p>
+<h2 id="link">Link</h2>
+<p>A link in running text is underlined in merlot and needs no class. <code>.vc-link</code> is for a link that stands on its own, such as “All 745 duties”; its arrow moves a little on hover. A link that leaves the site carries the external icon, except in a footer list under a heading such as “Elsewhere”, or in a profile link whose logo already says where it leads.</p>
 <!-- demo -->
-<p style="margin:0">Read the <a href="#link">contribution notes</a> before you change a token.</p>
-<a class="vc-link" href="#link">View all reports <span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span></a>
+<p style="margin:0">Each figure names its <a href="#link">source</a> under the exhibit.</p>
+<a class="vc-link" href="#link">All 745 duties <span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span></a>
 <a class="vc-link" href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG overview at the W3C <span class="vc-icon vc-icon--external" aria-hidden="true"></span></a>
 <a class="vc-link vc-link--quiet" href="#link">Quiet link</a>
 <!-- /demo -->
 
-<h2>Segmented control</h2>
-<p>A segmented control picks one of two to five options that change a view. It's a radio group, so it needs no script and works with the arrow keys.</p>
+<h2 id="segmented-control">Segmented control</h2>
+<p>Picks one of two to five options that change a view. It is a radio group, so it needs no script and works with the arrow keys; the option on show fills with ink. Each option is a 40&nbsp;px target.</p>
 <!-- demo -->
-<div class="vc-segmented" role="radiogroup" aria-label="Chart type">
-  <label><input type="radio" name="seg-chart" checked><span><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Bars</span></label>
-  <label><input type="radio" name="seg-chart"><span><span class="vc-icon vc-icon--chart-line" aria-hidden="true"></span>Lines</span></label>
-  <label><input type="radio" name="seg-chart"><span><span class="vc-icon vc-icon--honeycomb" aria-hidden="true"></span>Waffle</span></label>
+<div class="vc-segmented" role="radiogroup" aria-label="Show the options as">
+  <label><input type="radio" name="seg-view" checked><span><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>Bars</span></label>
+  <label><input type="radio" name="seg-view"><span><span class="vc-icon vc-icon--list" aria-hidden="true"></span>Table</span></label>
 </div>
-<div class="vc-segmented" role="radiogroup" aria-label="Period">
-  <label><input type="radio" name="seg-period"><span>7 days</span></label>
-  <label><input type="radio" name="seg-period" checked><span>30 days</span></label>
-  <label><input type="radio" name="seg-period"><span>Year</span></label>
+<div class="vc-segmented" role="radiogroup" aria-label="Language">
+  <label><input type="radio" name="seg-lang" checked><span>EN</span></label>
+  <label><input type="radio" name="seg-lang"><span>DE</span></label>
 </div>
 <!-- /demo -->
-<p>Use tabs instead when each option shows different content, and a select when there are more than five options.</p>
+<p>Use tabs when each option shows different content, and a select when there are more than five options.</p>
+
+<h2 id="attention">Attention</h2>
+<p>Where a run waits for a person, the button they press next draws the eye once: <code>.vc-attention</code> closes a rose outline in from a distance and lets it settle around the button, in 600&nbsp;ms, then it stays. Under reduced motion it is simply there, and while the button has the focus the focus ring takes its place. Put it on one button per screen, the one the presenter asks for next.</p>
+<!-- demo -->
+<button type="button" class="vc-button vc-attention">Approve merge</button>
+<button type="button" class="vc-button vc-button--secondary">Keep both</button>
+<!-- /demo -->

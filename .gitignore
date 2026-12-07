@@ -6,3 +6,6 @@ Thumbs.db
 .claude/settings.local.json
 .unlazy-hook-state.json
 __pycache__/
+
+# Impeccable's review captures: `impeccable shot` makes them again from the committed specimens
+.impeccable/review/

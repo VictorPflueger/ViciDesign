@@ -1,80 +1,122 @@
 <!--
-title: Data visualisation
-nav: Data visualisation
+title: Exhibits and charts
+nav: Exhibits and charts
 section: Guidelines
-order: 10
+order: 9
 icon: chart-bar
 layout: wide
-description: Categorical, sequential and diverging palettes tested against colour-blindness simulations, chart anatomy, hexagon markers and waffles instead of pies.
+description: How a screen proves its claim: numbered exhibits with a source line, grey with one point, the form that fits each question, and six colour-blind-safe series for when categories need telling apart.
 -->
 <header class="doc-hero">
-  <h1>Data visualisation</h1>
-  <p class="vc-lead">Charts get their own colours. The categorical set changes lightness as well as hue, so series stay apart for readers with colour-vision deficiencies. The build measures this on every run. Marks use hexagons where other systems use dots, and part-to-whole data becomes a honeycomb waffle instead of a pie.</p>
+  <h1>Exhibits and charts</h1>
+  <p class="vc-lead">An exhibit proves one claim. It has a number and a caption, <mark>one point and everything else grey</mark>, and a source line underneath.</p>
 </header>
 
-<h2>Palettes</h2>
-<!-- @data-palette -->
+<h2 id="the-exhibit">The exhibit</h2>
+<p>An exhibit is a <code>&lt;figure class="vc-exhibit"&gt;</code>: a caption with its number over an ink rule, the figure itself, and a source line under it. The claim above it says what it proves.</p>
+<!-- demo block -->
+<div class="vc-stack vc-stack--lg">
+<h3 class="vc-claim">Merging the two reports saves businesses <mark>up to €1.51m a year</mark>.</h3>
+<figure class="vc-exhibit">
+  <figcaption><span class="vc-exhibit__no">Exhibit 1</span>Net relief a year by option, in € million</figcaption>
+  <div class="vc-bars" style="--vc-bars-ticks: 4">
+    <div class="vc-bars__row is-point"><span class="vc-bars__label">Merge<small>Both ask for the same items</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 94.4"></span></span><span class="vc-bars__value">€1.51m</span></div>
+    <div class="vc-bars__row"><span class="vc-bars__label">Register lookup<small>The register holds the data</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 90.6"></span></span><span class="vc-bars__value">€1.45m</span></div>
+    <div class="vc-bars__row"><span class="vc-bars__label">Keep both<small>Both reports stay as they are</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0"></span></span><span class="vc-bars__value">€0</span></div>
+    <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>0.4</span><span>0.8</span><span>1.2</span><span>1.6</span></div>
+  </div>
+  <p class="vc-exhibit__source">Source: Duty Radar, step 4, after the federal compliance-cost method (Destatis guide, February 2026): €38.60 an hour, 10 minutes a report, 12 reports a year, for at most 22,217 businesses, all assumed to file both (public counts for 2025).</p>
+</figure>
+</div>
+<!-- /demo -->
+<ul>
+  <li>The caption opens with the exhibit's number in <code>.vc-exhibit__no</code>, then says what the exhibit shows and in which unit. On a screen with steps, number by step: Exhibit 4.1 and 4.2 on step 4. A German page writes “Abbildung”.</li>
+  <li>The figure is bars (<code>.vc-bars</code>) to compare a few values, a table to give exact ones, or a chart you draw in SVG.</li>
+  <li>The source line, <code>.vc-exhibit__source</code>, starts with “Source:” and says where the figures come from and as of when.</li>
+  <li><code>npm run check</code> holds every exhibit on the docs and the starters to these parts and to one point at most. A prototype's own tests run the same rule: <code>exhibitProblems(html)</code> from <code>scripts/lib/exhibit.mjs</code> lists what an exhibit lacks.</li>
+</ul>
+<p>Bars are rows of HTML. Each row holds a label with an optional note in <code>&lt;small&gt;</code>, a track whose bar is <code>--value</code> per cent of it long (0 to 100), and the value. The track's hairlines mark the ticks, three intervals unless <code>--vc-bars-ticks</code> sets another number, and <code>.vc-bars__axis</code> gives each tick its number. Below 480&nbsp;px a label stands above its track.</p>
+
+<h2 id="one-point">Grey with one point</h2>
+<p>Every bar starts grey (<code>--vc-data-rest</code>). The one that proves the claim is the point: <code>.is-point</code> on its row draws its bar in <code>--vc-data-point</code> and its value in <code>--vc-point</code>. In a table, <code>.is-point</code> on a row puts the row under the highlighter. The claim's marked figure and the exhibit's point are the same figure, so the viewer finds the proof at once, and the key figures above never contradict it.</p>
+<!-- demo block -->
+<figure class="vc-exhibit">
+  <figcaption><span class="vc-exhibit__no">Exhibit 2</span>The three options and their net relief a year</figcaption>
+  <div class="vc-table-wrap"><table class="vc-table">
+    <thead><tr><th scope="col">Option</th><th scope="col">What it rests on</th><th scope="col" class="vc-num">Net relief a year</th></tr></thead>
+    <tbody>
+      <tr class="is-point"><th scope="row">Merge</th><td>Both reports ask for the same items</td><td class="vc-num">€1.51m</td></tr>
+      <tr><th scope="row">Register lookup</th><td>The register holds the data</td><td class="vc-num">€1.45m</td></tr>
+      <tr><th scope="row">Keep both</th><td>Both reports stay as they are</td><td class="vc-num">€0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="vc-exhibit__source">Source: Duty Radar, step 4, as Exhibit 1.</p>
+</figure>
+<!-- /demo -->
+<p>Colour the point and nothing else. An exhibit with two points makes the room choose between them, and <code>npm run check</code> fails it.</p>
+
+<h2 id="forms">Choose the form</h2>
+<p>The question an exhibit answers decides its form:</p>
 <div class="vc-table-wrap">
 <table class="vc-table">
-  <caption>Chart palettes</caption>
-  <thead><tr><th scope="col">Palette</th><th scope="col">Tokens</th><th scope="col">Use</th></tr></thead>
+  <caption>Which form answers which question</caption>
+  <thead><tr><th scope="col">Question</th><th scope="col">Form</th><th scope="col">How</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Categorical</th><td><code>--vc-data-1…6</code></td><td>Merlot, teal, apricot, fjord, lilac, honey, always in this order. <code>--vc-data-7</code> is grey for “other”, <code>--vc-data-8</code> a darker grey for baselines and previous periods. In light mode the marks are deep jewel tones that reach 3:1 against white. In dark mode they turn to pastels.</td></tr>
-    <tr><th scope="row">Pastel fills</th><td><code>--vc-data-pastel-1…8</code></td><td>The same families as soft fills, for areas behind a strong line, highlighted bands and backgrounds of annotations.</td></tr>
-    <tr><th scope="row">Sequential</th><td><code>--vc-seq-1…7</code></td><td>One merlot ramp from blush to the base colour, for heat maps and choropleths.</td></tr>
-    <tr><th scope="row">Diverging</th><td><code>--vc-div-1…7</code></td><td>Coral below the midpoint, fjord above, linen in the middle. Blue against red-orange stays distinguishable for the common forms of colour blindness.</td></tr>
+    <tr><th scope="row">How do a few things compare?</th><td>Bars</td><td>Sorted by value unless their order means something, starting at zero, the point in merlot</td></tr>
+    <tr><th scope="row">What exactly are the values?</th><td>A table</td><td>Numbers right-aligned in tabular figures, the point's row under the highlighter</td></tr>
+    <tr><th scope="row">How did something change over time?</th><td>A line chart in SVG</td><td>The point's line in <code>--vc-data-point</code>, the others in <code>--vc-data-rest</code>, each line named at its end</td></tr>
+    <tr><th scope="row">In what order does it happen, and where does the time go?</th><td>A sequence</td><td>A <code>.vc-timeline</code> in the exhibit, each step's time where a timeline has its date; <code>.is-point</code> puts the point step's square and time in merlot</td></tr>
+    <tr><th scope="row">What share of a whole?</th><td>Bars of shares</td><td>Never a pie or a donut: angles are hard to compare</td></tr>
+    <tr><th scope="row">How do several categories change?</th><td>Small multiples</td><td>One small chart per category on one scale, instead of a seventh colour</td></tr>
+    <tr><th scope="row">What does one number say?</th><td>A key figure</td><td><code>.vc-stat</code>: a label above, the figure with its unit, and below it what it counts or assumes</td></tr>
   </tbody>
 </table>
 </div>
-<p>Each cell above carries its number in the palette. The value of every colour, in both themes, is on the <a href="{{root}}start/tokens.html#all-tokens">Tokens</a> page.</p>
+<p>Vici has no charting library. For a chart that isn't bars, draw SVG with the tokens: <code>--vc-data-rest</code> and <code>--vc-data-point</code> for the data, <code>--vc-chart-grid</code> for hairline gridlines behind it, and <code>--vc-chart-axis</code> for axis numbers at 14&nbsp;px in tabular figures. Draw the chart at the size it is shown, so its text stays at that size, and give the SVG <code>role="img"</code> with an <code>aria-label</code> that states the finding.</p>
 
-<h2>Examples</h2>
-<div class="vc-stack">
-  <!-- @chart bars -->
-  <!-- @chart lines -->
-  <!-- @chart diverging -->
-  <div class="vc-grid vc-grid--2" style="align-items:start">
-    <!-- @chart waffle -->
-    <!-- @chart hexbin -->
-  </div>
+<h2 id="palettes">Palettes</h2>
+<p>Most exhibits need two colours, the rest and the point. Where a chart has to tell categories apart, six series stay apart under every common kind of colour blindness; beyond six, use a table or small multiples. The sequential and diverging ramps colour a scale, such as a heat map.</p>
+<!-- @data-palette 3 -->
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>The chart palettes</caption>
+  <thead><tr><th scope="col">Palette</th><th scope="col">Tokens</th><th scope="col">Use</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Point and rest</th><td><code>--vc-data-point</code> <code>--vc-data-rest</code></td><td>Every exhibit: the point in merlot, rose at night, and the rest grey</td></tr>
+    <tr><th scope="row">Categorical</th><td><code>--vc-data-1</code>…<code>6</code></td><td>Categories a reader must tell apart, always in this order: merlot, blue, amber, green, rose and grey</td></tr>
+    <tr><th scope="row">Sequential</th><td><code>--vc-seq-1</code>…<code>7</code></td><td>One merlot ramp from pale to ink, for a scale from low to high</td></tr>
+    <tr><th scope="row">Diverging</th><td><code>--vc-div-1</code>…<code>7</code></td><td>Blue below the middle, merlot above it and a quiet neutral at the middle</td></tr>
+  </tbody>
+</table>
 </div>
-<p>All five charts are plain SVG generated by the build, with colours from CSS variables. Switch the theme and they follow. The same functions produce the charts in the <a href="{{root}}starters/dashboard.html">dashboard starter</a>.</p>
+<p>The value of every colour in both themes is on <a href="{{root}}start/tokens.html#all-tokens">Tokens</a>.</p>
 
-<h2>Anatomy</h2>
-<ul>
-  <li><strong>Title</strong> says what the chart shows, <strong>subtitle</strong> the unit and period. Put both in the <code>&lt;figcaption&gt;</code> of a <code>.vc-chart</code>.</li>
-  <li><strong>Gridlines</strong> use <code>--vc-chart-grid</code>, horizontal only, and sit behind the data. <strong>Axis labels</strong> use <code>--vc-chart-axis</code> at 11&nbsp;px with tabular figures.</li>
-  <li>Draw a chart at the size it is shown and give the SVG that <code>width</code> and <code>height</code>, so 11&nbsp;px stays 11&nbsp;px. Wrap charts with text in <code>.vc-chart__plot</code>: on phones they scroll sideways instead of shrinking their labels. Charts without text, like the waffle and the hexbin map, can simply fill the frame.</li>
-  <li><strong>Markers</strong> are flat-top hexagons with a 1.5&nbsp;px ring in the surface colour, so overlapping points stay separate. Enlarge the most recent point.</li>
-  <li><strong>Legends</strong> (<code>.vc-legend</code>) use hexagon swatches in the series order. Label lines directly at their ends whenever there is room.</li>
-  <li><strong>Source</strong> goes underneath in caption size: <code>.vc-chart__source</code>.</li>
-</ul>
-
-<h2>Rules</h2>
+<h2 id="rules">Rules</h2>
 <div class="doc-dos">
   <div class="doc-do">
     <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
-    <p>Use at most six categorical colours. Group the rest into “other” in <code>--vc-data-7</code>, or split the chart into small multiples.</p>
+    <p>Start bars at zero, sort them by value unless their order means something, and give the unit in the caption.</p>
   </div>
   <div class="doc-dont">
     <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
-    <p>Don't use pies or donuts. Angles are hard to compare and circles don't belong in Vici. Use a sorted bar chart, or a hexagon waffle for a single part-to-whole.</p>
+    <p>Don't draw a pie or a donut. Angles are hard to compare, and a pie is round where Vici is square: use bars.</p>
   </div>
   <div class="doc-do">
     <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
-    <p>Start bar charts at zero, sort categories by value unless they have a natural order, and keep units in the subtitle instead of on every tick.</p>
+    <p>Name lines and bars where they are. A legend (<code>.vc-legend</code>, with square keys) makes the eye travel; use one only where names don't fit.</p>
   </div>
   <div class="doc-dont">
     <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
-    <p>Don't use the status colours (sage, coral, honey) as series colours. A coral line will be read as “bad”. Use them only when the data really is good or bad.</p>
+    <p>Don't use a status colour for a series. A red line reads as bad news, so use red only when the data is.</p>
   </div>
 </div>
 <ul>
-  <li>Show good and bad trends with colour <em>and</em> direction: a sage tag with an upward arrow, a coral tag with a downward arrow (see <a href="{{root}}components/data.html#stat-card">Stat card</a>).</li>
-  <li>Highlight one series by keeping it in its colour and turning the others to <code>--vc-data-7</code>.</li>
-  <li>Offer the numbers as a table, too. A chart is a summary, not an accessible replacement for the data.</li>
-  <li id="two-scales">Two scales on one screen meet once, in words. Where a level from 0 to 4 stands beside a score from 0 to 100, one line under them says how one becomes the other, at the size of the text around it: “Level 4 is 100 points; a layer scores 25 times its blocks' weighted mean level.” Without it a room reads the 4 and the 100 as two verdicts. Say it once, where both scales show, not in a tooltip or only in the guide.</li>
+  <li>Show a change's direction in its shape as well as its colour: a key figure's change is a square tint with an arrow (<code>.vc-stat__delta--up</code>, <code>.vc-stat__delta--down</code>).</li>
+  <li>Offer the numbers as a table too. A chart sums them up; it doesn't replace them for a reader who can't see it.</li>
+  <li>An exhibit keeps its colours in print, even without background graphics: <code>.vc-exhibit</code>, <code>.vc-bars</code> and <code>.vc-figures</code> set <code>print-color-adjust: exact</code>. A <a href="{{root}}components/report.html">report</a> prints as a deck on A4 landscape.</li>
 </ul>
+<h3 id="two-scales">Two scales meet once, in words</h3>
+<p>Where a level from 0 to 4 stands beside a score from 0 to 100, one line under them says how one becomes the other, at the size of the text around it: “Level 4 is 100 points; a layer scores 25 times its blocks' weighted mean level.” Without it a room reads the 4 and the 100 as two verdicts. Say it once, where both scales show, not in a tooltip or only in the guide.</p>
 
-<h2>Outside the browser</h2>
-<p>The same palettes ship as a Power BI theme, a Python module for matplotlib and plotly, and in <code>dist/tokens.json</code>. See <a href="{{root}}start/integrations.html">Integrations</a>.</p>
+<h2 id="outside-the-browser">Outside the browser</h2>
+<p>The same palettes ship as Power BI themes, a Python module for matplotlib and plotly, a Streamlit theme and <code>dist/tokens.json</code>. Each draws grey first: Power BI's bar and column charts start grey until you colour the point, and Python's <code>colors(n, point=i)</code> gives grey bars with one in the point colour. See <a href="{{root}}start/integrations.html">Integrations</a>.</p>

@@ -6,6 +6,10 @@
 // model's API, or when an element carries data-vc-live. Such a page says so in its markup, in the
 // fixed words: "You are interacting with an AI system" (in German: "Sie interagieren mit einem
 // KI-System"), and nothing the agent prepares leaves it without a person's approval.
+//
+// The policy is read as the policy check reads it (policiesOf() in policy.mjs): its http-equiv in double, single or
+// no quotes, outside comments; a model's host in connect-src counts, or in default-src when connect-src is unset.
+import { policiesOf, directives } from './policy.mjs';
 
 /** Hosts of model APIs that a browser page could call directly. */
 export const MODEL_HOSTS = ['api.anthropic.com', 'api.openai.com', 'generativelanguage.googleapis.com', 'api.mistral.ai', 'api.cohere.com', 'openai.azure.com'];
@@ -23,9 +27,8 @@ const visible = (html) => html
 
 /** True when the page can start a live run with a model. */
 export function canRunLive(html) {
-  const csp = (html.match(/<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*content="([^"]*)"/i) || [])[1] || '';
-  const connect = (csp.match(/connect-src([^;]*)/) || [])[1] || '';
-  return MODEL_HOSTS.some((h) => connect.includes(h)) || /\bdata-vc-live\b/.test(html);
+  const connect = policiesOf(html).flatMap((policy) => { const d = directives(policy); return d['connect-src'] || d['default-src'] || []; });
+  return MODEL_HOSTS.some((h) => connect.some((source) => source.includes(h))) || /\bdata-vc-live\b/.test(html.replace(/<!--[\s\S]*?-->/g, ' '));
 }
 
 /** Problems with the AI notice in one HTML page; an empty list means the page keeps the rule. */

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="vici-build">
+  <title>Form · Vici Design System</title>
+  <meta name="description" content="Square corners, rules in a few fixed weights and one shadow for what floats: the shapes of Vici, and the four parts that stay round.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#250010">
+  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../dist/vici.css">
+  <link rel="stylesheet" href="../assets/docs/docs.css">
+  <script>try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="../dist/vici.js" defer></script>
+  <script src="../assets/docs/docs.js" defer></script>
+</head>
+<body class="doc">
+  <a class="vc-skip-link" href="#main">Skip to content</a>
+  <header class="vc-header doc-header">
+    <div class="vc-header__inner">
+      <span class="vc-tooltip-anchor doc-sidebar-toggle-anchor">
+        <button type="button" class="vc-icon-button doc-sidebar-toggle" aria-controls="doc-sidebar" aria-expanded="false" aria-labelledby="doc-tip-nav">
+          <span class="vc-icon vc-icon--menu" aria-hidden="true"></span>
+        </button>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-nav">Open navigation</span>
+      </span>
+      <a class="vc-header__brand doc-brand" href="../index.html" aria-label="Vici, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24.55 15.48 73.84 69.63" width="27.57" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M35.86 32.71 L56.58 68.59" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><path d="M63.42 68.59 L79 41.6" fill="none" style="stroke:var(--vc-text)" stroke-width="6.2" stroke-linecap="butt"/><polygon points="41.45,33.78 34,38.08 26.55,33.78 26.55,25.18 34,20.88 41.45,25.18" style="fill:var(--vc-text)"/><path d="M67.45 78.82 L60 83.12 L52.55 78.82 L52.55 70.22 L60 65.92 L67.45 70.22 Z M63.45 76.51 L60 78.5 L56.55 76.51 L56.55 72.53 L60 70.54 L63.45 72.53 Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M96.39 35.48 L86 41.48 L75.61 35.48 L75.61 23.48 L86 17.48 L96.39 23.48 Z M92.39 33.17 L86 36.86 L79.61 33.17 L79.61 25.79 L86 22.1 L92.39 25.79 Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -712 1560 720" width="45.5" height="21" role="img" class="vc-wordmark"><title>Vici</title><path d="M222.25 0.0H397.0L613.0 -660.0H465.5L312.25 -113.75H309.25L153.75 -660.0H6.0ZM1100.0 13.75Q1162.75 13.75 1207.875 -3.875Q1253.0 -21.5 1281.375 -52.75Q1309.75 -84.0 1321.125 -124.375Q1332.5 -164.75 1328.25 -209.5L1202.75 -216.5Q1205.75 -185.75 1197.0 -156.375Q1188.25 -127.0 1165.5 -108.375Q1142.75 -89.75 1102.25 -89.75Q1063.75 -89.75 1035.75 -109.125Q1007.75 -128.5 992.5 -167.375Q977.25 -206.25 977.25 -263.75Q977.25 -308.5 986.125 -339.625Q995.0 -370.75 1011.0 -390.75Q1027.0 -410.75 1048.5 -420.0Q1070.0 -429.25 1095.25 -429.25Q1125.5 -429.25 1147.75 -416.625Q1170.0 -404.0 1182.0 -378.875Q1194.0 -353.75 1192.75 -315.75L1311.5 -326.5Q1318.0 -382.0 1296.75 -429.75Q1275.5 -477.5 1225.875 -507.5Q1176.25 -537.5 1097.0 -537.5Q1030.5 -537.5 982.0 -515.5Q933.5 -493.5 902.375 -454.125Q871.25 -414.75 856.0 -364.5Q840.75 -314.25 840.75 -257.25Q840.75 -200.5 856.0 -151.375Q871.25 -102.25 903.0 -65.0Q934.75 -27.75 983.875 -7.0Q1033.0 13.75 1100.0 13.75ZM649.0 0.0H784.5V-523.5H649.0ZM1376.0 0.0H1511.5V-523.5H1376.0ZM807.8148803710938 -637.5 762.0324096679688 -716.7974853515625H670.4675903320312L624.6851196289062 -637.5L670.4675903320312 -558.2025146484375H762.0324096679688ZM1534.8148193359375 -637.5 1489.032470703125 -716.7974853515625H1397.467529296875L1351.6851806640625 -637.5L1397.467529296875 -558.2025146484375H1489.032470703125Z" style="fill:currentColor"/></svg></a>
+      <nav class="vc-header__nav doc-header__nav" aria-label="Sections"><a href="../start/getting-started.html">Start</a><a href="../guidelines/principles.html" aria-current="true">Guidelines</a><a href="../components/exhibits.html">Components</a><a href="../brand/logo.html">Brand</a></nav>
+      <div class="vc-header__actions">
+        <button type="button" class="doc-search-open" data-doc-search-open aria-haspopup="dialog" aria-keyshortcuts="/">
+          <span class="vc-icon vc-icon--search" aria-hidden="true"></span><span class="doc-search-open__label">Search<span class="doc-search-open__more"> pages, classes and tokens</span></span><kbd class="doc-search-open__key" aria-hidden="true">/</kbd>
+        </button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="doc-tip-theme">
+            <span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span>
+            <span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span>
+          </button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-theme">Dark theme</span>
+        </span>
+      </div>
+    </div>
+  </header>
+  <nav class="vc-breadcrumb doc-here" aria-label="You are here"><ol><li><a href="../guidelines/principles.html">Guidelines</a></li><li><span aria-current="page">Form</span></li></ol></nav>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html">Start</a></li><li><a href="../guidelines/principles.html" aria-current="true">Guidelines</a></li><li><a href="../components/exhibits.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Guidelines</p><ul><li><a href="../guidelines/principles.html">Principles</a></li><li><a href="../guidelines/writing.html">Writing</a></li><li><a href="../guidelines/colour.html">Colour</a></li><li><a href="../guidelines/typography.html">Typography</a></li><li><a href="../guidelines/form.html" aria-current="page">Form</a></li><li><a href="../guidelines/layout.html">Layout &amp; spacing</a></li><li><a href="../guidelines/motion.html">Motion</a></li><li><a href="../guidelines/icons.html">Icons</a></li><li><a href="../guidelines/data-viz.html">Exhibits and charts</a></li><li><a href="../guidelines/accessibility.html">Accessibility</a></li></ul></nav>
+    </aside>
+    <div class="doc-scrim" data-doc-close-sidebar hidden></div>
+
+    <main class="doc-main" id="main" tabindex="-1">
+      <article class="doc-article">
+<header class="doc-hero">
+  <h1>Form</h1>
+  <p class="vc-lead">Every box in Vici is square and every line is a rule. <mark>Only what floats above the page casts a shadow</mark>: a dialog, a menu, a popover, a toast.</p>
+</header>
+
+<h2 id="corners">Square corners</h2>
+<p>A box has square corners, whatever it holds: buttons, fields, cards, tags, badges, avatars, dialogs and the bars of a chart. The radius tokens are still there, so CSS written for 1.x keeps working, and every one of them is 0.</p>
+<div class="doc-demo doc-demo--center"><div class="doc-demo__preview">
+<button type="button" class="vc-button">Approve</button>
+<button type="button" class="vc-button vc-button--secondary">Review</button>
+<span class="vc-tag">Logistics</span>
+<span class="vc-badge">7</span>
+<label class="vc-radio"><input type="radio" name="form-round" checked> Radio</label>
+<label class="vc-switch"><input type="checkbox" role="switch" checked> Switch</label>
+<span class="vc-spinner" role="status" aria-label="Loading"></span>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-100"><span class="tk-punct">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;button&quot;</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-button&quot;</span><span class="tk-punct">&gt;</span>Approve<span class="tk-punct">&lt;/</span><span class="tk-tag">button</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;</span><span class="tk-tag">button</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;button&quot;</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-button vc-button--secondary&quot;</span><span class="tk-punct">&gt;</span>Review<span class="tk-punct">&lt;/</span><span class="tk-tag">button</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-tag&quot;</span><span class="tk-punct">&gt;</span>Logistics<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-badge&quot;</span><span class="tk-punct">&gt;</span>7<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;</span><span class="tk-tag">label</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-radio&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">input</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;radio&quot;</span> <span class="tk-attr">name</span>=<span class="tk-str">&quot;form-round&quot;</span> <span class="tk-attr">checked</span><span class="tk-punct">&gt;</span> Radio<span class="tk-punct">&lt;/</span><span class="tk-tag">label</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;</span><span class="tk-tag">label</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-switch&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">input</span> <span class="tk-attr">type</span>=<span class="tk-str">&quot;checkbox&quot;</span> <span class="tk-attr">role</span>=<span class="tk-str">&quot;switch&quot;</span> <span class="tk-attr">checked</span><span class="tk-punct">&gt;</span> Switch<span class="tk-punct">&lt;/</span><span class="tk-tag">label</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-spinner&quot;</span> <span class="tk-attr">role</span>=<span class="tk-str">&quot;status&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Loading&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-100" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>The radius tokens</caption>
+  <thead><tr><th scope="col">Tokens</th><th scope="col" class="vc-num">Value</th><th scope="col">For</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>--vc-radius-none</code> <code>-xs</code> <code>-sm</code> <code>-md</code> <code>-lg</code> <code>-xl</code></th><td class="vc-num">0px</td><td>Every box</td></tr>
+    <tr><th scope="row"><code>--vc-radius-round</code></th><td class="vc-num">50%</td><td>The four round parts, and nothing else</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The build holds every box to it: <code>scripts/check-shape.mjs</code> reads the sources in <code>npm run check</code>, and <code>scripts/check-render.mjs</code> measures every rendered box and pseudo-element in <code>npm run check:render</code>. A rounded corner, a round clip or mask, or a circle drawn in SVG fails either.</p>
+
+<h3 id="what-may-be-round">What may be round</h3>
+<p>Four parts stay round, because their shape carries their meaning:</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>The round parts</caption>
+  <thead><tr><th scope="col">Part</th><th scope="col">Why it stays round</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">The radio's dot</th><td>A round dot says “one of these”, the checkbox's square tick “any of these”.</td></tr>
+    <tr><th scope="row">The switch's knob</th><td>It slides along a square track to the side that is on.</td></tr>
+    <tr><th scope="row">The spinner</th><td>A ring with a turning arc is the one cue that work is under way.</td></tr>
+    <tr><th scope="row">The ring's orbit</th><td>A hairline circle round the ring's subject, with its six stations as squares on it (see <a href="../components/framework.html">Framework view</a>).</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Everything else is square, also where other systems draw a dot: bullets are small squares in the text colour, status dots, legend keys, step markers and the risk matrix's markers are squares, and no icon has a round line (see <a href="../guidelines/icons.html">Iconography</a>). Other brands' logos keep their own shape, round or not; they aren't Vici's to redraw.</p>
+
+<h3 id="shapes-carry-meaning">Shapes carry meaning</h3>
+<p>A square marker stands for something: a step, a state, a person or a risk. Don't add squares as ornament, such as a row of icons in squares above three short blurbs, or a square behind a heading. If taking a square away loses no information, take it away.</p>
+
+<h2 id="rules">Rules</h2>
+<p>Vici draws structure with rules, in a few fixed weights, each with a job:</p>
+<div class="vc-table-wrap">
+<table class="vc-table doc-rules">
+  <caption>The rules and what each one draws</caption>
+  <thead><tr><th scope="col">Rule</th><th scope="col">What it draws</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Hairline<span class="doc-rule" style="border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle)"></span></th><td>Between table rows and between key figures; the ticks of a bar chart<br><code>--vc-stroke-thin</code> in <code>--vc-border-subtle</code></td></tr>
+    <tr><th scope="row">Rule<span class="doc-rule" style="border-top: var(--vc-stroke-thin) solid var(--vc-border)"></span></th><td>The edge of a card or a dialog; <code>&lt;hr&gt;</code><br><code>--vc-stroke-thin</code> in <code>--vc-border</code></td></tr>
+    <tr><th scope="row">Strong rule<span class="doc-rule" style="border-top: var(--vc-stroke-thin) solid var(--vc-border-strong)"></span></th><td>The edge of a field, a chip or an outline button, at 3:1 or more<br><code>--vc-stroke-thin</code> in <code>--vc-border-strong</code></td></tr>
+    <tr><th scope="row">Ink rule<span class="doc-rule" style="border-top: var(--vc-exhibit-rule) solid var(--vc-text)"></span></th><td>Under an exhibit's caption and a table's header, over a table's total and the decision bar<br><code>--vc-exhibit-rule</code> in <code>--vc-text</code></td></tr>
+    <tr><th scope="row">State rule<span class="doc-rule" style="border-top: var(--vc-stroke-thick) solid var(--vc-danger-solid)"></span></th><td>A field with an error, the top of a callout, the state of a framework area<br><code>--vc-stroke-thick</code> in a status colour</td></tr>
+    <tr><th scope="row">Marker<span class="doc-rule" style="border-top: var(--vc-tracker-mark) solid var(--vc-marker)"></span></th><td>Under the band's current step or section, under the selected tab<br><code>--vc-tracker-mark</code> in <code>--vc-marker</code></td></tr>
+    <tr><th scope="row">Focus<span class="doc-rule" style="border-top: var(--vc-stroke-focus) solid var(--vc-focus)"></span></th><td>The outline round whatever has the keyboard's focus, 2&nbsp;px away from it<br><code>--vc-stroke-focus</code> in <code>--vc-focus</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p>A rule's colour says how much it matters: the hairline separates, the ink rule opens what follows, the marker and the state rule say where you are or what is wrong. Give a side that needs a line one rule; a border and a shadow together say the same thing twice.</p>
+
+<h2 id="surfaces">Surfaces</h2>
+<p>A page is flat paper. A card is a rule round a white surface, and a panel that needs to stand apart takes the subtle ground. Components never set a colour of their own for a ground: they read these tokens, which each theme defines.</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>The grounds, from the page up</caption>
+  <thead><tr><th scope="col">Ground</th><th scope="col">Token</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">For</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Paper</th><td><code>--vc-bg</code></td><td><span class="doc-chip-swatch" style="--sw:#ffffff"></span><code>#ffffff</code></td><td><span class="doc-chip-swatch" style="--sw:#13060b"></span><code>#13060b</code></td><td>The page</td></tr>
+    <tr><th scope="row">Surface</th><td><code>--vc-surface</code></td><td><span class="doc-chip-swatch" style="--sw:#ffffff"></span><code>#ffffff</code></td><td><span class="doc-chip-swatch" style="--sw:#13060b"></span><code>#13060b</code></td><td>Cards, fields and panels, edged by a rule</td></tr>
+    <tr><th scope="row">Subtle</th><td><code>--vc-bg-subtle</code></td><td><span class="doc-chip-swatch" style="--sw:#faf5f5"></span><code>#faf5f5</code></td><td><span class="doc-chip-swatch" style="--sw:#250010"></span><code>#250010</code></td><td>The decision bar, hover, a section that stands apart</td></tr>
+    <tr><th scope="row">Sunken</th><td><code>--vc-bg-sunken</code></td><td><span class="doc-chip-swatch" style="--sw:#f3eceb"></span><code>#f3eceb</code></td><td><span class="doc-chip-swatch" style="--sw:#090103"></span><code>#090103</code></td><td>Code blocks, inline code, neutral tags</td></tr>
+    <tr><th scope="row">Raised</th><td><code>--vc-surface-raised</code></td><td><span class="doc-chip-swatch" style="--sw:#ffffff"></span><code>#ffffff</code></td><td><span class="doc-chip-swatch" style="--sw:#2d0617"></span><code>#2d0617</code></td><td>Menus, dialogs and toasts, lifted by the shadow</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Grounds are flat. Vici has no soft gradients, glows or blurred backdrops: they make a page look generated and lower the contrast of what sits on them. <code>scripts/check-shape.mjs</code> fails on a gradient whose colours blend, a blur filter and a glow. The highlighter is the one gradient that colours words, a hard-edged band (see <a href="../guidelines/colour.html#the-two-roses">Colour</a>); the other hard-edged gradients only draw lines, such as a bar chart's ticks.</p>
+
+<h2 id="shadow">The one shadow</h2>
+<p>Nothing on the page casts a shadow: not a card, an exhibit, a table or the band. A printed report's sheet has a hairline edge instead. What floats above the page casts one shadow, tinted with merlot, in two depths:</p>
+<div class="doc-shadow-grid"><div class="doc-shadow" style="box-shadow:var(--vc-shadow-lg)"><code>--vc-shadow-lg</code></div><div class="doc-shadow" style="box-shadow:var(--vc-shadow-xl)"><code>--vc-shadow-xl</code></div></div>
+<div class="vc-table-wrap">
+<table class="vc-table vc-table--compact">
+  <caption>The two depths of the shadow</caption>
+  <thead><tr><th scope="col">Token</th><th scope="col">Depth</th><th scope="col">Floats</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>--vc-shadow-lg</code></th><td>Float</td><td>Menus, popovers, toasts, the floating icon button and the phone's open menu</td></tr>
+    <tr><th scope="row"><code>--vc-shadow-xl</code></th><td>Overlay</td><td>Dialogs, drawers and the How it works guide</td></tr>
+  </tbody>
+</table>
+</div>
+<p>In the dark theme the shadow deepens to the night's black. <code>.vc-shadow-lg</code> lifts an element of your own; <code>.vc-border</code> gives a box the rule instead.</p>
+<div class="doc-dos">
+  <div class="doc-do">
+    <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
+    <div class="doc-do__stage"><div class="vc-card" style="width:12rem"><div class="vc-card__body"><strong>Card</strong><span class="vc-card__meta">A rule round a white surface</span></div></div></div>
+    <p>Edge a card with its rule. It stays crisp in both themes and in print.</p>
+  </div>
+  <div class="doc-dont">
+    <span class="doc-do__label"><span class="vc-icon vc-icon--error" aria-hidden="true"></span>Don't</span>
+    <div class="doc-do__stage"><div class="vc-card vc-shadow-lg" style="width:12rem"><div class="vc-card__body"><strong>Card</strong><span class="vc-card__meta">A shadow on the page</span></div></div></div>
+    <p>Don't lift a card, a panel or an exhibit that stays where it is. A shadow says it floats.</p>
+  </div>
+</div>
+
+<h2 id="layers">Layers</h2>
+<p>What floats stacks in a fixed order. Use the named layers instead of numbers of your own, so a menu never opens under the band and a toast never hides under a dialog.</p>
+<div class="vc-table-wrap"><table class="vc-table vc-table--compact"><thead><tr><th scope="col">Layer</th><th scope="col" class="vc-num">z-index</th></tr></thead><tbody><tr><th scope="row"><code>--vc-z-base</code></th><td class="vc-num">0</td></tr><tr><th scope="row"><code>--vc-z-raised</code></th><td class="vc-num">10</td></tr><tr><th scope="row"><code>--vc-z-sticky</code></th><td class="vc-num">100</td></tr><tr><th scope="row"><code>--vc-z-header</code></th><td class="vc-num">200</td></tr><tr><th scope="row"><code>--vc-z-dropdown</code></th><td class="vc-num">300</td></tr><tr><th scope="row"><code>--vc-z-overlay</code></th><td class="vc-num">400</td></tr><tr><th scope="row"><code>--vc-z-modal</code></th><td class="vc-num">500</td></tr><tr><th scope="row"><code>--vc-z-toast</code></th><td class="vc-num">600</td></tr><tr><th scope="row"><code>--vc-z-tooltip</code></th><td class="vc-num">700</td></tr></tbody></table></div>
+
+<h2 id="from-1x">Coming from 1.x</h2>
+<p>Vici 1.x was built on the hexagon, with hex capsules for pills, honeycomb layouts and two smaller shadows. 2.0 drops them all. A 1.x page keeps working after a copy of the new <code>dist/</code>, with square shapes: each component's base class still styles its element.</p>
+<div class="vc-table-wrap">
+<table class="vc-table vc-table--compact">
+  <caption>The 1.x shapes and what replaces them</caption>
+  <thead><tr><th scope="col">1.x</th><th scope="col">2.0</th></tr></thead>
+  <tbody>
+    <tr><td><code>vc-hex</code>, <code>vc-hex-ring</code>, <code>vc-hex-img</code>, <code>vc-capsule</code>, <code>vc-cell</code>, <code>vc-tile</code>, <code>vc-rounded</code></td><td>The component itself (<code>vc-badge</code>, <code>vc-avatar</code>, <code>vc-tag</code>) or a plain box</td></tr>
+    <tr><td><code>vc-honeycomb</code>, <code>vc-bg-honeycomb</code></td><td><code>vc-grid</code></td></tr>
+    <tr><td><code>vc-progress-hex</code></td><td><code>vc-progress</code></td></tr>
+    <tr><td><code>vc-shadow-sm</code>, <code>vc-shadow-md</code></td><td><code>vc-border</code></td></tr>
+  </tbody>
+</table>
+</div>
+<p><a href="../start/migration.html#names">Move from 1.x</a> names every class and custom property 2.0 renames or removes, with what takes its place, and says how a page moves.</p>
+
+<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../guidelines/typography.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Typography</span></a><a class="doc-pager__link doc-pager__link--next" href="../guidelines/layout.html" rel="next"><span class="doc-pager__dir">Next</span><span>Layout &amp; spacing</span></a></nav>
+      </article>
+<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#corners">Square corners</a></li><li><a href="#rules">Rules</a></li><li><a href="#surfaces">Surfaces</a></li><li><a href="#shadow">The one shadow</a></li><li><a href="#layers">Layers</a></li><li><a href="#from-1x">Coming from 1.x</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="vc-footer doc-footer">
+    <div class="vc-container vc-container--wide">
+      <div class="vc-footer__bottom">
+        <p class="vc-byline">
+  <span class="vc-byline__label">Built by</span>
+  <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+    <span class="vc-avatar vc-avatar--xs"><img src="../assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-byline__name">Victor Pflüger</span>
+    <img class="vc-platform-mark" src="../assets/marks/linkedin.png" alt="" width="840" height="779">
+    <span class="vc-visually-hidden"> on LinkedIn</span>
+  </a>
+  <span class="vc-tooltip-anchor">
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+    <span class="vc-tooltip" aria-hidden="true">Website</span>
+  </span>
+</p>
+        <span>Vici Design System v2.0.0 · <a href="../llms.txt">llms.txt</a> for agents · code under the <a href="../start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="vc-dialog doc-search" id="doc-search" aria-labelledby="doc-search-label" data-doc-index="../assets/docs/search-index.js" data-doc-root="../">
+    <div class="doc-search__head">
+      <label class="doc-search__label" id="doc-search-label" for="doc-search-field">Search the docs</label>
+      <span class="vc-tooltip-anchor">
+        <button type="button" class="vc-icon-button" data-vc-close aria-labelledby="doc-tip-search-close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-search-close">Close</span>
+      </span>
+    </div>
+    <div class="doc-search__field">
+      <span class="vc-icon vc-icon--search" aria-hidden="true"></span>
+      <input class="vc-input" id="doc-search-field" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="doc-search-results" aria-describedby="doc-search-status" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="vc-stat, --vc-highlight or colour">
+    </div>
+    <p class="doc-search__status" id="doc-search-status" role="status">A page, a section, a class or a token, by its name.</p>
+    <ul class="doc-search__results" id="doc-search-results" role="listbox" aria-label="Results"></ul>
+    <p class="doc-search__none" hidden>Every class is listed on <a href="../components/classes.html">Classes A–Z</a>, and every token on <a href="../start/tokens.html#all-tokens">Tokens</a>.</p>
+  </dialog>
+</body>
+</html>

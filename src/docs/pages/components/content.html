@@ -4,143 +4,129 @@ section: Components
 order: 3
 icon: cube
 layout: wide
-description: Cards, accordion, lists with hexagon bullets, list groups, dividers, hex-capsule tags, hexagon badges, avatars, timelines, honeycomb tiles and code blocks.
+description: Cards, accordion, lists, list groups, dividers, tags, badges, avatars with presence, timelines and code blocks.
 -->
 <header class="doc-hero">
   <h1>Content</h1>
-  <p class="vc-lead">Building blocks for showing information: containers that group it, labels that classify it and small cells that identify people and states.</p>
+  <p class="vc-lead">The parts that hold and label information: ruled panels that group it, square tags and badges that classify and count, avatars that name people, and a timeline for what happened when. None has a ground of colour of its own.</p>
 </header>
 
-<h2>Card</h2>
-<p>A card groups content about one subject. Make the whole card clickable with <code>.vc-card--interactive</code> and a <code>.vc-card__link</code>. It stretches over the card but stays a single, correctly named link for screen readers. Other links and buttons in the card, such as a link to the source code, sit above it and keep working.</p>
+<h2 id="card">Card</h2>
+<p>A card groups what belongs to one subject in a ruled panel with square corners. To make the whole card a link, add <code>.vc-card--interactive</code> and put <code>.vc-card__link</code> on the title's link: it stretches over the card but stays one link with one name for a screen reader, and other links and buttons in the card sit above it and keep working.</p>
 <!-- demo block -->
 <div class="vc-grid" style="--vc-grid-min: 15rem">
-  <article class="vc-card">
+  <article class="vc-card vc-card--interactive">
     <div class="vc-card__body">
-      <span class="vc-cell vc-cell--lg vc-cell--info" aria-hidden="true"><span class="vc-icon vc-icon--chart-line"></span></span>
-      <h3 class="vc-card__title">Demand forecast</h3>
-      <p class="vc-card__meta">Weekly forecast for 1,240 articles with prediction intervals.</p>
+      <h3 class="vc-card__title"><a class="vc-card__link" href="#card">Duty Radar</a></h3>
+      <p class="vc-card__meta">Find, cluster and price duties.</p>
     </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--success vc-tag--sm">Live</span><span class="vc-tag vc-tag--sm">Python</span></div>
+    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">Prototype</span><span class="vc-tag vc-tag--sm">Public sector</span></div>
   </article>
   <article class="vc-card vc-card--interactive">
     <div class="vc-card__body">
-      <span class="vc-cell vc-cell--lg vc-cell--feature" aria-hidden="true"><span class="vc-icon vc-icon--sparkle"></span></span>
-      <h3 class="vc-card__title"><a class="vc-card__link" href="#card">Invoice matcher</a></h3>
-      <p class="vc-card__meta">An agent that matches invoices to purchase orders and flags every mismatch.</p>
+      <h3 class="vc-card__title"><a class="vc-card__link" href="#card">Repack Pilot</a></h3>
+      <p class="vc-card__meta">Physical AI repacking showcase.</p>
     </div>
-    <div class="vc-card__footer"><span class="vc-tag vc-tag--feature vc-tag--sm">AI agent</span></div>
+    <div class="vc-card__footer"><span class="vc-tag vc-tag--sm">Showcase</span><span class="vc-tag vc-tag--sm">Logistics</span></div>
   </article>
-  <article class="vc-card vc-card--elevated">
-    <div class="vc-card__header"><h3 class="vc-card__title">Elevated</h3><button type="button" class="vc-icon-button vc-icon-button--sm" aria-label="More options"><span class="vc-icon vc-icon--more" aria-hidden="true"></span></button></div>
-    <div class="vc-card__body"><p class="vc-card__meta">Use for cards that sit above a busy background.</p></div>
-  </article>
-  <article class="vc-card vc-card--tinted">
-    <div class="vc-card__body">
-      <h3 class="vc-card__title">Tinted</h3>
-      <p>A pastel card for highlights and calls to action.</p>
-      <div><button type="button" class="vc-button vc-button--sm">Try it</button></div>
-    </div>
+  <article class="vc-card vc-card--flat">
+    <div class="vc-card__header"><h3 class="vc-card__title">Prototype Ideator</h3><button type="button" class="vc-icon-button vc-icon-button--sm" aria-label="More about Prototype Ideator"><span class="vc-icon vc-icon--more" aria-hidden="true"></span></button></div>
+    <div class="vc-card__body"><p class="vc-card__meta">From documents to agentic-AI prototypes worth building.</p></div>
   </article>
 </div>
 <!-- /demo -->
-<p>Parts: <code>__media</code>, <code>__header</code>, <code>__body</code>, <code>__title</code>, <code>__meta</code>, <code>__footer</code>, <code>__link</code>. Variants: <code>--elevated</code>, <code>--flat</code>, <code>--tinted</code>, <code>--interactive</code>.</p>
+<p>Parts: <code>__media</code>, <code>__header</code>, <code>__body</code>, <code>__title</code>, <code>__meta</code>, <code>__footer</code>, <code>__link</code>. Variants: <code>--interactive</code> and <code>--flat</code>, a card without its frame for a grid of many. A card is never the exhibit itself: a figure that proves a claim goes in an <a href="{{root}}components/exhibits.html#exhibit">exhibit</a>.</p>
 
-<h2>Accordion</h2>
-<p>Built on native <code>&lt;details&gt;</code>. Give the items the same <code>name</code> to let only one be open at a time. Supporting browsers animate the opening.</p>
+<h2 id="accordion">Accordion</h2>
+<p>Built on native <code>&lt;details&gt;</code>, so it opens without a script and with the keyboard. Give the items the same <code>name</code> and only one opens at a time. <code>.vc-accordion--boxed</code> puts each item in its own ruled panel.</p>
 <!-- demo block -->
 <div class="vc-accordion">
-  <details name="faq" open>
-    <summary>Which data does the agent read?</summary>
-    <div class="vc-accordion__content"><p>Only the sources you connect: purchase orders, contracts and supplier master data. Nothing leaves your tenant.</p></div>
+  <details name="sources" open>
+    <summary>Real</summary>
+    <div class="vc-accordion__content"><p>The law texts and § citations, and the monthly reports under § 4 HdlDlStatG.</p></div>
   </details>
-  <details name="faq">
-    <summary>How are results checked?</summary>
-    <div class="vc-accordion__content"><p>Every finding links to its evidence and needs a human approval before anything is claimed.</p></div>
+  <details name="sources">
+    <summary>Sourced</summary>
+    <div class="vc-accordion__content"><p>€38.60 an hour for businesses, €44.40 for the federal administration and 10&nbsp;minutes a report, from the Destatis guide on compliance cost (February 2026).</p></div>
   </details>
-  <details name="faq">
-    <summary>Who can see the results?</summary>
-    <div class="vc-accordion__content"><p>Everyone in the project workspace. Reports you share by link are read-only, and links expire after 30 days.</p></div>
+  <details name="sources">
+    <summary>Assumed</summary>
+    <div class="vc-accordion__content"><p>That all 22,217 file both, as the law doesn't say how many do.</p></div>
   </details>
 </div>
 <!-- /demo -->
-<p>Add <code>.vc-accordion--boxed</code> to put every item in its own card.</p>
 
-<h2>List</h2>
-<p>Plain <code>&lt;ul&gt;</code> elements already get hexagon bullets. <code>.vc-list</code> does the same for lists that carry classes. <code>--ring</code> uses outlined hexagons, <code>--check</code> uses check marks for feature lists.</p>
+<h2 id="list">List</h2>
+<p>A plain <code>&lt;ul&gt;</code> already gets square bullets in the text colour. <code>.vc-list</code> does the same for a list that carries classes, <code>--ring</code> outlines the squares for a quieter list, <code>--check</code> sets ticks for what is included, and <code>--plain</code> drops the bullets.</p>
 <!-- demo start -->
 <ul class="vc-list">
-  <li>Hexagon bullets in merlot</li>
-  <li>Aligned to the first line of text</li>
-  <li>Nested lists switch to grey</li>
+  <li>The byline at the end of every page</li>
+  <li>The How it works guide</li>
+  <li>Light and dark themes</li>
 </ul>
 <ul class="vc-list vc-list--ring">
-  <li>Outlined cells</li>
-  <li>For secondary lists</li>
+  <li>Grey with one point</li>
+  <li>A source under every exhibit</li>
 </ul>
 <ul class="vc-list vc-list--check">
   <li>Self-hosted fonts</li>
-  <li>Light and dark themes</li>
   <li>No build step</li>
+  <li>No third-party requests</li>
 </ul>
 <!-- /demo -->
 
-<h3>List group</h3>
+<h3 id="list-group">List group</h3>
+<p>Rows between hairlines, each a link or a plain row, with a main line and a quieter second line in <code>.vc-list-item__text</code>.</p>
 <!-- demo block -->
-<ul class="vc-list-group" style="max-width:30rem">
-  <li><a class="vc-list-item" href="#list-group"><span class="vc-avatar vc-avatar--sm vc-avatar--fjord">AK</span><span class="vc-list-item__text"><span>Anna Keller</span><span>Procurement lead · Munich</span></span><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></a></li>
-  <li><a class="vc-list-item" href="#list-group"><span class="vc-avatar vc-avatar--sm vc-avatar--sage">JS</span><span class="vc-list-item__text"><span>Jonas Schmidt</span><span>Data engineer · Berlin</span></span><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></a></li>
-  <li><div class="vc-list-item"><span class="vc-cell vc-cell--sm vc-cell--warning" aria-hidden="true"><span class="vc-icon vc-icon--clock"></span></span><span class="vc-list-item__text"><span>Pending invitation</span><span>Sent 2 days ago</span></span><span class="vc-badge vc-badge--soft">1</span></div></li>
+<ul class="vc-list-group" style="max-width:32rem">
+  <li><a class="vc-list-item" href="#list-group"><span class="vc-list-item__text"><span>SWOT Challenger</span><span>Strategy · Strengths, weaknesses, opportunities and threats, put to the test</span></span><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></a></li>
+  <li><a class="vc-list-item" href="#list-group"><span class="vc-list-item__text"><span>Timetable Translator</span><span>Rail · Two timetables, one truth</span></span><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></a></li>
+  <li><div class="vc-list-item"><span class="vc-icon vc-icon--clock" aria-hidden="true"></span><span class="vc-list-item__text"><span>Navigator</span><span>Supply chain · Supply Chain Disruption Navigator</span></span><span class="vc-badge vc-badge--soft">1</span></div></li>
 </ul>
 <!-- /demo -->
 
-<h2>Divider</h2>
+<h2 id="divider">Divider</h2>
+<p>A hairline between groups. With words in it, it labels what follows; <code>--vertical</code> stands between items on one line.</p>
 <!-- demo stack plain -->
 <hr class="vc-divider">
-<div class="vc-divider" role="separator">or continue with</div>
-<div class="vc-divider vc-divider--hex" role="separator"><span></span></div>
-<p style="margin:0">Inline <span class="vc-divider vc-divider--vertical" role="separator"></span> separated <span class="vc-divider vc-divider--vertical" role="separator"></span> items</p>
+<div class="vc-divider" role="separator">or start from a starter</div>
+<p style="margin:0">Light <span class="vc-divider vc-divider--vertical" role="separator"></span> Dark <span class="vc-divider vc-divider--vertical" role="separator"></span> System</p>
 <!-- /demo -->
 
-<h2>Tag</h2>
-<p>Tags label and classify. They aren't interactive (for filters, use <a href="{{root}}components/forms.html#chip">chips</a>). Status tags use the semantic tones, category tags use the pastel families.</p>
+<h2 id="tag">Tag</h2>
+<p>Tags label and classify, and are never pressed; a filter is a <a href="{{root}}components/forms.html#chip">chip</a>. A status tag takes its tone and an icon, so its meaning never rests on colour. Categories stay neutral: a prototype's group is a grey tag, as colour is kept for status and for the point.</p>
 <!-- demo block -->
 <div class="vc-stack vc-stack--sm">
   <div class="vc-cluster vc-cluster--sm">
-    <span class="vc-tag">Neutral</span>
-    <span class="vc-tag vc-tag--info"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>Info</span>
-    <span class="vc-tag vc-tag--success"><span class="vc-icon vc-icon--check" aria-hidden="true"></span>Done</span>
-    <span class="vc-tag vc-tag--warning"><span class="vc-icon vc-icon--clock" aria-hidden="true"></span>Pending</span>
-    <span class="vc-tag vc-tag--danger"><span class="vc-icon vc-icon--close" aria-hidden="true"></span>Failed</span>
-    <span class="vc-tag vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>AI</span>
+    <span class="vc-tag vc-tag--info"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>Simulated</span>
+    <span class="vc-tag vc-tag--success"><span class="vc-icon vc-icon--check" aria-hidden="true"></span>Approved</span>
+    <span class="vc-tag vc-tag--warning"><span class="vc-icon vc-icon--clock" aria-hidden="true"></span>Assumed</span>
+    <span class="vc-tag vc-tag--danger"><span class="vc-icon vc-icon--close" aria-hidden="true"></span>Refused</span>
+    <span class="vc-tag vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>Written by the AI</span>
+  </div>
+  <div class="vc-cluster vc-cluster--sm">
+    <span class="vc-tag">Procurement</span>
+    <span class="vc-tag">Strategy</span>
+    <span class="vc-tag">Public sector</span>
     <span class="vc-tag vc-tag--accent">Accent</span>
     <span class="vc-tag vc-tag--solid">Solid</span>
   </div>
   <div class="vc-cluster vc-cluster--sm">
-    <span class="vc-tag vc-tag--merlot">Merlot</span>
-    <span class="vc-tag vc-tag--coral">Coral</span>
-    <span class="vc-tag vc-tag--apricot">Apricot</span>
-    <span class="vc-tag vc-tag--honey">Honey</span>
-    <span class="vc-tag vc-tag--sage">Sage</span>
-    <span class="vc-tag vc-tag--teal">Teal</span>
-    <span class="vc-tag vc-tag--fjord">Fjord</span>
-    <span class="vc-tag vc-tag--lilac">Lilac</span>
-  </div>
-  <div class="vc-cluster vc-cluster--sm">
-    <span class="vc-tag vc-tag--sm vc-tag--fjord">Small</span>
-    <span class="vc-tag vc-tag--fjord">Medium</span>
-    <span class="vc-tag vc-tag--lg vc-tag--fjord">Large</span>
-    <span class="vc-tag vc-tag--lilac">Removable <button type="button" class="vc-icon-button vc-tag__remove" data-vc-dismiss=".vc-tag" aria-label="Remove tag Removable"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button></span>
+    <span class="vc-tag vc-tag--sm">Small</span>
+    <span class="vc-tag">Medium</span>
+    <span class="vc-tag vc-tag--lg">Large</span>
+    <span class="vc-tag">Rail <button type="button" class="vc-icon-button vc-tag__remove" data-vc-dismiss=".vc-tag" aria-label="Remove the tag Rail"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button></span>
   </div>
 </div>
 <!-- /demo -->
 
-<h2>Badge</h2>
-<p>A badge shows a count or a status dot. A one-digit badge is a regular hexagon, and longer numbers stretch into a hex capsule. Anchored on an icon, it gets a gap ring in the background colour.</p>
+<h2 id="badge">Badge</h2>
+<p>A badge counts, or shows a state as a dot: a small square that widens with its number. On an icon, <code>.vc-badge-anchor</code> sets it on the corner with a gap in the page's colour around it.</p>
 <!-- demo -->
 <span class="vc-badge">3</span>
 <span class="vc-badge">128</span>
 <span class="vc-badge vc-badge--soft">12</span>
+<span class="vc-badge vc-badge--neutral">2</span>
 <span class="vc-badge vc-badge--info">4</span>
 <span class="vc-badge vc-badge--success">✓</span>
 <span class="vc-badge vc-badge--warning">!</span>
@@ -154,64 +140,52 @@ description: Cards, accordion, lists with hexagon bullets, list groups, dividers
 </span>
 <!-- /demo -->
 
-<h2>Avatar</h2>
-<p>Avatars are hexagons, with a photo or initials. Sizes run from <code>--xs</code> to <code>--2xl</code>; for any other height, such as a large portrait in a hero, set <code>--vc-avatar-size</code>. Initials avatars come in the pastel families; give each person a stable colour. <code>.vc-presence</code> adds a status cell whose shape carries the state, not just its colour: a solid cell for <code>--online</code>, a half-filled one for <code>--away</code>, a cell with a bar for <code>--busy</code> and a ring (no modifier) for offline. Give it <code>role="img"</code> and an <code>aria-label</code>.</p>
+<h2 id="avatar">Avatar</h2>
+<p>A square with a photo or initials, in neutral grey, and the person's name beside it wherever there is room: a room reads names, not initials. Sizes run from <code>--xs</code> to <code>--2xl</code>; for any other size, such as a portrait on a cover, set <code>--vc-avatar-size</code>. <code>--solid</code> fills it with ink.</p>
 <!-- demo -->
 <span class="vc-avatar vc-avatar--xs">VP</span>
-<span class="vc-avatar vc-avatar--sm vc-avatar--fjord">AK</span>
-<span class="vc-avatar vc-avatar--sage">JS</span>
-<span class="vc-avatar vc-avatar--lg vc-avatar--lilac">MR</span>
-<span class="vc-avatar vc-avatar--xl vc-avatar--honey">LB</span>
+<span class="vc-avatar vc-avatar--sm">VP</span>
+<span class="vc-avatar">VP</span>
+<span class="vc-avatar vc-avatar--lg">VP</span>
 <span class="vc-avatar vc-avatar--xl vc-avatar--solid">VP</span>
 <span class="vc-avatar vc-avatar--xl"><img src="{{root}}assets/brand/portrait.jpg" alt="Portrait of Victor Pflüger" width="640" height="640"></span>
-<span class="vc-avatar-wrap"><span class="vc-avatar vc-avatar--lg vc-avatar--teal">TN</span><span class="vc-presence vc-presence--online" role="img" aria-label="Online"></span></span>
-<span class="vc-avatar-wrap"><span class="vc-avatar vc-avatar--lg vc-avatar--apricot">SW</span><span class="vc-presence vc-presence--busy" role="img" aria-label="Busy"></span></span>
-<span class="vc-avatar-wrap"><span class="vc-avatar vc-avatar--lg vc-avatar--fjord">AK</span><span class="vc-presence vc-presence--away" role="img" aria-label="Away"></span></span>
-<span class="vc-avatar-wrap"><span class="vc-avatar vc-avatar--lg vc-avatar--sage">JS</span><span class="vc-presence" role="img" aria-label="Offline"></span></span>
 <!-- /demo -->
-<p>For photos, put an <code>&lt;img&gt;</code> inside. It is cropped to the hexagon and fills the cell:</p>
-<pre><code>&lt;span class="vc-avatar vc-avatar--lg"&gt;&lt;img src="portrait.jpg" alt="Anna Keller"&gt;&lt;/span&gt;</code></pre>
+<p>For a photo, put an <code>&lt;img&gt;</code> inside; it fills the square:</p>
+<pre><code>&lt;span class="vc-avatar vc-avatar--lg"&gt;&lt;img src="portrait.jpg" alt="Victor Pflüger"&gt;&lt;/span&gt;</code></pre>
+<p><code>.vc-presence</code> in a <code>.vc-avatar-wrap</code> adds a state in a small square on the corner, told apart by its fill as well as its colour: filled for online, half-filled for away, a bar for busy, an outline for offline. Give it <code>role="img"</code> and the state as its name.</p>
+<!-- demo -->
+<span class="vc-avatar-wrap"><span class="vc-avatar vc-avatar--lg">VP</span><span class="vc-presence vc-presence--online" role="img" aria-label="Online"></span></span>
+<span class="vc-avatar-wrap"><span class="vc-avatar vc-avatar--lg">VP</span><span class="vc-presence vc-presence--away" role="img" aria-label="Away"></span></span>
+<span class="vc-avatar-wrap"><span class="vc-avatar vc-avatar--lg">VP</span><span class="vc-presence vc-presence--busy" role="img" aria-label="Busy"></span></span>
+<span class="vc-avatar-wrap"><span class="vc-avatar vc-avatar--lg">VP</span><span class="vc-presence" role="img" aria-label="Offline"></span></span>
+<!-- /demo -->
 
 <h3>Avatar group</h3>
-<p>Group avatars nest along their slanted edges like a strip of honeycomb, instead of overlapping like coins.</p>
+<p>Avatars in a row that overlap by a quarter, each ringed in the page's colour; <code>--more</code> counts the rest. Give the group a name.</p>
 <!-- demo -->
-<div class="vc-avatar-group" aria-label="Project team">
-  <span class="vc-avatar">VP</span>
-  <span class="vc-avatar vc-avatar--fjord">AK</span>
-  <span class="vc-avatar vc-avatar--sage">JS</span>
-  <span class="vc-avatar vc-avatar--lilac">MR</span>
-  <span class="vc-avatar vc-avatar--more">+4</span>
+<div class="vc-avatar-group" aria-label="Who reviewed the run">
+  <span class="vc-avatar vc-avatar--solid">VP</span>
+  <span class="vc-avatar vc-avatar--more">+2</span>
 </div>
 <!-- /demo -->
 
-<h2>Timeline</h2>
-<p>A vertical rail with hexagon markers, for project phases, careers and audit trails. Done items get a filled cell, the current one a solid merlot cell, and upcoming ones an outline.</p>
+<h2 id="timeline">Timeline</h2>
+<p>A rail with square markers for phases, runs and audit trails: a done step's marker is filled with ink, the current one is rose inside an ink edge, and what is still to come is an outline. The date is a quiet figure before the step's title.</p>
 <!-- demo block -->
-<ol class="vc-timeline" style="max-width:32rem">
-  <li class="vc-timeline__item--done"><span class="vc-timeline__date">Q3 2026</span><p class="vc-timeline__title">Discovery</p><p class="vc-timeline__text">Interviews, data inventory and a shortlist of use cases.</p></li>
-  <li class="vc-timeline__item--done"><span class="vc-timeline__date">Q4 2026</span><p class="vc-timeline__title">Pilot</p><p class="vc-timeline__text">One business unit, real data, weekly reviews with the process owners.</p></li>
-  <li class="vc-timeline__item--current"><span class="vc-timeline__date">Now</span><p class="vc-timeline__title">Rollout</p><p class="vc-timeline__text">Three more units, monitoring and a governance board.</p></li>
-  <li><span class="vc-timeline__date">Next</span><p class="vc-timeline__title">Scale-up</p></li>
+<ol class="vc-timeline" style="max-width:34rem">
+  <li class="vc-timeline__item--done"><span class="vc-timeline__date">3 December 2026</span><p class="vc-timeline__title">Direction</p><p class="vc-timeline__text">Victor chose Exhibit at Stop 1.</p></li>
+  <li class="vc-timeline__item--done"><span class="vc-timeline__date">3 December 2026</span><p class="vc-timeline__title">Build the system</p><p class="vc-timeline__text">Tasks 0 to 11: tokens, components and checks.</p></li>
+  <li class="vc-timeline__item--current"><span class="vc-timeline__date">Now</span><p class="vc-timeline__title">Docs and starters</p><p class="vc-timeline__text">Tasks 12 to 19, this page among them.</p></li>
+  <li><span class="vc-timeline__date">Next</span><p class="vc-timeline__title">Make Vici travel</p></li>
 </ol>
 <!-- /demo -->
 
-<h2>Honeycomb tile</h2>
-<p><code>.vc-tile</code> is a hexagon with centred content, made to sit in a <a href="{{root}}guidelines/hexagon.html#honeycomb-layout">honeycomb layout</a>. Linked tiles invert their colours on hover and focus.</p>
-<p>Without a modifier a tile takes the soft accent colour, which turns deep wine in the dark theme. The pastel families (<code>--merlot</code>, <code>--teal</code>, <code>--apricot</code>, <code>--fjord</code>, <code>--lilac</code> and <code>--honey</code> for topics, <code>--sage</code> and <code>--coral</code> for status) stay light in both themes. <code>--solid</code> and <code>--ghost</code> complete the set.</p>
-<!-- demo center -->
-<ul class="vc-honeycomb" style="--vc-honeycomb-cell: 6rem; --vc-honeycomb-cols: 4">
-  <li class="vc-tile vc-tile--solid"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>AI</li>
-  <li><a class="vc-tile vc-tile--fjord" href="#honeycomb-tile" style="width:100%;height:100%">Linked<small>tile</small></a></li>
-  <li class="vc-tile vc-tile--sage">Sage</li>
-  <li class="vc-tile vc-tile--ghost">Ghost</li>
-</ul>
-<!-- /demo -->
-
-<h2>Code block</h2>
+<h2 id="code-block">Code block</h2>
+<p><code>.vc-code</code> frames a command or a file with a header that names it and a copy button; <code>data-vc-copy</code> copies the element it points at. For a moment the button is named “Copied” or “Copy failed”; for another language, set those names with <code>data-vc-copy-done</code> and <code>data-vc-copy-failed</code>. Inline <code>&lt;code&gt;</code> and <code>&lt;kbd&gt;</code> need no class.</p>
 <!-- demo block -->
 <div class="vc-code">
   <div class="vc-code__header"><span>terminal</span><button type="button" class="vc-icon-button vc-icon-button--sm" data-vc-copy="#code-sample" data-vc-label="Copy command" aria-label="Copy command"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span></button></div>
   <pre><code id="code-sample">node scripts/build.mjs &amp;&amp; npm run check</code></pre>
 </div>
-<p style="margin:0">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search, or use <code>inline code</code> in text.</p>
+<p style="margin:0">Press <kbd>/</kbd> to search the docs, or write <code>inline code</code> in a sentence.</p>
 <!-- /demo -->

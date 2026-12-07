@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Exhibit — the parts of a Vici screen: the claim, the key figures, the
+   exhibit that proves the claim, bars, and the decision bar ("Your turn").
+   One claim per screen, one point per exhibit: the point in the point
+   colour or under the highlighter, everything else grey, a source line
+   under every exhibit (DESIGN.md's One Point Rule, scripts/check-exhibit.mjs).
+   The highlighter itself (mark, .vc-mark) is in the base, so a <mark> in
+   any text draws it too.
+   ========================================================================== */
+
+@layer vici.components {
+  /* ---------- Claim: the screen's action title, one sentence in the serif ----------
+     Its figure goes in <mark>: the words that carry the number get the highlighter. */
+  .vc-claim {
+    max-width: 30ch;
+    margin: 0;
+    color: var(--vc-text);
+    font-family: var(--vc-font-display);
+    font-size: var(--vc-claim-size);
+    font-weight: var(--vc-weight-semibold);
+    line-height: 1.12;
+    letter-spacing: normal;
+    text-wrap: balance;
+  }
+
+  /* ---------- Key figures: a row of .vc-stat, kept apart by hairlines ---------- */
+  .vc-figures {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--vc-space-4);
+  }
+  .vc-figures > * {
+    min-width: 9rem;
+    padding-inline: var(--vc-space-5);
+  }
+  .vc-figures > :first-child { padding-inline-start: 0; }
+  .vc-figures > * + * { border-inline-start: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+  /* On a phone the figures stand two to a row, so a figure that starts a row has no hairline before it and
+     lines up with the claim above it. */
+  @media (max-width: 47.99em) {
+    .vc-figures {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .vc-figures > * { min-width: 0; }
+    .vc-figures > :nth-child(odd) {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+  }
+
+  /* ---------- Exhibit: a numbered caption over an ink rule, the figure, its source ----------
+     An exhibit prints as it looks: its bars, its point row and its highlighter are backgrounds, which a
+     browser drops when a page prints without background graphics, so the exhibit keeps them. */
+  .vc-exhibit,
+  .vc-bars,
+  .vc-figures {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .vc-exhibit {
+    min-width: 0;
+    margin: 0;
+  }
+  .vc-exhibit > figcaption {
+    margin: 0 0 var(--vc-space-4);
+    padding-bottom: var(--vc-space-2);
+    border-bottom: var(--vc-exhibit-rule) solid var(--vc-text);
+    color: var(--vc-text);
+    font-size: var(--vc-font-size-md);
+    font-weight: var(--vc-weight-semibold);
+    /* a caption that wraps on a phone keeps its lines apart */
+    line-height: 1.3;
+  }
+  .vc-exhibit__no {
+    margin-inline-end: 0.4em;
+    color: var(--vc-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .vc-exhibit__source {
+    max-width: 90ch;
+    margin: var(--vc-space-3) 0 0;
+    color: var(--vc-text-subtle);
+    font-size: var(--vc-font-size-xs);
+    line-height: 1.45;
+  }
+  /* In a table, the row that is the point carries the highlighter across its cells */
+  .vc-exhibit tr.is-point > :is(td, th) {
+    background: var(--vc-highlight);
+    color: var(--vc-text);
+  }
+
+  /* ---------- Bars: a bar chart in HTML rows ----------
+     Each row holds its label, the track with its bar (--value from 0 to 100) and the value. The bars are
+     grey; the row that is the point (.is-point) draws its bar and its value in the point colour. The track's
+     hairlines mark the ticks (--vc-bars-ticks intervals, three by default), and .vc-bars__axis under the rows
+     numbers them: one number per tick, --vc-bars-ticks + 1 in all. Notes and numbers stay at 14 px or more,
+     as a projector in a lit room needs. */
+  .vc-bars {
+    display: grid;
+    grid-template-columns: minmax(6rem, 15rem) minmax(4rem, 1fr) auto;
+    gap: var(--vc-space-4);
+    align-items: center;
+  }
+  .vc-bars__row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+  }
+  .vc-bars__label {
+    min-width: 0;
+    font-weight: var(--vc-weight-semibold);
+    line-height: 1.3;
+  }
+  .vc-bars__label > small {
+    display: block;
+    color: var(--vc-text-subtle);
+    font-size: var(--vc-font-size-sm);
+    font-weight: var(--vc-weight-regular);
+    line-height: 1.4;
+  }
+  /* The ticks: a 1 px hairline at the start of each tile, the tiles an interval wide less a pixel's share,
+     so the last tile's hairline lands on the track's last pixel and every tick, the end included, is drawn */
+  .vc-bars__track {
+    position: relative;
+    height: 1.75rem;
+    background: linear-gradient(to right, var(--vc-chart-grid) 0 1px, transparent 1px) 0 0 / calc((100% - 1px) / var(--vc-bars-ticks, 3)) 100% repeat-x;
+  }
+  .vc-bars__bar {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: calc(clamp(0, var(--value, 0), 100) * 1%);
+    background: var(--vc-data-rest);
+  }
+  .vc-bars__value {
+    color: var(--vc-text);
+    font-family: var(--vc-font-display);
+    font-size: var(--vc-font-size-lg);
+    font-weight: var(--vc-weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+    line-height: 1;
+    text-align: end;
+    white-space: nowrap;
+  }
+  .vc-bars__row.is-point .vc-bars__bar { background: var(--vc-data-point); }
+  .vc-bars__row.is-point .vc-bars__value { color: var(--vc-point); }
+
+  /* ---------- Sequence: a timeline in an exhibit ----------
+     The steps of a run in their order, each with its time where the timeline has its date; the step that is the
+     point has its square and its time in the point colour, as the point's bar has. */
+  .vc-exhibit .vc-timeline > li { padding-bottom: var(--vc-space-5); }
+  .vc-exhibit .vc-timeline > li:last-child { padding-bottom: 0; }
+  .vc-exhibit .vc-timeline > li.is-point::after {
+    border-color: var(--vc-data-point);
+    background: var(--vc-data-point);
+  }
+  .vc-exhibit .vc-timeline > li.is-point .vc-timeline__date {
+    color: var(--vc-point);
+    font-weight: var(--vc-weight-semibold);
+  }
+  /* The ticks' numbers under the track, each centred on its hairline: one column per interval and a last one
+     of no width at the track's end; each number starts on its tick's line and moves back half its width */
+  .vc-bars__axis {
+    display: grid;
+    grid-column: 2;
+    grid-template-columns: repeat(var(--vc-bars-ticks, 3), minmax(0, 1fr));
+    grid-auto-columns: 0;
+    margin-top: calc(var(--vc-space-2) - var(--vc-space-4));
+    color: var(--vc-text-subtle);
+    font-size: var(--vc-font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .vc-bars__axis > * {
+    grid-row: 1;
+    justify-self: start;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  .vc-bars__axis:dir(rtl) > * { translate: 50% 0; }
+  /* A phone: the label above its track and value */
+  @media (max-width: 479px) {
+    .vc-bars { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--vc-space-2); }
+    .vc-bars__label { grid-column: 1 / -1; }
+    .vc-bars__axis { grid-column: 1; }
+  }
+
+  /* ---------- Your turn: the decision bar ----------
+     Where the run waits for a person: what to decide in a sentence, the one primary action and its
+     alternatives. Give it role="region" and the name "Your turn" ("Du bist dran"). */
+  .vc-turn {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vc-space-3) var(--vc-space-4);
+    padding: var(--vc-space-4) var(--vc-gutter, clamp(1rem, 4vw, 2.5rem));
+    border-top: var(--vc-exhibit-rule) solid var(--vc-text);
+    background: var(--vc-bg-subtle);
+  }
+  /* the ask in a line of up to 75 characters, so on a projector the bar stays one line high */
+  .vc-turn__text {
+    max-width: 75ch;
+    margin: 0 auto 0 0;
+    color: var(--vc-text-muted);
+  }
+  .vc-turn__title {
+    display: block;
+    color: var(--vc-text);
+    font-family: var(--vc-font-display);
+    font-size: var(--vc-font-size-xl);
+    font-weight: var(--vc-weight-semibold);
+    line-height: 1.2;
+  }
+}

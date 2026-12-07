@@ -18,12 +18,14 @@ const TITLE_OK = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary
 const FOCUSABLE = new Set(['a', 'button', 'input', 'select', 'textarea', 'summary', 'iframe']);
 
 /** Problems with one page against the Writing guideline's checkable rules; empty when it keeps them. */
+/** Classes 2.0 doesn't ship whose look the Writing guideline bans: the check fails a page that still uses one. */
+export const RETIRED_CLASSES = { 'vc-eyebrow': 'an eyebrow', 'vc-bg-aurora': 'the aurora background' };
+
 export function writingProblems(html) {
   const out = [];
   // Tables marked data-doc-banned show the banned patterns on purpose (the Writing page).
   const page = html.replace(/<table\b[^>]*\bdata-doc-banned\b[\s\S]*?<\/table>/g, '');
-  if (/class="[^"]*\bvc-eyebrow\b/.test(page)) out.push('uses an eyebrow (.vc-eyebrow)');
-  if (/class="[^"]*\bvc-bg-aurora\b/.test(page)) out.push('uses the aurora background (.vc-bg-aurora)');
+  for (const [name, what] of Object.entries(RETIRED_CLASSES)) if (new RegExp(`class="[^"]*\\b${name}\\b`).test(page)) out.push(`uses ${what} (.${name})`);
   const hover = [...page.matchAll(/<([a-z][\w-]*)\b[^>]*?\stitle="([^"]*)"/gi)].find((m) => !TITLE_OK.has(m[1].toLowerCase()) && m[2].trim());
   if (hover) out.push(`text on hover only: title "${snippet(hover[2])}" on <${hover[1].toLowerCase()}> (see guidelines/writing.html#short-forms)`);
   const tips = new Map([...page.matchAll(/<([a-z][\w-]*)\b([^>]*\brole="tooltip"[^>]*)>([\s\S]*?)<\/\1>/gi)]

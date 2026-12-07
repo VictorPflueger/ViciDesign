@@ -1,25 +1,32 @@
 #!/usr/bin/env node
 // Vici build — zero dependencies, Node 18+.
 //
-//   node scripts/build.mjs          build everything (dist/, docs pages, exports)
-//   node scripts/build.mjs --check  build in memory and fail if any generated file is stale
+//   node scripts/build.mjs            build everything (dist/, docs pages, exports)
+//   node scripts/build.mjs --check    build in memory and fail if any generated file is stale
+//   node scripts/build.mjs --outputs  build in memory and list every file the build writes, one per line
 //
 // Sources:  src/tokens/tokens.json · src/css/** · src/js/vici.js · src/js/vici-theme.js · src/icons/*.svg
-//           src/docs/** (page partials + layout) · src/brand/** (logo geometry)
+//           src/docs/** (page partials + layout) · src/brand/** (logo geometry) · src/skill/** (the Vici skill)
 // Outputs:  dist/** · index.html + start/ guidelines/ components/ brand/ (docs site)
-//           integrations/** (Streamlit, Power BI, Python, Tailwind) · assets/logo/**
+//           integrations/** (Streamlit, Power BI, Python, Tailwind, the vici plugin for Claude) · assets/logo/**
+//           .claude-plugin/marketplace.json (the plugin's marketplace)
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync, statSync, rmSync, rmdirSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { loadTokens, flatten, resolve } from './lib/tokens.mjs';
+import { loadTokens, flatten, resolve, cssVarName } from './lib/tokens.mjs';
 import { renderDocs } from './lib/docs.mjs';
 import { buildLogos } from './lib/logos.mjs';
+import { ICON, ICON_ATTR_STRING } from './lib/icons.mjs';
+import { designMdProblems } from './lib/design-md.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const CHECK = process.argv.includes('--check');
-const VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
+const PACKAGE = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const VERSION = PACKAGE.version;
+// The docs' published address (package.json's homepage): llms.txt and the agent brief link to the pages under it.
+const DOCS_URL = PACKAGE.homepage;
 const outputs = new Map();
 const emit = (path, content) => outputs.set(path.split(sep).join('/'), content);
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
@@ -29,23 +36,7 @@ const tokens = loadTokens();
 const flat = flatten(tokens);
 const val = (path) => resolve(flat, flat[path].value);
 
-function varName(path) {
-  const p = path.split('.');
-  switch (p[0]) {
-    case 'color': return `--vc-${p[1]}-${p[2]}`;
-    case 'font':
-      if (p[1] === 'family') return `--vc-font-${p[2]}`;
-      if (p[1] === 'weight') return `--vc-weight-${p[2]}`;
-      if (p[1] === 'size') return `--vc-font-size-${p[2]}`;
-      if (p[1] === 'leading') return `--vc-leading-${p[2]}`;
-      if (p[1] === 'tracking') return `--vc-tracking-${p[2]}`;
-      break;
-    case 'easing': return `--vc-ease-${p[1]}`;
-    case 'theme': return `--vc-${p[2]}`;
-    default: return `--vc-${p.join('-')}`;
-  }
-  throw new Error(`No CSS name for token ${path}`);
-}
+const varName = cssVarName;
 
 function cssValue(tok, path) {
   const v = tok.value;
@@ -74,25 +65,18 @@ const svgDataUri = (svg) =>
 
 function themeAssets(theme) {
   const muted = val(`theme.${theme}.text-muted`);
-  const line = val(`theme.${theme}.border-subtle`);
-  const chevron = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${muted}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 10.25 L12 14 L18.5 10.25"/></svg>`;
-  // Honeycomb lattice tile: flat-top hexagons, side 14px → tile 42 × 24.249px.
-  const s = 14;
-  const h = +(s * Math.sqrt(3)).toFixed(3);
-  const w = 3 * s;
-  const hx = (cx, cy) => [0, 60, 120, 180, 240, 300].map((a) => `${+(cx + s * Math.cos((a * Math.PI) / 180)).toFixed(2)},${+(cy + s * Math.sin((a * Math.PI) / 180)).toFixed(2)}`).join(' ');
-  const pattern = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g fill="none" stroke="${line}" stroke-width="1"><polygon points="${hx(0, h / 2)}"/><polygon points="${hx(w, h / 2)}"/><polygon points="${hx(s * 1.5, 0)}"/><polygon points="${hx(s * 1.5, h)}"/></g></svg>`;
+  // The select's chevron is the set's chevron-down, in the theme's muted text colour.
+  const chevron = read('src/icons/chevron-down.svg').replace(/currentColor/g, muted);
   // Other brands' logos as images (LinkedIn's [in] PNG) come in black; the dark theme shows
   // them white, the only other colour their owners allow (see .vc-platform-mark).
   const markFilter = theme === 'dark' ? 'brightness(0) invert(1)' : 'none';
   return [
     `  --vc-select-chevron: ${svgDataUri(chevron)};`,
-    `  --vc-honeycomb-pattern: ${svgDataUri(pattern)};`,
     `  --vc-platform-mark-filter: ${markFilter};`,
-    `  --vc-honeycomb-pattern-size: ${w}px ${h}px;`,
   ];
 }
 
+// 2.0.0 emits no 1.x name: src/tokens/renamed.json says what replaces each, and the migration guide lists them.
 function themeBlock(theme) {
   const lines = [`  color-scheme: ${theme};`];
   for (const [path, tok] of Object.entries(flat)) {
@@ -116,10 +100,9 @@ function tokensCss() {
 ${indent(prim)}
   }
 
-  /* Light theme (default), also inside pastel .vc-tint-* sections, which stay light in both themes */
+  /* Light theme (default) */
   :root,
-  [data-theme='light'],
-  [class*='vc-tint-'] {
+  [data-theme='light'] {
 ${indent(light)}
   }
 
@@ -130,9 +113,13 @@ ${dark.map((l) => '    ' + l).join('\n')}
     }
   }
 
-  /* …or when requested explicitly, on <html> or on any element. The brand footer is always dark. */
+  /* …or when requested explicitly, on <html> or on any element. The brand footer and the band (the
+     header, the bare strip and the guide's header) are always dark: merlot in either theme. */
   [data-theme='dark'],
-  .vc-footer--brand {
+  .vc-footer--brand,
+  .vc-band,
+  .vc-header,
+  .vc-guide > .vc-dialog__header {
 ${indent(dark)}
   }
 
@@ -165,7 +152,7 @@ const icons = readdirSync(ICON_DIR)
 function iconsCss() {
   const vars = icons.map(({ name, svg }) => `    --vc-svg-${name}: ${svgDataUri(svg.replace(/currentColor/g, 'black'))};`);
   const classes = icons.map(({ name }) => `  .vc-icon--${name} { --_icon: var(--vc-svg-${name}); }`);
-  return `/* Icons — ${icons.length} glyphs from src/icons, drawn on a 24px grid with 1.75px strokes.
+  return `/* Icons — ${icons.length} glyphs from src/icons, ruled on a ${ICON.size} px grid: one ${ICON.stroke} stroke, flat ends, mitred corners.
    Usage: <span class="vc-icon vc-icon--search" aria-hidden="true"></span>  (colour = currentColor) */
 @layer vici.components {
   :root {
@@ -193,7 +180,7 @@ ${classes.join('\n')}
 function iconSprite() {
   const symbols = icons.map(({ name, svg }) => {
     const inner = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').trim();
-    return `  <symbol id="vc-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${inner.replace(/\s*\n\s*/g, '')}</symbol>`;
+    return `  <symbol id="vc-${name}" ${ICON_ATTR_STRING}>${inner.replace(/\s*\n\s*/g, '')}</symbol>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${symbols.join('\n')}\n</svg>\n`;
 }
@@ -207,9 +194,11 @@ const CSS_ORDER = [
   'src/css/components/forms.css',
   'src/css/components/content.css',
   'src/css/components/navigation.css',
+  'src/css/components/band.css',
   'src/css/components/feedback.css',
   'src/css/components/overlays.css',
   'src/css/components/data.css',
+  'src/css/components/exhibit.css',
   'src/css/components/framework.css',
   'src/css/components/ring.css',
   'src/css/components/dropzone.css',
@@ -230,8 +219,8 @@ function minifyCss(css) {
 function bundleCss() {
   const banner = `/*!
  * Vici Design System v${VERSION} — https://github.com/VictorPflueger/ViciDesign
- * Hexagons instead of circles · merlot #250010 with pastel families · light and dark themes.
- * Fonts: Bricolage Grotesque, Inter, JetBrains Mono (SIL OFL 1.1, self-hosted in assets/fonts).
+ * The Exhibit world: white paper, merlot #250010 as ink and band, the goal node's rose as the one highlighter, square corners and hairline rules · light and dark themes.
+ * Fonts: Source Serif 4, Source Sans 3, Source Code Pro (SIL OFL 1.1, self-hosted in assets/fonts).
  */
 @layer vici.tokens, vici.base, vici.layout, vici.components, vici.utilities;
 `;
@@ -253,21 +242,30 @@ const palette = () => {
 
 function streamlit(name) {
   const t = theme(name);
+  const series = [1, 2, 3, 4, 5, 6].map((i) => `"${t[`data-${i}`]}"`).join(', ');
   return `# Vici theme for Streamlit (${name}) — generated by scripts/build.mjs from src/tokens/tokens.json.
-# Copy this file to .streamlit/config.toml in your app.
+# Copy this file to .streamlit/config.toml in your app. Streamlit's own sans-serif, serif and monospace
+# faces are Source Sans, Source Serif and Source Code, Vici's families; corners are square, as in Vici.
 [theme]
 base = "${name}"
 primaryColor = "${t.accent}"
 backgroundColor = "${t.bg}"
-secondaryBackgroundColor = "${name === 'light' ? t['bg-subtle'] : t.surface}"
+secondaryBackgroundColor = "${t['bg-subtle']}"
 textColor = "${t.text}"
-font = "sans serif"
+linkColor = "${t['text-link']}"
+borderColor = "${t.border}"
+showWidgetBorder = true
+baseRadius = "none"
+font = "sans-serif"
+headingFont = "serif"
+codeFont = "monospace"
+chartCategoricalColors = [${series}]
 `;
 }
 
 // Vici's globe icon as a self-contained data URI in one colour, for places without Vici's CSS.
 function globeDataUri(color) {
-  const svg = read('src/icons/globe-hex.svg').replace(/currentColor/g, color).replace(/\s+/g, ' ').trim();
+  const svg = read('src/icons/globe.svg').replace(/currentColor/g, color).replace(/\s+/g, ' ').trim();
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
@@ -277,8 +275,8 @@ function streamlitByline() {
   const L = theme('light');
   const D = theme('dark');
   const P = JSON.parse(read('src/brand/profile.json'));
-  return `"""Vici byline for Streamlit: "Built by", Victor Pflüger's portrait in a hexagon, his name and
-LinkedIn's [in] logo as one link to his LinkedIn profile, then a globe linking to his website.
+  return `"""Vici byline for Streamlit: "Built by", Victor Pflüger's portrait, his name and LinkedIn's [in]
+logo as one link to his LinkedIn profile, then a globe linking to his website.
 
     import streamlit as st
     from vici_byline import vici_byline
@@ -296,30 +294,29 @@ from html import escape
 VICI = "https://cdn.jsdelivr.net/gh/VictorPflueger/ViciDesign@v${VERSION}"
 LINKEDIN = "${P.linkedin}"
 WEBSITE = "${P.website}"
-GLOBE = "${globeDataUri(L['accent-text'])}"
-GLOBE_DARK = "${globeDataUri(D['accent-text'])}"
-HEXAGON = "polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)"
+GLOBE = "${globeDataUri(L.text)}"
+GLOBE_DARK = "${globeDataUri(D.text)}"
 HIDDEN = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"
 
 
 def vici_byline(dark: bool = False, label: str = "Built by") -> str:
     """HTML for st.markdown(..., unsafe_allow_html=True). dark=True for a dark Streamlit theme."""
-    ink, muted, accent = ("${D.text}", "${D['text-muted']}", "${D['accent-text']}") if dark else ("${L.text}", "${L['text-muted']}", "${L['accent-text']}")
+    ink, muted = ("${D.text}", "${D['text-muted']}") if dark else ("${L.text}", "${L['text-muted']}")
     logo = "linkedin-white.png" if dark else "linkedin.png"
     return (
         f'<p style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;'
         f'font-size:14px;line-height:1.3;color:{muted}">'
         f"<span>{escape(label)}</span>"
         f'<a href="{LINKEDIN}" rel="author" style="display:inline-flex;align-items:center;gap:8px;'
-        f'color:{ink};font-weight:600;text-decoration:none">'
-        f'<img src="{VICI}/assets/brand/portrait-96.jpg" alt="" width="28" height="24" '
-        f'style="width:28px;height:24px;object-fit:cover;clip-path:{HEXAGON}">'
+        f'min-height:40px;color:{ink};font-weight:600;text-decoration:none">'
+        f'<img src="{VICI}/assets/brand/portrait-96.jpg" alt="" width="24" height="24" '
+        f'style="width:24px;height:24px;object-fit:cover">'
         "<span>Victor Pflüger</span>"
         f'<img src="{VICI}/assets/marks/{logo}" alt="" height="21" style="height:21px;width:auto;margin-left:4px">'
         f'<span style="{HIDDEN}"> on LinkedIn</span>'
         "</a>"
         f'<a href="{WEBSITE}" rel="author" aria-label="Victor Pflüger&#39;s website" title="Website" '
-        f'style="display:inline-grid;place-items:center;min-width:24px;min-height:24px;color:{accent}">'
+        f'style="display:inline-grid;place-items:center;min-width:40px;min-height:40px;color:{ink}">'
         f'<img src="{GLOBE_DARK if dark else GLOBE}" alt="" width="20" height="20">'
         "</a></p>"
     )
@@ -328,7 +325,7 @@ def vici_byline(dark: bool = False, label: str = "Built by") -> str:
 
 function powerbi(name) {
   const t = theme(name);
-  const data = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => t[`data-${i}`]);
+  const data = [1, 2, 3, 4, 5, 6].map((i) => t[`data-${i}`]);
   const font = 'Segoe UI';
   return JSON.stringify(
     {
@@ -340,16 +337,20 @@ function powerbi(name) {
       background: t.surface,
       backgroundLight: t['bg-subtle'],
       backgroundNeutral: t.border,
-      tableAccent: name === 'light' ? val('color.merlot.700') : t.accent,
+      tableAccent: t.text,
       good: t['success-solid'],
       neutral: t['warning-solid'],
       bad: t['danger-solid'],
       maximum: t['seq-7'],
       center: t['seq-4'],
       minimum: t['seq-1'],
-      null: t['data-7'],
+      null: t['data-rest'],
       hyperlink: t['text-link'],
       visitedHyperlink: t['accent-text'],
+      // Exhibits are grey with one point (D6): bar and column charts start grey; mark the point's bar with
+      // the point colour under Format > Columns > Colors. Several series take the six dataColors.
+      visualStyles: Object.fromEntries(['barChart', 'clusteredBarChart', 'columnChart', 'clusteredColumnChart']
+        .map((v) => [v, { '*': { dataPoint: [{ defaultColor: { solid: { color: t['data-rest'] } } }] } }])),
       textClasses: {
         callout: { fontSize: 28, fontFace: `${font} Semibold`, color: t.text },
         title: { fontSize: 12, fontFace: `${font} Semibold`, color: t.text },
@@ -370,10 +371,16 @@ function pythonModule() {
   const cat = (t) => pick(t, ['data-1', 'data-2', 'data-3', 'data-4', 'data-5', 'data-6']);
   const seq = (t) => pick(t, ['seq-1', 'seq-2', 'seq-3', 'seq-4', 'seq-5', 'seq-6', 'seq-7']);
   const div = (t) => pick(t, ['div-1', 'div-2', 'div-3', 'div-4', 'div-5', 'div-6', 'div-7']);
+  const textFace = val('font.family.text').filter((f) => !/^(ui-|system-ui$)/.test(f)); // CSS-only names mean nothing to matplotlib
   return `"""Vici palette for Python charts — generated by scripts/build.mjs, do not edit.
 
-    from vici_palette import CATEGORICAL, use_matplotlib, plotly_template
-    use_matplotlib()                      # light theme defaults for matplotlib
+A chart is grey with one point: everything in REST, the one figure that matters in POINT. The six
+CATEGORICAL series are for a chart that compares categories; beyond six, use a table.
+
+    from vici_palette import POINT, REST, colors, use_matplotlib, plotly_template
+    use_matplotlib()                                         # grey bars and lines, Source Sans 3
+    plt.bar(names, values, color=colors(len(values), point=2))   # the third bar is the point
+    plt.plot(x, focus, color=POINT)                          # the line that matters
     fig.update_layout(template=plotly_template("dark"))
 """
 
@@ -385,6 +392,10 @@ LIGHT = ${fmt(L)}
 
 DARK = ${fmt(D)}
 
+POINT = "${L['data-point']}"
+POINT_DARK = "${D['data-point']}"
+REST = "${L['data-rest']}"
+REST_DARK = "${D['data-rest']}"
 CATEGORICAL = ${JSON.stringify(cat(L))}
 CATEGORICAL_DARK = ${JSON.stringify(cat(D))}
 SEQUENTIAL = ${JSON.stringify(seq(L))}
@@ -392,7 +403,8 @@ SEQUENTIAL_DARK = ${JSON.stringify(seq(D))}
 DIVERGING = ${JSON.stringify(div(L))}
 DIVERGING_DARK = ${JSON.stringify(div(D))}
 
-FONT_FAMILY = ["Inter", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"]
+FONT_FAMILY = ${JSON.stringify(textFace)}
+MARKER = "s"  # points are squares, as everything in Vici
 
 
 def theme(name="light"):
@@ -402,53 +414,77 @@ def theme(name="light"):
     return LIGHT if name == "light" else DARK
 
 
-def use_matplotlib(name="light"):
-    """Apply Vici colours and typography to matplotlib's rcParams."""
+def cycle(name="light", categorical=False):
+    """The colours charts take in turn: the rest grey alone, or the six series for categories."""
+    theme(name)
+    if categorical:
+        return list(CATEGORICAL if name == "light" else CATEGORICAL_DARK)
+    return [REST if name == "light" else REST_DARK]
+
+
+def colors(n, point=None, name="light"):
+    """n colours for n bars or points: all grey, and the one at index point in the point colour."""
+    theme(name)
+    rest, mark = (REST, POINT) if name == "light" else (REST_DARK, POINT_DARK)
+    return [mark if i == point else rest for i in range(n)]
+
+
+def use_matplotlib(name="light", categorical=False):
+    """Apply Vici's colours and type to matplotlib's rcParams: grey with one point by default."""
     import matplotlib as mpl
     from cycler import cycler
 
     t = theme(name)
-    series = CATEGORICAL if name == "light" else CATEGORICAL_DARK
     mpl.rcParams.update({
-        "axes.prop_cycle": cycler(color=series),
+        "axes.prop_cycle": cycler(color=cycle(name, categorical)),
         "figure.facecolor": t["surface"],
         "axes.facecolor": t["surface"],
         "savefig.facecolor": t["surface"],
-        "axes.edgecolor": t["chart-grid"],
+        "axes.edgecolor": t["chart-axis"],
         "axes.labelcolor": t["text-muted"],
         "axes.titlecolor": t["text"],
+        "axes.titleweight": "semibold",
         "axes.grid": True,
+        "axes.grid.axis": "y",
+        "axes.axisbelow": True,
         "grid.color": t["chart-grid"],
-        "grid.linewidth": 0.8,
+        "grid.linewidth": 0.6,
         "axes.spines.top": False,
         "axes.spines.right": False,
+        "axes.spines.left": False,
         "xtick.color": t["chart-axis"],
         "ytick.color": t["chart-axis"],
+        "ytick.left": False,
         "text.color": t["text"],
         "font.family": "sans-serif",
         "font.sans-serif": FONT_FAMILY,
         "lines.linewidth": 2,
-        "lines.marker": "h",
+        "lines.marker": "None",
         "lines.markersize": 5,
-        "scatter.marker": "h",
+        "scatter.marker": MARKER,
+        "patch.linewidth": 0,
     })
 
 
-def plotly_template(name="light"):
-    """Return a plotly layout template using the Vici palette."""
+def plotly_template(name="light", categorical=False):
+    """Return a plotly layout template in Vici's colours: grey with one point by default."""
     import plotly.graph_objects as go
 
     t = theme(name)
-    return go.layout.Template(layout=dict(
-        colorway=CATEGORICAL if name == "light" else CATEGORICAL_DARK,
-        font=dict(family=", ".join(FONT_FAMILY), color=t["text"]),
-        paper_bgcolor=t["surface"],
-        plot_bgcolor=t["surface"],
-        xaxis=dict(gridcolor=t["chart-grid"], linecolor=t["chart-grid"], tickfont=dict(color=t["chart-axis"])),
-        yaxis=dict(gridcolor=t["chart-grid"], linecolor=t["chart-grid"], tickfont=dict(color=t["chart-axis"])),
-        colorscale=dict(sequential=SEQUENTIAL if name == "light" else SEQUENTIAL_DARK,
-                        diverging=DIVERGING if name == "light" else DIVERGING_DARK),
-    ))
+    axis = dict(gridcolor=t["chart-grid"], linecolor=t["chart-axis"], tickfont=dict(color=t["chart-axis"]), zeroline=False)
+    return go.layout.Template(
+        layout=dict(
+            colorway=cycle(name, categorical),
+            font=dict(family=", ".join(FONT_FAMILY), color=t["text"]),
+            paper_bgcolor=t["surface"],
+            plot_bgcolor=t["surface"],
+            xaxis=dict(axis, showgrid=False),
+            yaxis=dict(axis, showline=False),
+            colorscale=dict(sequential=SEQUENTIAL if name == "light" else SEQUENTIAL_DARK,
+                            diverging=DIVERGING if name == "light" else DIVERGING_DARK),
+        ),
+        data=dict(scatter=[go.Scatter(marker=dict(symbol="square"))]),
+    )
 `;
 }
 
@@ -457,8 +493,13 @@ function tailwindTheme() {
   for (const [fam, steps] of Object.entries(palette())) {
     for (const [step, hex] of Object.entries(steps)) lines.push(`  --color-${fam}-${step}: ${hex};`);
   }
+  // The Exhibit world's roles, in the light theme: text-ink on bg-paper, the band, the point and the rest of a
+  // chart, the highlighter, the goal node's marker, links and hairline rules.
+  const L = theme('light');
+  const roles = [['ink', 'text'], ['paper', 'bg'], ['band', 'band'], ['point', 'data-point'], ['rest', 'data-rest'], ['highlight', 'highlight'], ['marker', 'marker'], ['link', 'text-link'], ['rule', 'border']];
+  for (const [name, role] of roles) lines.push(`  --color-${name}: ${L[role]};`);
   const fam = (k) => cssValue(flat[`font.family.${k}`], `font.family.${k}`);
-  lines.push(`  --font-display: ${fam('display')};`, `  --font-sans: ${fam('text')};`, `  --font-mono: ${fam('mono')};`);
+  lines.push(`  --font-display: ${fam('display')};`, `  --font-serif: ${fam('display')};`, `  --font-sans: ${fam('text')};`, `  --font-mono: ${fam('mono')};`);
   for (const p of Object.keys(flat).filter((x) => x.startsWith('radius.'))) lines.push(`  --radius-${p.split('.')[1]}: ${val(p)};`);
   for (const p of Object.keys(flat).filter((x) => x.startsWith('easing.'))) lines.push(`  --ease-${p.split('.')[1]}: cubic-bezier(${val(p).join(', ')});`);
   for (const p of Object.keys(flat).filter((x) => x.startsWith('breakpoint.'))) lines.push(`  --breakpoint-${p.split('.')[1]}: ${val(p)};`);
@@ -466,7 +507,8 @@ function tailwindTheme() {
   return `/* Vici tokens as a Tailwind CSS v4 theme — generated by scripts/build.mjs.
    @import "tailwindcss";
    @import "./vici-theme.css";
-   Then: bg-merlot-950 text-neutral-50 font-display rounded-md … (load the fonts via dist/vici.css or assets/fonts). */
+   Then: bg-paper text-ink font-serif border-rule bg-highlight text-point … (load the fonts via dist/vici.css or
+   assets/fonts). Every radius is 0, as in Vici. */
 @theme {
 ${lines.join('\n')}
 }
@@ -507,7 +549,15 @@ emit('integrations/python/vici_palette.py', pythonModule());
 emit('integrations/tailwind/vici-theme.css', tailwindTheme());
 
 for (const [path, content] of buildLogos({ root: ROOT })) emit(path, content);
-for (const [path, content] of renderDocs({ root: ROOT, version: VERSION, tokens, flat, icons, stats: { minCss: Buffer.byteLength(minCss), gzCss: gzipSync(minCss, { level: 9 }).length } })) emit(path, content);
+const dist = [...outputs.keys()].filter((p) => p.startsWith('dist/'));
+for (const [path, content] of renderDocs({ root: ROOT, version: VERSION, docsUrl: DOCS_URL, tokens, flat, icons, css, dist, generated: (path) => outputs.get(path), stats: { minCss: Buffer.byteLength(minCss), gzCss: gzipSync(minCss, { level: 9 }).length } })) emit(path, content);
+
+// ------------------------------------------------------------ outputs list
+// Checks that must tell sources from generated files (check-profile) read this list; nothing is written.
+if (process.argv.includes('--outputs')) {
+  console.log([...outputs.keys()].sort().join('\n'));
+  process.exit(0);
+}
 
 // ------------------------------------------------------------ write / check
 const GENERATED_HTML_MARKER = '<meta name="generator" content="vici-build">';
@@ -526,14 +576,17 @@ function generatedHtmlOnDisk() {
   return found;
 }
 
-// Everything in assets/logo/ is generated, so a file there without a source is left over.
-function logoFilesOnDisk(dir = 'assets/logo') {
+// Everything in these folders is generated (the logo files, and the vici plugin with its marketplace), so a file
+// there without a source is left over.
+const GENERATED_DIRS = ['assets/logo', 'integrations/claude', '.claude-plugin'];
+function filesOnDisk(dir) {
   if (!existsSync(join(ROOT, dir))) return [];
   return readdirSync(join(ROOT, dir)).flatMap((entry) => {
     const rel = `${dir}/${entry}`;
-    return statSync(join(ROOT, rel)).isDirectory() ? logoFilesOnDisk(rel) : [rel];
+    return statSync(join(ROOT, rel)).isDirectory() ? filesOnDisk(rel) : [rel];
   });
 }
+const generatedDirFiles = () => GENERATED_DIRS.flatMap((dir) => filesOnDisk(dir));
 
 if (CHECK) {
   const stale = [];
@@ -545,27 +598,31 @@ if (CHECK) {
     if (!disk.equals(fresh)) stale.push(`changed  ${path}`);
   }
   for (const path of generatedHtmlOnDisk()) if (!outputs.has(path)) stale.push(`orphan   ${path}`);
-  for (const path of logoFilesOnDisk()) if (!outputs.has(path)) stale.push(`orphan   ${path}`);
-  if (stale.length) {
-    console.error(stale.join('\n'));
-    console.error(`\n${stale.length} generated file(s) out of date — run: node scripts/build.mjs`);
+  for (const path of generatedDirFiles()) if (!outputs.has(path)) stale.push(`orphan   ${path}`);
+  // DESIGN.md is written by Impeccable's documenter, not by this build; its colours must still be the tokens'.
+  const designPath = join(ROOT, 'DESIGN.md');
+  const drift = designMdProblems(existsSync(designPath) ? readFileSync(designPath, 'utf8') : null, theme('light'));
+  if (stale.length || drift.length) {
+    if (stale.length) console.error(stale.join('\n'));
+    if (stale.length) console.error(`\n${stale.length} generated file(s) out of date — run: node scripts/build.mjs`);
+    if (drift.length) console.error(`${drift.join('\n')}\nDESIGN.md drifts from src/tokens/tokens.json: correct its frontmatter colours, or let Impeccable's documenter refresh it.`);
     process.exit(1);
   }
-  console.log(`${outputs.size} generated files match their sources.`);
+  console.log(`${outputs.size} generated files match their sources; DESIGN.md's colours match the tokens.`);
   console.log('BUILD UP TO DATE');
 } else {
-  // remove logo files whose source is gone, then any folders that left empty
-  for (const path of logoFilesOnDisk()) {
+  // remove generated files whose source is gone, then any folders that left empty
+  for (const path of generatedDirFiles()) {
     if (outputs.has(path)) continue;
     rmSync(join(ROOT, path));
-    console.log(`Removed ${path}: no source draws it any more.`);
+    console.log(`Removed ${path}: no source writes it any more.`);
   }
-  const pruneEmpty = (dir) => {
+  const pruneEmpty = (dir, top) => {
     const abs = join(ROOT, dir);
-    for (const entry of readdirSync(abs)) if (statSync(join(abs, entry)).isDirectory()) pruneEmpty(`${dir}/${entry}`);
-    if (dir !== 'assets/logo' && readdirSync(abs).length === 0) rmdirSync(abs);
+    for (const entry of readdirSync(abs)) if (statSync(join(abs, entry)).isDirectory()) pruneEmpty(`${dir}/${entry}`, top);
+    if (dir !== top && readdirSync(abs).length === 0) rmdirSync(abs);
   };
-  if (existsSync(join(ROOT, 'assets/logo'))) pruneEmpty('assets/logo');
+  for (const dir of GENERATED_DIRS) if (existsSync(join(ROOT, dir))) pruneEmpty(dir, dir);
   for (const [path, content] of outputs) {
     const abs = join(ROOT, path);
     mkdirSync(dirname(abs), { recursive: true });
