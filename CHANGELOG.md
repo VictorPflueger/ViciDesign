@@ -5,6 +5,15 @@ breaking changes to class names or token names bump the major version.
 
 ## Unreleased
 
+### Rules from the prototypes' reviews
+
+- From Sovereignty Assessment 2.2.0: a key figure's name means one thing to a stranger (How it works guide, Key
+  figures; prototype brief item 5). 2.1.0's rule that a key figure never contradicts the screen wasn't enough: a
+  second review read "Weakest critical link: level 4 of 4" beside a block at 0 as a contradiction, because
+  "critical" reads as "at risk". A figure now names the part it covers in words without an everyday second
+  meaning, "Weakest essential block", and names those parts on its tile, "all 5 essential blocks at level 4". No
+  check: whether a word has a second meaning takes reading.
+
 ### Changed
 
 - Nothing moves on by itself (How it works guide, Presenting step by step; prototype brief item 5; the vici
