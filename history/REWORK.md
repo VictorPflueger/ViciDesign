@@ -477,16 +477,40 @@ The structural trunk test (gate G23) fails on every page type for search, and at
 
 | Page | Replaces | Design Health Score | Audit Health Score | Jobs verdict | Heuristics score |
 |---|---|---|---|---|---|
+| Home (`index.html`) | Home (`index.html`) | 29/40 | 16/20 | NOT DONE (7/10) | 8/10 |
+| Getting started (`start/getting-started.html`) | Getting started (`start/getting-started.html`) | 29/40 | 16/20 | NOT DONE (7/10) | 7/10 |
+| Actions (`components/actions.html`) | Actions (`components/actions.html`) | 28/40 | 16/20 | — | — |
+| App starter (`starters/app.html`) | App starter (`starters/app.html`) | 25/40 | 17/20 | — | — |
+
+Round 1, measured on 7 December 2026 on `d3427a4` (the build of `rework/ground-up` after Task 22), cold, by the same methods as Phase 1: Impeccable's `critique` with Assessment A by a sub-agent per page (the rubric, Playwright at 1280, 375 and 320 px, light and dark, every control clicked) and Assessment B by a separate sub-agent with Impeccable's detector (CLI on the built file, and the page's `file://` URL at 1280 × 800 and 390 × 844, each finding verified in context); Impeccable's `audit` by that second sub-agent from its own Playwright probe, `npm run check` and the verified detector findings; ux-design:steve-jobs-design-review and ux-design:ux-heuristics, with the trunk test on every page type, by a third sub-agent that also followed Getting started word for word in an empty folder (the page opened offline, signed, with its guide). No local server may run in this sandbox, so every page was opened from disk. The reports are in `rework/phase7/` (this folder's `rework/`). Findings: home P1 1, P2 6, P3 12; Getting started P1 1, P2 9, P3 12; Actions P1 1, P2 14, P3 9; app starter P1 3, P2 14, P3 10. No P0. Every Design Health Score beats its baseline; the Jobs verdicts fall short on two rows each (three steps or fewer to core value; proud to sign, because a cold agent has no way in from either page).
 
 ### Phase 7 heuristic findings
 
 | Issue | Heuristic | Severity | Status |
 |---|---|---|---|
+| A cold agent can't follow Getting started: Copy is a button, a cloned starter links `../dist/`, and the command that rewrites it is only in `llms.txt` | Help and documentation | 3 | open |
+| `llms.txt` is linked only from the changelog | Recognition rather than recall | 3 | open |
+| A working page needs a clipboard and an editor, then git and a terminal (5–6 actions) | Flexibility and efficiency | 2 | open |
+| Getting started's steps point down the page instead of being complete in place | Recognition rather than recall | 2 | open |
+| The home page's phone menu holds four tiles, and no menu leads to the changelog | Consistency and standards | 2 | open |
+| On this page marks Get Vici as current while the reader is on the steps | Visibility of system status | 1 | open |
+| The git clone line is cut off at 1280 px | Aesthetic and minimalist design | 1 | open |
+| The home claim's "signed" is ambiguous | Match with the real world | 1 | open |
+| Exhibit 2's Blocks column reads as an inventory | Aesthetic and minimalist design | 1 | open |
+| Copy's confirmation is visual only, with no live region | Visibility of system status | 1 | open |
+| On a phone the app starter's tracker shows a cut word | Visibility of system status | 1 | open |
 
 ### Phase 7 trunk test
 
 | Page type | 1280 px | 375 px |
 |---|---|---|
+| Home (`index.html`) | pass | pass |
+| A docs page in each section (`start/getting-started.html`, `guidelines/layout.html`, `components/exhibits.html`, `brand/logo.html`) | pass | pass |
+| The A–Z index (`components/classes.html`) | pass | pass |
+| The changelog (`changelog.html`) | pass | pass (weak: only its version headings as local options, and no menu leads to it) |
+| The 404 page (`404.html`) | pass | pass |
+| A prototype screen (`starters/app.html`) | pass (search not applicable to one screen) | pass (search not applicable) |
+| A website (`starters/landing.html`) | pass (search not applicable to one page) | pass (search not applicable) |
 
 ## Direction
 
