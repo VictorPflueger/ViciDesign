@@ -13,7 +13,7 @@ import { join, dirname, posix } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { ROOT, read, sitePages, redirectPages, listFiles } from './lib/files.mjs';
-import { writingProblems, BANNED } from './lib/writing.mjs';
+import { writingProblems, BANNED, RETIRED_CLASSES } from './lib/writing.mjs';
 import { classPlaces } from './lib/search.mjs';
 import { markdownHtml } from './lib/markdown.mjs';
 import { PLUGIN_DIR, SKILL_DIR, VERBATIM, pluginProblems, markdownLinkProblems, markdownIds, placeholderProblems } from './lib/skill.mjs';
@@ -418,7 +418,8 @@ function agentTextProblems(f, text, { ids = idsOf, exists = (rel) => existsSync(
   }
   for (const c of new Set([...text.matchAll(/(?<![\w-])vc-[a-z0-9]+(?:(?:--|-|__)[a-z0-9]+)*/g)].map((m) => m[0]))) {
     // A hook (HOOKS) is a class Vici reads without styling it: real, though dist/vici.css doesn't define it.
-    if (!classSet.has(c) && !STORAGE_KEYS.has(c) && !HOOKS.has(c)) out.push(`${f} names ${c}, which dist/vici.css doesn't define`);
+    // A retired class the writing check refuses (RETIRED_CLASSES) is named to say so.
+    if (!classSet.has(c) && !STORAGE_KEYS.has(c) && !HOOKS.has(c) && !(c in RETIRED_CLASSES)) out.push(`${f} names ${c}, which dist/vici.css doesn't define`);
   }
   // A knob is a property the stylesheet reads without declaring it (--vc-gutter), so a page sets it; a family written
   // with a placeholder (--vc-svg-<name>, --vc-leading-*) names the properties that start with it, at least one.
