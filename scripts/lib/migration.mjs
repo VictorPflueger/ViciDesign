@@ -55,10 +55,14 @@ export function shippedNames(css) {
   };
 }
 
-/** The vc- classes in a page's class attributes, written in double or single quotes. */
+/**
+ * The vc- classes in a page's class attributes, written in double or single quotes. Only whole names count: a token
+ * that a script's template builds (`vc-icon--${icon}`, 'vc-tag--' + status) holds a character no class name has and is
+ * left out, as is any name a script puts together while it runs.
+ */
 export function classTokens(html) {
   const out = new Set();
-  for (const m of html.matchAll(/(?<![\w-])class\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) for (const c of (m[1] ?? m[2]).split(/\s+/)) if (c.startsWith('vc-')) out.add(c);
+  for (const m of html.matchAll(/(?<![\w-])class\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) for (const c of (m[1] ?? m[2]).split(/\s+/)) if (/^vc-[\w-]+$/.test(c)) out.add(c);
   return out;
 }
 

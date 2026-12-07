@@ -1,7 +1,8 @@
 // Part of npm run check:render. Drives the How it works guide in a starter: auto-open, focus, chapter changes, Escape, reopen,
 // reload, ?guide=0 and ?guide=present, and the phone layout. Prints GUIDE BEHAVIOUR OK. It reads the guide's own words
 // (data-vc-guide-count, data-vc-guide-done and the chapters' data-vc-nav), so a guide in any language passes; a page
-// without a guide fails in one line. --self-test proves both first.
+// without a guide fails in one line. An error in the browser's console on any tab it opens (the first, ?guide=0,
+// ?guide=present, the phone and the dark theme) fails it too. --self-test proves all three first.
 // A prototype served over http, whose modules do not run from a file, passes its address instead:
 //   node scripts/check-guide-render.mjs http://localhost:8000/ [shots folder]
 import { createRequire } from 'node:module';
@@ -34,8 +35,10 @@ const withGuide = (value) => { const u = new URL(url); u.searchParams.set('guide
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-const p = await ctx.newPage();
-const errs = []; p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+// Every tab the test opens listens to the console, each error named by the tab it came from.
+const errs = [];
+const watch = (tab, label) => { tab.on('pageerror', (e) => errs.push(`${label}: ${e}`)); tab.on('console', (m) => { if (m.type() === 'error') errs.push(`${label}: ${m.text()}`); }); return tab; };
+const p = watch(await ctx.newPage(), 'the first tab');
 await p.goto(url); await p.waitForTimeout(300);
 // The guide's own words, as vici.js reads them: the count, the last chapter's button and the How it works chapter's
 // name in the rail, so a guide in any language passes.
@@ -96,12 +99,12 @@ ok(focusAfter, 'focus did not return to the header button');
 await p.reload(); await p.waitForTimeout(300);
 s = await state();
 ok(!s.open, 'opens again after a reload in the same tab');
-const p2 = await ctx.newPage(); await p2.goto(withGuide('0')); await p2.waitForTimeout(300);
+const p2 = watch(await ctx.newPage(), '?guide=0'); await p2.goto(withGuide('0')); await p2.waitForTimeout(300);
 ok(!(await p2.evaluate(() => document.querySelector('dialog.vc-guide').open)), '?guide=0 did not keep it closed');
-const p3 = await ctx.newPage(); await p3.goto(withGuide('present')); await p3.waitForTimeout(300);
+const p3 = watch(await ctx.newPage(), '?guide=present'); await p3.goto(withGuide('present')); await p3.waitForTimeout(300);
 ok(await p3.evaluate(() => { const d = document.querySelector('dialog.vc-guide'); return d.open && ![...d.querySelectorAll('.vc-guide__chapter')].find((c) => c.dataset.vcChapter === 'present').hidden; }), '?guide=present did not open at the presenting chapter');
 const phone = await browser.newContext({ viewport: { width: 375, height: 760 } });
-const p4 = await phone.newPage(); await p4.goto(url); await p4.waitForTimeout(300);
+const p4 = watch(await phone.newPage(), 'the phone (375 × 760)'); await p4.goto(url); await p4.waitForTimeout(300);
 // Measure once the dialog has finished its 340 ms opening animation, which scales it up from 97 %;
 // measured mid-animation, it came out half a pixel narrow about one run in four.
 await p4.evaluate(() => Promise.all(document.querySelector('dialog.vc-guide').getAnimations().map((a) => a.finished)));
@@ -109,7 +112,7 @@ const box = await p4.evaluate(() => { const r = document.querySelector('dialog.v
 ok(box[0] >= 374 && box[1] >= 759, `not full screen at 375 px: ${box}`);
 if (shots) { await p4.screenshot({ path: join(shots, page.replace(/\W+/g, '_') + '-guide-375.png') }); }
 const dark = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' });
-const p5 = await dark.newPage(); await p5.goto(withGuide('present')); await p5.waitForTimeout(300);
+const p5 = watch(await dark.newPage(), 'the dark theme'); await p5.goto(withGuide('present')); await p5.waitForTimeout(300);
 if (shots) await p5.screenshot({ path: join(shots, page.replace(/\W+/g, '_') + '-guide-present-dark.png') });
 ok(!errs.length, `console errors: ${errs.join(' | ')}`);
 await Promise.all([ctx, phone, dark].map((c) => c.close()));
@@ -118,8 +121,8 @@ return fails;
 
 // --self-test: the test reads the guide's own words, so a guide in another language passes, and a page with no guide,
 // or a guide without one of the parts it drives, fails in a line. It drives the app starter in German (its count, its
-// last button and a chapter's name in the rail changed), the same starter without its guide and one without the
-// guide's count, from copies that load the starter's files.
+// last button and a chapter's name in the rail changed), the same starter without its guide, one without the guide's
+// count and one that logs an error on a phone only, from copies that load the starter's files.
 if (args[0] === '--self-test') {
   const dir = mkdtempSync(join(tmpdir(), 'vici-guide-'));
   const base = read('starters/app.html').replace('<head>', `<head><base href="${pathToFileURL(join(ROOT, 'starters'))}/">`);
@@ -127,9 +130,12 @@ if (args[0] === '--self-test') {
     .replace('data-vc-guide-done="Start"', 'data-vc-guide-done="Los geht’s"').replace('data-vc-nav="How it works"', 'data-vc-nav="So funktioniert’s"');
   const none = base.replace(/<dialog\b[^>]*\bvc-guide\b[\s\S]*?<\/dialog>/, '').replace(/<button\b[^>]*data-vc-guide-open[^>]*>[\s\S]*?<\/button>/, '');
   const countless = base.replace('<span class="vc-guide__count"></span>', '');
+  // An error that only the phone's tab meets: every tab the test opens listens to the console (Task 22, EGM round 4).
+  writeFileSync(join(dir, 'phone.js'), "if (window.innerWidth < 500) console.error('planted: an error on a phone only');\n");
+  const phoneError = base.replace('</head>', `<script src="${pathToFileURL(join(dir, 'phone.js'))}"></script></head>`);
   const problems = [];
-  if (german === base || !/<dialog\b[^>]*\bvc-guide\b/.test(base) || /<dialog\b[^>]*\bvc-guide\b/.test(none) || countless === base) problems.push('the app starter no longer has the words or the guide the self-test changes');
-  writeFileSync(join(dir, 'de.html'), german); writeFileSync(join(dir, 'none.html'), none); writeFileSync(join(dir, 'countless.html'), countless);
+  if (german === base || !/<dialog\b[^>]*\bvc-guide\b/.test(base) || /<dialog\b[^>]*\bvc-guide\b/.test(none) || countless === base || phoneError === base) problems.push('the app starter no longer has the words or the guide the self-test changes');
+  writeFileSync(join(dir, 'de.html'), german); writeFileSync(join(dir, 'none.html'), none); writeFileSync(join(dir, 'countless.html'), countless); writeFileSync(join(dir, 'phone.html'), phoneError);
   try {
     const de = await drive(pathToFileURL(join(dir, 'de.html')).href);
     if (de.length) problems.push(`the guide in German failed: ${de.join('; ')}`);
@@ -139,9 +145,11 @@ if (args[0] === '--self-test') {
     let partial;
     try { partial = await drive(pathToFileURL(join(dir, 'countless.html')).href); } catch (e) { partial = [`stopped with ${String(e).split('\n')[0]}`]; }
     if (partial.length !== 1 || !/\.vc-guide__count/.test(partial[0])) problems.push(`a guide without its count gave ${partial.length ? partial.join('; ') : 'no failure'}, not one line naming the missing part`);
+    const phone = await drive(pathToFileURL(join(dir, 'phone.html')).href);
+    if (!phone.some((f) => /console errors: .*planted: an error on a phone only/.test(f))) problems.push(`an error in the phone's tab alone went unseen: ${phone.length ? phone.join('; ') : 'the guide passed'}`);
   } finally { rmSync(dir, { recursive: true, force: true }); await browser.close(); }
   if (problems.length) { console.error(problems.map((f) => '✗ self-test: ' + f).join('\n')); process.exit(1); }
-  console.log('The guide test reads the guide\'s own words (a German guide passes) and says in a line when a page has no guide or the guide lacks a part.');
+  console.log('The guide test reads the guide\'s own words (a German guide passes), says in a line when a page has no guide or the guide lacks a part, and hears an error on any of its tabs (one on a phone only caught).');
   console.log('GUIDE BEHAVIOUR OK');
   process.exit(0);
 }

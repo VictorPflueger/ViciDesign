@@ -524,7 +524,9 @@ for (const f of [`${SKILL_DIR}/SKILL.md`, `${PLUGIN_DIR}/README.md`].filter((x) 
 // checks says so in a line instead of stopping with a stack trace. A sprite id is a name too, 1.x's or one this Vici
 // lacks; a stylesheet reached by @import and a module reached by import are the page's own files; --storage-allow
 // matches a file with or without a leading ./; and a page in a subfolder leaves ../vici/ and commented-out links
-// unread and names a missing linked file on a line of its own.
+// unread and names a missing linked file on a line of its own. Every check reads the page without its comments, a
+// class a template builds is no name, options and pages are checked, imports in comments are no imports, and a file
+// missing from vici/ is named (Task 22, EGM round 4).
 let checkPageRuns = 0;
 {
   const script = join(ROOT, SKILL_DIR, 'scripts/check-page.mjs');
@@ -542,6 +544,11 @@ let checkPageRuns = 0;
 <link rel="stylesheet" href="page.css"><script src="page.js" defer></script></head><body><p>A page.</p></body></html>`);
     writeFileSync(join(dir, 'page.css'), '.total { color: var(--vc-coral-500); }\n');
     writeFileSync(join(dir, 'page.js'), "document.querySelector('main').classList.add('vc-tile');\n");
+    // Vici's own folder exists beside the pages, so a link into it is there; a 1.x name inside proves it goes unread.
+    mkdirSync(join(dir, 'vici/dist'), { recursive: true });
+    writeFileSync(join(dir, 'vici/vici.css'), '.vc-tile { color: var(--vc-coral-500); }\n');
+    writeFileSync(join(dir, 'vici/dist/vici.min.css'), '.vc-tile { color: var(--vc-coral-500); }\n');
+    writeFileSync(join(dir, 'vici/dist/vici.js'), "document.body.classList.add('vc-tile');\n");
     const page = join(dir, 'page.html');
     const full = run([page, '--vici', ROOT, '--website']);
     const want = [/^ {4}page\.css: uses --vc-coral-500 from 1\.x: 2\.0 renames it --vc-red-500$/m, /^ {4}page\.js: uses \.vc-tile from 1\.x: 2\.0 removes it/m, /^[✓✗] security policy/m];
@@ -614,6 +621,50 @@ let checkPageRuns = 0;
 <!-- <script src="old.js"></script> --><script src="gone.js" defer></script></head><body><main><p>A page.</p></main></body></html>`);
     expect('a page in a subfolder reads ../vici/ or a link in a comment, or names a missing file under another check', run([join(dir, 'sub/deep.html'), '--vici', ROOT, '--website']),
       (r) => /^✗ linked files:\n {4}gone\.js: the page links it, but there is no such file$/m.test(r.out) && !/old\.js|vici\.js|vici\.min\.css/.test(r.out) && /^✓ names from Vici 1\.x$/m.test(r.out));
+    // Task 22, EGM round 4. Every check reads the page without its HTML comments: markup commented out during a move
+    // is no use of a name, and a byline or a guide that stands only in a comment is none (skill-4-1, mig-4-9).
+    const byline = (read('starters/blank.html').match(/<p class="vc-byline"[\s\S]*?<\/p>/) || [''])[0];
+    if (!byline) failures.push('check-docs: starters/blank.html has no byline for the planted runs of check-page.mjs');
+    writeFileSync(join(dir, 'commented.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Commented</title></head><body><main><p>A page.</p>
+<!-- <div class="vc-tile vc-bg-grid">Old markup kept for reference.</div> --></main>
+<!-- ${byline} --></body></html>`);
+    expect('markup in a comment counts as a use of its names, or a byline in a comment passes', run([join(dir, 'commented.html'), '--vici', ROOT, '--website']),
+      (r) => /^✓ names from Vici 1\.x$/m.test(r.out) && /^✓ names Vici [\w.]+ doesn't have$/m.test(r.out) && /^✗ byline:/m.test(r.out));
+    // The guide test asks for the attribute data-vc-guide itself, not a button's data-vc-guide-open, and not a guide in a comment.
+    writeFileSync(join(dir, 'guideless.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Guideless</title></head><body>
+<header><button type="button" class="vc-button" data-vc-guide-open="guide">How it works</button></header><main><p>A page.</p></main>
+<!-- <dialog class="vc-dialog vc-guide" id="guide" data-vc-guide><h2>How the prototype works</h2></dialog> -->
+${byline}</body></html>`);
+    expect('a guide only in a comment, or a button that opens one, counts as a guide', run([join(dir, 'guideless.html'), '--vici', ROOT]),
+      (r) => /^✗ How it works guide:\n(?: {4}.*\n)*? {4}the page has no How it works guide \(data-vc-guide\)/m.test(r.out));
+    // A class a template builds (`vc-icon--${icon}`, 'vc-tag--' + status) is no whole name: no check names it (mig-4-1).
+    writeFileSync(join(dir, 'tpl.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Template</title>
+<script type="module" src="tpl.js"></script></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'tpl.js'), "const icon = 'check'; const status = 'success';\n"
+      + "document.querySelector('main').insertAdjacentHTML('beforeend', `<span class=\"vc-icon vc-icon--${icon}\"></span>`\n"
+      + "  + '<span class=\"vc-tag vc-tag--' + status + '\">Done</span>');\n");
+    expect('a class a template builds is reported as a name this Vici lacks', run([join(dir, 'tpl.html'), '--vici', ROOT, '--website']),
+      (r) => /^✓ names Vici [\w.]+ doesn't have$/m.test(r.out) && !/\$\{|vc-tag--'/.test(r.out));
+    // One page at a time, known options only, and a file, not a folder: anything else stops with status 2 (skill-4-11).
+    expect('an unknown option does not stop with status 2', run([page, '--vici', ROOT, '--websites']), (r) => r.status === 2 && /--websites/.test(r.err));
+    expect('--website with a value does not stop with status 2', run([page, '--vici', ROOT, '--website=yes']), (r) => r.status === 2 && /--website/.test(r.err));
+    expect('a second page does not stop with status 2', run([page, join(dir, 'names.html'), '--vici', ROOT]), (r) => r.status === 2 && /one page/i.test(r.err));
+    expect('a folder given as the page does not stop with status 2', run([dir, '--vici', ROOT]), (r) => r.status === 2 && /folder/i.test(r.err));
+    // An import in a comment is no import, and an import() with a backquoted path is followed (skill-4-12).
+    writeFileSync(join(dir, 'cmt.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Comments</title>
+<script type="module" src="js/cmt.js"></script></head><body><main><p>A page.</p></main></body></html>`);
+    writeFileSync(join(dir, 'js/cmt.js'), "// import './gone.js';\n/* import { old } from './old.js'; */\nconst quote = /'/g;\n"
+      + "export const lazy = () => import(`./lazy.js`);\nexport const url = 'https://example.org/a.js'; // import './later.js';\n");
+    writeFileSync(join(dir, 'js/lazy.js'), "document.body.classList.add('vc-honeycomb');\n");
+    expect('an import in a comment is followed, or a backquoted import() is not', run([join(dir, 'cmt.html'), '--vici', ROOT, '--website']),
+      (r) => /^✓ linked files$/m.test(r.out) && /^ {4}js\/lazy\.js: uses \.vc-honeycomb from 1\.x/m.test(r.out));
+    // A file the page links in Vici's own folder is not read, but one that isn't there is named, as a 1.x font a page
+    // still preloads is (mig-4-7).
+    writeFileSync(join(dir, 'vicifiles.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Vici files</title>
+<link rel="preload" href="vici/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vici/dist/vici.min.css"><script src="vici/dist/vici.js" defer></script></head><body><main><p>A page.</p></main></body></html>`);
+    expect('a missing file in vici/ goes unnamed, or a file there is read', run([join(dir, 'vicifiles.html'), '--vici', ROOT, '--website']),
+      (r) => /^✗ linked files:\n {4}vici\/assets\/fonts\/inter-latin\.woff2: the page links it, but/m.test(r.out) && !/vici\.min\.css|vici\.js/.test(r.out) && /^✓ names from Vici 1\.x$/m.test(r.out));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -653,6 +704,6 @@ console.log(`${redirects.length} moved addresses keep a redirect page to their s
 console.log(`Search: ${indexed} entries, every address resolving, with every docs page, all ${cssClasses.length} classes and ${tokenRows.length} tokens; the A–Z index has a row for each class; the tokens page names only declared properties.`);
 console.log(`${links} internal links and anchors resolve.`);
 console.log(`llms.txt, the prototype brief, the Vici skill and DESIGN.md: ${agentLinks} addresses under ${DOCS} resolve, and every class, property, Vici call and check function they name exists; llms.txt lists every docs page and starter.`);
-console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too) and in what they @import and import, names a class, custom property or sprite id the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file (a leading ./ either way), leaves ../vici/ and commented-out links unread and names a missing linked file on its own line, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page or a --vici without its path, and says in a line when the clone lacks a check.`);
+console.log(`The vici plugin: listed from ./${PLUGIN_DIR}, version ${pluginVersion}, one skill, no bin/; ${pluginLinks.count} links in its ${pluginMarkdown.size} Markdown files lead to a file and a section (a planted dead link and a dead section caught first); no build placeholder is left in its ${pluginTexts.size} text files (a planted {{root}} caught first); the skill and its README keep the writing rules; its check-page.mjs, in ${checkPageRuns} planted runs, lists the 1.x names in a page and its own linked stylesheet and script (a class in single quotes too) and in what they @import and import, names a class, custom property or sprite id the clone's Vici doesn't have, holds a prototype's own scripts to the storage rule unless --storage-allow names the file (a leading ./ either way), leaves ../vici/ and commented-out links unread and names a missing linked file on its own line, runs a part's check only where the page holds the part, checks a security policy written in single quotes and none in a comment, reads --vici=<path>, stops with status 2 on a missing page, a --vici without its path, an unknown option, a second page or a folder, says in a line when the clone lacks a check, reads the page without its comments (markup, a byline and a guide in one count for nothing, a button's data-vc-guide-open is no guide), leaves a class a template builds alone, follows no import in a comment but a backquoted import(), and names a missing file in vici/ without reading the files there.`);
 console.log(`Writing rules hold on every page: ${Object.keys(PLANTED).length} planted patterns caught and clean text passed first, ${BANNED.length} stock words checked.`);
 console.log('DOCS OK');

@@ -861,6 +861,28 @@ let behaviourRuns = 0;
       const page = await context.newPage();
       await page.goto(url + '?guide=0', { waitUntil: 'load' });
       if (await page.evaluate(() => { const r = document.getElementById('guide').getBoundingClientRect(); return r.width > 0 && r.height > 0; })) failures.push('script on, guide closed: the guide still stands in the page');
+      // How the guide closed (Task 22, EGM round 4, design-4-10): it ends on Start with "done", and each later opening
+      // starts without that value, so Escape, or a page's own close() without a value, reports "". A dialog keeps its
+      // returnValue across showModal(): Chromium clears it on Escape, other browsers and close() don't. The first
+      // close is the control that the event carries a value at all.
+      await page.evaluate(() => {
+        const dlg = document.getElementById('guide');
+        window.__closes = [];
+        dlg.addEventListener('vc:guideclose', (e) => window.__closes.push(e.detail.returnValue));
+        window.Vici.guide.open('guide');
+        const next = dlg.querySelector('[data-vc-guide-next]');
+        for (let i = 0; i < 3; i++) next.click();
+      });
+      await page.waitForTimeout(100);
+      const reopened = await page.evaluate(() => { window.Vici.guide.open('guide'); return document.getElementById('guide').returnValue; });
+      await page.waitForTimeout(100);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(150);
+      await page.evaluate(() => { window.Vici.guide.open('guide'); document.getElementById('guide').close(); });
+      await page.waitForTimeout(100);
+      const closes = await page.evaluate(() => window.__closes);
+      if (reopened !== '') failures.push(`the reopened guide still carries the returnValue "${reopened}" from its last close`);
+      if (closes.join('|') !== 'done||') failures.push(`the guide's close events reported ${JSON.stringify(closes)}, not "done", then "" for Escape and "" for close()`);
       await context.close();
       behaviourRuns++;
     }

@@ -1154,7 +1154,8 @@
     var g = guideParts(dlg);
     if (!g) return;
     g.opener = opener || document.activeElement;
-    if (!dlg.open) dlg.showModal();
+    // A new opening starts without the value an earlier close left, so Escape reports "" in vc:guideclose.
+    if (!dlg.open) { dlg.returnValue = ''; dlg.showModal(); }
     showChapter(dlg, chapterIndex(g, chapter), false);
     if (g.next) g.next.focus();
   }

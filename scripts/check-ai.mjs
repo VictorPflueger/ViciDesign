@@ -20,6 +20,11 @@ const planted = {
   'notice only in a comment': page(live, `<!-- ${AI_NOTICE.en} --><main></main>`),
   'notice only in a script': page(live, `<script>const n = "${AI_NOTICE.en}";</script><main></main>`),
   'live control without the notice': page('', '<main><button type="button" data-vc-live>Live run</button></main>'),
+  // The policy is found as the policy check finds it (Task 22, EGM round 4, skill-4-4): http-equiv in single quotes
+  // or none, and a model reached through default-src when connect-src is unset.
+  'a policy in single quotes': page(`<meta http-equiv='Content-Security-Policy' content="default-src 'self'; connect-src https://api.anthropic.com">`, '<main></main>'),
+  'a policy without quotes': page(`<meta http-equiv=Content-Security-Policy content="connect-src https://api.openai.com">`, '<main></main>'),
+  'a model reached through default-src': page(`<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://api.mistral.ai">`, '<main></main>'),
 };
 const quiet = page(`<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'">`, '<main><p>A replay, no model.</p></main>');
 const selfFailures = [];
