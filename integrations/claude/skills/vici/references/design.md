@@ -1032,7 +1032,7 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-item` | `__body`, `__mark`, `__state`, `__states`, `__summary`, `__text`, `__was` | `__state--source`, `__state--status` | `[aria-current='true']`, `[data-source='added']`, `[data-source='ai']`, `[data-status='addressed']`, `[data-status='challenged']`, `[data-status='removed']`, `__mark:empty` | [Framework view](components-framework.md#areas) |
 | `.vc-label` | `__hint`, `__required` | — | — | [Forms](components-forms.md#field) |
 | `.vc-lead` | — | — | — | [Utility classes](guidelines-layout.md#utility-classes) |
-| `.vc-legend` | — | — | — | [Data display](components-data.md#legend) |
+| `.vc-legend` | — | — | `li[data-vc-provisional]` | [Data display](components-data.md#legend) |
 | `.vc-link` | — | `--quiet` | — | [Actions](components-actions.md#link) |
 | `.vc-list` | — | `--check`, `--plain`, `--ring` | — | [Content](components-content.md#list) |
 | `.vc-list-group` | — | — | — | [Content](components-content.md#list-group) |
@@ -1085,7 +1085,7 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-spinner` | — | `--lg`, `--sm`, `--xl` | — | [Feedback](components-feedback.md#spinner) |
 | `.vc-split` | — | — | — | [Layout & spacing](guidelines-layout.md#split-side-and-main) |
 | `.vc-stack` | — | `--lg`, `--sm`, `--xl`, `--xs` | — | [Data display](components-data.md#count) |
-| `.vc-stat` | `__also`, `__delta`, `__label`, `__note`, `__unit`, `__value`, `__was` | `__delta--down`, `__delta--up`, `__unit--before` | — | [Exhibits](components-exhibits.md#key-figures) |
+| `.vc-stat` | `__also`, `__delta`, `__label`, `__note`, `__unit`, `__value`, `__was` | `__delta--down`, `__delta--up`, `__unit--before` | `[data-vc-provisional]` | [Exhibits](components-exhibits.md#key-figures) |
 | `.vc-step` | `__button`, `__hint`, `__label`, `__marker` | `--current`, `--done` | — | [Navigation](components-navigation.md#band) |
 | `.vc-stepper` | — | `--vertical` | — | [Navigation](components-navigation.md#stepper) |
 | `.vc-surface` | — | — | — | [Utility classes](guidelines-layout.md#utility-classes) |

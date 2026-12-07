@@ -44,7 +44,9 @@
 //                                  __forget and __start; and so does vc-theme, the key the theme is kept under.
 //   byline, writing                on every page
 //   How it works guide             on every page but a website, which --website marks and which has none
-//   AI notice, exhibits, counts    on every page
+//   AI notice, exhibits, counts,   on every page; unknowns: every provisional value (data-vc-provisional) says so in words
+//   unknowns                       and the legend keeps it apart, and no unchecked part (data-vc-check="unchecked") reads
+//                                  as passed (guidelines/data-viz.html#unknowns)
 //   nothing moves on by itself     on every page and its own scripts: no Play or Pause button, pause icon, "Playing" bar,
 //                                  countdown to the next step or code named for autoplay or auto-advance
 //                                  (components/guide.html#no-auto-advance)
@@ -230,6 +232,7 @@ const CHECKS = [
   ['AI notice', 'ai.mjs', 'aiNoticeProblems', true, onPage],
   ['exhibits', 'exhibit.mjs', 'exhibitProblems', true, onMarkup],
   ['counts', 'counts.mjs', 'countProblems', true, onMarkup],
+  ['unknowns', 'provisional.mjs', 'provisionalProblems', true, onMarkup],
   ['nothing moves on by itself', 'advance.mjs', 'autoAdvanceProblems', true, withFiles],
   ['storage', 'storage.mjs', 'storageProblems', !website, (check) => check(
     { [basename(page)]: markup, ...Object.fromEntries(ownFiles.filter((f) => !f.css).map((f) => [f.src, f.code])) },

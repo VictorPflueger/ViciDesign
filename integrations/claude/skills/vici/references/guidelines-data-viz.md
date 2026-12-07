@@ -157,6 +157,25 @@ Don't use a status colour for a series. A red line reads as bad news, so use red
 
 Where a level from 0 to 4 stands beside a score from 0 to 100, one line under them says how one becomes the other, at the size of the text around it: “Level 4 is 100 points; a layer scores 25 times its blocks' weighted mean level.” Without it a room reads the 4 and the 100 as two verdicts. Say it once, where both scales show, not in a tooltip or only in the guide.
 
+<a id="unknowns"></a>
+### An unknown never looks like a finding
+
+A value that missing information sets is marked provisional, in words and in its mark, and the legend keeps it apart from the values the evidence sets. Sovereignty Assessment caps a building block at level 2 when no source names its maker: that 2 reads “level 2, provisional, maker not determined”, its figure carries a dashed rule, and its legend has a key of its own, “provisional: at most level 2”, beside the evidenced 2. A check that couldn't run on a part says “can't be checked” for that part, never “passed”: “0 % of 2 checked; 3 can't be checked, operator not determined”.
+
+- Mark the value with `data-vc-provisional`: on a key figure (`vc-stat`) its value gets a dashed rule, on a legend item (`vc-legend`) an empty square with a dashed edge. Colour alone never marks it.
+- Say it in words: “provisional” (“vorläufig”) in the value or its note, and what is missing.
+- Mark a part a check couldn't run on with `data-vc-check="unchecked"`, and say “can't be checked” (“nicht prüfbar”) and why.
+- `provisionalProblems(html)` from `scripts/lib/provisional.mjs` reports a provisional value without its word, a legend beside provisional values without their key, and an unchecked part that reads as passed; the vici skill's `check-page.mjs` runs it on every page.
+
+Weakest essential block
+
+Level 2 of 4, provisional
+
+Software platform under ELSTER · maker not determined
+
+- Level 2: made outside the EU, not open source
+- provisional: maker or operator not determined, at most level 2
+
 ## Outside the browser
 
 The same palettes ship as Power BI themes, a Python module for matplotlib and plotly, a Streamlit theme and `dist/tokens.json`. Each draws grey first: Power BI's bar and column charts start grey until you colour the point, and Python's `colors(n, point=i)` gives grey bars with one in the point colour. See [Integrations](start-integrations.md).
