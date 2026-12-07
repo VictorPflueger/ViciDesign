@@ -53,6 +53,7 @@ Work in the prototype's folder, with ViciDesign cloned beside it, in a POSIX she
    - Two scales on one screen, such as levels 0 to 4 beside scores 0 to 100, meet once, in a line of words that says how one becomes the other: guidelines-data-viz.md#two-scales
    - A figure computed from part of the data says so in its value, such as "77 on 5 of 6 layers". A figure that covers part of the data on purpose names that part in data-vc-part and says under its value, in a vc-stat__also line, what lies outside it.
    - A key figure's name means one thing to a stranger: name the part it covers in words without an everyday second meaning ("essential", not "critical", which reads as "at risk"), and name those parts on the tile: components-guide.md#figure-names
+   - A what-if shows its arithmetic, one click from its result: from the change to every figure it moves, and what the sum leaves out: components-guide.md#what-if
    - A run that ends in a document ends in a report. It prints alone as a deck on A4 landscape through Vici.report.print, every page with its footer, and leaves as an HTML file of its own through Vici.report.html: components-report.md
    - The data is open source or synthetic, and the screen says what is synthetic or simulated.
    - A prototype that can run live asks at the start: simulation or live. Where the simulation starts by itself when the guide closes, the live button says so, such as "Run it live", and stands after the steps.
