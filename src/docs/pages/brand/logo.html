@@ -24,13 +24,15 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
   <thead><tr><th scope="col">Place</th><th scope="col">File</th></tr></thead>
   <tbody>
     <tr><th scope="row">The band of a website</th><td>The symbol drawn inline beside the name, as the landing starter has it (see <a href="#lockup">Lockup</a>)</td></tr>
-    <tr><th scope="row">A title slide, a document, an image</th><td><code>vertex/lockup.svg</code> on paper, <code>vertex/lockup-dark.svg</code> on merlot</td></tr>
-    <tr><th scope="row">The symbol on its own</th><td><code>vertex/color.svg</code> on paper, <code>vertex/dark.svg</code> on merlot, <code>vertex/mono.svg</code> in one ink</td></tr>
+    <tr><th scope="row">A title slide, a document, an image</th><td><code>vertex/lockup.svg</code> on white, <code>vertex/lockup-dark.svg</code> on merlot; <code>vertex/lockup-stacked.svg</code> and <code>vertex/lockup-stacked-dark.svg</code> where the space is square</td></tr>
+    <tr><th scope="row">The symbol on its own</th><td><code>vertex/color.svg</code> on white, <code>vertex/dark.svg</code> on merlot</td></tr>
+    <tr><th scope="row">One ink only: print, embossing, engraving, a photo</th><td>The same name ending in <code>mono</code> (black) or <code>white</code>, for every mark</td></tr>
     <tr><th scope="row">The symbol under 48&nbsp;px</th><td><code>vertex/small-color.svg</code>, <code>vertex/small-dark.svg</code> or <code>vertex/small-mono.svg</code></td></tr>
     <tr><th scope="row">A browser tab</th><td><code>favicon.svg</code></td></tr>
     <tr><th scope="row">An app icon</th><td><code>vertex/tile.svg</code></td></tr>
     <tr><th scope="row">A profile picture, a signature, the corner of a slide</th><td><code>monogram/tile.svg</code>, or <code>monogram/color.svg</code>, <code>monogram/dark.svg</code> and <code>monogram/mono.svg</code></td></tr>
-    <tr><th scope="row">The name without the symbol</th><td><code>wordmark/color.svg</code>, <code>wordmark/dark.svg</code> or <code>wordmark/mono.svg</code></td></tr>
+    <tr><th scope="row">The name without the symbol</th><td><code>wordmark/color.svg</code> or <code>wordmark/dark.svg</code></td></tr>
+    <tr><th scope="row">A place that takes no SVG: an email signature, Office, a social profile, a home screen</th><td>The PNG and ICO files in <code>assets/brand/icons/</code> (see <a href="#raster-files">Raster files</a>)</td></tr>
   </tbody>
 </table>
 </div>
@@ -38,7 +40,7 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
 
 <h2 id="symbol">Symbol</h2>
 <p><strong>The idea:</strong> the node-path V of the mark on Victor's personal website. The V is a path through data: a solid start node, a checkpoint at the apex, and a goal the path hasn't quite reached yet. Vici 1.x drew the nodes as hexagons; from 2.0 on Vici's shapes are square (see <a href="{{root}}guidelines/form.html">Form</a>), and so are the nodes. Both arms run at exactly 60°, every arm stops the same gap short of its node, and the arm ends are cut flat, parallel to the nodes' faces. Only the last gap, under the goal, is twice as wide.</p>
-<div class="doc-plates doc-plates--3">
+<div class="doc-plates doc-plates--4">
   <figure class="doc-plate">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/color.svg" alt="Vertex in merlot with a rose goal node"></div>
     <figcaption>Colour <code>vertex/color.svg</code></figcaption>
@@ -48,12 +50,17 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <figcaption>Dark <code>vertex/dark.svg</code></figcaption>
   </figure>
   <figure class="doc-plate doc-plate--grey">
-    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/mono.svg" alt="Vertex in one colour"></div>
-    <figcaption>Mono <code>vertex/mono.svg</code></figcaption>
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/mono.svg" alt="Vertex in black"></div>
+    <figcaption>One colour <code>vertex/mono.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--band">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/white.svg" alt="Vertex in white, on merlot"></div>
+    <figcaption>One colour, white <code>vertex/white.svg</code></figcaption>
   </figure>
 </div>
+<p>Light on dark reads heavier than dark on light, so the dark and white versions are drawn a little thinner: arms 5&nbsp;% narrower, ring nodes 10&nbsp;% thinner. Next to each other, both look the same weight.</p>
 <p>Under 48&nbsp;px the small cut takes over: heavier arms, solid nodes and no counters, so the V and its rose goal still read at 16&nbsp;px.</p>
-<div class="doc-plates doc-plates--3">
+<div class="doc-plates doc-plates--4">
   <figure class="doc-plate">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/small-color.svg" alt="Small cut of Vertex in merlot with a solid rose goal node"></div>
     <figcaption>Small, colour <code>vertex/small-color.svg</code></figcaption>
@@ -64,7 +71,11 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
   </figure>
   <figure class="doc-plate doc-plate--grey">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/small-mono.svg" alt="Small cut of Vertex in one colour"></div>
-    <figcaption>Small, mono <code>vertex/small-mono.svg</code></figcaption>
+    <figcaption>Small, one colour <code>vertex/small-mono.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--band">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/small-white.svg" alt="Small cut of Vertex in white, on merlot"></div>
+    <figcaption>Small, white <code>vertex/small-white.svg</code></figcaption>
   </figure>
 </div>
 
@@ -79,6 +90,33 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/lockup-dark.svg" alt="The lockup in off-white on merlot"></div>
     <figcaption>Lockup, dark <code>vertex/lockup-dark.svg</code></figcaption>
   </figure>
+  <figure class="doc-plate doc-plate--lockup doc-plate--grey">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/lockup-mono.svg" alt="The lockup in black"></div>
+    <figcaption>One colour <code>vertex/lockup-mono.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--lockup doc-plate--band">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/lockup-white.svg" alt="The lockup in white, on merlot"></div>
+    <figcaption>One colour, white <code>vertex/lockup-white.svg</code></figcaption>
+  </figure>
+</div>
+<p>The stacked lockup sets the symbol, four and a half cap heights tall, centred over the name, one cap height apart: for square spaces such as a profile banner's corner, a cover page or a sticker.</p>
+<div class="doc-plates doc-plates--4">
+  <figure class="doc-plate doc-plate--stacked">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/lockup-stacked.svg" alt="Vertex centred over the name Victor Pflüger, in merlot"></div>
+    <figcaption>Stacked <code>vertex/lockup-stacked.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--stacked doc-plate--band">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/lockup-stacked-dark.svg" alt="The stacked lockup in off-white on merlot"></div>
+    <figcaption>Stacked, dark <code>vertex/lockup-stacked-dark.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--stacked doc-plate--grey">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/lockup-stacked-mono.svg" alt="The stacked lockup in black"></div>
+    <figcaption>Stacked, one colour <code>vertex/lockup-stacked-mono.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--stacked doc-plate--band">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/lockup-stacked-white.svg" alt="The stacked lockup in white, on merlot"></div>
+    <figcaption>Stacked, white <code>vertex/lockup-stacked-white.svg</code></figcaption>
+  </figure>
 </div>
 <p>In a website's band, <code>.vc-header__brand</code> sets the lockup in HTML instead: the symbol, in its small cut, beside the name in live text. The build draws that symbol inline, so its arms and nodes take the band's text colour and its goal node keeps <code>#c77d74</code>, the rose of the band's marker. The landing starter's band has it, ready to copy from <a href="{{root}}start/starters.html">Starters</a>:</p>
 <!-- demo flush nocode -->
@@ -90,7 +128,7 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
 <!-- /demo -->
 
 <h2 id="app-icon-and-favicon">App icon and favicon</h2>
-<p>The app icon sets the symbol in a square merlot tile. The favicon is the same tile with the small cut, drawn larger, so the V still reads at 16&nbsp;px. Every docs page and starter names <code>favicon.svg</code> as its icon.</p>
+<p>The app icon sets the symbol in a square merlot tile, at 58&nbsp;% of its width, so every node stays inside the safe zone of a maskable icon, the circle of 80&nbsp;% that Android and other launchers never crop. The favicon is the same tile with the small cut, drawn larger, so the V still reads at 16&nbsp;px. Every docs page and starter names <code>favicon.svg</code> as its icon.</p>
 <div class="doc-plates">
   <figure class="doc-plate">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/vertex/tile.svg" alt="Vertex app icon: the symbol in a square merlot tile"></div>
@@ -106,6 +144,27 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
   </figure>
 </div>
 
+<h3 id="raster-files">Raster files</h3>
+<p>Email clients, Office, social profiles and home screens don't take SVG. For them <code>assets/brand/icons/</code> holds the logo as PNG and ICO, rendered from the SVGs by <code>scripts/brand/web-icons.mjs</code>; <code>npm run check</code> fails when an SVG changes and its PNGs aren't rendered again.</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>The raster files and where each goes</caption>
+  <thead><tr><th scope="col">File</th><th scope="col">Size</th><th scope="col">For</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>favicon.ico</code></th><td>16, 32 and 48&nbsp;px</td><td>Browsers and tools that ask for <code>/favicon.ico</code></td></tr>
+    <tr><th scope="row"><code>apple-touch-icon.png</code></th><td>180&nbsp;px</td><td>An iPhone or iPad home screen</td></tr>
+    <tr><th scope="row"><code>icon-192.png</code>, <code>icon-512.png</code>, <code>icon-maskable-512.png</code></th><td>192 and 512&nbsp;px</td><td>The web manifest, <code>site.webmanifest</code>, for Android and installed web apps</td></tr>
+    <tr><th scope="row"><code>lockup-1200.png</code>, <code>lockup-dark-1200.png</code>, <code>lockup-stacked-800.png</code></th><td>1200 and 800&nbsp;px wide</td><td>Email signatures, Word and PowerPoint, PDFs made from them</td></tr>
+    <tr><th scope="row"><code>vertex-512.png</code>, <code>monogram-tile-512.png</code></th><td>512&nbsp;px</td><td>Profile pictures and avatars</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A page's head names them like this, beside <code>favicon.svg</code>; the docs do:</p>
+<pre><code>&lt;link rel="icon" href="assets/brand/icons/favicon.ico" sizes="32x32"&gt;
+&lt;link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml"&gt;
+&lt;link rel="apple-touch-icon" href="assets/brand/icons/apple-touch-icon.png"&gt;
+&lt;link rel="manifest" href="assets/brand/icons/site.webmanifest"&gt;</code></pre>
+
 <h2 id="wordmark">Wordmark</h2>
 <p>The name, set in Source Serif 4 Semibold, Vici's display face, at its display optical size, with squares for the dot of the i and both dots of the ü: Vertex's nodes in the letters. It stands on its own where the symbol would be too much, and it is the text half of the lockup. The system's own name, Vici, has a wordmark in the same face; the docs' band draws it inline in the band's text colour.</p>
 <div class="doc-plates">
@@ -119,7 +178,11 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
   </figure>
   <figure class="doc-plate doc-plate--grey">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/wordmark/mono.svg" alt="Wordmark Victor Pflüger in black"></div>
-    <figcaption>Mono <code>wordmark/mono.svg</code></figcaption>
+    <figcaption>One colour <code>wordmark/mono.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--band">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/wordmark/white.svg" alt="Wordmark Victor Pflüger in white, on merlot"></div>
+    <figcaption>One colour, white <code>wordmark/white.svg</code></figcaption>
   </figure>
   <figure class="doc-plate">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/wordmark/vici.svg" alt="The Vici wordmark with square dots"></div>
@@ -141,14 +204,18 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
   </figure>
   <figure class="doc-plate doc-plate--grey">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/mono.svg" alt="Monogram VP in one colour"></div>
-    <figcaption>Mono <code>monogram/mono.svg</code></figcaption>
+    <figcaption>One colour <code>monogram/mono.svg</code></figcaption>
+  </figure>
+  <figure class="doc-plate doc-plate--band">
+    <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/white.svg" alt="Monogram VP in white, on merlot"></div>
+    <figcaption>One colour, white <code>monogram/white.svg</code></figcaption>
   </figure>
   <figure class="doc-plate">
     <div class="doc-plate__ground"><img src="{{root}}assets/logo/monogram/tile.svg" alt="Monogram VP in a square merlot tile"></div>
     <figcaption>Tile <code>monogram/tile.svg</code></figcaption>
   </figure>
 </div>
-<p><strong>Good for:</strong> avatars, email signatures, document footers and the corner of a slide. The tile reads from 24&nbsp;px, the letters on their own from 16&nbsp;px high.</p>
+<p><strong>Good for:</strong> avatars, email signatures, document footers and the corner of a slide. The tile reads from 24&nbsp;px: its full stop is drawn 40&nbsp;% larger than in the other versions, so it doesn't shrink to a speck. The letters on their own read from 16&nbsp;px high.</p>
 
 <h2 id="usage">Usage</h2>
 <div class="doc-dos">
@@ -156,8 +223,8 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <span class="doc-do__label"><span class="vc-icon vc-icon--success" aria-hidden="true"></span>Do</span>
     <ul class="vc-list">
       <li>Keep the height of the goal node free on every side of the symbol, and twice that round a lockup. In a band, keep that space between the symbol and the sections or actions; the band itself is the ground.</li>
-      <li>Keep the symbol at 24&nbsp;px high or more, the favicon cut at 16&nbsp;px or more and the lockup at 120&nbsp;px wide or more. A tile, the app icon's or the monogram's, needs no space beyond its own square.</li>
-      <li>Set the colour version on paper or a light ground, the dark version on the merlot band or a dark photograph, and mono where only one ink prints: stamps, embossing, single-colour print.</li>
+      <li>Use the symbol at 48&nbsp;px high or more and the small cut below that, down to 16&nbsp;px. Keep the horizontal lockup at 240&nbsp;px wide or more and the stacked one at 120&nbsp;px: smaller, the ring nodes' counters close. In print the symbol is at least 10&nbsp;mm high and the lockup 45&nbsp;mm wide. A tile, the app icon's or the monogram's, needs no space beyond its own square.</li>
+      <li>Set the colour version on white, where its rose goal node keeps a contrast of 3.2&nbsp;:&nbsp;1. On paper, light grey or a light photograph the rose falls under 3&nbsp;:&nbsp;1, so use the one-colour version there. Use the dark version on the merlot band or a dark ground, and the black or white version where only one ink prints: stamps, embossing, engraving, single-colour print.</li>
     </ul>
   </div>
   <div class="doc-dont">
@@ -165,7 +232,8 @@ description: Vertex is Victor Pflüger's logo. Which file to use where, the symb
     <ul class="vc-list">
       <li>Rotate, stretch or outline a mark, or give it a shadow.</li>
       <li>Round the nodes, turn them into hexagons again, or close the gap under the goal.</li>
-      <li>Set the colour version on a mid-tone ground, where the goal node disappears.</li>
+      <li>Set the colour version on a tinted or mid-tone ground, where the goal node fades.</li>
+      <li>Recolour a one-colour version: it is black or white, never merlot or rose alone.</li>
     </ul>
   </div>
 </div>

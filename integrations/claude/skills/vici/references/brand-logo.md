@@ -18,13 +18,15 @@ The paths start in `assets/logo/`:
 | Place | File |
 | --- | --- |
 | The band of a website | The symbol drawn inline beside the name, as the landing starter has it (see [Lockup](#lockup)) |
-| A title slide, a document, an image | `vertex/lockup.svg` on paper, `vertex/lockup-dark.svg` on merlot |
-| The symbol on its own | `vertex/color.svg` on paper, `vertex/dark.svg` on merlot, `vertex/mono.svg` in one ink |
+| A title slide, a document, an image | `vertex/lockup.svg` on white, `vertex/lockup-dark.svg` on merlot; `vertex/lockup-stacked.svg` and `vertex/lockup-stacked-dark.svg` where the space is square |
+| The symbol on its own | `vertex/color.svg` on white, `vertex/dark.svg` on merlot |
+| One ink only: print, embossing, engraving, a photo | The same name ending in `mono` (black) or `white`, for every mark |
 | The symbol under 48 px | `vertex/small-color.svg`, `vertex/small-dark.svg` or `vertex/small-mono.svg` |
 | A browser tab | `favicon.svg` |
 | An app icon | `vertex/tile.svg` |
 | A profile picture, a signature, the corner of a slide | `monogram/tile.svg`, or `monogram/color.svg`, `monogram/dark.svg` and `monogram/mono.svg` |
-| The name without the symbol | `wordmark/color.svg`, `wordmark/dark.svg` or `wordmark/mono.svg` |
+| The name without the symbol | `wordmark/color.svg` or `wordmark/dark.svg` |
+| A place that takes no SVG: an email signature, Office, a social profile, a home screen | The PNG and ICO files in `assets/brand/icons/` (see [Raster files](#raster-files)) |
 
 A prototype's band carries its own name and icon instead, and the byline says who built it (see [Byline and profile links](brand-profile-links.md)).
 
@@ -40,9 +42,15 @@ A prototype's band carries its own name and icon instead, and the byline says wh
 
 **Dark `vertex/dark.svg`**
 
-![Vertex in one colour](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/mono.svg)
+![Vertex in black](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/mono.svg)
 
-**Mono `vertex/mono.svg`**
+**One colour `vertex/mono.svg`**
+
+![Vertex in white, on merlot](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/white.svg)
+
+**One colour, white `vertex/white.svg`**
+
+Light on dark reads heavier than dark on light, so the dark and white versions are drawn a little thinner: arms 5 % narrower, ring nodes 10 % thinner. Next to each other, both look the same weight.
 
 Under 48 px the small cut takes over: heavier arms, solid nodes and no counters, so the V and its rose goal still read at 16 px.
 
@@ -56,7 +64,11 @@ Under 48 px the small cut takes over: heavier arms, solid nodes and no counters
 
 ![Small cut of Vertex in one colour](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/small-mono.svg)
 
-**Small, mono `vertex/small-mono.svg`**
+**Small, one colour `vertex/small-mono.svg`**
+
+![Small cut of Vertex in white, on merlot](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/small-white.svg)
+
+**Small, white `vertex/small-white.svg`**
 
 ## Lockup
 
@@ -70,11 +82,37 @@ Symbol and name together, for title slides, documents and images. The symbol is 
 
 **Lockup, dark `vertex/lockup-dark.svg`**
 
+![The lockup in black](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/lockup-mono.svg)
+
+**One colour `vertex/lockup-mono.svg`**
+
+![The lockup in white, on merlot](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/lockup-white.svg)
+
+**One colour, white `vertex/lockup-white.svg`**
+
+The stacked lockup sets the symbol, four and a half cap heights tall, centred over the name, one cap height apart: for square spaces such as a profile banner's corner, a cover page or a sticker.
+
+![Vertex centred over the name Victor Pflüger, in merlot](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/lockup-stacked.svg)
+
+**Stacked `vertex/lockup-stacked.svg`**
+
+![The stacked lockup in off-white on merlot](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/lockup-stacked-dark.svg)
+
+**Stacked, dark `vertex/lockup-stacked-dark.svg`**
+
+![The stacked lockup in black](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/lockup-stacked-mono.svg)
+
+**Stacked, one colour `vertex/lockup-stacked-mono.svg`**
+
+![The stacked lockup in white, on merlot](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/lockup-stacked-white.svg)
+
+**Stacked, white `vertex/lockup-stacked-white.svg`**
+
 In a website's band, `.vc-header__brand` sets the lockup in HTML instead: the symbol, in its small cut, beside the name in live text. The build draws that symbol inline, so its arms and nodes take the band's text colour and its goal node keeps `#c77d74`, the rose of the band's marker. The landing starter's band has it, ready to copy from [Starters](start-starters.md):
 
 ## App icon and favicon
 
-The app icon sets the symbol in a square merlot tile. The favicon is the same tile with the small cut, drawn larger, so the V still reads at 16 px. Every docs page and starter names `favicon.svg` as its icon.
+The app icon sets the symbol in a square merlot tile, at 58 % of its width, so every node stays inside the safe zone of a maskable icon, the circle of 80 % that Android and other launchers never crop. The favicon is the same tile with the small cut, drawn larger, so the V still reads at 16 px. Every docs page and starter names `favicon.svg` as its icon.
 
 ![Vertex app icon: the symbol in a square merlot tile](https://victorpflueger.github.io/ViciDesign/assets/logo/vertex/tile.svg)
 
@@ -83,6 +121,29 @@ The app icon sets the symbol in a square merlot tile. The favicon is the same ti
 ![Favicon at 64 pixels](https://victorpflueger.github.io/ViciDesign/assets/logo/favicon.svg) ![Favicon at 32 pixels](https://victorpflueger.github.io/ViciDesign/assets/logo/favicon.svg) ![Favicon at 16 pixels](https://victorpflueger.github.io/ViciDesign/assets/logo/favicon.svg)
 
 **Favicon at 64, 32 and 16 px `favicon.svg`**
+
+### Raster files
+
+Email clients, Office, social profiles and home screens don't take SVG. For them `assets/brand/icons/` holds the logo as PNG and ICO, rendered from the SVGs by `scripts/brand/web-icons.mjs`; `npm run check` fails when an SVG changes and its PNGs aren't rendered again.
+
+**The raster files and where each goes**
+
+| File | Size | For |
+| --- | --- | --- |
+| `favicon.ico` | 16, 32 and 48 px | Browsers and tools that ask for `/favicon.ico` |
+| `apple-touch-icon.png` | 180 px | An iPhone or iPad home screen |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | 192 and 512 px | The web manifest, `site.webmanifest`, for Android and installed web apps |
+| `lockup-1200.png`, `lockup-dark-1200.png`, `lockup-stacked-800.png` | 1200 and 800 px wide | Email signatures, Word and PowerPoint, PDFs made from them |
+| `vertex-512.png`, `monogram-tile-512.png` | 512 px | Profile pictures and avatars |
+
+A page's head names them like this, beside `favicon.svg`; the docs do:
+
+```html
+<link rel="icon" href="assets/brand/icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/icons/apple-touch-icon.png">
+<link rel="manifest" href="assets/brand/icons/site.webmanifest">
+```
 
 ## Wordmark
 
@@ -98,7 +159,11 @@ The name, set in Source Serif 4 Semibold, Vici's display face, at its display op
 
 ![Wordmark Victor Pflüger in black](https://victorpflueger.github.io/ViciDesign/assets/logo/wordmark/mono.svg)
 
-**Mono `wordmark/mono.svg`**
+**One colour `wordmark/mono.svg`**
+
+![Wordmark Victor Pflüger in white, on merlot](https://victorpflueger.github.io/ViciDesign/assets/logo/wordmark/white.svg)
+
+**One colour, white `wordmark/white.svg`**
 
 ![The Vici wordmark with square dots](https://victorpflueger.github.io/ViciDesign/assets/logo/wordmark/vici.svg)
 
@@ -120,27 +185,32 @@ The wordmarks are outlines: `scripts/brand/wordmark.py` draws them from `assets/
 
 ![Monogram VP in one colour](https://victorpflueger.github.io/ViciDesign/assets/logo/monogram/mono.svg)
 
-**Mono `monogram/mono.svg`**
+**One colour `monogram/mono.svg`**
+
+![Monogram VP in white, on merlot](https://victorpflueger.github.io/ViciDesign/assets/logo/monogram/white.svg)
+
+**One colour, white `monogram/white.svg`**
 
 ![Monogram VP in a square merlot tile](https://victorpflueger.github.io/ViciDesign/assets/logo/monogram/tile.svg)
 
 **Tile `monogram/tile.svg`**
 
-**Good for:** avatars, email signatures, document footers and the corner of a slide. The tile reads from 24 px, the letters on their own from 16 px high.
+**Good for:** avatars, email signatures, document footers and the corner of a slide. The tile reads from 24 px: its full stop is drawn 40 % larger than in the other versions, so it doesn't shrink to a speck. The letters on their own read from 16 px high.
 
 ## Usage
 
 Do
 
 - Keep the height of the goal node free on every side of the symbol, and twice that round a lockup. In a band, keep that space between the symbol and the sections or actions; the band itself is the ground.
-- Keep the symbol at 24 px high or more, the favicon cut at 16 px or more and the lockup at 120 px wide or more. A tile, the app icon's or the monogram's, needs no space beyond its own square.
-- Set the colour version on paper or a light ground, the dark version on the merlot band or a dark photograph, and mono where only one ink prints: stamps, embossing, single-colour print.
+- Use the symbol at 48 px high or more and the small cut below that, down to 16 px. Keep the horizontal lockup at 240 px wide or more and the stacked one at 120 px: smaller, the ring nodes' counters close. In print the symbol is at least 10 mm high and the lockup 45 mm wide. A tile, the app icon's or the monogram's, needs no space beyond its own square.
+- Set the colour version on white, where its rose goal node keeps a contrast of 3.2 : 1. On paper, light grey or a light photograph the rose falls under 3 : 1, so use the one-colour version there. Use the dark version on the merlot band or a dark ground, and the black or white version where only one ink prints: stamps, embossing, engraving, single-colour print.
 
 Don't
 
 - Rotate, stretch or outline a mark, or give it a shadow.
 - Round the nodes, turn them into hexagons again, or close the gap under the goal.
-- Set the colour version on a mid-tone ground, where the goal node disappears.
+- Set the colour version on a tinted or mid-tone ground, where the goal node fades.
+- Recolour a one-colour version: it is black or white, never merlot or rose alone.
 
 The logo, the monogram and the wordmarks are Victor Pflüger's personal brand assets and are not covered by the MIT licence of the code (see [Licence](start-licence.md)).
 

@@ -37,7 +37,7 @@ OUT = ROOT / "src/brand/wordmarks.json"
 WORDMARKS = {
     "victor-pflueger": {"text": "Victor Pflüger", "wght": 600, "opsz": 60, "tracking": -8},
     "vici": {"text": "Vici", "wght": 650, "opsz": 60, "tracking": -6},
-    "initials": {"text": "VP.", "wght": 650, "opsz": 60, "tracking": -30, "point": True},
+    "initials": {"text": "VP.", "wght": 700, "opsz": 60, "tracking": -30, "point": True},
 }
 
 

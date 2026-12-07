@@ -67,8 +67,13 @@ const sqRing = (cx, cy, s, t) => {
 /** A 60° arm from p (top) to q (bottom), `w` wide measured horizontally, both ends cut flat. */
 const arm = (p, q, w) => `M${r2(p[0] - w / 2)} ${r2(p[1])}H${r2(p[0] + w / 2)}L${r2(q[0] + w / 2)} ${r2(q[1])}H${r2(q[0] - w / 2)}Z`;
 
-function squareVertexParts(cut = 'regular') {
-  const k = SQ[cut];
+// Light on dark reads heavier than dark on light (irradiation): reversed drawings take arms 5 %
+// narrower and ring nodes 10 % thinner, so both versions look the same weight.
+const REVERSED = { arm: 0.95, ring: 0.9 };
+
+function squareVertexParts(cut = 'regular', reversed = false) {
+  const base = SQ[cut];
+  const k = reversed ? { ...base, arm: base.arm * REVERSED.arm, apexRing: base.apexRing * REVERSED.ring, goalRing: base.goalRing * REVERSED.ring } : base;
   const L = [128 - SQ_HALF, 0];
   const R = [128 + SQ_HALF, 0];
   const A = [128, SQ_HALF * T60];
@@ -83,8 +88,8 @@ function squareVertexParts(cut = 'regular') {
   return { k, L, A, R, left, right, box };
 }
 
-function squareVertexBody({ ink, goal }, cut = 'regular') {
-  const g = squareVertexParts(cut);
+function squareVertexBody({ ink, goal, reversed = false }, cut = 'regular') {
+  const g = squareVertexParts(cut, reversed);
   const { k } = g;
   const apex = k.apexRing ? sqRing(...g.A, k.apex, k.apexRing) : sqPath(...g.A, k.apex);
   const goalNode = k.goalRing ? sqRing(...g.R, k.goal, k.goalRing) : sqPath(...g.R, k.goal);
@@ -100,12 +105,14 @@ const vb = (b) => `${b.x} ${b.y} ${b.w} ${b.h}`;
 
 const VERTEX_COLORS = {
   color: { ink: C.ink, goal: C.dusty },
-  dark: { ink: C.linen, goal: C.blush },
-  mono: { ink: C.ink, goal: C.ink },
+  dark: { ink: C.linen, goal: C.blush, reversed: true },
+  mono: { ink: '#000000', goal: '#000000' },
+  white: { ink: '#ffffff', goal: '#ffffff', reversed: true },
 };
+const VARIANT_NAMES = { color: '', dark: ', dark', mono: ', one colour', white: ', one colour white' };
 
 function vertexSymbol(variant, cut = 'regular') {
-  const title = cut === 'small' ? 'Vertex, small-size cut — Victor Pflüger' : 'Vertex — Victor Pflüger';
+  const title = `Vertex${cut === 'small' ? ', small-size cut' : ''}${VARIANT_NAMES[variant]} — Victor Pflüger`;
   return svg(vb(boxOf(cut)), squareVertexBody(VERTEX_COLORS[variant], cut), { title });
 }
 
@@ -120,7 +127,8 @@ function vertexInTile(cut, fill, title) {
   const tile = `<path d="M0 0H120V120H0Z" fill="${C.ink}"/>`;
   return svg('0 0 120 120', `${tile}<g transform="translate(${r2(tx)} ${r2(ty)}) scale(${r2(s * 10000) / 10000})">${squareVertexBody(VERTEX_COLORS.dark, cut)}</g>`, { title });
 }
-const vertexTile = () => vertexInTile('regular', 0.68, 'Vertex app icon');
+// 0.58 of the width keeps every node inside the maskable safe zone, a circle of 40 % of the tile
+const vertexTile = () => vertexInTile('regular', 0.58, 'Vertex app icon');
 // Small-size cut for favicons (16–32 px): heavier arms, solid nodes, no counters, a fuller tile.
 const vertexFavicon = () => vertexInTile('small', 0.8, 'Vici');
 
@@ -276,22 +284,24 @@ function honeycombSymbol(variant) {
 const MONO_COLORS = {
   color: { ink: C.ink, point: C.dusty },
   dark: { ink: C.linen, point: C.blush },
-  mono: { ink: C.ink, point: C.ink },
+  mono: { ink: '#000000', point: '#000000' },
+  white: { ink: '#ffffff', point: '#ffffff' },
   tile: { ink: C.linen, point: C.blush },
 };
 
-function monogramParts(root) {
+function monogramParts(root, pointScale = 1) {
   const wm = wordmarks(root).initials;
-  const s = 0.9 * wm.point.d; // the square's side: the type's own stop, squared like the wordmarks' dots
+  const s = 0.9 * wm.point.d * pointScale; // the square's side: the type's own stop, squared like the wordmarks' dots
   const cx = wm.point.cx - 0.2 * s; // where the typeface sets its stop, nudged in: a square reads wider than a round dot
   const point = sqPath(cx, -s / 2, s); // standing on the baseline
   return { wm, point, box: { x: wm.bbox[0], y: -wm.capHeight, x2: cx + s / 2, y2: 0 } };
 }
 
 function monogramSvg(root, variant) {
-  const m = monogramParts(root);
+  // the tile is mostly seen at 24 to 40 px, where the stop would shrink to a speck: it is drawn 40 % larger
+  const m = monogramParts(root, variant === 'tile' ? 1.4 : 1);
   const colors = MONO_COLORS[variant];
-  const title = 'Monogram VP — Victor Pflüger';
+  const title = `Monogram VP${variant === 'tile' ? ', tile' : VARIANT_NAMES[variant]} — Victor Pflüger`;
   const body = `<path d="${m.wm.d}" fill="${colors.ink}"/><path d="${m.point}" fill="${colors.point}"/>`;
   const b = m.box;
   if (variant !== 'tile') {
@@ -337,6 +347,25 @@ function lockupSvg(colors, wm, title) {
   return svg(`0 ${r2(top)} ${r2(width)} ${r2(bottom - top)}`, body, { title });
 }
 
+function stackedLockupSvg(colors, wm, title) {
+  // Stacked lockup for square spots: the symbol centred over the name, four and a half cap heights tall,
+  // the gap between them one cap height.
+  const cap = wm.capHeight;
+  const box = VERTEX_BOX;
+  const s = (cap * 4.5) / box.h;
+  const symW = box.w * s;
+  const symH = box.h * s;
+  const [x0, y0, x1, y1] = wm.bbox;
+  const textW = x1 - x0;
+  const width = Math.max(symW, textW);
+  const symX = (width - symW) / 2;
+  const textX = (width - textW) / 2 - x0;
+  const baseline = symH + cap + -y0; // the name's tallest ink (the ü's dots and the l) one cap height under the symbol
+  const pad = cap * 0.25;
+  const body = `<g transform="translate(${r2(symX)} 0) scale(${r2(s * 10000) / 10000}) translate(${-box.x} ${-box.y})">${squareVertexBody(colors)}</g><g transform="translate(${r2(textX)} ${r2(baseline)})"><path d="${wm.d}" fill="${colors.ink}"/></g>`;
+  return svg(`${r2(-pad)} ${r2(-pad)} ${r2(width + 2 * pad)} ${r2(baseline + y1 + 2 * pad)}`, body, { title });
+}
+
 // ------------------------------------------------------------------ exports
 /** Inline header mark that follows the page theme (uses Vici CSS variables). */
 export function logoMarkSvg({ size = 32, title = true } = {}) {
@@ -353,10 +382,18 @@ export function buildLogos({ root }) {
   const wm = wordmarks(root);
   const files = [];
   const add = (p, c) => files.push([`assets/logo/${p}`, c]);
-  for (const v of ['color', 'dark', 'mono']) {
+  const WORD_FILL = { color: C.ink, dark: C.linen, mono: '#000000', white: '#ffffff' };
+  for (const v of ['color', 'dark', 'mono', 'white']) {
+    const name = VARIANT_NAMES[v];
     add(`vertex/${v}.svg`, vertexSymbol(v));
     add(`vertex/small-${v}.svg`, vertexSymbol(v, 'small'));
     add(`monogram/${v}.svg`, monogramSvg(root, v));
+    add(`wordmark/${v}.svg`, wordmarkSvg(wm['victor-pflueger'], WORD_FILL[v], 'Victor Pflüger'));
+    const suffix = v === 'color' ? '' : `-${v}`;
+    add(`vertex/lockup${suffix}.svg`, lockupSvg(VERTEX_COLORS[v], wm['victor-pflueger'], `Victor Pflüger${name}`));
+    add(`vertex/lockup-stacked${suffix}.svg`, stackedLockupSvg(VERTEX_COLORS[v], wm['victor-pflueger'], `Victor Pflüger, stacked${name}`));
+  }
+  for (const v of ['color', 'dark', 'mono']) {
     add(`archive/vertex-hex/${v}.svg`, hexVertexSymbol(v));
     add(`archive/facet/${v}.svg`, facetSymbol(v));
     add(`archive/honeycomb/${v}.svg`, honeycombSymbol(v));
@@ -364,12 +401,7 @@ export function buildLogos({ root }) {
   add('monogram/tile.svg', monogramSvg(root, 'tile'));
   add('vertex/tile.svg', vertexTile());
   add('favicon.svg', vertexFavicon());
-  add('wordmark/color.svg', wordmarkSvg(wm['victor-pflueger'], C.ink, 'Victor Pflüger'));
-  add('wordmark/dark.svg', wordmarkSvg(wm['victor-pflueger'], C.linen, 'Victor Pflüger'));
-  add('wordmark/mono.svg', wordmarkSvg(wm['victor-pflueger'], '#000000', 'Victor Pflüger'));
   add('wordmark/vici.svg', wordmarkSvg(wm.vici, C.ink, 'Vici'));
-  add('vertex/lockup.svg', lockupSvg(VERTEX_COLORS.color, wm['victor-pflueger'], 'Victor Pflüger'));
-  add('vertex/lockup-dark.svg', lockupSvg(VERTEX_COLORS.dark, wm['victor-pflueger'], 'Victor Pflüger'));
   return files;
 }
 

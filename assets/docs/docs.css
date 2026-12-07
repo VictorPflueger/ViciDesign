@@ -990,6 +990,7 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 .doc-plate--grey .doc-plate__ground { background: var(--vc-neutral-50); }
 .doc-plate__ground img { width: auto; max-width: 100%; height: 7.5rem; }
 .doc-plate--lockup .doc-plate__ground img { height: 4.5rem; }
+.doc-plate--stacked .doc-plate__ground img { height: 7rem; }
 .doc-plate--wordmark .doc-plate__ground img { height: 4rem; }
 .doc-plate--sizes .doc-plate__ground { align-items: flex-end; }
 .doc-plate--sizes .doc-plate__ground img { height: auto; }
