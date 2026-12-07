@@ -47,6 +47,9 @@
 //   AI notice, exhibits, counts,   on every page; unknowns: every provisional value (data-vc-provisional) says so in words
 //   unknowns                       and the legend keeps it apart, and no unchecked part (data-vc-check="unchecked") reads
 //                                  as passed (guidelines/data-viz.html#unknowns)
+//   short forms                    on every page: every short form, such as DVDV, written out where it first appears in the
+//                                  page as served (guidelines/writing.html#short-forms-check); a prototype in steps also
+//                                  calls shortFormProblems() on each step with its glossary
 //   nothing moves on by itself     on every page and its own scripts: no Play or Pause button, pause icon, "Playing" bar,
 //                                  countdown to the next step or code named for autoplay or auto-advance
 //                                  (components/guide.html#no-auto-advance)
@@ -233,6 +236,7 @@ const CHECKS = [
   ['exhibits', 'exhibit.mjs', 'exhibitProblems', true, onMarkup],
   ['counts', 'counts.mjs', 'countProblems', true, onMarkup],
   ['unknowns', 'provisional.mjs', 'provisionalProblems', true, onMarkup],
+  ['short forms', 'shortforms.mjs', 'shortFormProblems', true, onMarkup],
   ['nothing moves on by itself', 'advance.mjs', 'autoAdvanceProblems', true, withFiles],
   ['storage', 'storage.mjs', 'storageProblems', !website, (check) => check(
     { [basename(page)]: markup, ...Object.fromEntries(ownFiles.filter((f) => !f.css).map((f) => [f.src, f.code])) },

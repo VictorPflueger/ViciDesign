@@ -32,6 +32,12 @@ breaking changes to class names or token names bump the major version.
   (`scripts/lib/provisional.mjs`) reports a provisional value without its word, a legend without its key and an
   unchecked part that reads as passed; `check-page.mjs` runs it, and `scripts/check-provisional.mjs` proves it on
   planted pages first.
+- From Sovereignty Assessment 2.2.0: short forms are checked (Writing, Short forms and unfamiliar names; prototype
+  brief, Check it). The writing rule existed and nothing enforced it: the prototype's screens carried about fifty
+  short forms and names, SDK, DVDV and PKI among them, that the room couldn't expand. `shortFormProblems(html,
+  glossary)` (`scripts/lib/shortforms.mjs`) reports a short form that isn't written out where it first appears, or
+  that the prototype's glossary lacks; `check-page.mjs` runs it on every page, and `scripts/check-shortforms.mjs`
+  proves it on planted pages first.
 
 ### Changed
 

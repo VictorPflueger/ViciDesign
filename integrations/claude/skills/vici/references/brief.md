@@ -76,6 +76,7 @@ From the prototype's folder, each function below returns an empty list for every
 - exhibitProblems(html) from ../ViciDesign/scripts/lib/exhibit.mjs: every exhibit has its number, its source and one point at most.
 - countProblems(html) from ../ViciDesign/scripts/lib/counts.mjs: every count opens what it counts.
 - provisionalProblems(html) from ../ViciDesign/scripts/lib/provisional.mjs: every provisional value says so in words, the legend keeps it apart, and no part a check couldn't run on reads as passed.
+- shortFormProblems(html, glossary) from ../ViciDesign/scripts/lib/shortforms.mjs, on each step's markup: every short form is written out where it first appears on the step, and the prototype's glossary lists it.
 - legacyNameProblems(html) from ../ViciDesign/scripts/lib/migration.mjs: no class or custom property of Vici 1.x is left, each one found named with what takes its place.
 - policyProblems(html) from ../ViciDesign/scripts/lib/policy.mjs, for a page under a strict security policy.
 - storageProblems(sources, { allow }) from ../ViciDesign/scripts/lib/storage.mjs, for the page's own files: sources maps each one's path to its text, its HTML and its scripts, not vici/ ({ 'index.html': html, 'app.js': js }), and allow lists the one file that keeps the language choice under <prefix>.lang, or nothing.
