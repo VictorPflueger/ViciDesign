@@ -23,6 +23,15 @@ breaking changes to class names or token names bump the major version.
   findings. An open question now says what is unknown and how far the answer could move each key figure, best
   and worst ("Overall 92 → at most 100; it can't fall"); a gap is never proposed as a change, and approving the
   question asks someone to clarify it. No check: what an answer could change only the prototype's engine knows.
+- From Sovereignty Assessment 2.2.0: an unknown never looks like a finding (Data visualisation, An unknown never
+  looks like a finding; prototype brief item 5). A level that a missing maker set read "2" like an evidenced 2, and
+  an essential block no source named counted as passed in a check that couldn't run on it. A value that missing
+  information sets is now marked provisional in words and with `data-vc-provisional`, which gives a key figure's
+  value a dashed rule and the legend a key of its own (the hexagon cell the lesson named went with 1.x's
+  hexagons), and a part a check couldn't run on says "can't be checked". `provisionalProblems(html)`
+  (`scripts/lib/provisional.mjs`) reports a provisional value without its word, a legend without its key and an
+  unchecked part that reads as passed; `check-page.mjs` runs it, and `scripts/check-provisional.mjs` proves it on
+  planted pages first.
 
 ### Changed
 

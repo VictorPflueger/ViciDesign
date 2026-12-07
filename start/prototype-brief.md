@@ -49,6 +49,7 @@ Work in the prototype's folder, with ViciDesign cloned beside it, in a POSIX she
    - Records appear by name, place and words. One module turns the ids in the data, such as vendor 10003, into words, for the agent's text and its drafts too: https://victorpflueger.github.io/ViciDesign/guidelines/writing.html#names-not-ids
    - Every short form the room can't expand, such as BStatG, and every name it has never heard gets its words on the element itself. Hover only adds, since projectors and touch screens show none. Every number carries its unit: https://victorpflueger.github.io/ViciDesign/guidelines/writing.html#short-forms
    - Two scales on one screen, such as levels 0 to 4 beside scores 0 to 100, meet once, in a line of words that says how one becomes the other: https://victorpflueger.github.io/ViciDesign/guidelines/data-viz.html#two-scales
+   - An unknown never looks like a finding. A value that missing information sets is marked provisional in words and with data-vc-provisional, and the legend keeps it apart; a part a check couldn't run on says "can't be checked", never "passed": https://victorpflueger.github.io/ViciDesign/guidelines/data-viz.html#unknowns
    - A figure computed from part of the data says so in its value, such as "77 on 5 of 6 layers". A figure that covers part of the data on purpose names that part in data-vc-part and says under its value, in a vc-stat__also line, what lies outside it.
    - A key figure's name means one thing to a stranger: name the part it covers in words without an everyday second meaning ("essential", not "critical", which reads as "at risk"), and name those parts on the tile: https://victorpflueger.github.io/ViciDesign/components/guide.html#figure-names
    - A what-if shows its arithmetic, one click from its result: from the change to every figure it moves, and what the sum leaves out: https://victorpflueger.github.io/ViciDesign/components/guide.html#what-if
@@ -72,6 +73,7 @@ From the prototype's folder, each function below returns an empty list for every
 - aiNoticeProblems(html) from ../ViciDesign/scripts/lib/ai.mjs: a page that can run a model says so.
 - exhibitProblems(html) from ../ViciDesign/scripts/lib/exhibit.mjs: every exhibit has its number, its source and one point at most.
 - countProblems(html) from ../ViciDesign/scripts/lib/counts.mjs: every count opens what it counts.
+- provisionalProblems(html) from ../ViciDesign/scripts/lib/provisional.mjs: every provisional value says so in words, the legend keeps it apart, and no part a check couldn't run on reads as passed.
 - legacyNameProblems(html) from ../ViciDesign/scripts/lib/migration.mjs: no class or custom property of Vici 1.x is left, each one found named with what takes its place.
 - policyProblems(html) from ../ViciDesign/scripts/lib/policy.mjs, for a page under a strict security policy.
 - storageProblems(sources, { allow }) from ../ViciDesign/scripts/lib/storage.mjs, for the page's own files: sources maps each one's path to its text, its HTML and its scripts, not vici/ ({ 'index.html': html, 'app.js': js }), and allow lists the one file that keeps the language choice under <prefix>.lang, or nothing.

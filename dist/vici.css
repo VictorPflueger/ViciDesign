@@ -4855,6 +4855,14 @@
     font-size: var(--vc-font-size-xs);
   }
   .vc-stat > .vc-sparkline { margin-top: var(--vc-space-3); }
+  /* A value that missing information sets (data-vc-provisional): a dashed rule under the figure as its mark, and the
+     word "provisional" in its value or note, which provisionalProblems() holds it to, so the mark never carries it
+     alone (From Sovereignty Assessment 2.2.0). */
+  .vc-stat[data-vc-provisional] .vc-stat__value {
+    text-decoration: underline dashed var(--vc-text-muted);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
 
   /* ---------- A count that opens what it counts ---------- */
   /* A number that stands for a set of things on screen is a button that opens that set. In a sentence it reads
@@ -4948,6 +4956,8 @@
     height: 0.75rem;
     background: var(--vc-series, var(--vc-data-1));
   }
+  /* The legend's own key for provisional values: an empty square with a dashed edge, apart from the evidenced ones. */
+  .vc-legend > li[data-vc-provisional]::before { background: transparent; outline: 1px dashed var(--vc-text-muted); outline-offset: -1px; }
   .vc-legend > li:nth-child(1) { --vc-series: var(--vc-data-1); }
   .vc-legend > li:nth-child(2) { --vc-series: var(--vc-data-2); }
   .vc-legend > li:nth-child(3) { --vc-series: var(--vc-data-3); }

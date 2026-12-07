@@ -118,5 +118,25 @@ description: How a screen proves its claim: numbered exhibits with a source line
 <h3 id="two-scales">Two scales meet once, in words</h3>
 <p>Where a level from 0 to 4 stands beside a score from 0 to 100, one line under them says how one becomes the other, at the size of the text around it: “Level 4 is 100 points; a layer scores 25 times its blocks' weighted mean level.” Without it a room reads the 4 and the 100 as two verdicts. Say it once, where both scales show, not in a tooltip or only in the guide.</p>
 
+<h3 id="unknowns">An unknown never looks like a finding</h3>
+<p>A value that missing information sets is marked provisional, in words and in its mark, and the legend keeps it apart from the values the evidence sets. Sovereignty Assessment caps a building block at level 2 when no source names its maker: that 2 reads “level 2, provisional, maker not determined”, its figure carries a dashed rule, and its legend has a key of its own, “provisional: at most level 2”, beside the evidenced 2. A check that couldn't run on a part says “can't be checked” for that part, never “passed”: “0 % of 2 checked; 3 can't be checked, operator not determined”.</p>
+<ul>
+  <li>Mark the value with <code>data-vc-provisional</code>: on a key figure (<code>vc-stat</code>) its value gets a dashed rule, on a legend item (<code>vc-legend</code>) an empty square with a dashed edge. Colour alone never marks it.</li>
+  <li>Say it in words: “provisional” (“vorläufig”) in the value or its note, and what is missing.</li>
+  <li>Mark a part a check couldn't run on with <code>data-vc-check="unchecked"</code>, and say “can't be checked” (“nicht prüfbar”) and why.</li>
+  <li><code>provisionalProblems(html)</code> from <code>scripts/lib/provisional.mjs</code> reports a provisional value without its word, a legend beside provisional values without their key, and an unchecked part that reads as passed; the vici skill's <code>check-page.mjs</code> runs it on every page.</li>
+</ul>
+<div class="vc-figures">
+  <div class="vc-stat" data-vc-kpi="Weakest essential block" data-vc-provisional>
+    <p class="vc-stat__label">Weakest essential block</p>
+    <p class="vc-stat__value">Level 2 <span class="vc-stat__unit">of 4, provisional</span></p>
+    <p class="vc-stat__note">Software platform under ELSTER · maker not determined</p>
+  </div>
+</div>
+<ul class="vc-legend">
+  <li>Level 2: made outside the EU, not open source</li>
+  <li data-vc-provisional>provisional: maker or operator not determined, at most level 2</li>
+</ul>
+
 <h2 id="outside-the-browser">Outside the browser</h2>
 <p>The same palettes ship as Power BI themes, a Python module for matplotlib and plotly, a Streamlit theme and <code>dist/tokens.json</code>. Each draws grey first: Power BI's bar and column charts start grey until you colour the point, and Python's <code>colors(n, point=i)</code> gives grey bars with one in the point colour. See <a href="{{root}}start/integrations.html">Integrations</a>.</p>

@@ -1032,7 +1032,7 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-item` | `__body`, `__mark`, `__state`, `__states`, `__summary`, `__text`, `__was` | `__state--source`, `__state--status` | `[aria-current='true']`, `[data-source='added']`, `[data-source='ai']`, `[data-status='addressed']`, `[data-status='challenged']`, `[data-status='removed']`, `__mark:empty` | [Framework view](components/framework.html#areas) |
 | `.vc-label` | `__hint`, `__required` | — | — | [Forms](components/forms.html#field) |
 | `.vc-lead` | — | — | — | [Utility classes](guidelines/layout.html#utility-classes) |
-| `.vc-legend` | — | — | — | [Data display](components/data.html#legend) |
+| `.vc-legend` | — | — | `li[data-vc-provisional]` | [Data display](components/data.html#legend) |
 | `.vc-link` | — | `--quiet` | — | [Actions](components/actions.html#link) |
 | `.vc-list` | — | `--check`, `--plain`, `--ring` | — | [Content](components/content.html#list) |
 | `.vc-list-group` | — | — | — | [Content](components/content.html#list-group) |
@@ -1085,7 +1085,7 @@ Every class `dist/vici.css` styles, 150 blocks with their parts (`__`) and varia
 | `.vc-spinner` | — | `--lg`, `--sm`, `--xl` | — | [Feedback](components/feedback.html#spinner) |
 | `.vc-split` | — | — | — | [Layout & spacing](guidelines/layout.html#split-side-and-main) |
 | `.vc-stack` | — | `--lg`, `--sm`, `--xl`, `--xs` | — | [Data display](components/data.html#count) |
-| `.vc-stat` | `__also`, `__delta`, `__label`, `__note`, `__unit`, `__value`, `__was` | `__delta--down`, `__delta--up`, `__unit--before` | — | [Exhibits](components/exhibits.html#key-figures) |
+| `.vc-stat` | `__also`, `__delta`, `__label`, `__note`, `__unit`, `__value`, `__was` | `__delta--down`, `__delta--up`, `__unit--before` | `[data-vc-provisional]` | [Exhibits](components/exhibits.html#key-figures) |
 | `.vc-step` | `__button`, `__hint`, `__label`, `__marker` | `--current`, `--done` | — | [Navigation](components/navigation.html#band) |
 | `.vc-stepper` | — | `--vertical` | — | [Navigation](components/navigation.html#stepper) |
 | `.vc-surface` | — | — | — | [Utility classes](guidelines/layout.html#utility-classes) |
