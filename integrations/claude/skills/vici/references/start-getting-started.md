@@ -26,7 +26,7 @@ On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-p
    Copy-Item -Recurse ../ViciDesign/dist, ../ViciDesign/assets vici/
    ```
 
-   Without git, download the release from GitHub as a ZIP and copy the two folders by hand.
+   Without git, download the [latest release](https://github.com/VictorPflueger/ViciDesign/releases/latest) as a ZIP and copy the two folders by hand.
 2. **Copy a starter**
 
    This writes the app starter as `index.html`, with its links pointing into `vici/`. For another starter, put `dashboard`, `landing` or `blank` in place of `app`:

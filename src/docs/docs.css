@@ -896,7 +896,8 @@ code.doc-search__name { display: inline; padding: 0; border: 0; background: none
 /* The starters follow the cover closely, so Exhibit 1's point is in view on a projector's 1280 × 720. */
 .doc-home-cover + h2 { margin-top: var(--vc-space-8); }
 .doc-home-cover .vc-claim { margin: 0 0 var(--vc-space-5); }
-.doc-home-cover .vc-lead { max-width: 68ch; margin: 0; }
+/* 60ch of Source Sans 3's wide zero is about 72 characters of running text, inside DESIGN.md's 75 */
+.doc-home-cover .vc-lead { max-width: 60ch; margin: 0; }
 .doc-home-actions { display: flex; flex-wrap: wrap; gap: var(--vc-space-3); margin: var(--vc-space-6) 0 0; }
 .doc-article > .vc-exhibit { margin-block: var(--vc-space-6) var(--vc-space-4); }
 /* Classes A–Z: a letter strip of 40 px targets under the lead; names as text, not chips, a block's own row in ink

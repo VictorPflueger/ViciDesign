@@ -29,6 +29,18 @@ breaking changes to class names or token names bump the major version.
   `favicon.ico`, the Apple touch icon, manifest icons and PNG lockups for email and Office, which the docs link.
   The Logo page's minimum sizes and grounds follow the tests.
 
+### Fixed (review of 2.0, 7 December 2026)
+
+- The home page shows how to get Vici: Get Vici comes first, with the clone and copy commands and the latest
+  release's ZIP, and the lede points there. Its lede keeps to about 72 characters a line.
+- A bars exhibit whose track is narrow keeps only its first and last tick numbers, so the numbers never run
+  into each other (the app starter's Exhibit 3.1 at 1200 px showed `10,00020,00030,000`).
+- The app starter: an invoice's lane in Exhibit 3.2 stays on one line on a laptop.
+- The landing starter: the cover's claim takes the type ramp's 6xl (62 px at most, near the brief's 58 px),
+  and the close's LinkedIn and GitHub are outlined, so on a phone every row of actions starts on one edge.
+- Accessibility: the Navigation page's examples have names of their own beside the docs' navigation, and the
+  Layout page's diagram can be reached and scrolled by keyboard where it scrolls on a phone.
+
 ## 2.0.0 (4 December 2026)
 
 Vici rebuilt from the ground up as a consulting exhibit: white paper, merlot `#250010` as ink and as the band,
