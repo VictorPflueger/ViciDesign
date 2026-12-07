@@ -13,6 +13,11 @@ breaking changes to class names or token names bump the major version.
   "critical" reads as "at risk". A figure now names the part it covers in words without an everyday second
   meaning, "Weakest essential block", and names those parts on its tile, "all 5 essential blocks at level 4". No
   check: whether a word has a second meaning takes reading.
+- From Sovereignty Assessment 2.2.0: a what-if shows its arithmetic (How it works guide, Key figures; prototype
+  brief item 5). The review asked how an action's "+8" was worked out with half of the six layers missing. A
+  what-if now opens, on a click or Enter, from the change to every figure it moves (the block from 0 to 2, its
+  layer from 0 to 25, the overall from 66.7 to 75) and says what the sum leaves out (three layers without
+  evidence). No check: which figures a what-if moves only the prototype's own engine knows.
 
 ### Changed
 
