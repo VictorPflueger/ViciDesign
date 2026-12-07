@@ -40,7 +40,7 @@
     "vc-cell--sm": "vc-icon--sm on the icon",
     "vc-cell--lg": "vc-icon--lg on the icon",
     "vc-cell--xl": "vc-icon--xl on the icon",
-    "vc-cell--2xl": "vc-icon--xl on the icon, or --vc-icon-size: 5rem on it to keep 1.x’s size",
+    "vc-cell--2xl": "vc-icon--xl on the icon, or `--vc-icon-size: 5rem` on it for an icon as large as 1.x’s 2xl cell (80 px)",
     "vc-cell--solid": "remove it with the cell around the icon: the icon stands on its own, in the colour of its text",
     "vc-cell--danger": "the icon on its own, with vc-tag--danger beside it for a status in words, or vc-badge--danger for a count",
     "vc-cell--warning": "the icon on its own, with vc-tag--warning beside it for a status in words, or vc-badge--warning for a count",

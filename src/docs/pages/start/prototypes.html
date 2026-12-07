@@ -114,9 +114,6 @@ description: The brief for an agent that builds a prototype, demo, challenge or 
   <button type="button" class="vc-button">Dispute €21,300</button>
   <button type="button" class="vc-button vc-button--secondary">Leave them</button>
 </div>
-<div class="vc-cluster vc-cluster--between" style="padding:var(--vc-space-2) var(--vc-space-6); border-top:var(--vc-stroke-thin) solid var(--vc-border-subtle)">
-  <!-- @byline -->
-</div>
 <dialog class="vc-dialog vc-guide" id="freight-guide" aria-labelledby="freight-guide-title" data-vc-guide data-vc-guide-count="{n} of {total}">
   <header class="vc-dialog__header">
     <h2 class="vc-dialog__title" id="freight-guide-title">How the prototype works</h2>
@@ -176,6 +173,9 @@ description: The brief for an agent that builds a prototype, demo, challenge or 
     <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
   </footer>
 </dialog>
+<div class="vc-cluster vc-cluster--between" style="padding:var(--vc-space-2) var(--vc-space-6); border-top:var(--vc-stroke-thin) solid var(--vc-border-subtle)">
+  <!-- @byline -->
+</div>
 <!-- /demo -->
 <p class="vc-caption">The first view of a single-screen prototype on its sample data, with its guide behind How it works; the <a href="{{root}}starters/app.html">app starter</a> is this prototype in full. It replays a recorded run and calls no model, so it needs no AI notice. In a prototype the claim is the page's <code>h1</code>, the guide also carries <code>data-vc-guide-auto</code> so it opens when the prototype starts, and a decision moves the key figures through <code>Vici.figure()</code>. Outside this site, the byline loads its images from the prototype's own copy: see <a href="{{root}}brand/profile-links.html#byline-anywhere">the byline's markup for other sites</a>.</p>
 

@@ -114,21 +114,6 @@ A prototype's screen is a consulting exhibit: one claim as its title, the exhibi
   <button type="button" class="vc-button">Dispute €21,300</button>
   <button type="button" class="vc-button vc-button--secondary">Leave them</button>
 </div>
-<div class="vc-cluster vc-cluster--between" style="padding:var(--vc-space-2) var(--vc-space-6); border-top:var(--vc-stroke-thin) solid var(--vc-border-subtle)">
-  <p class="vc-byline">
-  <span class="vc-byline__label">Built by</span>
-  <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
-    <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
-    <span class="vc-byline__name">Victor Pflüger</span>
-    <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
-    <span class="vc-visually-hidden"> on LinkedIn</span>
-  </a>
-  <span class="vc-tooltip-anchor">
-    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
-    <span class="vc-tooltip" aria-hidden="true">Website</span>
-  </span>
-</p>
-</div>
 <dialog class="vc-dialog vc-guide" id="freight-guide" aria-labelledby="freight-guide-title" data-vc-guide data-vc-guide-count="{n} of {total}">
   <header class="vc-dialog__header">
     <h2 class="vc-dialog__title" id="freight-guide-title">How the prototype works</h2>
@@ -188,6 +173,21 @@ A prototype's screen is a consulting exhibit: one claim as its title, the exhibi
     <button type="button" class="vc-button" data-vc-guide-next data-vc-guide-done="Start">Next<span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
   </footer>
 </dialog>
+<div class="vc-cluster vc-cluster--between" style="padding:var(--vc-space-2) var(--vc-space-6); border-top:var(--vc-stroke-thin) solid var(--vc-border-subtle)">
+  <p class="vc-byline">
+  <span class="vc-byline__label">Built by</span>
+  <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+    <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-byline__name">Victor Pflüger</span>
+    <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
+    <span class="vc-visually-hidden"> on LinkedIn</span>
+  </a>
+  <span class="vc-tooltip-anchor">
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+    <span class="vc-tooltip" aria-hidden="true">Website</span>
+  </span>
+</p>
+</div>
 ```
 
 The first view of a single-screen prototype on its sample data, with its guide behind How it works; the [app starter](starter-app.html) is this prototype in full. It replays a recorded run and calls no model, so it needs no AI notice. In a prototype the claim is the page's `h1`, the guide also carries `data-vc-guide-auto` so it opens when the prototype starts, and a decision moves the key figures through `Vici.figure()`. Outside this site, the byline loads its images from the prototype's own copy: see [the byline's markup for other sites](brand-profile-links.md#byline-anywhere).
