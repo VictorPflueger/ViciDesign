@@ -29,35 +29,35 @@ Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints i
   EXPECT: GATE STARTER OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=98e2cba88fb3f003738f3a4391817856e5935bdfeb9429be685e324c6eec5c18; exit=0; EXPECT=matched; output-sha256=a02daaec762d524e54dcdadb6de04632c1bf202e557f9adb94a0bb6a63460efc; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G4: the deck has twelve slides, each a group described as a slide and named from inside it, with a layout from the nine Build a presentation lists and every layout but statement shown; the title on the merlot ground, the close last; one claim per slide in the serif with a mark (the quote slide a blockquote with a linked source instead); at most two exhibits per slide numbered by slide, each with a source line; at most five builds; each slide's number at its foot; the contents link every slide in order; the byline with both rel="author" links after the slides; no How it works guide and no key figures
+- [x] G4: the deck has twelve slides, each a group described as a slide and named from inside it, with a layout from the nine Build a presentation lists and every layout but statement shown; the title on the merlot ground, the close last; one claim per slide in the serif with a mark (the quote slide a blockquote with a linked source instead); at most two exhibits per slide numbered by slide, each with a source line; at most five builds; each slide's number at its foot; the contents link every slide in order; the byline with both rel="author" links after the slides; no How it works guide and no key figures
   CHECK: node history/presentations/gates.mjs anatomy
   EXPECT: GATE ANATOMY OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=57957e44276ee97ad6d136ce25058ccc147593edb46edda7a39bf5de887b34d0; exit=0; EXPECT=matched; output-sha256=f29c6ed24dd88913ca8917189500c0d1bcb2e3ed560d19404811342ee810d92e; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=57957e44276ee97ad6d136ce25058ccc147593edb46edda7a39bf5de887b34d0; exit=0; EXPECT=matched; output-sha256=f29c6ed24dd88913ca8917189500c0d1bcb2e3ed560d19404811342ee810d92e; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=15dfe74d6c24/16 entries
 
-- [ ] G5: every figure under a slide's highlighter is recomputed from the repository file its source line names, and matches (the 42 days and 526 of 603 classes from CHANGELOG.md, the quoted sentence from PRODUCT.md)
+- [x] G5: every figure under a slide's highlighter is recomputed from the repository file its source line names, and matches (the 42 days and 526 of 603 classes from CHANGELOG.md, the quoted sentence from PRODUCT.md)
   CHECK: node history/presentations/gates.mjs figures
   EXPECT: GATE FIGURES OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=f66762c62721b3d9185c03d8fbf58092db28c304a5289ee131208c4ec1092680; exit=0; EXPECT=matched; output-sha256=c768eeb1a3425a22b268b6e59cda47b25dcaca0e91ec9fae092bebb980f78a46; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f66762c62721b3d9185c03d8fbf58092db28c304a5289ee131208c4ec1092680; exit=0; EXPECT=matched; output-sha256=c768eeb1a3425a22b268b6e59cda47b25dcaca0e91ec9fae092bebb980f78a46; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=15dfe74d6c24/16 entries
 
 - [x] G6: the deck uses only vc- classes the stylesheet defines, its own classes carry no vc- prefix, it loads nothing from another host and names no slide or animation library
   CHECK: node history/presentations/gates.mjs hygiene
   EXPECT: GATE HYGIENE OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=467b853319a8f83cdd59db2455e78e4951e470eb012fd0f711a56d0132ca2d67; exit=0; EXPECT=matched; output-sha256=49152befe0a6c8fc3099a378bf107219cd9527066f09ab58a196035acc2f53db; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G7: the deck moves only when the presenter does, with Vici's motion: no smooth scrolling, scroll snapping, scroll-driven reveal, keyframes, timers, intervals or count-up; every transition on a Vici duration token (a 40 ms stagger of at most 280 ms the one literal); a reduced-motion version that stills slides, builds and cards
+- [x] G7: the deck moves only when the presenter does, with Vici's motion: no smooth scrolling, scroll snapping, scroll-driven reveal, keyframes, timers, intervals or count-up; every transition on a Vici duration token (a 40 ms stagger of at most 280 ms the one literal); a reduced-motion version that stills slides, builds and cards
   CHECK: node history/presentations/gates.mjs motion
   EXPECT: GATE MOTION OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=41501660dd57aae97c2ac8c1dd5d80d464a46a2d4459d79504dbe6f87db588e1; exit=0; EXPECT=matched; output-sha256=6d2a9ff00a95bbb02fba3cf4fbf113e0ca8c2611c1ed6b931817652e4c55baf5; output-bytes=15; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=41501660dd57aae97c2ac8c1dd5d80d464a46a2d4459d79504dbe6f87db588e1; exit=0; EXPECT=matched; output-sha256=6d2a9ff00a95bbb02fba3cf4fbf113e0ca8c2611c1ed6b931817652e4c55baf5; output-bytes=15; shell=/bin/sh; cwd=/home/user/ViciDesign; path=15dfe74d6c24/16 entries
 
 - [x] G8: the deck's and the page's words keep Vici's writing rules: no dash as punctuation, no American spellings from the check's list, sentence-case headings
   CHECK: node history/presentations/gates.mjs words
   EXPECT: GATE WORDS OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=12adc0e219222745262e06a2a6131027722c95897bd9734e34d4286a4f0c023a; exit=0; EXPECT=matched; output-sha256=bab7daf24f3e77955a295edd069452de066e994385811e17a1ef0c48e50d7627; output-bytes=14; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G9: the deck uses at least four of the five interaction patterns (tabs or segmented control, the contents, a card that turns over, dialog or drawer, a count that opens what it counts)
+- [x] G9: the deck uses at least four of the five interaction patterns (tabs or segmented control, the contents, a card that turns over, dialog or drawer, a count that opens what it counts)
   CHECK: node history/presentations/gates.mjs interactions
   EXPECT: GATE INTERACTIONS OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=7ea7ad693c43b501db72d63482666c0666b268afa59eda8921f20ba7921ae444; exit=0; EXPECT=matched; output-sha256=8c7bf7cc593421db01be6e1248defcc3e632c74285245e1494534d32b623ff55; output-bytes=144; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=7ea7ad693c43b501db72d63482666c0666b268afa59eda8921f20ba7921ae444; exit=0; EXPECT=matched; output-sha256=75d8e7e0c76548f6eceb92d64ba0674d7f80552e0ead07d01bb0b4ae0575f479; output-bytes=149; shell=/bin/sh; cwd=/home/user/ViciDesign; path=15dfe74d6c24/16 entries
 
 ## The deck check
 
@@ -78,10 +78,10 @@ Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints i
 
 ## The page
 
-- [ ] G13: src/docs/pages/start/presentations.html exists with nav "Build a presentation", icon megaphone, ordered right after Build a prototype, covers what, views, anatomy, layouts (all nine in its table), keys, interaction, motion, printing and sharing, words, start and check, links starters/deck.html, shows a miniature built from Vici's components and no image or screenshot; the build publishes start/presentations.html and the skill's start-presentations.md
+- [x] G13: src/docs/pages/start/presentations.html exists with nav "Build a presentation", icon megaphone, ordered right after Build a prototype, covers what, views, anatomy, layouts (all nine in its table), keys, interaction, motion, printing and sharing, words, start and check, links starters/deck.html, shows a miniature built from Vici's components and no image or screenshot; the build publishes start/presentations.html and the skill's start-presentations.md
   CHECK: node history/presentations/gates.mjs page
   EXPECT: GATE PAGE OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=41ccf88a538b193c56d859a473be86264213a7037ef22cbbba1e746f624a7795; exit=0; EXPECT=matched; output-sha256=8ab745a49f472beee97d2e63282d0498fb63426aff404fd75ec2c827836af945; output-bytes=13; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=41ccf88a538b193c56d859a473be86264213a7037ef22cbbba1e746f624a7795; exit=0; EXPECT=matched; output-sha256=8ab745a49f472beee97d2e63282d0498fb63426aff404fd75ec2c827836af945; output-bytes=13; shell=/bin/sh; cwd=/home/user/ViciDesign; path=15dfe74d6c24/16 entries
 
 ## Wired into Vici
 

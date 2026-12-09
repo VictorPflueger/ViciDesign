@@ -233,7 +233,9 @@ async function deckProblems(browser, url) {
       const timing = [b, b.querySelector('.vc-bars__bar')].filter(Boolean).map((e) => getComputedStyle(e).transitionDuration).join(', ');
       return { opacity: getComputedStyle(b).opacity, timing, drawn: document.querySelectorAll('.deck-slide.is-current mark').length && [...document.querySelectorAll('.deck-slide.is-current mark')].every((m) => getComputedStyle(m).animationName === 'none') };
     });
-    if (r.opacity !== '1' || !/^(0s(, )?)+$/.test(r.timing)) out.push(`under reduced motion a build comes in at opacity ${r.opacity} with transitions of ${r.timing}`);
+    // Vici's own reduced-motion rule cuts every transition to 0.01 ms, a single frame.
+    const longest = Math.max(...r.timing.split(/,\s*/).map((t) => parseFloat(t) * (t.endsWith('ms') ? 1 : 1000)));
+    if (r.opacity !== '1' || longest > 0.01) out.push(`under reduced motion a build comes in at opacity ${r.opacity} with transitions of ${r.timing}`);
     if (!r.drawn) out.push('under reduced motion the highlighter is drawn instead of simply there');
     await context.close();
   }
