@@ -62,6 +62,29 @@
     .deck-where { margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .deck-progress { position: absolute; inset-inline-start: 0; bottom: 0; width: calc(var(--deck-progress, 0) * 100%); height: 3px; background: var(--vc-highlight); }
     .deck-step-button { display: none; }
+    /* The dots: one a slide on the stage's right edge, so a viewer sees where the talk is and how much is left.
+       The slides done are filled, the current one is larger, the slides to come are open squares. Each is a link
+       with its slide's name in a tooltip. Only on the stage: a page that scrolls has its scroll bar. */
+    .deck-dots { display: none; }
+    .deck-dots ol { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+    .deck-dots a { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: var(--vc-text-muted); }
+    .deck-dots a::before {
+      content: ""; box-sizing: border-box; width: 0.625rem; height: 0.625rem; border: 0.125rem solid currentColor;
+      transition: width var(--vc-duration-quick) var(--vc-ease-standard), height var(--vc-duration-quick) var(--vc-ease-standard);
+    }
+    .deck-dots a.is-done::before { background: currentColor; }
+    .deck-dots a[aria-current]::before { width: 0.875rem; height: 0.875rem; background: currentColor; }
+    .deck-dots a[aria-current] { color: var(--vc-text); }
+    .deck-dots a:hover { color: var(--vc-text); }
+    .deck-dots li { position: relative; }
+    .deck-dot-tip {
+      position: absolute; inset-inline-end: calc(100% + 0.25rem); top: 50%; translate: 0 -50%; width: max-content; max-width: 16rem;
+      padding: 0.35rem 0.6rem; background: var(--vc-surface-inverse); color: var(--vc-text-inverse);
+      font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-medium); line-height: 1.4; pointer-events: none;
+      opacity: 0; visibility: hidden; transition: opacity var(--vc-duration-quick) var(--vc-ease-standard), visibility 0s linear var(--vc-duration-quick);
+    }
+    .deck-dots li:is(:hover, :focus-within):not([data-dismissed]) > .deck-dot-tip { opacity: 1; visibility: visible; transition-delay: 0s; }
+    @media (forced-colors: active) { .deck-dot-tip { border: 1px solid CanvasText; } }
     .deck-view-button[hidden] { display: none; }
 
     /* The contents: every slide's name, a link to it */
@@ -187,6 +210,10 @@
     :root[data-deck-view='slides'] .flip { min-height: 19rem; }
     :root[data-deck-view='slides'] .deck-slide[data-layout='quote'] blockquote { font-size: 3rem; }
     :root[data-deck-view='slides'] .deck-step-button { display: inline-flex; }
+    :root[data-deck-view='slides'] .deck-dots { display: block; position: absolute; inset-inline-end: 0.75rem; top: 50%; translate: 0 -50%; z-index: 1; }
+    /* On the merlot ground the dots take the band's inks */
+    :root[data-deck-view='slides'] main:has(.deck-slide--ground.is-current) .deck-dots a { color: var(--vc-on-band-muted); }
+    :root[data-deck-view='slides'] main:has(.deck-slide--ground.is-current) .deck-dots a:is([aria-current], :hover) { color: var(--vc-on-band); }
     :root[data-deck-view='slides'] .deck-foot { position: absolute; inset-inline: 0; bottom: 0; padding-inline: 4rem; border: 0; visibility: hidden; }
     :root[data-deck-view='slides'] body:has(.deck-slide:last-of-type.is-current) .deck-foot { visibility: visible; }
     :root[data-deck-view='slides'] .deck-slide:last-of-type { padding-bottom: 5rem; }
@@ -219,6 +246,7 @@
       .deck-slide { position: relative !important; inset: auto !important; transition: none !important; }
       .deck-foot { position: static !important; visibility: visible !important; }
       html, body { background: var(--vc-bg) !important; }
+      .deck-dots,
       .vc-header,
       .vc-skip-link { display: none !important; }
       main { page: deck; }
@@ -946,6 +974,31 @@
       let chosen = reading ? 'read' : null;   // the view the reader picked with V or the band's button
       let current = 0;
 
+      // The dots on the stage's right edge, one a slide, named as the contents name it. The name shows to the dot's
+      // left in the tooltip's inks, as Vici's tooltip would above it, where it would cover the dots; Escape hides it.
+      const dots = document.createElement('nav');
+      dots.className = 'deck-dots';
+      dots.setAttribute('aria-label', 'Slides');
+      const list = document.createElement('ol');
+      const names = [...contents.querySelectorAll('a')].map((a) => a.textContent.trim());
+      slides.forEach((s, n) => {
+        const item = document.createElement('li');
+        item.className = 'vc-tooltip-anchor';
+        const link = document.createElement('a');
+        link.href = `#${s.id}`;
+        link.setAttribute('aria-labelledby', `dot-${s.id}`);
+        const tip = document.createElement('span');
+        tip.className = 'deck-dot-tip';
+        tip.setAttribute('role', 'tooltip');
+        tip.id = `dot-${s.id}`;
+        tip.textContent = `${n + 1}. ${names[n] || s.querySelector('[id$="-claim"]').textContent}`;
+        item.append(link, tip);
+        list.append(item);
+      });
+      dots.append(list);
+      document.getElementById('main').append(dots);
+      const dotLinks = [...list.querySelectorAll('a')];
+
       const slidesView = () => root.dataset.deckView === 'slides';
       const builds = (s) => [...s.querySelectorAll('[data-build]')];
       const built = (s) => s.querySelectorAll('[data-build].is-built').length;
@@ -957,6 +1010,7 @@
         document.querySelectorAll('[data-deck-at]').forEach((e) => { e.textContent = i + 1; });
         root.style.setProperty('--deck-progress', (i + 1) / slides.length);
         contents.querySelectorAll('a').forEach((a, n) => { if (n === i) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+        dotLinks.forEach((a, n) => { a.classList.toggle('is-done', n < i); if (n === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
         // Opened at the first slide with no fragment, the address stays bare: a fragment would also move the
         // browser's starting point for Tab past the skip link and the band.
         if (i > 0 || location.hash) history.replaceState(null, '', `${location.search}#${slides[i].id}`);
@@ -1077,6 +1131,7 @@
         contents.addEventListener('close', () => go(n, { focus: true }), { once: true });
         contents.close();
       }));
+      dotLinks.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); go(n, { focus: true }); }));
       document.querySelector('.vc-header__brand').addEventListener('click', (e) => { e.preventDefault(); go(0, { focus: true }); });
 
       addEventListener('scroll', () => { if (!slidesView()) { const i = inView(); if (i !== current) mark(i); } }, { passive: true });

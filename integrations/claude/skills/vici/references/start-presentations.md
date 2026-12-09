@@ -47,7 +47,9 @@ A presentation reads as a consulting deck, one claim a slide:
 
 Each slide is a `section.deck-slide` with `role="group"` and `aria-roledescription="slide"`, named by its claim. On the stage the slides that aren't showing are hidden and inert, and a polite live region names each slide as a key brings it in, “Slide 4 of 12” and its claim.
 
-The miniature shows slide 4 of a deck on the stage, its count in the band and the rule along the band's foot a third of the way across:
+On the stage a column of dots runs down the right edge, one for each slide and square like every mark in Vici, so the room sees how far the talk has come and how much is left: the slides already shown are filled, the current one is larger and the ones to come are open squares. Each dot is a link to its slide, named in a tooltip as the contents name it. The script builds the dots from the slides and the contents, so a deck with more slides gets more dots; at 2.5 rem each, up to 16 fit the stage. The read view has no dots, since its scroll bar does that job, and print leaves them out.
+
+The miniature shows slide 4 of a deck on the stage, its count in the band, the rule along the band's foot a third of the way across and the dots down its right edge, three filled and the fourth larger:
 
 ```html
 <header class="vc-header" style="position:relative">
@@ -57,7 +59,8 @@ The miniature shows slide 4 of a deck on the stage, its count in the band and th
   </div>
   <span aria-hidden="true" style="position:absolute; left:0; bottom:0; width:33%; height:3px; background:var(--vc-highlight)"></span>
 </header>
-<section style="display:flex; flex-direction:column; gap:var(--vc-space-5); padding:var(--vc-space-6)" aria-label="Slide 4">
+<section style="position:relative; display:flex; flex-direction:column; gap:var(--vc-space-5); padding:var(--vc-space-6) var(--vc-space-12) var(--vc-space-6) var(--vc-space-6)" aria-label="Slide 4">
+  <span aria-hidden="true" style="position:absolute; right:var(--vc-space-4); top:50%; translate:0 -50%; display:flex; flex-direction:column; align-items:center; gap:var(--vc-space-3)"><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:var(--vc-text-muted)"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:var(--vc-text-muted)"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:var(--vc-text-muted)"></span><span style="width:14px; height:14px; box-sizing:border-box; border:2px solid var(--vc-text); background:var(--vc-text)"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:transparent"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:transparent"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:transparent"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:transparent"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:transparent"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:transparent"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:transparent"></span><span style="width:10px; height:10px; box-sizing:border-box; border:2px solid var(--vc-text-muted); background:transparent"></span></span>
   <div>
     <h3 class="vc-claim">Fuel surcharges make up <mark>€21,300</mark> of the overcharges.</h3>
     <p class="vc-text-muted" style="margin:var(--vc-space-3) 0 0">An audit of 312 synthetic carrier invoices against their contracts found €48,200 charged too much.</p>
