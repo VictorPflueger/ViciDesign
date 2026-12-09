@@ -16,7 +16,8 @@
        window under the band on a desk, so presenting shows one page a screen; narrower or lower, it flows as
        one column and may run taller than the screen. No fixed 16:9 stage: its text would shrink below Vici's
        13 px floor on a phone. Jumps are instant, so the page turns off the stylesheet's smooth scrolling. */
-    html { scroll-behavior: auto; }
+    /* The band's height, which the script measures (it takes two rows on a phone): a jump lands each page under it. */
+    html { --vc-scroll-offset: var(--deck-band, var(--vc-band-height)); scroll-behavior: auto; }
     /* On a projector or a large screen the whole deck grows with it, so a page fills the window rather than its top half. */
     @media (min-width: 1600px) and (min-height: 900px) { html { font-size: 125%; } }
     .deck-page,
@@ -31,8 +32,8 @@
       display: flex;
       flex-direction: column;
       gap: clamp(var(--vc-space-4), 2.5vh, var(--vc-space-8));
-      min-height: calc(100dvh - var(--vc-scroll-offset, var(--vc-band-height)));
-      padding: clamp(1.5rem, 0.5rem + 2.5vh, 3rem) var(--_edge);
+      min-height: calc(100dvh - var(--deck-band, var(--vc-band-height)));
+      padding: clamp(1.25rem, 0.25rem + 2.5vh, 3rem) var(--_edge);
       border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle);
     }
     .deck-page:focus { outline: none; }   /* a page takes the focus only so the keys and a screen reader start there */
@@ -74,15 +75,41 @@
     .anatomy__key li::before { content: counter(part); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; background: var(--vc-text); color: var(--vc-bg); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
     .anatomy__key p { margin: 0; }
 
+    /* Exhibit 4.2: the latest review's changes, and the count that opens all of them */
+    .changes { display: grid; margin: 0; padding: 0; list-style: none; }
+    .changes li { margin: 0; padding: var(--vc-space-2) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .changes__all { margin: var(--vc-space-3) 0 0; }
+
+    /* Exhibit 6.1: the pairs stand in a theme island the segmented control switches */
+    .pairs-row { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--vc-space-8); align-items: start; }
+    .pairs-side { display: grid; gap: var(--vc-space-4); justify-items: start; }
+    .pairs-side p { margin: 0; color: var(--vc-text-muted); }
+    .pairs { padding: var(--vc-space-2) var(--vc-space-4); border: var(--vc-stroke-thin) solid var(--vc-border); background: var(--vc-bg); color: var(--vc-text); }
+    .pairs[data-theme='light'] .in-dark,
+    .pairs[data-theme='dark'] .in-light { display: none; }
+    .sample { display: inline-block; padding: var(--vc-space-1) var(--vc-space-2); }
+    .sample--muted { color: var(--vc-text-muted); }
+    .sample--link { color: var(--vc-text-link); text-decoration: underline; }
+    .sample--point { color: var(--vc-point); font-family: var(--vc-font-display); font-weight: var(--vc-weight-semibold); }
+    .sample--band { background: var(--vc-band); color: var(--vc-on-band); }
+    .sample--focus { outline: var(--vc-stroke-focus) solid var(--vc-focus); outline-offset: 2px; }
+
+    /* Exhibit 7.1: what each place gets, and its file */
+    .reach { display: grid; gap: var(--vc-space-3); margin: 0; }
+    .reach dt { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    .reach dd { margin: 0; }
+
     .deck-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--vc-space-6); padding-inline: var(--_edge); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
     .deck-foot > * { margin: 0; }
 
     /* Narrower than 1000 px or lower than 600 px, a deck page flows as one column and grows with what it holds. */
     @media (max-width: 999.98px), (max-height: 599.98px) {
       .deck-page { min-height: 0; padding-block: var(--vc-space-12); }
-      .deck-page--ground { min-height: calc(100dvh - var(--vc-scroll-offset, var(--vc-band-height))); }
+      .deck-page--ground { min-height: calc(100dvh - var(--deck-band, var(--vc-band-height))); }
       .deck-page__body,
-      .anatomy { grid-template-columns: minmax(0, 1fr); }
+      .anatomy,
+      .pairs-row { grid-template-columns: minmax(0, 1fr); }
+      .pairs-side { order: -1; }
     }
 
     /* Printed, each deck page is one A4 landscape sheet in the light theme (the script sets it before printing),
@@ -230,11 +257,206 @@
       <p class="deck-page__no">3 of 8</p>
     </section>
 
-    <!-- Pages 4 to 7 follow after Stop 2 -->
-    <section class="deck-page" id="rules" tabindex="-1" aria-labelledby="rules-claim"><h2 class="vc-claim deck-page__claim" id="rules-claim">Rules from reviews</h2><p class="deck-page__no">4 of 8</p></section>
-    <section class="deck-page" id="checks" tabindex="-1" aria-labelledby="checks-claim"><h2 class="vc-claim deck-page__claim" id="checks-claim">The checks</h2><p class="deck-page__no">5 of 8</p></section>
-    <section class="deck-page" id="themes" tabindex="-1" aria-labelledby="themes-claim"><h2 class="vc-claim deck-page__claim" id="themes-claim">Two themes</h2><p class="deck-page__no">6 of 8</p></section>
-    <section class="deck-page" id="reach" tabindex="-1" aria-labelledby="reach-claim"><h2 class="vc-claim deck-page__claim" id="reach-claim">Where Vici travels</h2><p class="deck-page__no">7 of 8</p></section>
+    <section class="deck-page" id="rules" tabindex="-1" aria-labelledby="rules-claim">
+      <div>
+        <h2 class="vc-claim deck-page__claim" id="rules-claim">The reviews of eight prototypes have changed Vici <mark>44 times</mark>.</h2>
+        <p class="deck-page__account">Each change starts with something a partner or a customer misread in a meeting, and most of them are now rules that a check holds every page to.</p>
+      </div>
+      <div class="deck-page__body">
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 4.1</span> Changes to Vici by the prototype whose review asked for them</figcaption>
+          <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Changes by prototype: Sovereignty Assessment 12, PESTEL Challenger 10, Prototype Ideator 7, SWOT Challenger 5, Duty Radar 4, Business Model Canvas Challenger 4, Repack Pilot 1, Navigator 1">
+            <div class="vc-bars__row is-point"><span class="vc-bars__label">Sovereignty Assessment</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 80"></span></span><span class="vc-bars__value">12 changes</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">PESTEL Challenger</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 66.7"></span></span><span class="vc-bars__value">10 changes</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Prototype Ideator</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 46.7"></span></span><span class="vc-bars__value">7 changes</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">SWOT Challenger</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 33.3"></span></span><span class="vc-bars__value">5 changes</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Duty Radar</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 26.7"></span></span><span class="vc-bars__value">4 changes</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Business Model Canvas Challenger</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 26.7"></span></span><span class="vc-bars__value">4 changes</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Repack Pilot</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 6.7"></span></span><span class="vc-bars__value">1 change</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Navigator</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 6.7"></span></span><span class="vc-bars__value">1 change</span></div>
+            <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span></div>
+          </div>
+          <p class="vc-exhibit__source">Source: <code>CHANGELOG.md</code>, every entry that starts “From” a prototype, 9 December 2026.</p>
+        </figure>
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 4.2</span> Sovereignty Assessment 2.2.0, the latest review</figcaption>
+          <ol class="changes">
+            <li>A key figure's name means one thing to a stranger</li>
+            <li>A what-if shows its arithmetic</li>
+            <li>An agent's open question says what its answer could change</li>
+            <li>An unknown never looks like a finding</li>
+            <li>Short forms are checked</li>
+            <li>Two panels say what they are</li>
+          </ol>
+          <p class="changes__all">All <button type="button" class="vc-count" data-vc-open="changes" aria-haspopup="dialog">44 changes</button>, with the prototype and the release each came from.</p>
+          <p class="vc-exhibit__source">Source: <code>CHANGELOG.md</code>, Unreleased, Rules from the prototypes' reviews.</p>
+        </figure>
+      </div>
+      <p class="deck-page__no">4 of 8</p>
+    </section>
+
+    <section class="deck-page" id="checks" tabindex="-1" aria-labelledby="checks-claim">
+      <div>
+        <h2 class="vc-claim deck-page__claim" id="checks-claim"><mark>40 checks</mark> hold Vici to those rules on every build.</h2>
+        <p class="deck-page__account">A rule that a script can decide gets a script, and each script first catches mistakes planted on purpose, so a check that can't fail never passes.</p>
+      </div>
+      <div class="deck-page__body">
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 5.1</span> The checks by what they guard</figcaption>
+          <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Checks by what they guard: what a page says 11, how pages behave in a browser 10, colour, type and shape 8, the prototypes' own parts 7, the build and the integrations 4">
+            <div class="vc-bars__row is-point"><span class="vc-bars__label">What a page says<small>Byline, guide, names, short forms</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 73.3"></span></span><span class="vc-bars__value">11 checks</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">How pages behave<small>Rendered in a browser</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 66.7"></span></span><span class="vc-bars__value">10 checks</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Colour, type and shape<small>Tokens, fonts, icons</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 53.3"></span></span><span class="vc-bars__value">8 checks</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">The prototypes' parts<small>Risk matrix, ring, report</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 46.7"></span></span><span class="vc-bars__value">7 checks</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Build and integrations<small>Docs, exports, policy</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 26.7"></span></span><span class="vc-bars__value">4 checks</span></div>
+            <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span></div>
+          </div>
+          <p class="vc-exhibit__source">Source: the <code>scripts/check-*.mjs</code> files, each in <code>npm run check</code> or <code>npm run check:render</code>, grouped by the rule each one's first line names.</p>
+        </figure>
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 5.2</span> Every check, by group</figcaption>
+          <div class="vc-accordion vc-accordion--boxed">
+            <details name="checks">
+              <summary>What a page says, 11 checks</summary>
+              <div class="vc-accordion__content"><p><code>advance</code>, <code>ai</code>, <code>byline</code>, <code>counts</code>, <code>exhibit</code>, <code>guide</code>, <code>ids</code>, <code>panels</code>, <code>profile</code>, <code>provisional</code>, <code>shortforms</code></p></div>
+            </details>
+            <details name="checks">
+              <summary>How pages behave, 10 checks</summary>
+              <div class="vc-accordion__content"><p><code>deck</code>, <code>dialog-render</code>, <code>guide-render</code>, <code>live-fit</code>, <code>render</code>, <code>report-print</code>, <code>starter-copy</code>, <code>starter-fit</code>, <code>targets</code>, <code>trunk</code></p></div>
+            </details>
+            <details name="checks">
+              <summary>Colour, type and shape, 8 checks</summary>
+              <div class="vc-accordion__content"><p><code>callout</code>, <code>craft</code>, <code>figures</code>, <code>fonts</code>, <code>icons</code>, <code>logo</code>, <code>shape</code>, <code>tokens</code></p></div>
+            </details>
+            <details name="checks">
+              <summary>The prototypes' parts, 7 checks</summary>
+              <div class="vc-accordion__content"><p><code>dropzone</code>, <code>framework</code>, <code>horizon</code>, <code>live</code>, <code>report</code>, <code>ring</code>, <code>risk</code></p></div>
+            </details>
+            <details name="checks">
+              <summary>Build and integrations, 4 checks</summary>
+              <div class="vc-accordion__content"><p><code>docs</code>, <code>integrations</code>, <code>policy</code>, <code>storage</code></p></div>
+            </details>
+          </div>
+          <p class="vc-exhibit__source">Source: <code>scripts/</code>; each name is <code>check-</code> and the name, such as <code>scripts/check-deck.mjs</code>.</p>
+        </figure>
+      </div>
+      <p class="deck-page__no">5 of 8</p>
+    </section>
+
+    <section class="deck-page" id="themes" tabindex="-1" aria-labelledby="themes-claim">
+      <div>
+        <h2 class="vc-claim deck-page__claim" id="themes-claim">Both themes keep all <mark>186 colour pairs</mark> readable.</h2>
+        <p class="deck-page__account">The build measures every pair of words, marks and grounds against the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, in light and in night, and fails when one falls under its minimum.</p>
+      </div>
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 6.1</span> Six of the pairs, measured in the theme you choose</figcaption>
+        <div class="pairs-row">
+        <div class="pairs" data-theme="light">
+          <div class="vc-table-wrap">
+            <table class="vc-table vc-table--compact">
+              <thead><tr><th scope="col">Pair</th><th scope="col">Sample</th><th scope="col" class="vc-num">Contrast</th><th scope="col" class="vc-num">Minimum</th></tr></thead>
+              <tbody>
+                <tr class="is-point"><th scope="row">Body text on the page</th><td><span class="sample sample--text">The claim and its account</span></td><td class="vc-num"><span class="in-light">19.3:1</span><span class="in-dark">18.4:1</span></td><td class="vc-num">4.5:1</td></tr>
+                <tr><th scope="row">Secondary text</th><td><span class="sample sample--muted">A source line</span></td><td class="vc-num"><span class="in-light">8.2:1</span><span class="in-dark">12.3:1</span></td><td class="vc-num">4.5:1</td></tr>
+                <tr><th scope="row">A link</th><td><span class="sample sample--link">Read the source</span></td><td class="vc-num"><span class="in-light">7.9:1</span><span class="in-dark">13.8:1</span></td><td class="vc-num">4.5:1</td></tr>
+                <tr><th scope="row">The point in an exhibit</th><td><span class="sample sample--point">€21,300</span></td><td class="vc-num"><span class="in-light">13.3:1</span><span class="in-dark">12.0:1</span></td><td class="vc-num">4.5:1</td></tr>
+                <tr><th scope="row">Words on the band</th><td><span class="sample sample--band">Vici in eight pages</span></td><td class="vc-num"><span class="in-light">17.9:1</span><span class="in-dark">17.9:1</span></td><td class="vc-num">4.5:1</td></tr>
+                <tr><th scope="row">The focus ring</th><td><span class="sample sample--focus">A focused control</span></td><td class="vc-num"><span class="in-light">7.9:1</span><span class="in-dark">12.0:1</span></td><td class="vc-num">3:1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+          <div class="pairs-side">
+            <div class="vc-segmented theme-switch" role="radiogroup" aria-label="Show the pairs in">
+              <label><input type="radio" name="pair-theme" value="light" checked><span>Light</span></label>
+              <label><input type="radio" name="pair-theme" value="dark"><span>Night</span></label>
+            </div>
+            <p>Switch the exhibit to night: the same six pairs, in night's colours, measured again. Every one stays above its minimum.</p>
+          </div>
+        </div>
+        <p class="vc-exhibit__source">Source: <code>src/tokens/tokens.json</code>, measured by <code>scripts/check-tokens.mjs</code> as WCAG 2.2 defines contrast; 186 pairs on 9 December 2026.</p>
+      </figure>
+      <p class="deck-page__no">6 of 8</p>
+    </section>
+
+    <section class="deck-page" id="reach" tabindex="-1" aria-labelledby="reach-claim">
+      <div>
+        <h2 class="vc-claim deck-page__claim" id="reach-claim">The same look reaches <mark>six places</mark> beyond the web page.</h2>
+        <p class="deck-page__account">Five are generated from the same tokens as the stylesheet and the sixth is checked against them, so a chart in Power BI or Python greys the rest and marks one point, as an exhibit does.</p>
+      </div>
+      <div class="deck-page__body">
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 7.1</span> Where Vici travels, and what each place takes</figcaption>
+          <div class="vc-tabs">
+            <div class="vc-tabs__list" role="tablist" aria-label="Places">
+              <button type="button" role="tab" id="tab-streamlit" aria-controls="panel-streamlit" aria-selected="true">Streamlit</button>
+              <button type="button" role="tab" id="tab-powerbi" aria-controls="panel-powerbi" aria-selected="false">Power BI</button>
+              <button type="button" role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false">Python</button>
+              <button type="button" role="tab" id="tab-tailwind" aria-controls="panel-tailwind" aria-selected="false">Tailwind</button>
+              <button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false">Claude plugin</button>
+              <button type="button" role="tab" id="tab-diagram" aria-controls="panel-diagram" aria-selected="false">diagram-design</button>
+            </div>
+            <div class="vc-tabs__panel" role="tabpanel" id="panel-streamlit" aria-labelledby="tab-streamlit" tabindex="0">
+              <dl class="reach">
+                <div><dt>What it takes</dt><dd>Square corners, Source Serif headings, Vici's links and borders, six chart series and the byline</dd></div>
+                <div><dt>Where it is</dt><dd><code>integrations/streamlit/</code></dd></div>
+                <div><dt>Start with</dt><dd>Copy <code>config.toml</code> to <code>.streamlit/config.toml</code></dd></div>
+              </dl>
+            </div>
+            <div class="vc-tabs__panel" role="tabpanel" id="panel-powerbi" aria-labelledby="tab-powerbi" tabindex="0" hidden>
+              <dl class="reach">
+                <div><dt>What it takes</dt><dd>Bar and column charts that start grey, the point colour for the bar that proves the claim</dd></div>
+                <div><dt>Where it is</dt><dd><code>integrations/powerbi/</code></dd></div>
+                <div><dt>Start with</dt><dd>View, Themes, Browse for themes: <code>vici-light.json</code></dd></div>
+              </dl>
+            </div>
+            <div class="vc-tabs__panel" role="tabpanel" id="panel-python" aria-labelledby="tab-python" tabindex="0" hidden>
+              <dl class="reach">
+                <div><dt>What it takes</dt><dd>Matplotlib and Plotly charts in grey with one point, and six series where a chart needs them</dd></div>
+                <div><dt>Where it is</dt><dd><code>integrations/python/</code></dd></div>
+                <div><dt>Start with</dt><dd><code>from vici_palette import POINT, REST</code></dd></div>
+              </dl>
+            </div>
+            <div class="vc-tabs__panel" role="tabpanel" id="panel-tailwind" aria-labelledby="tab-tailwind" tabindex="0" hidden>
+              <dl class="reach">
+                <div><dt>What it takes</dt><dd>The ramps and the roles ink, paper, band, point, rest, highlight, marker, link and rule, for Tailwind CSS 4</dd></div>
+                <div><dt>Where it is</dt><dd><code>integrations/tailwind/</code></dd></div>
+                <div><dt>Start with</dt><dd><code>@import "./vici-theme.css";</code></dd></div>
+              </dl>
+            </div>
+            <div class="vc-tabs__panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" tabindex="0" hidden>
+              <dl class="reach">
+                <div><dt>What it takes</dt><dd>The vici skill: how to build with Vici from a cold start, every docs page as Markdown, the starters and the page check</dd></div>
+                <div><dt>Where it is</dt><dd><code>integrations/claude/</code></dd></div>
+                <div><dt>Start with</dt><dd><code>/plugin install vici@vicidesign</code></dd></div>
+              </dl>
+            </div>
+            <div class="vc-tabs__panel" role="tabpanel" id="panel-diagram" aria-labelledby="tab-diagram" tabindex="0" hidden>
+              <dl class="reach">
+                <div><dt>What it takes</dt><dd>Diagrams in the Exhibit world: Vici's roles, the Source faces, square boxes</dd></div>
+                <div><dt>Where it is</dt><dd><code>integrations/diagram-design/</code></dd></div>
+                <div><dt>Start with</dt><dd>Copy <code>vici.md</code> to <code>~/.diagram-design/profiles/</code></dd></div>
+              </dl>
+            </div>
+            </div>
+          <p class="vc-exhibit__source">Source: <code>integrations/README.md</code> and the six folders beside it.</p>
+        </figure>
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 7.2</span> How the six places stay in step with the stylesheet</figcaption>
+          <div class="vc-table-wrap">
+            <table class="vc-table">
+              <thead><tr><th scope="col">Kept</th><th scope="col" class="vc-num">Places</th></tr></thead>
+              <tbody>
+                <tr class="is-point"><th scope="row">Generated by the build from the tokens and the docs</th><td class="vc-num">5 places</td></tr>
+                <tr><th scope="row">Kept by hand, its colours checked against the tokens</th><td class="vc-num">1 place</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vc-exhibit__source">Source: <code>integrations/README.md</code>; <code>scripts/check-integrations.mjs</code> holds diagram-design's profile to the tokens.</p>
+        </figure>
+      </div>
+      <p class="deck-page__no">7 of 8</p>
+    </section>
 
     <section class="deck-page deck-page--ground vc-band" id="start" tabindex="-1" aria-labelledby="start-claim">
       <h2 class="vc-claim" id="start-claim">Start your next deck from the <mark>deck starter</mark>.</h2>
@@ -360,6 +582,67 @@
     </div>
   </dialog>
 
+  <dialog class="vc-dialog vc-dialog--lg" id="changes" aria-labelledby="changes-title">
+    <header class="vc-dialog__header">
+      <h2 class="vc-dialog__title" id="changes-title">44 changes from the prototypes' reviews</h2>
+      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close the changes"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+    </header>
+    <div class="vc-dialog__body">
+      <div class="vc-table-wrap">
+        <table class="vc-table vc-table--compact">
+          <caption>Every change, the latest first, as <code>CHANGELOG.md</code> lists them</caption>
+          <thead><tr><th scope="col">Prototype</th><th scope="col" class="vc-num">Release</th><th scope="col">What changed</th></tr></thead>
+          <tbody>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.2.0</td><td>A key figure's name means one thing to a stranger</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.2.0</td><td>A what-if shows its arithmetic</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.2.0</td><td>An agent's open question says what its answer could change</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.2.0</td><td>An unknown never looks like a finding</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.2.0</td><td>Short forms are checked</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.2.0</td><td>Two panels say what they are</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.1.0</td><td>In a simulation the cost tile's label says what its figure is</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.1.0</td><td>Two scales on one screen meet once, in words</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.1.0</td><td>Nothing the story needs lives only in a hover or a tooltip</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.1.0</td><td>Session cost in a simulation never reads as money spent</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.1.0</td><td>A key figure never contradicts the screen</td></tr>
+              <tr><td>Duty Radar</td><td class="vc-num">2.2.0</td><td>A count opens what it counts</td></tr>
+              <tr><td>Duty Radar</td><td class="vc-num">2.2.0</td><td>Hover only adds</td></tr>
+              <tr><td>Duty Radar</td><td class="vc-num">2.2.0</td><td>Every number carries its unit, on the element or in a legend in words</td></tr>
+              <tr><td>Prototype Ideator</td><td class="vc-num">1.0.0</td><td>A honeycomb keeps its columns on paper</td></tr>
+              <tr><td>Business Model Canvas Challenger</td><td class="vc-num">1.0.0</td><td><code>.vc-framework__area--compact</code> shows the first line of each closed item in one area alone, as <code>.vc-framework--compact</code> does for the whole framework</td></tr>
+              <tr><td>Business Model Canvas Challenger</td><td class="vc-num">1.0.0</td><td>The live-run dialog's acknowledgement takes 40 px each way, as every target at the default size does</td></tr>
+              <tr><td>Prototype Ideator</td><td class="vc-num">0.4.0</td><td>A honeycomb's first column starts at the comb's edge</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>Every target takes at least 40 px each way at the default size, as Layout's Density sets for controls</td></tr>
+              <tr><td>SWOT Challenger</td><td class="vc-num">1.0.0</td><td>A report printed from the dark theme with its background graphics on sat in a black frame</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>In the dark theme a report's sheets lie on the page's own background</td></tr>
+              <tr><td>SWOT Challenger</td><td class="vc-num">1.0.0</td><td>The live-run dialog fits every window from 1280 × 720 to 1920 × 1080</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>Reduced motion stills a dialog's backdrop too</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">0.4.0</td><td>The report, the document a run ends in</td></tr>
+              <tr><td>Prototype Ideator</td><td class="vc-num">0.3.0</td><td>The live-run dialog fits 1280 × 720</td></tr>
+              <tr><td>Prototype Ideator</td><td class="vc-num">0.3.0</td><td>A callout's actions keep to its ink as well</td></tr>
+              <tr><td>Prototype Ideator</td><td class="vc-num">0.3.0</td><td>Tables set tabular figures in number cells only</td></tr>
+              <tr><td>Prototype Ideator</td><td class="vc-num">0.3.0</td><td>A callout gives its content every text and surface token in its own ink</td></tr>
+              <tr><td>SWOT Challenger</td><td class="vc-num">0.3.0</td><td>The live-run dialog, on the Overlays page</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The risk matrix and the horizon strip keep one column as wide as the figure</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The segmented control's radios take square corners</td></tr>
+              <tr><td>Business Model Canvas Challenger</td><td class="vc-num">0.2.0</td><td>Risk-matrix markers sized by what an issue puts at stake</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The horizon strip, on Data display</td></tr>
+              <tr><td>Prototype Ideator</td><td class="vc-num">0.2.0</td><td>The drop zone, on the Forms page</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The ring, on the Framework view page</td></tr>
+              <tr><td>Business Model Canvas Challenger</td><td class="vc-num">0.2.0</td><td>Block states on the framework view</td></tr>
+              <tr><td>SWOT Challenger</td><td class="vc-num">0.2.0</td><td>The risk matrix, on Data display</td></tr>
+              <tr><td>SWOT Challenger</td><td class="vc-num">0.2.0</td><td>The framework view, a new component page</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">0.1.0</td><td>The blank starter runs under a strict security policy</td></tr>
+              <tr><td>PESTEL Challenger</td><td class="vc-num">0.1.0</td><td>Nothing is kept, on Build a prototype</td></tr>
+              <tr><td>Duty Radar</td><td class="vc-num">2.1.0</td><td>Short forms and unfamiliar names in the Writing guideline</td></tr>
+              <tr><td>Repack Pilot</td><td class="vc-num">0.7.0</td><td>Where the story runs on between two steps, as its night does from one clock time to the next, Play counts that stretch in the step's reading time</td></tr>
+              <tr><td>Navigator</td><td class="vc-num">2.1.1</td><td>The bar under the story never covers what it asks about, so at a decision every option, doing nothing included, shows in full above it at 1280 × 720</td></tr>
+              <tr><td>Sovereignty Assessment</td><td class="vc-num">2.0.0</td><td>Play holds until the story is over, on the last step too, so a decision that brings the next one</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     // The deck's keys, tracker and fragment, and printing in the light theme. No timers: nothing moves without a
     // key, a click or a clicker (which sends the same keys). Jumps are instant.
@@ -367,8 +650,8 @@
       const pages = [...document.querySelectorAll('.deck-page')];
       const steps = [...document.querySelectorAll('.deck-tracker .vc-step__button')];
       const band = () => document.querySelector('.vc-header').offsetHeight;
-      // A jump lands each page right under the band, however many rows the band takes (Vici's --vc-scroll-offset).
-      const offset = () => document.documentElement.style.setProperty('--vc-scroll-offset', `${band()}px`);
+      // A jump lands each page right under the band, however many rows the band takes.
+      const offset = () => document.documentElement.style.setProperty('--deck-band', `${band()}px`);
       offset();
       let current = -1;
 
@@ -418,6 +701,11 @@
 
       const start = pages.findIndex((p) => `#${p.id}` === location.hash);
       if (start > 0) go(start); else mark(inView());
+
+      // Exhibit 6.1's segmented control shows the pairs in the theme it names (an example; a deck without it drops this).
+      document.querySelectorAll('.theme-switch input').forEach((r) => r.addEventListener('change', () => {
+        r.closest('.vc-exhibit').querySelector('.pairs').dataset.theme = r.value;
+      }));
 
       // Paper is light: print in the light theme, then give the reader's theme back.
       let theme = null;

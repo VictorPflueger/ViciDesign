@@ -13,8 +13,8 @@ On this page: [What to keep and what to replace](#keep-and-replace) · [What eac
 | [App](starter-app.html) | A prototype screen: an agent's run, its decisions and the key figures they move | How the prototype works |
 | [Dashboard](starter-dashboard.html) | A demo of figures and charts | How the demo works |
 | [Blank](starter-blank.html) | A prototype you lay out yourself, under a strict content security policy | How the prototype works |
-| [Landing](starter-landing.html) | A personal website | No guide: websites don't get one |
-| [Deck](starter-deck.html) | A presentation: read by scrolling, presented page by page, printed as a handout | No guide: websites don't get one |
+| [Landing](starter-landing.html) | A personal website | No guide |
+| [Deck](starter-deck.html) | A deck to read, present and print | No guide |
 
 Source: `starters/`. Copy gives a starter with its links into `vici/`.
 

@@ -25,7 +25,7 @@ const STARTER_ROWS = [
   { name: 'dashboard', label: 'Dashboard', purpose: 'A demo of figures and charts' },
   { name: 'blank', label: 'Blank', purpose: 'A prototype you lay out yourself, under a strict content security policy' },
   { name: 'landing', label: 'Landing', purpose: 'A personal website' },
-  { name: 'deck', label: 'Deck', purpose: 'A presentation: read by scrolling, presented page by page, printed as a handout' },
+  { name: 'deck', label: 'Deck', purpose: 'A deck to read, present and print' },
 ];
 /** Where a page that uses Vici keeps it: dist/ and assets/ copied into vici/ beside the page. */
 export const VENDOR_DIR = 'vici/';
@@ -789,13 +789,13 @@ ${rows}
       ].filter(Boolean).join('\n');
     },
 
-    // <!-- @starters-exhibit n --> → Exhibit n: the four starters, what each is for, the guide it opens with, and Copy,
+    // <!-- @starters-exhibit n --> → Exhibit n: the five starters, what each is for, the guide it opens with, and Copy,
     // which puts the starter on the clipboard with its links into vici/ (assets/docs/starters.js, written by the build
     // from the same files). The home page and Getting started both show it, so both hand over the same copies.
     'starters-exhibit': (n) => {
       // On a phone each row becomes a block (docs.css), so the table names its roles itself: a table restyled that
       // way keeps them in every browser. A guide's "Opens with" shows only there, where its column head is hidden.
-      const rows = ctx.starters.map((s) => `<tr role="row"${s.name === 'app' ? ' class="is-point"' : ''}><th scope="row" role="rowheader"><a href="{{root}}starters/${s.file}">${esc(s.label)}</a></th><td role="cell">${esc(s.purpose)}</td><td role="cell">${s.guide ? `<span class="doc-starters__label">Opens with </span>${esc(s.guide)}` : "No guide: websites don't get one"}</td><td role="cell" class="doc-starters__copy"><button type="button" class="vc-button vc-button--secondary vc-button--sm doc-copy" data-doc-starter="${s.name}" aria-label="Copy the ${s.name} starter">${copyFace('Copy')}</button></td></tr>`);
+      const rows = ctx.starters.map((s) => `<tr role="row"${s.name === 'app' ? ' class="is-point"' : ''}><th scope="row" role="rowheader"><a href="{{root}}starters/${s.file}">${esc(s.label)}</a></th><td role="cell">${esc(s.purpose)}</td><td role="cell">${s.guide ? `<span class="doc-starters__label">Opens with </span>${esc(s.guide)}` : 'No guide'}</td><td role="cell" class="doc-starters__copy"><button type="button" class="vc-button vc-button--secondary vc-button--sm doc-copy" data-doc-starter="${s.name}" aria-label="Copy the ${s.name} starter">${copyFace('Copy')}</button></td></tr>`);
       const count = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][rows.length] || rows.length;
       return `<figure class="vc-exhibit doc-starters">
   <figcaption><span class="vc-exhibit__no">Exhibit ${esc(n.trim() || '1')}</span> ${count} starters; a prototype screen starts from the app starter</figcaption>

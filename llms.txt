@@ -31,7 +31,7 @@ Each starter is a whole page. From a clone of the repository beside your page, t
 - [Dashboard](https://victorpflueger.github.io/ViciDesign/starters/dashboard.html): A demo of figures and charts. Opens with How the demo works.
 - [Blank](https://victorpflueger.github.io/ViciDesign/starters/blank.html): A prototype you lay out yourself, under a strict content security policy. Opens with How the prototype works.
 - [Landing](https://victorpflueger.github.io/ViciDesign/starters/landing.html): A personal website. No guide: websites don't get one.
-- [Deck](https://victorpflueger.github.io/ViciDesign/starters/deck.html): A presentation: read by scrolling, presented page by page, printed as a handout. No guide: websites don't get one.
+- [Deck](https://victorpflueger.github.io/ViciDesign/starters/deck.html): A deck to read, present and print. No guide: websites don't get one.
 
 ## Start
 
