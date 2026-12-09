@@ -4,7 +4,7 @@
 
 A presentation built with Vici is one web page. You present it one slide at a time with the arrow keys or a clicker, people read it as a page on any screen, and it prints as a handout. This page says how one is built and how it is checked; the [deck starter](starter-deck.html), twelve slides about Vici, shows every rule at work.
 
-On this page: [What a presentation is](#what) · [Two views](#views) · [Anatomy](#anatomy) · [Layouts](#layouts) · [Keys and builds](#keys) · [Interaction](#interaction) · [Motion](#motion) · [Printing and sharing](#printing) · [Words](#words) · [Start one](#start) · [Check one](#check)
+On this page: [What a presentation is](#what) · [Two views](#views) · [Anatomy](#anatomy) · [Layouts](#layouts) · [Keys and builds](#keys) · [Interaction](#interaction) · [Motion](#motion) · [Printing](#printing) · [Words](#words) · [Start one](#start) · [Check one](#check) · [Deliver it](#deliver)
 
 <a id="what"></a>
 ## What a presentation is
@@ -147,8 +147,7 @@ A slide moves only when the presenter does, with [Vici's own motion](guidelines-
 
 Nothing moves on its own: no count-up, no page-load or scroll animation, no parallax, no autoplay, timer or countdown, as [Presenting step by step](components-guide.md#no-auto-advance) sets out for every page built with Vici. Opening the deck shows the first slide still. Under reduced motion every slide, build and card is simply there and the highlighter is already drawn.
 
-<a id="printing"></a>
-## Printing and sharing
+## Printing
 
 Printed, each slide is one A4 landscape sheet, the title and the close included, in the light theme, without the band, with every build in and both sides of each card. The sheet is laid out as the stage is, at a root size that makes its 80 rem the sheet's 265 mm. The sides keep the [report's](components-report.md#printing) 16 mm; the top and the foot are 11 mm each, so a slide has 186 mm of height:
 
@@ -164,7 +163,7 @@ Printed, each slide is one A4 landscape sheet, the title and the close included,
 
 The print rules carry `!important` because the stage's own rules are more specific. The script sets the light theme on `beforeprint` and gives the reader's theme back on `afterprint`. On paper the highlighter is drawn in opaque stops, over the ground's own colour, because some PDF viewers fill a gradient's transparent stops with a solid colour.
 
-Present from the file or a link, and leave the PDF behind. Share a link to the page on GitHub Pages or in a private Claude artifact; don't send the HTML file as an attachment, because some mail filters block it and without its `vici/` folder it has no styles. A deck that a client must edit in PowerPoint is a different job: agree it before you start, since no route from HTML to an editable PPTX file keeps the layout.
+Every deck leaves as two files, the page and its PDF, as [Deliver it](#deliver) sets out.
 
 ## Words
 
@@ -193,3 +192,16 @@ node <skill>/scripts/check-page.mjs index.html --website
 Replace `<skill>` with the vici skill's folder. In Vici's repository, `scripts/check-deck.mjs` holds the deck starter to the rules a script can see in a browser: each key brings in one build or one slide and leaves controls alone, hidden slides are inert, a burst of wheel turns moves one step, the fragment opens its slide, nothing changes in 30 seconds without input, every slide fits the stage from 1280 × 720 to 1920 × 1080, and printing gives one sheet a slide.
 
 Then present it once, at the size of the room's screen, from the title to the close with the keys alone.
+
+<a id="deliver"></a>
+## Deliver it
+
+Deliver every presentation as two files, always together: the deck as one HTML file and its PDF handout. The HTML file is for presenting and reading on a screen, with its keys, builds and cards. The PDF is what people keep, print and forward. Hand over both in the same message, with a link where the deck is published.
+
+`scripts/deck-files.mjs` in Vici's repository writes both from the deck beside its `vici/` folder. The HTML file carries Vici inside it: the stylesheet with its fonts, the scripts, the favicon and the images. So it opens from a download or an attachment, offline, with no folder beside it. The PDF is printed from that file in the light theme, one A4 landscape sheet a slide, and the script fails when the sheets and the slides differ. It ends with FILES OK:
+
+```sh
+node ../ViciDesign/scripts/deck-files.mjs index.html
+```
+
+It writes `index.single.html` and `index.pdf` beside the deck; a folder after the deck's name writes them there. Some mail filters block an HTML attachment: then send a link to the deck on GitHub Pages or in a private Claude artifact, with the PDF attached. A deck that a client must edit in PowerPoint is a different job: agree it before you start, since no route from HTML to an editable PPTX file keeps the layout.

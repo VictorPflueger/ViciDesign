@@ -7,6 +7,12 @@ breaking changes to class names or token names bump the major version.
 
 ### Added
 
+- Deliver it (`start/presentations.html#deliver`) and `scripts/deck-files.mjs`: a presentation is always delivered as
+  two files, the deck as one HTML file and its PDF handout. The script writes both from a deck beside its `vici/`
+  folder: the HTML file with Vici's stylesheet, fonts, scripts and images inside it, so it opens from a download or an
+  attachment with no folder beside it, and the PDF printed from it in the light theme, one A4 landscape sheet a
+  slide. It fails when the sheets and the slides differ, and runs on the deck starter in `npm run check:render`. The
+  vici skill says the same after its page check. From Victor, 9 December 2026.
 - Build a presentation (`start/presentations.html`, after Build a prototype): how a presentation is built with Vici,
   one page that a presenter shows one slide at a time, that people read as a page and that prints as a handout. It
   sets out when a deck is a presentation, a showcase, a report or a prototype; its two views (slides on a 16:9 stage
