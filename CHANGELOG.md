@@ -11,7 +11,7 @@ breaking changes to class names or token names bump the major version.
   one page that people read by scrolling, that a presenter shows page by page and that prints as a handout. It sets out
   when a deck is a presentation, a showcase, a report or a prototype; its anatomy (a cover and a close on the merlot
   ground, deck pages of one claim and at most two numbered exhibits each, the byline at the end); the band's stepper as
-  a tracker that follows the page in view; the keys (Down, Right, Page Down and Space forward, Up, Left and Page Up
+  a tracker that follows the page in view; the keys (Down, Right, Page Down and Space forward, Up, Left, Page Up and Shift+Space
   back, Home and End, a clicker's keys the same, a control's keys its own); the fragment kept with
   `history.replaceState`; sizes without a fixed 16:9 stage; five interaction patterns on Vici's components; motion;
   printing one A4 landscape sheet a page in the light theme; sharing; words; and how to start and check one.

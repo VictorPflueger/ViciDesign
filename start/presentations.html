@@ -180,7 +180,7 @@
   <caption>Interaction patterns for a deck page</caption>
   <thead><tr><th scope="col">Pattern</th><th scope="col">Component</th><th scope="col">In the deck starter</th></tr></thead>
   <tbody>
-    <tr><td>Switch an exhibit's view</td><td><a href="../components/navigation.html#tabs">Tabs</a> or a <a href="../components/actions.html#segmented-control">segmented control</a></td><td>Page 7's places; page 6's light and night</td></tr>
+    <tr><td>Switch an exhibit's view</td><td><a href="../components/navigation.html#tabs">Tabs</a> or a <a href="../components/actions.html#segmented-control">segmented control</a></td><td>Page 7's places; page 6's light and dark themes</td></tr>
     <tr><td>Open the breakdown behind a figure</td><td>A <a href="../components/content.html#accordion">boxed accordion</a>, one group each</td><td>Page 5's checks by group</td></tr>
     <tr><td>“Source and method” under an exhibit</td><td>An <a href="../components/content.html#accordion">accordion</a>, closed</td><td>Page 3</td></tr>
     <tr><td>The full table</td><td>A <a href="../components/overlays.html">dialog</a> or a drawer (<code>vc-dialog--drawer</code>)</td><td>Page 4's 44 changes; page 2's 151 blocks</td></tr>
@@ -194,7 +194,7 @@
 <p>A presentation moves with <a href="../guidelines/motion.html">Vici's own motion</a> only: a dialog, a drawer or an accordion opening. It has no scroll-triggered reveal, parallax, count-up, page-load animation, scroll snapping, smooth scrolling, autoplay, timer or countdown. Nothing changes without a key, a click or a clicker, as <a href="../components/guide.html#no-auto-advance">Presenting step by step</a> sets out for every page built with Vici.</p>
 
 <h2 id="printing">Printing and sharing</h2>
-<p>Printed, each deck page is one A4 landscape sheet, the cover and the close included, in the light theme, without the band; the byline ends the last sheet and each sheet carries its page number. The margins are the <a href="../components/report.html#printing">report's</a>, 14&nbsp;mm at the top, 16&nbsp;mm at the sides and 18&nbsp;mm at the foot:</p>
+<p>Printed, each deck page is one A4 landscape sheet, the cover and the close included, in the light theme, without the band; the byline ends the last sheet and each sheet carries its page number. The sides keep the <a href="../components/report.html#printing">report's</a> 16&nbsp;mm; the top and the foot are 11&nbsp;mm each, so a deck page has 186&nbsp;mm of height for its claim and two exhibits:</p>
 <pre><code>@page deck { size: A4 landscape; margin: 11mm 16mm; }
 @media print {
   .vc-header { display: none !important; }
@@ -205,7 +205,7 @@
 <p>Share a link, to the page on GitHub Pages or in a private Claude artifact, and the PDF. Don't send the HTML file as an attachment: some mail filters block it, and without its <code>vici/</code> folder it has no styles.</p>
 
 <h2 id="words">Words</h2>
-<p>A deck keeps <a href="../guidelines/writing.html">Vici's writing rules</a>: British English or German throughout, a unit with every number, every short form written out where it first appears, sentence case, no dashes as punctuation, and a source line that names its source. A claim is a sentence that could be wrong, not a topic: “Fuel surcharges make up €21,300 of the overcharges”, not “Overcharges”.</p>
+<p>A deck keeps <a href="../guidelines/writing.html">Vici's writing rules</a>: British English or German throughout, a unit with every number, every short form written out where it first appears, sentence case, no dashes as punctuation, and a source line that names its source and links it where the reader can open it, as the deck starter links each file in Vici's repository. A claim is a sentence that could be wrong, not a topic: “Fuel surcharges make up €21,300 of the overcharges”, not “Overcharges”.</p>
 
 <h2 id="start">Start one</h2>
 <p>Copy the deck starter beside a <code>vici/</code> folder, as <a href="../start/getting-started.html">Getting started</a> sets one up, and replace its pages with your own:</p>

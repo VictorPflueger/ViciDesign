@@ -201,7 +201,7 @@ const gates = {
     const row = skill.split('\n').find((l) => /^\|\s*Presentation/i.test(l)) || '';
     ok(row, 'SKILL.md has no Presentation row in its surface table');
     ok(/starter-deck\.html/.test(row), 'the Presentation row does not name the deck starter');
-    ok(/no(ne)?\b/i.test(row) && /guide/i.test(skill), 'the Presentation row does not say it has no guide');
+    ok(/\|\s*No, a presentation has none\s*\|\s*None\s*\|/.test(row), 'the Presentation row does not say it has no guide and no key figures');
     ok(/five starters/.test(skill), 'SKILL.md does not say five starters');
     ok(/--website[\s\S]{0,400}presentation|presentation[\s\S]{0,400}--website/.test(skill), 'SKILL.md does not run the check with --website for a presentation');
     const left = [];

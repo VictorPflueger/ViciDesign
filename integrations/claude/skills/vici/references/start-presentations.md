@@ -109,7 +109,7 @@ A page responds to a click or a key, never to the scroll. Choose from Vici's own
 
 | Pattern | Component | In the deck starter |
 | --- | --- | --- |
-| Switch an exhibit's view | [Tabs](components-navigation.md#tabs) or a [segmented control](components-actions.md#segmented-control) | Page 7's places; page 6's light and night |
+| Switch an exhibit's view | [Tabs](components-navigation.md#tabs) or a [segmented control](components-actions.md#segmented-control) | Page 7's places; page 6's light and dark themes |
 | Open the breakdown behind a figure | A [boxed accordion](components-content.md#accordion), one group each | Page 5's checks by group |
 | “Source and method” under an exhibit | An [accordion](components-content.md#accordion), closed | Page 3 |
 | The full table | A [dialog](components-overlays.md) or a drawer (`vc-dialog--drawer`) | Page 4's 44 changes; page 2's 151 blocks |
@@ -124,7 +124,7 @@ A presentation moves with [Vici's own motion](guidelines-motion.md) only: a dial
 <a id="printing"></a>
 ## Printing and sharing
 
-Printed, each deck page is one A4 landscape sheet, the cover and the close included, in the light theme, without the band; the byline ends the last sheet and each sheet carries its page number. The margins are the [report's](components-report.md#printing), 14 mm at the top, 16 mm at the sides and 18 mm at the foot:
+Printed, each deck page is one A4 landscape sheet, the cover and the close included, in the light theme, without the band; the byline ends the last sheet and each sheet carries its page number. The sides keep the [report's](components-report.md#printing) 16 mm; the top and the foot are 11 mm each, so a deck page has 186 mm of height for its claim and two exhibits:
 
 ```css
 @page deck { size: A4 landscape; margin: 11mm 16mm; }
@@ -141,7 +141,7 @@ Share a link, to the page on GitHub Pages or in a private Claude artifact, and t
 
 ## Words
 
-A deck keeps [Vici's writing rules](guidelines-writing.md): British English or German throughout, a unit with every number, every short form written out where it first appears, sentence case, no dashes as punctuation, and a source line that names its source. A claim is a sentence that could be wrong, not a topic: “Fuel surcharges make up €21,300 of the overcharges”, not “Overcharges”.
+A deck keeps [Vici's writing rules](guidelines-writing.md): British English or German throughout, a unit with every number, every short form written out where it first appears, sentence case, no dashes as punctuation, and a source line that names its source and links it where the reader can open it, as the deck starter links each file in Vici's repository. A claim is a sentence that could be wrong, not a topic: “Fuel surcharges make up €21,300 of the overcharges”, not “Overcharges”.
 
 <a id="start"></a>
 ## Start one

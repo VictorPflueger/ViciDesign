@@ -9,12 +9,12 @@
 //   tracker   scrolling by hand marks the page in view;
 //   fragment  the deck opened at #checks opens on that page;
 //   still     with the clock run on 30 s and nobody touching it, nothing changes and no animation runs;
-//   print     printed, every deck page takes one sheet (as many sheets as pages) and its words fit on it;
+//   print     printing in the dark theme switches to light and back; printed, every deck page takes one sheet (as many sheets as pages) and its words fit on it;
 //   fit       at 1920 × 1080 and 1280 × 720 every page fits the window under the band, and at 375 and 320 px the
 //             deck doesn't scroll sideways.
-// Six planted mistakes come first, each a copy of the deck with one fault, and each must be caught: a key that
+// Seven planted mistakes come first, each a copy of the deck with one fault, and each must be caught: a key that
 // skips a page, a key taken from a focused control, a tracker that sticks, a fragment that opens the cover, a timer
-// that turns the page within 30 s, and a page that prints on two sheets. Prints DECK OK.
+// that turns the page within 30 s, a deck that prints in the dark theme, and a page that prints on two sheets. Prints DECK OK.
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -147,6 +147,17 @@ async function deckProblems(browser, url) {
   {
     const { context, page } = await open({ width: 1280, height: 720 });
     const pages = (await page.evaluate(state)).ids.length;
+    // Paper is light: in the dark theme, printing switches to light and gives the dark theme back afterwards.
+    const themes = await page.evaluate(() => {
+      const root = document.documentElement;
+      root.dataset.theme = 'dark';
+      dispatchEvent(new Event('beforeprint'));
+      const during = root.dataset.theme;
+      dispatchEvent(new Event('afterprint'));
+      return [during, root.dataset.theme];
+    });
+    if (themes[0] !== 'light') out.push(`in the dark theme the deck prints in ${themes[0]}, not light`);
+    if (themes[1] !== 'dark') out.push(`after printing the deck is in ${themes[1]}, not the dark theme it had`);
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
     const sheets = (pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) || []).length;
     if (sheets !== pages) out.push(`printed on ${sheets} sheets for ${pages} pages`);
@@ -197,6 +208,7 @@ try {
     ['a tracker that sticks', "addEventListener('scroll', () => mark(inView()), { passive: true });", '', /the tracker sticks/],
     ['a fragment that opens the cover', 'if (start > 0) go(start); else mark(inView());', 'go(0);', /opened at #checks/],
     ['a timer that turns the page', 'if (start > 0) go(start); else mark(inView());', 'if (start > 0) go(start); else mark(inView());\n      setTimeout(() => go(current + 1), 20000);', /left alone for 30 s/],
+    ['a deck that prints in the dark theme', "document.documentElement.dataset.theme = 'light'; });", "});", /prints in dark, not light/],
     ['a page that prints on two sheets', 'height: 186mm;', 'height: 300mm;', /printed on \d+ sheets/],
   ];
   for (const [what, from, to, expect] of planted) {
@@ -220,6 +232,6 @@ if (fails.length) {
   console.error(`\n${fails.length} problem(s) with the deck`);
   process.exit(1);
 }
-console.log('Six planted mistakes caught first: a key that skips a page, a key taken from a focused control, a tracker that sticks, a fragment that opens the cover, a timer that turns the page within 30 s and a page that prints on two sheets.');
-console.log(`${DECK}: the first Tab reaches the skip link; every key moves one page and lands it under the band with its step marked and its id in the address; a focused radio and disclosure keep their keys; a scroll by hand moves the mark; #checks opens on its page; left alone for 30 s nothing changes and no animation runs; printed, one sheet for each page with its words on it; every page fits the window at 1920 × 1080 and 1280 × 720, and nothing scrolls sideways at 375 and 320 px.`);
+console.log('Seven planted mistakes caught first: a key that skips a page, a key taken from a focused control, a tracker that sticks, a fragment that opens the cover, a timer that turns the page within 30 s, a deck that prints in the dark theme and a page that prints on two sheets.');
+console.log(`${DECK}: the first Tab reaches the skip link; every key moves one page and lands it under the band with its step marked and its id in the address; a focused radio and disclosure keep their keys; a scroll by hand moves the mark; #checks opens on its page; left alone for 30 s nothing changes and no animation runs; printed in light from the dark theme and back, one sheet for each page with its words on it; every page fits the window at 1920 × 1080 and 1280 × 720, and nothing scrolls sideways at 375 and 320 px.`);
 console.log('DECK OK');

@@ -36,10 +36,10 @@
       .deck-tracker .vc-step:not(.vc-step--current) .vc-step__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .deck-tracker .vc-step:not(.vc-step--current) { padding-inline: var(--vc-space-2); }
     }
-    /* On a phone the tracker is a row of its own across the whole width: eight numbers in equal cells, each a 40 px target at 320 px. */
+    /* On a phone the tracker is a row of its own across the whole width: one number per page in equal cells, each a 40 px target at 320 px for eight pages. */
     @media (max-width: 47.99em) {
       .vc-header__inner { row-gap: 0; }
-      .deck-tracker { order: 3; display: grid; flex: 1 0 100%; grid-template-columns: repeat(8, minmax(0, 1fr)); min-height: var(--vc-control-md); margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); overflow: visible; }
+      .deck-tracker { order: 3; display: grid; flex: 1 0 100%; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: var(--vc-control-md); margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); overflow: visible; }
       .deck-tracker .vc-step,
       .deck-tracker .vc-step:not(.vc-step--current) { justify-content: center; padding-inline: 0; }
       .deck-tracker .vc-step__button { justify-content: center; margin: 0; padding: 0; }
@@ -131,7 +131,7 @@
     }
 
     /* Printed, each deck page is one A4 landscape sheet in the light theme (the script sets it before printing),
-       the cover and the close included, without the band; the byline ends the last sheet. Margins as the report's. */
+       the cover and the close included, without the band; the byline ends the last sheet. The sides keep the report's 16 mm; top and foot are 11 mm, so a page has 186 mm. */
     @page deck { size: A4 landscape; margin: 11mm 16mm; }
     @media print {
       html, body { background: var(--vc-bg); }
@@ -211,7 +211,7 @@
               </tbody>
             </table>
           </div>
-          <p class="vc-exhibit__source">Source: Vici's repository on 9 December 2026: Blocks in <code>DESIGN.md</code>, <code>src/icons/</code>, <code>src/docs/pages/</code> without the home page, <code>integrations/</code>, <code>src/starters/</code> and the themes in <code>src/tokens/tokens.json</code>.</p>
+          <p class="vc-exhibit__source">Source: Vici's repository on 9 December 2026: Blocks in <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/DESIGN.md"><code>DESIGN.md</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/icons"><code>src/icons/</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/docs/pages"><code>src/docs/pages/</code></a> without the home page, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/integrations"><code>integrations/</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/starters"><code>src/starters/</code></a> and the themes in <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/src/tokens/tokens.json"><code>src/tokens/tokens.json</code></a>.</p>
         </figure>
         <figure class="vc-exhibit">
           <figcaption><span class="vc-exhibit__no">Exhibit 2.2</span> What <code>vici/</code> holds for a page, in kilobytes (kB)</figcaption>
@@ -222,7 +222,7 @@
             <div class="vc-bars__row"><span class="vc-bars__label">Theme script<small>Before the first paint</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0.2"></span></span><span class="vc-bars__value">1 kB</span></div>
             <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
           </div>
-          <p class="vc-exhibit__source">Source: <code>dist/vici.min.css</code>, <code>dist/vici.js</code>, <code>dist/vici-theme.js</code> and the font files in <code>assets/fonts/</code>, 1 kB = 1,000 bytes.</p>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici.min.css"><code>dist/vici.min.css</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici.js"><code>dist/vici.js</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici-theme.js"><code>dist/vici-theme.js</code></a> and the font files in <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/assets/fonts"><code>assets/fonts/</code></a>, 1 kB = 1,000 bytes.</p>
         </figure>
       </div>
       <p class="deck-page__no">2 of 8</p>
@@ -245,7 +245,7 @@
             </div>
             <div class="screen__body">
               <span class="screen__no">3</span>
-              <p class="vc-exhibit__no">Exhibit 2.1 Overcharges by kind</p>
+              <p class="vc-exhibit__no">Exhibit 1 Overcharges by kind</p>
               <div class="vc-bars">
                 <div class="vc-bars__row is-point"><span class="vc-bars__label">Fuel</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 71"></span></span><span class="vc-bars__value">€21,300</span></div>
                 <div class="vc-bars__row"><span class="vc-bars__label">Waiting</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 50"></span></span><span class="vc-bars__value">€14,900</span></div>
@@ -270,7 +270,7 @@
           </div>
           </div>
         </div>
-        <p class="vc-exhibit__source">Source: <code>DESIGN.md</code>, Overview and Layout, drawn with the classes a prototype uses.</p>
+        <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/DESIGN.md"><code>DESIGN.md</code></a>, Overview and Layout, drawn with the classes a prototype uses.</p>
       </figure>
       <p class="deck-page__no">3 of 8</p>
     </section>
@@ -294,7 +294,7 @@
             <div class="vc-bars__row"><span class="vc-bars__label">Navigator</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 6.7"></span></span><span class="vc-bars__value">1 change</span></div>
             <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span></div>
           </div>
-          <p class="vc-exhibit__source">Source: <code>CHANGELOG.md</code>, every entry that starts “From” a prototype, 9 December 2026.</p>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>, every entry that starts “From” a prototype, 9 December 2026.</p>
         </figure>
         <figure class="vc-exhibit">
           <figcaption><span class="vc-exhibit__no">Exhibit 4.2</span> Sovereignty Assessment 2.2.0, the latest review</figcaption>
@@ -307,7 +307,7 @@
             <li>Two panels say what they are</li>
           </ol>
           <p class="changes__all">All <button type="button" class="vc-count" data-vc-open="changes" aria-haspopup="dialog">44 changes</button>, with the prototype and the release each came from.</p>
-          <p class="vc-exhibit__source">Source: <code>CHANGELOG.md</code>, Unreleased, Rules from the prototypes' reviews.</p>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>, Unreleased, Rules from the prototypes' reviews.</p>
         </figure>
       </div>
       <p class="deck-page__no">4 of 8</p>
@@ -355,7 +355,7 @@
               <div class="vc-accordion__content"><p><code>docs</code>, <code>integrations</code>, <code>policy</code>, <code>storage</code></p></div>
             </details>
           </div>
-          <p class="vc-exhibit__source">Source: <code>scripts/</code>; each name is <code>check-</code> and the name, such as <code>scripts/check-deck.mjs</code>.</p>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/scripts"><code>scripts/</code></a>; each name is <code>check-</code> and the name, such as <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/scripts/check-deck.mjs"><code>scripts/check-deck.mjs</code></a>.</p>
         </figure>
       </div>
       <p class="deck-page__no">5 of 8</p>
@@ -364,7 +364,7 @@
     <section class="deck-page" id="themes" tabindex="-1" aria-labelledby="themes-claim">
       <div>
         <h2 class="vc-claim deck-page__claim" id="themes-claim">Both themes keep all <mark>186 colour pairs</mark> readable.</h2>
-        <p class="deck-page__account">The build measures every pair of words, marks and grounds against the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA (the middle of its three levels), in light and in night, and fails when one falls under its minimum.</p>
+        <p class="deck-page__account">The build measures every pair of words, marks and grounds against the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA (the middle of its three levels), in the light and the dark theme, and fails when one falls under its minimum.</p>
       </div>
       <figure class="vc-exhibit">
         <figcaption><span class="vc-exhibit__no">Exhibit 6.1</span> Six of the pairs, measured in the theme you choose</figcaption>
@@ -387,12 +387,12 @@
           <div class="pairs-side">
             <div class="vc-segmented theme-switch" role="radiogroup" aria-label="Show the pairs in">
               <label><input type="radio" name="pair-theme" value="light" checked><span>Light</span></label>
-              <label><input type="radio" name="pair-theme" value="dark"><span>Night</span></label>
+              <label><input type="radio" name="pair-theme" value="dark"><span>Dark</span></label>
             </div>
-            <p>Switch the exhibit to night: the same six pairs, in night's colours, measured again. Every one stays above its minimum.</p>
+            <p>Switch the exhibit to dark: the same six pairs, in the dark theme's colours, measured again. Every one stays above its minimum.</p>
           </div>
         </div>
-        <p class="vc-exhibit__source">Source: <code>src/tokens/tokens.json</code>, measured by <code>scripts/check-tokens.mjs</code> as WCAG 2.2 defines contrast; 186 pairs on 9 December 2026.</p>
+        <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/src/tokens/tokens.json"><code>src/tokens/tokens.json</code></a>, measured by <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/scripts/check-tokens.mjs"><code>scripts/check-tokens.mjs</code></a> as WCAG 2.2 defines contrast; 186 pairs on 9 December 2026.</p>
       </figure>
       <p class="deck-page__no">6 of 8</p>
     </section>
@@ -457,7 +457,7 @@
               </dl>
             </div>
             </div>
-          <p class="vc-exhibit__source">Source: <code>integrations/README.md</code> and the six folders beside it.</p>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/integrations/README.md"><code>integrations/README.md</code></a> and the six folders beside it.</p>
         </figure>
         <figure class="vc-exhibit">
           <figcaption><span class="vc-exhibit__no">Exhibit 7.2</span> How the six places stay in step with the stylesheet</figcaption>
@@ -470,7 +470,7 @@
               </tbody>
             </table>
           </div>
-          <p class="vc-exhibit__source">Source: <code>integrations/README.md</code>; <code>scripts/check-integrations.mjs</code> holds diagram-design's profile to the tokens.</p>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/integrations/README.md"><code>integrations/README.md</code></a>; <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/scripts/check-integrations.mjs"><code>scripts/check-integrations.mjs</code></a> holds diagram-design's profile to the tokens.</p>
         </figure>
       </div>
       <p class="deck-page__no">7 of 8</p>
