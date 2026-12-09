@@ -16,10 +16,9 @@
 // screen the page holds the band's measure instead of running to the window's edges; and no name in Exhibit 1
 // runs past two lines (Task 19, from Hallmark's audit: gates 44d and 49b).
 //
-// The deck starter is a presentation: at 1920 × 1080, 1280 × 720 and 1024 × 768 its band keeps one row of 60 px
-// with every deck page's step showing, the cover's claim is in view and nothing scrolls sideways; on a small phone
-// (320 × 640) the band may take a second row for the tracker, as the band does on every phone, and still nothing
-// scrolls sideways. check-deck.mjs measures each deck page against the window.
+// The deck starter is a presentation: at 1920 × 1080 and 1280 × 720 (its stage) its band keeps one row of 3 rem,
+// at 1024 × 768 and 320 × 640 (its read view) one row of 60 px; the title slide's claim is in view, the title fills
+// the stage or the window under the band, and nothing scrolls sideways. check-deck.mjs measures each slide.
 //
 // German is put into each starter before it is measured, by selector, as a German prototype writes it: the
 // band's steps and So funktioniert's, the claim, the key figures, "Abbildung" captions and "Quelle" lines, the
@@ -122,31 +121,35 @@ const GERMAN = {
     ['.vc-exhibit > figcaption', ['Zwölf Prototypen und ein Showcase, nach Thema']],
   ],
   deck: [
-    ['.vc-header__brand', ['Vici auf acht Seiten']],
-    ['.deck-tracker .vc-step__label', ['Versprechen', 'Bestand', 'Abbildung', 'Regeln', 'Prüfungen', 'Themes', 'Reichweite', 'Start']],
+    ['.vc-header__brand', ['Vici in zwölf Folien']],
     ['h1.vc-claim', ['Vici ist so gebaut, dass ein kalter Start in <mark>fünf Minuten</mark> zu einer Seite führt, die sichtbar Victors ist.'], 'html'],
     ['h2.vc-claim', [
       'Ein Stylesheet gestaltet <mark>151 Blöcke</mark>, vom Button bis zur Risikomatrix.',
       'Jeder Bildschirm macht <mark>eine Aussage</mark> und belegt sie mit höchstens zwei Abbildungen.',
       'Die Reviews von acht Prototypen haben Vici <mark>44-mal</mark> verändert.',
+      'Ein Review macht aus <mark>dem, was ein Raum missverstand</mark>, eine Regel für jede Seite.',
       '<mark>40 Prüfungen</mark> halten Vici bei jedem Build an diese Regeln.',
       'Beide Themes halten alle <mark>186 Farbpaare</mark> lesbar.',
       'Derselbe Look erreicht <mark>sechs Orte</mark> jenseits der Webseite.',
+      'Vici kam von der ersten Version zum neu gebauten 2.0 in <mark>42 Tagen</mark>.',
+      'Eine Folie ist <mark>ein Abschnitt</mark> mit einer Aussage und ihrem Beleg.',
       'Beginne dein nächstes Deck mit dem <mark>Deck-Starter</mark>.',
     ], 'html'],
     ['main .vc-exhibit__source', [
-      'Quelle: Vicis Repository am 9. Dezember 2026: Blöcke in DESIGN.md, src/icons/, src/docs/pages/ ohne die Startseite, integrations/, src/starters/ und die Themes in src/tokens/tokens.json.',
-      'Quelle: dist/vici.min.css, dist/vici.js, dist/vici-theme.js und die Schriftdateien in assets/fonts/, 1 kB = 1.000 Byte.',
-      'Quelle: DESIGN.md, Überblick und Layout, gezeichnet mit den Klassen eines Prototyps.',
+      'Quelle: Vicis Repository am 9. Dezember 2026: Blöcke in DESIGN.md, src/icons/, src/docs/pages/ ohne die Startseite, integrations/, src/starters/ und die Themes in tokens.json.',
+      'Quelle: dist/vici.min.css, dist/vici.js, dist/vici-theme.js und assets/fonts/, 1 kB = 1.000 Byte.',
+      'Quelle: DESIGN.md, Überblick und Layout. Die Zahlen stammen aus dem Beispielfall des App-Starters, 312 synthetischen Frachtrechnungen; sie zeigen das Layout und messen nichts.',
       'Quelle: CHANGELOG.md, jeder Eintrag, der mit „From“ und einem Prototyp beginnt, 9. Dezember 2026.',
       'Quelle: CHANGELOG.md, Unreleased, Regeln aus den Reviews der Prototypen.',
-      'Quelle: die Dateien scripts/check-*.mjs, jede in npm run check oder npm run check:render, gruppiert nach der Regel in ihrer ersten Zeile.',
-      'Quelle: scripts/; jeder Name ist check- und der Name, etwa scripts/check-deck.mjs.',
+      'Quelle: CHANGELOG.md, Unreleased, die Einträge aus Sovereignty Assessment 2.1.0 und Duty Radar 2.2.0.',
+      'Quelle: scripts/check-deck.mjs, das seine Fehler in eine Kopie dieses Decks einbaut.',
+      'Quelle: die 40 Dateien scripts/check-*.mjs, jede in npm run check oder npm run check:render, gruppiert nach der Regel in ihrer ersten Zeile.',
       'Quelle: src/tokens/tokens.json, gemessen von scripts/check-tokens.mjs nach der Kontrastdefinition der WCAG 2.2; 186 Paare am 9. Dezember 2026.',
       'Quelle: integrations/README.md und die sechs Ordner daneben.',
-      'Quelle: integrations/README.md; scripts/check-integrations.mjs hält das Profil von diagram-design an den Tokens.',
+      'Quelle: scripts/check-integrations.mjs hält das Profil von diagram-design an den Tokens.',
+      'Quelle: CHANGELOG.md; 42 Tage vom 23. Oktober bis zum 4. Dezember 2026.',
     ]],
-    ['figure > figcaption > .vc-exhibit__no', ['Abbildung 2.1', 'Abbildung 2.2', 'Abbildung 3.1', 'Abbildung 4.1', 'Abbildung 4.2', 'Abbildung 5.1', 'Abbildung 5.2', 'Abbildung 6.1', 'Abbildung 7.1', 'Abbildung 7.2']],
+    ['figure > figcaption > .vc-exhibit__no', ['Abbildung 2.1', 'Abbildung 2.2', 'Abbildung 3.1', 'Abbildung 4.1', 'Abbildung 4.2', 'Abbildung 6.1', 'Abbildung 6.2', 'Abbildung 7.1', 'Abbildung 8.1', 'Abbildung 8.2', 'Abbildung 9.1']],
     ...BYLINE,
   ],
 };
@@ -189,8 +192,10 @@ function measure(kind) {
   if (!band) out.push('no band (header.vc-header)');
   else {
     const b = band.getBoundingClientRect();
-    // A deck's tracker takes a row of its own on a phone, as the band's steps do on every phone.
-    if (b.height > 60.5 && !(kind === 'deck' && vw < 768)) out.push(`the band wraps: it is ${Math.round(b.height)} px high, not one row of 60 px`);
+    // On a deck's stage the band is 3 rem high, a share of the stage as the slides are.
+    const stage = kind === 'deck' && document.documentElement.dataset.deckView === 'slides';
+    const row = stage ? 3 * parseFloat(getComputedStyle(document.documentElement).fontSize) : 60;
+    if (b.height > row + 0.5) out.push(`the band wraps: it is ${Math.round(b.height)} px high, not one row of ${Math.round(row)} px`);
     for (const el of band.querySelectorAll('*')) {
       if (el.closest('[role="tooltip"], .vc-tooltip, [popover], .vc-visually-hidden') || !shows(el)) continue;
       const r = el.getBoundingClientRect();
@@ -236,9 +241,11 @@ function measure(kind) {
       }
     }
   } else if (kind === 'deck') {
-    // The cover's claim is in view, and on a desk the cover fills the window under the band (on a phone a page is as long as its words).
+    // The title slide's claim is in view, and the title fills the stage, or in the read view on a desk the window
+    // under the band (on a phone a slide is as long as its words).
     const cover = claim && claim.closest('section');
-    if (cover && vw >= 768 && Math.abs(cover.getBoundingClientRect().bottom - vh) > 1) out.push(`the cover ends at ${Math.round(cover.getBoundingClientRect().bottom)} px, not at the window's foot at ${vh} px`);
+    const foot = document.documentElement.dataset.deckView === 'slides' ? document.body.getBoundingClientRect().bottom : vh;
+    if (cover && vw >= 768 && Math.abs(cover.getBoundingClientRect().bottom - foot) > 1) out.push(`the title slide ends at ${Math.round(cover.getBoundingClientRect().bottom)} px, not at the foot of the ${document.documentElement.dataset.deckView === 'slides' ? 'stage' : 'window'} at ${Math.round(foot)} px`);
   } else {
     const inner = document.querySelector('.vc-header__inner');
     if (inner && claim) {
@@ -332,5 +339,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`Three planted mistakes caught first: a brand too long for the band, a head that pushes the decision bar and the byline out of view, and a band whose words stop short of the screen's edges.`);
-console.log(`${renders} renders of the five starters at 1280 × 720 and 1024 × 768 in English and German, of the app, dashboard and blank starters also at 1920 × 1080, of the landing and the deck at 1920 × 1080 and 320 × 640: the band one row of 60 px (on a phone the deck's tracker takes a second) with every step showing and nothing sticking out; the app, dashboard and blank starters fit their screen with the claim, the key figures, the decision bar and the byline in view, the exhibit the decision asks about in full above the bar, and the band's words starting with the claim and ending with the screen's body; the landing's claim and both actions in view, its cover's words and Exhibit 1 within the band's measure and no name in Exhibit 1 past two lines; the deck's cover filling the window under the band on a desk; nothing scrolls sideways.`);
+console.log(`${renders} renders of the five starters at 1280 × 720 and 1024 × 768 in English and German, of the app, dashboard and blank starters also at 1920 × 1080, of the landing and the deck at 1920 × 1080 and 320 × 640: the band one row of 60 px (on the deck's stage one row of 3 rem) with every step showing and nothing sticking out; the app, dashboard and blank starters fit their screen with the claim, the key figures, the decision bar and the byline in view, the exhibit the decision asks about in full above the bar, and the band's words starting with the claim and ending with the screen's body; the landing's claim and both actions in view, its cover's words and Exhibit 1 within the band's measure and no name in Exhibit 1 past two lines; the deck's title filling its stage or the window under the band; nothing scrolls sideways.`);
 console.log('STARTER FIT OK');

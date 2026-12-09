@@ -31,14 +31,14 @@ Each starter is a whole page. From a clone of the repository beside your page, t
 - [Dashboard](https://victorpflueger.github.io/ViciDesign/starters/dashboard.html): A demo of figures and charts. Opens with How the demo works.
 - [Blank](https://victorpflueger.github.io/ViciDesign/starters/blank.html): A prototype you lay out yourself, under a strict content security policy. Opens with How the prototype works.
 - [Landing](https://victorpflueger.github.io/ViciDesign/starters/landing.html): A personal website. No guide: websites don't get one.
-- [Deck](https://victorpflueger.github.io/ViciDesign/starters/deck.html): A deck to read, present and print. No guide: websites don't get one.
+- [Deck](https://victorpflueger.github.io/ViciDesign/starters/deck.html): A deck to present, read and print. No guide: websites don't get one.
 
 ## Start
 
 - [Getting started](https://victorpflueger.github.io/ViciDesign/start/getting-started.html): Copy a starter, put Vici beside it in a vici/ folder, open it and replace its content. Or add Vici to a page you already have.
 - [Starters](https://victorpflueger.github.io/ViciDesign/start/starters.html): Five whole pages to start from: an app prototype, a demo of figures, a blank prototype under a strict security policy, a personal website and a presentation. What each holds, and what to keep and what to replace.
 - [Build a prototype](https://victorpflueger.github.io/ViciDesign/start/prototypes.html): The brief for an agent that builds a prototype, demo, challenge or showcase for Victor, the instructions for a Claude project that builds with Vici, and the rules behind them: who it is for, the byline, the talk track, key figures, the screen as an exhibit from top to bottom, what is never kept, the partner review and the checks.
-- [Build a presentation](https://victorpflueger.github.io/ViciDesign/start/presentations.html): How a presentation is built with Vici: one web page that people read by scrolling, that you present page by page and that prints as a handout. Its anatomy, the tracker and the keys, sizes, the interaction patterns, motion, printing and sharing, words, how to start one from the deck starter and how to check it.
+- [Build a presentation](https://victorpflueger.github.io/ViciDesign/start/presentations.html): How a presentation is built with Vici: one web page that you present one slide at a time, that people read as a page and that prints as a handout. Its two views, anatomy, layouts, keys and builds, interaction, motion, printing and sharing, words, how to start one from the deck starter and how to check it.
 - [Theming](https://victorpflueger.github.io/ViciDesign/start/theming.html): Light and dark themes, the theme toggle, theme islands such as the band, and how to override tokens without fighting the cascade.
 - [Integrations](https://victorpflueger.github.io/ViciDesign/start/integrations.html): Vici's palette and type in Streamlit, Power BI, Python charts, Tailwind CSS and design tools, generated from the same tokens, grey with one point; and the vici plugin, which teaches Claude to build with Vici.
 - [Token reference](https://victorpflueger.github.io/ViciDesign/start/tokens.html): Every design token as a CSS custom property with its value, generated from src/tokens/tokens.json at build time: primitives, the two themes and the component values.

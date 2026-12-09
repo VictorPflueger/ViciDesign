@@ -53,7 +53,7 @@ On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-p
 | [Dashboard](starter-dashboard.html) | A demo of figures and charts | How the demo works |
 | [Blank](starter-blank.html) | A prototype you lay out yourself, under a strict content security policy | How the prototype works |
 | [Landing](starter-landing.html) | A personal website | No guide |
-| [Deck](starter-deck.html) | A deck to read, present and print | No guide |
+| [Deck](starter-deck.html) | A deck to present, read and print | No guide |
 
 Source: `starters/`. Copy gives a starter with its links into `vici/`.
 

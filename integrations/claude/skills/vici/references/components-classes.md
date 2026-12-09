@@ -588,7 +588,7 @@ On this page: [A](#letter-a) · [B](#letter-b) · [C](#letter-c) · [D](#letter-
 | `vc-step` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step--current` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step--done` | [Navigation, Stepper](components-navigation.md#stepper) |
-| `vc-step__button` | [Build a presentation, The tracker and the keys](start-presentations.md#tracker) |
+| `vc-step__button` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step__hint` | [Navigation, Stepper](components-navigation.md#stepper) |
 | `vc-step__label` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step__marker` | [Navigation, Band](components-navigation.md#band) |
@@ -631,8 +631,8 @@ On this page: [A](#letter-a) · [B](#letter-b) · [C](#letter-c) · [D](#letter-
 | `vc-text-accent` | [Iconography, As a class (recommended)](guidelines-icons.md#as-a-class-recommended) |
 | `vc-text-lg` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
 | `vc-text-md` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
-| `vc-text-muted` | [Build a prototype, The screen, from top to bottom](start-prototypes.md#page-structure) |
-| `vc-text-sm` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
+| `vc-text-muted` | [Build a presentation, Anatomy](start-presentations.md#anatomy) |
+| `vc-text-sm` | [Build a presentation, Anatomy](start-presentations.md#anatomy) |
 | `vc-text-subtle` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
 | `vc-text-xs` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
 | `vc-textarea` | [Forms, Textarea](components-forms.md#textarea) |

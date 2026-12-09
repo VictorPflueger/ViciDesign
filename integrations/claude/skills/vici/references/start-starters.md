@@ -14,7 +14,7 @@ On this page: [What to keep and what to replace](#keep-and-replace) · [What eac
 | [Dashboard](starter-dashboard.html) | A demo of figures and charts | How the demo works |
 | [Blank](starter-blank.html) | A prototype you lay out yourself, under a strict content security policy | How the prototype works |
 | [Landing](starter-landing.html) | A personal website | No guide |
-| [Deck](starter-deck.html) | A deck to read, present and print | No guide |
+| [Deck](starter-deck.html) | A deck to present, read and print | No guide |
 
 Source: `starters/`. Copy gives a starter with its links into `vici/`.
 
@@ -55,4 +55,4 @@ A personal website, the template for Victor's own: the merlot cover with the cla
 
 ### Deck
 
-A presentation, Vici in eight pages: a cover and a close on the merlot ground and six deck pages between them, each one claim with at most two exhibits, then the byline. The band's tracker marks the page in view, the arrow keys, Page Down, Space or a clicker move a page at a time, and it prints one A4 landscape sheet a page. Its layout and its small script stay in the page. Like a website, it doesn't open with a guide; [Build a presentation](start-presentations.md) sets out the rest.
+A presentation, Vici in twelve slides: a title on the merlot ground, ten slides of one claim each with at most two exhibits, and a close with the byline, one slide for each layout. On a screen of at least 1280 × 720 it shows one slide at a time on a 16:9 stage, and the arrow keys, Page Down, Space or a clicker bring in each build and each slide; smaller, or with `V`, it reads as a page. It prints one A4 landscape sheet a slide. Its layout and its small script stay in the page. Like a website, it doesn't open with a guide; [Build a presentation](start-presentations.md) sets out the rest.

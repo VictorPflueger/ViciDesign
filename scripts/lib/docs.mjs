@@ -25,7 +25,7 @@ const STARTER_ROWS = [
   { name: 'dashboard', label: 'Dashboard', purpose: 'A demo of figures and charts' },
   { name: 'blank', label: 'Blank', purpose: 'A prototype you lay out yourself, under a strict content security policy' },
   { name: 'landing', label: 'Landing', purpose: 'A personal website' },
-  { name: 'deck', label: 'Deck', purpose: 'A deck to read, present and print' },
+  { name: 'deck', label: 'Deck', purpose: 'A deck to present, read and print' },
 ];
 /** Where a page that uses Vici keeps it: dist/ and assets/ copied into vici/ beside the page. */
 export const VENDOR_DIR = 'vici/';

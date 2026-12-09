@@ -16,7 +16,9 @@ const ok = (cond, what) => { if (!cond) fails.push(what); };
 const strip = (html) => html.replace(/<!--[\s\S]*?-->/g, ' ');
 const text = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 const deckSrc = () => read('src/starters/deck.html');
-const sections = (html) => [...strip(html).matchAll(/<section class="deck-page[^"]*"[\s\S]*?<\/section>/g)].map((m) => m[0]);
+const sections = (html) => [...strip(html).matchAll(/<section class="deck-slide[^"]*"[\s\S]*?<\/section>/g)].map((m) => m[0]);
+// The layouts Build a presentation lists; a slide names one in data-layout.
+const LAYOUTS = ['title', 'exhibit', 'two-exhibits', 'cards', 'timeline', 'code', 'quote', 'statement', 'close'];
 const files = (dir, test) => readdirSync(join(ROOT, dir), { recursive: true }).filter((f) => test(String(f))).length;
 
 const gates = {
@@ -32,23 +34,43 @@ const gates = {
   anatomy() {
     const html = deckSrc();
     const s = sections(html);
-    ok(s.length === 8, `${s.length} deck pages, not 8`);
-    for (const i of [0, s.length - 1]) ok(/class="deck-page[^"]*vc-band|class="vc-band[^"]*deck-page/.test(s[i] || '') && /deck-page--ground/.test(s[i] || ''), `deck page ${i + 1} is not on the merlot ground (vc-band, deck-page--ground)`);
+    ok(s.length === 12, `${s.length} slides, not 12`);
+    ok(/deck-slide--ground/.test(s[0] || '') && /\bvc-band\b/.test(s[0] || '') && /data-layout="title"/.test(s[0] || ''), 'the first slide is not the title on the merlot ground (vc-band, deck-slide--ground, data-layout="title")');
+    ok(/data-layout="close"/.test(s[s.length - 1] || ''), 'the last slide is not the close (data-layout="close")');
     s.forEach((sec, i) => {
+      const n = i + 1;
+      ok(/role="group"/.test(sec) && /aria-roledescription="slide"/.test(sec), `slide ${n} is not a group described as a slide`);
+      const label = (sec.match(/aria-labelledby="([^"]+)"/) || [])[1];
+      ok(label && new RegExp(`id="${label}"`).test(sec), `slide ${n} is not named by an element inside it`);
+      const layout = (sec.match(/data-layout="([^"]+)"/) || [])[1];
+      ok(LAYOUTS.includes(layout), `slide ${n}'s layout ${layout || '(none)'} is not one Build a presentation lists`);
       const claims = [...sec.matchAll(/<h([12]) class="vc-claim[^"]*"[^>]*>([\s\S]*?)<\/h\1>/g)];
-      ok(claims.length === 1, `deck page ${i + 1} has ${claims.length} claims, not one`);
-      ok(claims[0] && /<mark>[^<]+<\/mark>/.test(claims[0][2]), `deck page ${i + 1}'s claim has no mark`);
-      const figs = [...sec.matchAll(/<figure class="vc-exhibit[^"]*">([\s\S]*?)<\/figure>/g)];
-      ok(figs.length <= 2, `deck page ${i + 1} has ${figs.length} exhibits, more than two`);
+      if (layout === 'quote') ok(/<blockquote>/.test(sec) && /<figcaption>[^<]*<a href=/.test(sec), `slide ${n}, a quote, has no blockquote with a linked source`);
+      else {
+        ok(claims.length === 1, `slide ${n} has ${claims.length} claims, not one`);
+        ok(claims[0] && /<mark>[^<]+<\/mark>/.test(claims[0][2]), `slide ${n}'s claim has no mark`);
+      }
+      const figs = [...sec.matchAll(/<figure class="vc-exhibit[^"]*"[^>]*>([\s\S]*?)<\/figure>/g)];
+      ok(figs.length <= 2, `slide ${n} has ${figs.length} exhibits, more than two`);
       figs.forEach((f, j) => {
-        ok(/vc-exhibit__no">Exhibit \d+\.\d+</.test(f[1]), `deck page ${i + 1}, exhibit ${j + 1} has no number`);
-        ok(/vc-exhibit__source">Source: /.test(f[1]), `deck page ${i + 1}, exhibit ${j + 1} has no source line`);
+        ok(new RegExp(`vc-exhibit__no">Exhibit ${n}\\.${j + 1}<`).test(f[1]), `slide ${n}, exhibit ${j + 1} is not numbered Exhibit ${n}.${j + 1}`);
+        ok(/vc-exhibit__source">Source: /.test(f[1]), `slide ${n}, exhibit ${j + 1} has no source line`);
       });
+      ok((sec.match(/data-build/g) || []).length <= 5, `slide ${n} has more than five builds`);
+      ok(new RegExp(`deck-slide__no">${n} of ${s.length}<`).test(sec), `slide ${n} does not say "${n} of ${s.length}" at its foot`);
     });
-    ok(/<h1 class="vc-claim/.test(s[0] || ''), "the cover's claim is not the page's h1");
+    const used = new Set(s.map((sec) => (sec.match(/data-layout="([^"]+)"/) || [])[1]));
+    const unused = LAYOUTS.filter((l) => !used.has(l) && l !== 'statement');
+    ok(!unused.length, `no slide shows the layout(s) ${unused.join(', ')}`);
+    ok(/<h1 class="vc-claim/.test(s[0] || ''), "the title's claim is not the page's h1");
+    const contents = (html.match(/<ol class="deck-contents">([\s\S]*?)<\/ol>/) || [])[1] || '';
+    const links = [...contents.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    const ids = s.map((sec) => (sec.match(/ id="([^"]+)"/) || [])[1]);
+    ok(JSON.stringify(links) === JSON.stringify(ids), `the contents link ${links.join(', ')}, not the slides ${ids.join(', ')}`);
+    ok(new RegExp(`of ${s.length}</p>`).test(html.split('<main')[0]), `the band does not count ${s.length} slides`);
     const built = read('starters/deck.html');
     const after = built.slice(built.lastIndexOf('</main>'));
-    ok(/class="vc-byline"/.test(after), 'no byline after the deck pages');
+    ok(/class="vc-byline"/.test(after), 'no byline after the slides');
     ok((after.match(/rel="author"/g) || []).length >= 2, "the byline doesn't carry both rel=\"author\" links");
     ok(!/class="[^"]*\bvc-guide\b|data-vc-guide/.test(strip(built)), 'the deck carries a How it works guide');
     ok(!/class="[^"]*\bvc-figures\b/.test(strip(built)), 'the deck carries key figures');
@@ -90,6 +112,14 @@ const gates = {
     ok(pairs, 'check-tokens.mjs printed no count of contrast pairs');
     need(new RegExp(`\\b${pairs} colour pairs\\b`), `${pairs} colour pairs (check-tokens.mjs)`);
     ok(/in five minutes/.test(read('PRODUCT.md')), "PRODUCT.md no longer promises five minutes");
+    const date = (v) => new Date(`${(read('CHANGELOG.md').match(new RegExp(`^## ${v.replace(/\./g, '\\.')} \\((\\d+ \\w+ \\d{4})\\)`, 'm')) || [])[1]} UTC`);
+    const days = Math.round((date('2.0.0') - date('1.0.0')) / 86400000);
+    ok(days > 0, 'CHANGELOG.md gives no dates for 1.0.0 and 2.0.0');
+    need(new RegExp(`\\b${days} days\\b`), `${days} days from 1.0.0 to 2.0.0 (CHANGELOG.md)`);
+    const kept = read('CHANGELOG.md').match(/keeps (\d+) of 1\.x's (\d+) classes/);
+    ok(kept, "CHANGELOG.md no longer says how many of 1.x's classes 2.0 keeps");
+    if (kept) need(new RegExp(`${kept[1]} of 1\\.x's ${kept[2]} classes`), `${kept[1]} of 1.x's ${kept[2]} classes`);
+    ok(/Every surface built with it says Victor built it, /.test(read('PRODUCT.md')) && /Every surface built with it says Victor built it …/.test(read('src/starters/deck.html')), 'PRODUCT.md no longer holds the sentence slide 11 quotes');
     need(/five minutes/, 'five minutes');
     return 'FIGURES';
   },
@@ -111,15 +141,24 @@ const gates = {
   },
 
   motion() {
+    // Motion only when the presenter moves: Vici's durations and curves, nothing on a timer or the scroll, and a
+    // reduced-motion version; a stagger of 40 ms a row is the one literal time.
     const src = strip(deckSrc());
     const style = (src.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
     const script = [...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n').replace(/\/\/.*$/gm, '');
     ok(!/scroll-behavior:\s*smooth/.test(style), 'the deck scrolls smoothly');
     ok(!/scroll-snap/.test(style), 'the deck snaps its scroll');
     ok(!/@keyframes|animation\s*:/.test(style), 'the deck has keyframes or animations of its own');
-    ok(!/setTimeout|setInterval|requestAnimationFrame|IntersectionObserver/.test(script), 'the deck has a timer, an interval or a scroll-triggered reveal');
+    ok(!/setTimeout|setInterval|requestAnimationFrame|IntersectionObserver|animation-timeline/.test(script + style), 'the deck has a timer, an interval or a scroll-driven reveal');
     ok(!/behavior:\s*'smooth'/.test(script), 'the deck jumps smoothly');
     ok(/behavior:\s*'instant'/.test(script), 'the deck does not jump instantly');
+    for (const t of style.matchAll(/transition(?:-delay)?:\s*([^;]+);/g)) {
+      const times = [...t[1].matchAll(/(\d+(?:\.\d+)?)(ms|s)\b/g)].map((m) => [Number(m[1]) * (m[2] === 's' ? 1000 : 1), m[0]]);
+      for (const [ms, raw] of times) ok(ms === 0 || (ms % 40 === 0 && ms <= 280 && /transition-delay/.test(t[0])), `a transition takes ${raw}, not a Vici duration token (${t[0].trim()})`);
+      if (/transition:/.test(t[0]) && !/none/.test(t[1])) ok(/var\(--vc-duration-/.test(t[1]), `a transition without a Vici duration: ${t[0].trim()}`);
+    }
+    ok(/@media \(prefers-reduced-motion: reduce\)[\s\S]*?transition: none !important/.test(style), 'no reduced-motion version that stills the slides, builds and cards');
+    ok(!/count-?up|countUp/i.test(script), 'the deck counts figures up');
     return 'MOTION';
   },
 
@@ -145,8 +184,8 @@ const gates = {
     const s = strip(deckSrc());
     const found = {
       'tabs or segmented control': /class="vc-tabs|class="vc-segmented/.test(s),
-      toggle: /class="vc-switch|aria-pressed=/.test(s),
-      'Source and method accordion': /class="vc-accordion[^"]*">\s*<details>\s*<summary>Source and method/.test(s),
+      'contents': /<dialog class="vc-dialog" id="contents"/.test(s),
+      'a card that turns over': /class="flip" aria-pressed=/.test(s),
       'dialog or drawer': /<dialog class="vc-(dialog|drawer)/.test(s),
       'a count that opens what it counts': /class="vc-count" data-vc-open="[^"]+"/.test(s),
     };
@@ -186,11 +225,12 @@ const gates = {
     ok(order('presentations.html') === order('prototypes.html') + 1, 'it is not ordered right after Build a prototype');
     const starts = readdirSync(join(ROOT, 'src/docs/pages/start')).filter((f) => f.endsWith('.html')).map(order);
     ok(new Set(starts).size === starts.length, 'two Start pages share an order');
-    for (const id of ['what', 'anatomy', 'tracker', 'sizes', 'interaction', 'motion', 'printing', 'words', 'start', 'check']) ok(new RegExp(`<h2 id="${id}"`).test(src), `no section #${id}`);
+    for (const id of ['what', 'views', 'anatomy', 'layouts', 'keys', 'interaction', 'motion', 'printing', 'words', 'start', 'check']) ok(new RegExp(`<h2 id="${id}"`).test(src), `no section #${id}`);
     ok(/<h2 id="printing">[^<]*sharing/i.test(src), 'printing and sharing are not one section');
     ok(/\{\{root\}\}starters\/deck\.html/.test(src), 'it does not link starters/deck.html');
     ok(/<!-- demo[^>]*-->[\s\S]*?class="vc-header[\s\S]*?class="vc-claim/.test(src), 'no miniature built from Vici components');
     ok(!/<img\b|\.png|\.jpe?g|\.webp/i.test(src), 'it shows an image or screenshot');
+    for (const l of LAYOUTS) ok(new RegExp(`<td><code>${l}</code></td>`).test(src), `the layouts table does not list ${l}`);
     ok(has('start/presentations.html'), 'the build did not publish start/presentations.html');
     ok(has('integrations/claude/skills/vici/references/start-presentations.md'), "the skill's start-presentations.md is missing");
     return 'PAGE';

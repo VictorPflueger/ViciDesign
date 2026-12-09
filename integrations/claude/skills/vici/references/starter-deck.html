@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vici in eight pages · Vici deck starter</title>
-  <meta name="description" content="A presentation about Vici, Victor Pflüger's design system, built with Vici: read it by scrolling, present it page by page, print it as a handout.">
+  <title>Vici in twelve slides · Vici deck starter</title>
+  <meta name="description" content="A presentation about Vici, Victor Pflüger's design system, built with Vici: present it one slide at a time, read it as a page, print it as a handout.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="vici/assets/logo/favicon.svg" type="image/svg+xml">
   <!-- Vici: point these lines at your copy of dist/ (vici/dist/ beside this page) -->
@@ -12,94 +12,120 @@
   <script src="vici/dist/vici-theme.js"></script>
   <script src="vici/dist/vici.js" defer></script>
   <style>
-    /* The deck's layout only; every part is a Vici component (Build a presentation). A deck page fills the
-       window under the band on a desk, so presenting shows one page a screen; narrower or lower, it flows as
-       one column and may run taller than the screen. No fixed 16:9 stage: its text would shrink below Vici's
-       13 px floor on a phone. Jumps are instant, so the page turns off the stylesheet's smooth scrolling. */
-    /* The band's height, which the script measures (it takes two rows on a phone): a jump lands each page under it. */
-    html { --vc-scroll-offset: var(--deck-band, var(--vc-band-height)); scroll-behavior: auto; }
-    /* On a projector or a large screen the whole deck grows with it, so a page fills the window rather than its top half. */
-    @media (min-width: 1600px) and (min-height: 900px) { html { font-size: 125%; } }
-    .deck-page,
-    .deck-foot {
-      --_g: clamp(1rem, 4vw, 2.5rem);
-      --_edge: max(var(--_g), calc((100% - var(--vc-container-wide)) / 2));
-    }
-    .vc-header__brand > svg { height: 1.75rem; }
-    .deck-tracker a { text-decoration: none; }
-    /* The steps' links fill the band's height and stop at its edges. */
-    .deck-tracker .vc-step__button { margin-block: 0; }
-    /* Inside the band, so the focus ring shows all round instead of past the window's top edge, as the band's sections do. */
-    .deck-tracker .vc-step__button:focus-visible { outline-offset: calc(-1 * var(--vc-stroke-focus)); }
-    /* Eight steps: on a desk narrower than 80 rem the pages that aren't in view show their number alone, as the band does on a phone (their names stay for screen readers). */
-    @media (max-width: 79.99em) {
-      .deck-tracker .vc-step:not(.vc-step--current) .vc-step__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      .deck-tracker .vc-step:not(.vc-step--current) { padding-inline: var(--vc-space-2); }
-    }
-    /* On a phone the tracker is a row of its own across the whole width: one number per page in equal cells, each a 40 px target at 320 px for eight pages. */
-    @media (max-width: 47.99em) {
-      .vc-header__inner { row-gap: 0; }
-      .deck-tracker { order: 3; display: grid; flex: 1 0 100%; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: var(--vc-control-md); margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); overflow: visible; }
-      .deck-tracker .vc-step,
-      .deck-tracker .vc-step:not(.vc-step--current) { justify-content: center; padding-inline: 0; }
-      .deck-tracker .vc-step__button { justify-content: center; margin: 0; padding: 0; }
-      .deck-tracker .vc-step--current .vc-step__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    }
-    .deck-page {
+    /* The deck's layout only; every part is a Vici component (Build a presentation). One page, two views:
+       - Slides: one slide at a time on a 16:9 stage that fills the window, for presenting. The whole page is
+         80 rem wide and 45 rem high and the root size follows the window, so a slide looks the same at
+         1280 × 720 as at 1920 × 1080. The script turns it on where the window is at least 1280 × 720 px, so no
+         text falls under Vici's 13 px floor.
+       - Read: the slides one under the other, each a screen high on a desk, one column on a phone, for reading,
+         zooming and screen readers. It is the view without the script, and below 1280 × 720 px (a zoom of 200 %
+         on a 1920 px screen lands here too).
+       Printed, each slide is one A4 landscape sheet. */
+    /* A key lands a slide right under the band, and at once: the page turns off the stylesheet's smooth scrolling. */
+    html { --vc-scroll-offset: var(--vc-band-height); scroll-behavior: auto; }
+    .deck-slide {
+      --_edge: clamp(1rem, 4vw, 2.5rem);
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      gap: clamp(var(--vc-space-4), 2.5vh, var(--vc-space-8));
-      min-height: calc(100dvh - var(--deck-band, var(--vc-band-height)));
-      padding: clamp(1.25rem, 0.25rem + 2.5vh, 3rem) var(--_edge);
+      gap: var(--vc-space-6);
+      min-height: calc(100dvh - var(--vc-band-height));
+      padding: var(--vc-space-12) var(--_edge);
       border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle);
     }
-    .deck-page:focus { outline: none; }   /* a page takes the focus only so the keys and a screen reader start there */
-    .deck-page__claim { margin: 0; max-width: 32ch; font-size: var(--vc-font-size-4xl); line-height: 1.1; }
-    .deck-page__account { max-width: 70ch; margin: var(--vc-space-3) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-lg); }
-    .deck-page__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-8); align-items: start; }
-    .deck-page__body > .vc-exhibit { margin: 0; }
-    .deck-page__no { display: none; }   /* the tracker shows the page on screen; the number prints at the sheet's foot */
+    .deck-slide:focus { outline: none; }   /* a slide takes the focus only so the keys and a screen reader start there */
+    .deck-slide__claim { margin: 0; max-width: 34ch; font-size: var(--vc-font-size-4xl); line-height: 1.1; }
+    .deck-slide__account { max-width: 72ch; margin: var(--vc-space-3) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-lg); }
+    .deck-slide__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-8); align-items: start; }
+    .deck-slide__body--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck-slide__body > .vc-exhibit { margin: 0; }
+    .deck-slide__no { margin: auto 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); font-variant-numeric: tabular-nums; }
+    .deck-notes { display: none; }   /* what to say: read in the source, not shown on the slide (Build a presentation, Notes) */
 
-    /* The cover and the close stand on the merlot ground, like a deck's title slide and its last word. */
-    .deck-page--ground { justify-content: center; align-items: flex-start; gap: var(--vc-space-8); border-top: 0; }
-    .deck-page--ground .vc-claim { margin: 0; max-width: 20ch; font-size: var(--vc-font-size-6xl); line-height: 1.04; }
-    .deck-page--ground p { max-width: 48ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
+    /* The title and the close stand on the merlot ground, like a deck's first and last word. */
+    .deck-slide--ground { justify-content: center; align-items: flex-start; gap: var(--vc-space-8); border-top: 0; }
+    .deck-slide--ground .vc-claim { margin: 0; max-width: 22ch; font-size: var(--vc-font-size-6xl); line-height: 1.04; }
+    .deck-slide--ground p { max-width: 52ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
+    .deck-slide--ground .deck-slide__no { color: var(--vc-on-band-muted); font-size: var(--vc-font-size-sm); }
     .deck-meta { display: flex; flex-wrap: wrap; gap: var(--vc-space-2) var(--vc-space-8); margin: 0; padding: var(--vc-space-4) 0 0; border-top: var(--vc-stroke-thin) solid var(--_band-rule); }
     .deck-meta dt { color: var(--vc-on-band-muted); font-size: var(--vc-font-size-sm); }
     .deck-meta dd { margin: 0; color: var(--vc-on-band); font-weight: var(--vc-weight-semibold); }
+    .deck-meta kbd { color: inherit; }
+    /* The close: the claim alone, the one filled button under it, the byline at the foot */
+    .deck-slide--close { justify-content: center; gap: var(--vc-space-8); }
+    .deck-slide--close .vc-claim { margin: 0; max-width: 22ch; font-size: var(--vc-font-size-6xl); line-height: 1.04; }
+    .deck-slide--close p { max-width: 52ch; margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-lg); }
 
-    /* The drawer behind Exhibit 2.1's count of blocks */
+    /* The band: the deck's name, where the room is, and the controls. The progress rule runs along its foot. */
+    .vc-header { position: sticky; }
+    .vc-header__brand > svg { height: 1.75rem; }
+    .deck-where { margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-sm); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .deck-progress { position: absolute; inset-inline-start: 0; bottom: 0; width: calc(var(--deck-progress, 0) * 100%); height: 3px; background: var(--vc-highlight); }
+    .deck-step-button { display: none; }
+    .deck-view-button[hidden] { display: none; }
+
+    /* The contents: every slide's name, a link to it */
+    .deck-contents { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: slide; }
+    .deck-contents li { counter-increment: slide; margin: 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .deck-contents a { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; min-height: var(--vc-control-md); color: var(--vc-text); text-decoration: none; }
+    .deck-contents a::before { content: counter(slide); color: var(--vc-text-muted); font-variant-numeric: tabular-nums; }
+    .deck-contents a[aria-current] { font-weight: var(--vc-weight-semibold); }
+    .deck-contents a[aria-current]::before { color: var(--vc-point); }
+    .deck-keys { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--vc-space-1) var(--vc-space-4); margin: var(--vc-space-6) 0 0; font-size: var(--vc-font-size-sm); }
+    .deck-keys dt { white-space: nowrap; }
+    .deck-keys dd { margin: 0; color: var(--vc-text-muted); }
+
+    /* Slide 2's drawer behind the count of blocks */
     .block-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--vc-space-1) var(--vc-space-4); margin: var(--vc-space-4) 0 0; padding: 0; list-style: none; }
     .block-list li { margin: 0; font-size: var(--vc-font-size-sm); }
 
-    /* Exhibit 3.1: a screen drawn from Vici's parts, each numbered as the list beside it reads */
-    .anatomy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-6); align-items: start; }
+    /* Slide 3: a screen drawn from Vici's parts, each numbered as the list beside it reads */
     .screen { margin-inline-start: calc(1.5rem + var(--vc-space-2)); border: var(--vc-stroke-thin) solid var(--vc-border); background: var(--vc-bg); }
     .screen > * { position: relative; }
     .screen__band { gap: var(--vc-space-3); min-height: 2.5rem; padding-inline: var(--vc-space-4); font-weight: var(--vc-weight-semibold); }
     .screen__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--vc-space-4); padding: var(--vc-space-3) var(--vc-space-4); border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
-    .screen__head .vc-claim { font-size: var(--vc-font-size-xl); }
+    .screen__head .vc-claim { margin: 0; font-size: var(--vc-font-size-xl); }
     .screen__figure { display: grid; font-size: var(--vc-font-size-sm); color: var(--vc-text-muted); }
     .screen__figure strong { color: var(--vc-text); font-family: var(--vc-font-display); font-size: var(--vc-font-size-xl); font-variant-numeric: tabular-nums; }
     .screen__body { display: grid; gap: var(--vc-space-2); padding: var(--vc-space-3) var(--vc-space-4); font-size: var(--vc-font-size-sm); }
     .screen__body .vc-exhibit__no { margin: 0; }
     .screen__turn { display: flex; align-items: center; justify-content: space-between; gap: var(--vc-space-4); padding: var(--vc-space-2) var(--vc-space-4); border-top: var(--vc-stroke-thin) solid var(--vc-border); background: var(--vc-bg-subtle); font-size: var(--vc-font-size-sm); }
     .screen__foot { padding: var(--vc-space-2) var(--vc-space-4); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
-    .screen__no { position: absolute; inset-inline-start: calc(-1.5rem - var(--vc-space-2) - var(--vc-stroke-thin)); top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; background: var(--vc-text); color: var(--vc-bg); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); font-variant-numeric: tabular-nums; }
-    .anatomy__side { display: grid; gap: var(--vc-space-6); }
-    .anatomy__key { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: part; }
-    .anatomy__key li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--vc-space-3); align-items: start; margin: 0; padding: var(--vc-space-3) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); counter-increment: part; }
-    .anatomy__key li::before { content: counter(part); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; background: var(--vc-text); color: var(--vc-bg); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
-    .anatomy__key p { margin: 0; }
+    .screen__no,
+    .parts li::before { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; background: var(--vc-text); color: var(--vc-bg); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); font-variant-numeric: tabular-nums; }
+    .screen__no { position: absolute; inset-inline-start: calc(-1.5rem - var(--vc-space-2) - var(--vc-stroke-thin)); top: 50%; translate: 0 -50%; }
+    .parts { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: part; }
+    .parts li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--vc-space-3); align-items: start; margin: 0; padding: var(--vc-space-3) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); counter-increment: part; }
+    .parts li::before { content: counter(part); }
+    .parts p { margin: 0; }
 
-    /* Exhibit 4.2: the latest review's changes, and the count that opens all of them */
+    /* Slide 4: the latest review's changes, and the count that opens all of them */
     .changes { display: grid; margin: 0; padding: 0; list-style: none; }
     .changes li { margin: 0; padding: var(--vc-space-2) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
     .changes__all { margin: var(--vc-space-3) 0 0; }
 
-    /* Exhibit 6.1: the pairs stand in a theme island the segmented control switches */
-    .pairs-row { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--vc-space-8); align-items: start; }
+    /* Slide 5: cards that turn over on a click, Enter or Space; the front says what a room misread, the back the rule */
+    .flips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vc-space-6); margin: 0; padding: 0; list-style: none; }
+    .flips li { margin: 0; }
+    .flip { display: grid; width: 100%; min-height: 15rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; perspective: 120rem; }
+    .flip__face { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--vc-space-3); padding: var(--vc-space-6); border: var(--vc-stroke-thin) solid var(--vc-border); background: var(--vc-surface-raised); backface-visibility: hidden; transition: transform var(--vc-duration-slow) var(--vc-ease-enter), visibility 0s linear var(--vc-duration-slow); }
+    .flip__face--back { transform: rotateY(180deg); visibility: hidden; border-color: var(--vc-text); }
+    .flip[aria-pressed='true'] .flip__face--front { transform: rotateY(-180deg); visibility: hidden; }
+    .flip[aria-pressed='true'] .flip__face--back { transform: none; visibility: visible; transition-delay: 0s; }
+    .flip[aria-pressed='false'] .flip__face--front { transition-delay: 0s; }
+    .flip__from { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    .flip__text { font-family: var(--vc-font-display); font-size: var(--vc-font-size-xl); line-height: 1.25; }
+    .flip__turn { display: flex; align-items: center; gap: var(--vc-space-2); margin-top: auto; color: var(--vc-text-link); font-size: var(--vc-font-size-sm); }
+    .flip:focus-visible { outline: var(--vc-stroke-focus) solid var(--vc-focus); outline-offset: 2px; }
+
+    /* Slide 6: how a check is made, in three steps */
+    .process { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .process li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--vc-space-4); margin: 0; padding: var(--vc-space-4) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); counter-increment: step; }
+    .process li::before { content: counter(step); color: var(--vc-point); font-family: var(--vc-font-display); font-size: var(--vc-font-size-2xl); line-height: 1; }
+    .process strong { display: block; font-family: var(--vc-font-display); font-size: var(--vc-font-size-xl); font-weight: var(--vc-weight-semibold); }
+    .process p { margin: var(--vc-space-1) 0 0; color: var(--vc-text-muted); }
+
+    /* Slide 7: the pairs stand in a theme island the segmented control switches */
     .pairs-side { display: grid; gap: var(--vc-space-4); justify-items: start; }
     .pairs-side p { margin: 0; color: var(--vc-text-muted); }
     .pairs { padding: var(--vc-space-2) var(--vc-space-4); border: var(--vc-stroke-thin) solid var(--vc-border); background: var(--vc-bg); color: var(--vc-text); }
@@ -112,44 +138,108 @@
     .sample--band { background: var(--vc-band); color: var(--vc-on-band); }
     .sample--focus { outline: var(--vc-stroke-focus) solid var(--vc-focus); outline-offset: 2px; }
 
-    /* Exhibit 7.1: what each place gets, and its file */
+    /* Slide 8: what each place gets, and its file */
     .reach { display: grid; gap: var(--vc-space-3); margin: 0; }
     .reach dt { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
     .reach dd { margin: 0; }
 
-    .deck-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--vc-space-6); padding-inline: var(--_edge); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    /* Slide 10: the markup of a slide */
+    .deck-slide .vc-code pre { font-size: var(--vc-font-size-sm); }
+    .layouts { display: flex; flex-wrap: wrap; gap: var(--vc-space-2); margin: 0; padding: 0; list-style: none; }
+    .layouts li { margin: 0; }
+
+    /* Slide 11: one sentence from the brief, set large */
+    .deck-slide[data-layout='quote'] figure { margin-block: auto; }
+    .deck-slide[data-layout='quote'] blockquote { max-width: 30ch; margin: 0; font-size: var(--vc-font-size-5xl); line-height: 1.12; }
+    .deck-slide[data-layout='quote'] blockquote p { margin: 0; }
+    .deck-slide[data-layout='quote'] figcaption { margin-top: var(--vc-space-4); color: var(--vc-text-muted); }
+
+    .deck-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--vc-space-6); padding-inline: clamp(1rem, 4vw, 2.5rem); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
     .deck-foot > * { margin: 0; }
 
-    /* Narrower than 1000 px or lower than 600 px, a deck page flows as one column and grows with what it holds. */
-    @media (max-width: 999.98px), (max-height: 599.98px) {
-      .deck-page { min-height: 0; padding-block: var(--vc-space-12); }
-      .deck-page--ground { min-height: calc(100dvh - var(--deck-band, var(--vc-band-height))); }
-      .deck-page__body,
-      .anatomy,
-      .pairs-row { grid-template-columns: minmax(0, 1fr); }
-      .pairs-side { order: -1; }
+    /* Read on a phone or a narrow window: one column, each slide as high as what it holds. */
+    @media screen and (max-width: 63.99em) {
+      .deck-slide { min-height: 0; }
+      .deck-slide--ground { min-height: calc(100dvh - var(--vc-band-height)); }
+      .deck-slide__body,
+      .deck-slide__body--even,
+      .flips { grid-template-columns: minmax(0, 1fr); }
+      .flip { min-height: 11rem; }
+      .deck-where { display: none; }
     }
 
-    /* Printed, each deck page is one A4 landscape sheet in the light theme (the script sets it before printing),
-       the cover and the close included, without the band; the byline ends the last sheet. The sides keep the report's 16 mm; top and foot are 11 mm, so a page has 186 mm. */
+    /* ---------- Slides: one at a time on the stage ---------- */
+    :root[data-deck-view='slides'] { --vc-band-height: 3rem; font-size: min(1.25vw, 2.2222vh); overflow: hidden; background: var(--vc-bg-sunken); }
+    :root[data-deck-view='slides'] body { position: fixed; inset: 0; display: flex; flex-direction: column; width: 80rem; height: 45rem; margin: auto; overflow: hidden; background: var(--vc-bg); }
+    :root[data-deck-view='slides'] main { position: relative; flex: 1; }
+    :root[data-deck-view='slides'] .deck-slide {
+      position: absolute; inset: 0; min-height: 0; padding: var(--vc-space-6) 4rem var(--vc-space-5); gap: var(--vc-space-4); border: 0;
+      visibility: hidden; opacity: 0; transition: opacity var(--vc-duration-base) var(--vc-ease-exit), visibility 0s linear var(--vc-duration-base);
+    }
+    :root[data-deck-view='slides'] .deck-slide.is-current { visibility: visible; opacity: 1; transition: opacity var(--vc-duration-base) var(--vc-ease-enter); }
+    :root[data-deck-view='slides'] .deck-slide__claim { font-size: 2.5rem; }
+    :root[data-deck-view='slides'] .deck-slide__account { max-width: 62rem; }
+    :root[data-deck-view='slides'] .deck-slide--ground,
+    :root[data-deck-view='slides'] .deck-slide--close { padding-inline: 6rem; }
+    :root[data-deck-view='slides'] .deck-slide--ground .vc-claim,
+    :root[data-deck-view='slides'] .deck-slide--close .vc-claim { font-size: 4rem; }
+    :root[data-deck-view='slides'] .vc-header__inner { max-width: none; padding-inline: 4rem; }
+    :root[data-deck-view='slides'] .flip { min-height: 19rem; }
+    :root[data-deck-view='slides'] .deck-slide[data-layout='quote'] blockquote { font-size: 3rem; }
+    :root[data-deck-view='slides'] .deck-step-button { display: inline-flex; }
+    :root[data-deck-view='slides'] .deck-foot { position: absolute; inset-inline: 0; bottom: 0; padding-inline: 4rem; border: 0; visibility: hidden; }
+    :root[data-deck-view='slides'] body:has(.deck-slide:last-of-type.is-current) .deck-foot { visibility: visible; }
+    :root[data-deck-view='slides'] .deck-slide:last-of-type { padding-bottom: 5rem; }
+    /* A build waits for the next key: what it holds comes in, and a bar grows from the axis, one row after the other. */
+    :root[data-deck-view='slides'] [data-build] { transition: opacity var(--vc-duration-slow) var(--vc-ease-enter), translate var(--vc-duration-slow) var(--vc-ease-enter), visibility 0s; }
+    :root[data-deck-view='slides'] [data-build]:not(.is-built) { opacity: 0; translate: 0 0.5rem; visibility: hidden; }
+    :root[data-deck-view='slides'] [data-build] .vc-bars__bar { transform-origin: left center; transition: scale var(--vc-duration-slow) var(--vc-ease-enter); }
+    :root[data-deck-view='slides'] [data-build]:not(.is-built) .vc-bars__bar { scale: 0 1; }
+    :root[data-deck-view='slides'] [data-build] .vc-bars__row:nth-child(2) .vc-bars__bar { transition-delay: 40ms; }
+    :root[data-deck-view='slides'] [data-build] .vc-bars__row:nth-child(3) .vc-bars__bar { transition-delay: 80ms; }
+    :root[data-deck-view='slides'] [data-build] .vc-bars__row:nth-child(4) .vc-bars__bar { transition-delay: 120ms; }
+    :root[data-deck-view='slides'] [data-build] .vc-bars__row:nth-child(5) .vc-bars__bar { transition-delay: 160ms; }
+    :root[data-deck-view='slides'] [data-build] .vc-bars__row:nth-child(6) .vc-bars__bar { transition-delay: 200ms; }
+    :root[data-deck-view='slides'] [data-build] .vc-bars__row:nth-child(7) .vc-bars__bar { transition-delay: 240ms; }
+    :root[data-deck-view='slides'] [data-build] .vc-bars__row:nth-child(8) .vc-bars__bar { transition-delay: 280ms; }
+    @media (prefers-reduced-motion: reduce) {
+      :root[data-deck-view='slides'] .deck-slide,
+      :root[data-deck-view='slides'] [data-build],
+      :root[data-deck-view='slides'] [data-build] .vc-bars__bar,
+      .flip__face { transition: none !important; }
+    }
+
+    /* ---------- Printed: one A4 landscape sheet a slide, in the light theme (the script sets it before printing) ----------
+       Every build is in, every card shows both sides, no band. The sheet is laid out as the stage is, at a root
+       size that makes its 80 rem the sheet's 265 mm. The sides keep the report's 16 mm; top and foot are 11 mm. */
     @page deck { size: A4 landscape; margin: 11mm 16mm; }
     @media print {
-      html, body { background: var(--vc-bg); }
+      :root { font-size: 3.3125mm !important; overflow: visible !important; }
+      body { position: static !important; display: block !important; width: auto !important; height: auto !important; overflow: visible !important; }
+      .deck-slide { position: relative !important; inset: auto !important; transition: none !important; }
+      .deck-foot { position: static !important; visibility: visible !important; }
+      html, body { background: var(--vc-bg) !important; }
       .vc-header,
       .vc-skip-link { display: none !important; }
       main { page: deck; }
-      .deck-page { min-height: 0; height: 186mm; padding: 0; overflow: hidden; break-after: page; border: 0; }
-      .deck-page--ground { padding: 0 12mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .deck-page:last-child { height: auto; min-height: 150mm; break-after: auto; }
-      .deck-page__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-      .anatomy { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+      .deck-slide { min-height: 0 !important; height: 186mm !important; padding: 0 !important; overflow: hidden; break-after: page; border: 0 !important; visibility: visible !important; opacity: 1 !important; }
+      .deck-slide--ground { padding: 0 12mm !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck-slide:last-of-type { height: auto !important; min-height: 150mm !important; break-after: auto; }
+      .deck-slide__claim { font-size: 2.5rem !important; }
+      .deck-slide--ground .vc-claim,
+      .deck-slide--close .vc-claim { font-size: 4rem !important; }
+      [data-build] { opacity: 1 !important; visibility: visible !important; translate: none !important; }
+      [data-build] .vc-bars__bar { scale: none !important; }
+      .flip { min-height: 0; }
+      .flip__face { position: static; transform: none !important; visibility: visible !important; backface-visibility: visible; }
+      .flip__face--back { margin-top: var(--vc-space-2); }
+      .flip__turn { display: none; }
       /* The highlighter in opaque stops: some PDF viewers fill a gradient's transparent stops with another colour
          (a solid pink or black box), so on paper the band is drawn over the ground's own colour instead. */
-      .deck-page mark { background-image: linear-gradient(var(--vc-bg) 40%, var(--vc-highlight) 40% 88%, var(--vc-bg) 88%); }
-      .deck-page--ground mark { background-image: linear-gradient(var(--vc-band) 40%, var(--vc-highlight) 40% 88%, var(--vc-band) 88%); }
-      .deck-page__no { display: block; margin: auto 0 0; color: var(--vc-text-muted); font-size: 9pt; }
-      .deck-page--ground .deck-page__no { color: var(--vc-on-band-muted); }
-      .deck-foot { page: deck; break-before: avoid; padding-inline: 0; }
+      .deck-slide mark { background-image: linear-gradient(var(--vc-bg) 40%, var(--vc-highlight) 40% 88%, var(--vc-bg) 88%); }
+      .deck-slide--ground mark { background-image: linear-gradient(var(--vc-band) 40%, var(--vc-highlight) 40% 88%, var(--vc-band) 88%); }
+      .deck-slide__no { font-size: 9pt; }
+      .deck-foot { page: deck; break-before: avoid; padding-inline: 0; border: 0; }
     }
   </style>
 </head>
@@ -157,49 +247,60 @@
   <a class="vc-skip-link" href="#main">Skip to content</a>
   <header class="vc-header">
     <div class="vc-header__inner">
-      <a class="vc-header__brand" href="#cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 -32 230 207.96" width="28.76" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M40.9 31H78.9L128.52 116.96H90.52Z M172.6 38.8H210.6L165.48 116.96H127.48Z M20 -22H64V22H20Z M105 125.96H151V171.96H105Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M186 -28H242V28H186Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg>Vici in eight pages</a>
-      <!-- The tracker: one step for each deck page; the script marks the page in view and moves the fragment with it -->
-      <ol class="vc-stepper deck-tracker" aria-label="Deck pages">
-        <li class="vc-step vc-step--current"><a class="vc-step__button" href="#cover" aria-current="step"><span class="vc-step__marker">1</span><span class="vc-step__label">Promise</span></a></li>
-        <li class="vc-step"><a class="vc-step__button" href="#inventory"><span class="vc-step__marker">2</span><span class="vc-step__label">Inventory</span></a></li>
-        <li class="vc-step"><a class="vc-step__button" href="#exhibit"><span class="vc-step__marker">3</span><span class="vc-step__label">Exhibit</span></a></li>
-        <li class="vc-step"><a class="vc-step__button" href="#rules"><span class="vc-step__marker">4</span><span class="vc-step__label">Rules</span></a></li>
-        <li class="vc-step"><a class="vc-step__button" href="#checks"><span class="vc-step__marker">5</span><span class="vc-step__label">Checks</span></a></li>
-        <li class="vc-step"><a class="vc-step__button" href="#themes"><span class="vc-step__marker">6</span><span class="vc-step__label">Themes</span></a></li>
-        <li class="vc-step"><a class="vc-step__button" href="#reach"><span class="vc-step__marker">7</span><span class="vc-step__label">Reach</span></a></li>
-        <li class="vc-step"><a class="vc-step__button" href="#start"><span class="vc-step__marker">8</span><span class="vc-step__label">Start</span></a></li>
-      </ol>
+      <a class="vc-header__brand" href="#promise"><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 -32 230 207.96" width="28.76" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M40.9 31H78.9L128.52 116.96H90.52Z M172.6 38.8H210.6L165.48 116.96H127.48Z M20 -22H64V22H20Z M105 125.96H151V171.96H105Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M186 -28H242V28H186Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg>Vici in twelve slides</a>
       <div class="vc-header__actions">
+        <p class="deck-where" aria-hidden="true">Slide <span data-deck-at>1</span> of 12</p>
+        <span class="vc-tooltip-anchor deck-step-button">
+          <button type="button" class="vc-icon-button" data-deck-step="-1" aria-labelledby="tip-back"><span class="vc-icon vc-icon--arrow-left" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-back">Back</span>
+        </span>
+        <span class="vc-tooltip-anchor deck-step-button">
+          <button type="button" class="vc-icon-button" data-deck-step="1" aria-labelledby="tip-next"><span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-next">Next</span>
+        </span>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-open="contents" aria-haspopup="dialog" aria-labelledby="tip-contents"><span class="vc-icon vc-icon--list" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-contents">Contents</span>
+        </span>
+        <span class="vc-tooltip-anchor deck-view-button" hidden>
+          <button type="button" class="vc-icon-button" data-deck-view aria-labelledby="tip-view"><span class="vc-icon vc-icon--book" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-view">Read as a page</span>
+        </span>
         <span class="vc-tooltip-anchor">
           <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
           <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
         </span>
       </div>
     </div>
+    <span class="deck-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- Example text: replace the pages with your own, one claim a page. Keep the cover and the close on the merlot ground. -->
-    <section class="deck-page deck-page--ground vc-band" id="cover" tabindex="-1" aria-labelledby="cover-claim">
-      <h1 class="vc-claim" id="cover-claim">Vici is built so that a cold start reaches a page that is visibly Victor's in <mark>five minutes</mark>.</h1>
-      <p>Eight pages on Victor Pflüger's design system: what it holds, the rules it keeps and the checks that hold it to them.</p>
+    <!-- Example text: replace the slides with your own, one claim a slide, each with a layout from Build a presentation.
+         Keep the title on the merlot ground and the close plain, with the byline under it. -->
+    <section class="deck-slide deck-slide--ground vc-band" id="promise" data-layout="title" role="group" aria-roledescription="slide" aria-labelledby="promise-claim" tabindex="-1">
+      <h1 class="vc-claim" id="promise-claim">Vici is built so that a cold start reaches a page that is visibly Victor's in <mark>five minutes</mark>.</h1>
+      <p>Twelve slides on Victor Pflüger's design system: what it holds, the rules it keeps and the checks that hold it to them.</p>
       <dl class="deck-meta">
-        <div><dt>Present</dt><dd>Arrow keys, Page Down or a clicker</dd></div>
-        <div><dt>Hand out</dt><dd>Print: one A4 sheet a page</dd></div>
+        <div><dt>Present</dt><dd>Arrow keys, Space or a clicker</dd></div>
+        <div><dt>Contents</dt><dd><kbd>T</kbd></dd></div>
+        <div><dt>Hand out</dt><dd>Print: one A4 sheet a slide</dd></div>
         <div><dt>As of</dt><dd>9 December 2026</dd></div>
       </dl>
+      <p class="deck-slide__no">1 of 12</p>
+      <aside class="deck-notes" aria-label="Notes">Open with the promise: five minutes from a cold start. The next eleven slides show what makes it true.</aside>
     </section>
 
-    <section class="deck-page" id="inventory" tabindex="-1" aria-labelledby="inventory-claim">
+    <section class="deck-slide" id="inventory" data-layout="two-exhibits" role="group" aria-roledescription="slide" aria-labelledby="inventory-claim" tabindex="-1">
       <div>
-        <h2 class="vc-claim deck-page__claim" id="inventory-claim">One stylesheet styles <mark>151 blocks</mark>, from the button to the risk matrix.</h2>
-        <p class="deck-page__account">A page copies one starter and the <code>vici/</code> folder beside it, and has everything it needs from there, offline and from no other host.</p>
+        <h2 class="vc-claim deck-slide__claim" id="inventory-claim">One stylesheet styles <mark>151 blocks</mark>, from the button to the risk matrix.</h2>
+        <p class="deck-slide__account">A page copies one starter and the <code>vici/</code> folder beside it, and has everything it needs from there, offline and from no other host.</p>
       </div>
-      <div class="deck-page__body">
+      <div class="deck-slide__body">
         <figure class="vc-exhibit">
           <figcaption><span class="vc-exhibit__no">Exhibit 2.1</span> What a page gets from Vici, counted in the repository</figcaption>
           <div class="vc-table-wrap">
-            <table class="vc-table">
+            <table class="vc-table vc-table--compact">
               <thead><tr><th scope="col">Part</th><th scope="col" class="vc-num">Count</th></tr></thead>
               <tbody>
                 <tr class="is-point"><th scope="row">Blocks the stylesheet styles</th><td class="vc-num"><button type="button" class="vc-count" data-vc-open="blocks" aria-haspopup="dialog">151 blocks</button></td></tr>
@@ -211,9 +312,9 @@
               </tbody>
             </table>
           </div>
-          <p class="vc-exhibit__source">Source: Vici's repository on 9 December 2026: Blocks in <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/DESIGN.md"><code>DESIGN.md</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/icons"><code>src/icons/</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/docs/pages"><code>src/docs/pages/</code></a> without the home page, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/integrations"><code>integrations/</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/starters"><code>src/starters/</code></a> and the themes in <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/src/tokens/tokens.json"><code>src/tokens/tokens.json</code></a>.</p>
+          <p class="vc-exhibit__source">Source: Vici's repository on 9 December 2026: Blocks in <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/DESIGN.md"><code>DESIGN.md</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/icons"><code>src/icons/</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/docs/pages"><code>src/docs/pages/</code></a> without the home page, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/integrations"><code>integrations/</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/src/starters"><code>src/starters/</code></a> and the themes in <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/src/tokens/tokens.json"><code>tokens.json</code></a>.</p>
         </figure>
-        <figure class="vc-exhibit">
+        <figure class="vc-exhibit" data-build>
           <figcaption><span class="vc-exhibit__no">Exhibit 2.2</span> What <code>vici/</code> holds for a page, in kilobytes (kB)</figcaption>
           <div class="vc-bars" style="--vc-bars-ticks: 5" role="img" aria-label="What vici/ holds: fonts 456 kB, the stylesheet 202 kB minified, the script 65 kB, the theme script 1 kB">
             <div class="vc-bars__row"><span class="vc-bars__label">Fonts<small>8 files, 3 faces</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 91.2"></span></span><span class="vc-bars__value">456 kB</span></div>
@@ -222,20 +323,21 @@
             <div class="vc-bars__row"><span class="vc-bars__label">Theme script<small>Before the first paint</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0.2"></span></span><span class="vc-bars__value">1 kB</span></div>
             <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
           </div>
-          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici.min.css"><code>dist/vici.min.css</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici.js"><code>dist/vici.js</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici-theme.js"><code>dist/vici-theme.js</code></a> and the font files in <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/assets/fonts"><code>assets/fonts/</code></a>, 1 kB = 1,000 bytes.</p>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici.min.css"><code>dist/vici.min.css</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici.js"><code>dist/vici.js</code></a>, <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/dist/vici-theme.js"><code>dist/vici-theme.js</code></a> and <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/assets/fonts"><code>assets/fonts/</code></a>, 1 kB = 1,000 bytes.</p>
         </figure>
       </div>
-      <p class="deck-page__no">2 of 8</p>
+      <aside class="deck-notes" aria-label="Notes">Open the count of blocks to show that every number on a slide opens what it counts. The next key grows the bars.</aside>
+      <p class="deck-slide__no">2 of 12</p>
     </section>
 
-    <section class="deck-page" id="exhibit" tabindex="-1" aria-labelledby="exhibit-claim">
+    <section class="deck-slide" id="exhibit" data-layout="two-exhibits" role="group" aria-roledescription="slide" aria-labelledby="exhibit-claim" tabindex="-1">
       <div>
-        <h2 class="vc-claim deck-page__claim" id="exhibit-claim">Every screen makes <mark>one claim</mark> and proves it with at most two exhibits.</h2>
-        <p class="deck-page__account">A partner presents it on a projector in a lit room, so the claim and its marked figure have to read from across the room.</p>
+        <h2 class="vc-claim deck-slide__claim" id="exhibit-claim">Every screen makes <mark>one claim</mark> and proves it with at most two exhibits.</h2>
+        <p class="deck-slide__account">A partner presents it on a projector in a lit room, so the claim and its marked figure have to read from across the room.</p>
       </div>
       <figure class="vc-exhibit">
         <figcaption><span class="vc-exhibit__no">Exhibit 3.1</span> A prototype's screen, read from top to bottom</figcaption>
-        <div class="anatomy">
+        <div class="deck-slide__body">
           <div class="screen" aria-hidden="true">
             <div><span class="screen__no">1</span><div class="vc-band screen__band">Freight audit<span class="vc-tag">SIMULATION</span></div></div>
             <div class="screen__head">
@@ -254,34 +356,27 @@
             <div class="screen__turn"><span class="screen__no">4</span><span><strong>Your turn</strong> Dispute the fuel surcharges?</span><span class="vc-button vc-button--sm">Dispute</span></div>
             <div class="screen__foot"><span class="screen__no">5</span>Built by Victor Pflüger</div>
           </div>
-          <div class="anatomy__side">
-          <ol class="anatomy__key">
-            <li><p><strong>The band</strong> with the name, whether the run is simulated or live, and the steps</p></li>
-            <li><p><strong>The claim</strong>, its figure under the highlighter, and two to four key figures beside it</p></li>
-            <li><p><strong>The exhibits</strong>, numbered, one point each, a source line under each</p></li>
-            <li><p><strong>The decision bar</strong>: what to decide, and the one filled button</p></li>
-            <li><p><strong>The byline</strong>: who built it, at the end</p></li>
+          <ol class="parts">
+            <li data-build><p><strong>The band</strong> with the name, whether the run is simulated or live, and the steps</p></li>
+            <li data-build><p><strong>The claim</strong>, its figure under the highlighter, and two to four key figures beside it</p></li>
+            <li data-build><p><strong>The exhibits</strong>, numbered, one point each, a source line under each</p></li>
+            <li data-build><p><strong>The decision bar</strong>: what to decide, and the one filled button</p></li>
+            <li data-build><p><strong>The byline</strong>: who built it, at the end</p></li>
           </ol>
-          <div class="vc-accordion">
-            <details>
-              <summary>Source and method</summary>
-              <div class="vc-accordion__content"><p>The screen is drawn with Vici's own band, claim, tag, bars, exhibit and button, at a smaller size than a prototype shows them. Its figures come from the app starter's sample case, 312 synthetic carrier invoices; they illustrate the layout and measure nothing. The order of the parts is the one <code>DESIGN.md</code> sets under Layout.</p></div>
-            </details>
-          </div>
-          </div>
         </div>
-        <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/DESIGN.md"><code>DESIGN.md</code></a>, Overview and Layout, drawn with the classes a prototype uses.</p>
+        <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/DESIGN.md"><code>DESIGN.md</code></a>, Overview and Layout. The figures come from the app starter's sample case, 312 synthetic carrier invoices; they illustrate the layout and measure nothing.</p>
       </figure>
-      <p class="deck-page__no">3 of 8</p>
+      <aside class="deck-notes" aria-label="Notes">Each key brings in the next part of the list, in the order a viewer reads the screen.</aside>
+      <p class="deck-slide__no">3 of 12</p>
     </section>
 
-    <section class="deck-page" id="rules" tabindex="-1" aria-labelledby="rules-claim">
+    <section class="deck-slide" id="rules" data-layout="two-exhibits" role="group" aria-roledescription="slide" aria-labelledby="rules-claim" tabindex="-1">
       <div>
-        <h2 class="vc-claim deck-page__claim" id="rules-claim">The reviews of eight prototypes have changed Vici <mark>44 times</mark>.</h2>
-        <p class="deck-page__account">Each change starts with something a partner or a customer misread in a meeting, and most of them are now rules that a check holds every page to.</p>
+        <h2 class="vc-claim deck-slide__claim" id="rules-claim">The reviews of eight prototypes have changed Vici <mark>44 times</mark>.</h2>
+        <p class="deck-slide__account">Each change starts with something a partner or a customer misread in a meeting, and most are now rules a check holds.</p>
       </div>
-      <div class="deck-page__body">
-        <figure class="vc-exhibit">
+      <div class="deck-slide__body">
+        <figure class="vc-exhibit" data-build>
           <figcaption><span class="vc-exhibit__no">Exhibit 4.1</span> Changes to Vici by the prototype whose review asked for them</figcaption>
           <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Changes by prototype: Sovereignty Assessment 12, PESTEL Challenger 10, Prototype Ideator 7, SWOT Challenger 5, Duty Radar 4, Business Model Canvas Challenger 4, Repack Pilot 1, Navigator 1">
             <div class="vc-bars__row is-point"><span class="vc-bars__label">Sovereignty Assessment</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 80"></span></span><span class="vc-bars__value">12 changes</span></div>
@@ -310,80 +405,93 @@
           <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>, Unreleased, Rules from the prototypes' reviews.</p>
         </figure>
       </div>
-      <p class="deck-page__no">4 of 8</p>
+      <p class="deck-slide__no">4 of 12</p>
     </section>
 
-    <section class="deck-page" id="checks" tabindex="-1" aria-labelledby="checks-claim">
+    <section class="deck-slide" id="lessons" data-layout="cards" role="group" aria-roledescription="slide" aria-labelledby="lessons-claim" tabindex="-1">
       <div>
-        <h2 class="vc-claim deck-page__claim" id="checks-claim"><mark>40 checks</mark> hold Vici to those rules on every build.</h2>
-        <p class="deck-page__account">A rule that a script can decide gets a script, and each script first catches mistakes planted on purpose, so a check that can't fail never passes.</p>
+        <h2 class="vc-claim deck-slide__claim" id="lessons-claim">A review turns <mark>what a room misread</mark> into a rule for every page.</h2>
+        <p class="deck-slide__account">Three of the 44, as the reviews found them. Turn a card to see the rule it became.</p>
       </div>
-      <div class="deck-page__body">
+      <ul class="flips">
+        <li>
+          <button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__face--front"><span class="flip__from">Sovereignty Assessment 2.1.0</span><span class="flip__text">After a replay, the reviewer thought the €0.52 on the cost tile had been spent.</span><span class="flip__turn"><span class="vc-icon vc-icon--swap" aria-hidden="true"></span>Turn over</span></span>
+            <span class="flip__face flip__face--back"><span class="flip__from">The rule</span><span class="flip__text">Session cost in a simulation never reads as money spent: “≈ €0.52 for a live run”.</span><span class="flip__turn"><span class="vc-icon vc-icon--swap" aria-hidden="true"></span>Turn back</span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__face--front"><span class="flip__from">Sovereignty Assessment 2.1.0</span><span class="flip__text">A tile read level 4 of 4 while the screen showed a block at 0, and the review stopped there.</span><span class="flip__turn"><span class="vc-icon vc-icon--swap" aria-hidden="true"></span>Turn over</span></span>
+            <span class="flip__face flip__face--back"><span class="flip__from">The rule</span><span class="flip__text">A key figure never contradicts the screen: a line under it says what lies lower.</span><span class="flip__turn"><span class="vc-icon vc-icon--swap" aria-hidden="true"></span>Turn back</span></span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="flip" aria-pressed="false">
+            <span class="flip__face flip__face--front"><span class="flip__from">Duty Radar 2.2.0</span><span class="flip__text">A projector and a touch screen show no hover, so a name kept on hover was never found.</span><span class="flip__turn"><span class="vc-icon vc-icon--swap" aria-hidden="true"></span>Turn over</span></span>
+            <span class="flip__face flip__face--back"><span class="flip__from">The rule</span><span class="flip__text">Hover only adds: the name stands in words on the element.</span><span class="flip__turn"><span class="vc-icon vc-icon--swap" aria-hidden="true"></span>Turn back</span></span>
+          </button>
+        </li>
+      </ul>
+      <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>, Unreleased, the entries from Sovereignty Assessment 2.1.0 and Duty Radar 2.2.0.</p>
+      <aside class="deck-notes" aria-label="Notes">Ask the room to guess the rule before you turn each card.</aside>
+      <p class="deck-slide__no">5 of 12</p>
+    </section>
+
+    <section class="deck-slide" id="checks" data-layout="two-exhibits" role="group" aria-roledescription="slide" aria-labelledby="checks-claim" tabindex="-1">
+      <div>
+        <h2 class="vc-claim deck-slide__claim" id="checks-claim"><mark>40 checks</mark> hold Vici to those rules on every build.</h2>
+        <p class="deck-slide__account">A rule that a script can decide gets a script, and each script first catches mistakes planted on purpose, so a check that can't fail never passes.</p>
+      </div>
+      <div class="deck-slide__body deck-slide__body--even">
         <figure class="vc-exhibit">
-          <figcaption><span class="vc-exhibit__no">Exhibit 5.1</span> The checks by what they guard</figcaption>
+          <figcaption><span class="vc-exhibit__no">Exhibit 6.1</span> How a rule becomes a check</figcaption>
+          <ol class="process">
+            <li data-build><div><strong>Write the rule</strong><p>In the guideline it belongs to, with the review it came from</p></div></li>
+            <li data-build><div><strong>Plant the mistakes</strong><p>Copies of a page that break the rule, one way each</p></div></li>
+            <li data-build><div><strong>Fail on every one</strong><p>Then pass the real pages, on every build</p></div></li>
+          </ol>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/scripts/check-deck.mjs"><code>scripts/check-deck.mjs</code></a>, which plants its mistakes in a copy of this deck.</p>
+        </figure>
+        <figure class="vc-exhibit" data-build>
+          <figcaption><span class="vc-exhibit__no">Exhibit 6.2</span> The checks by what they guard</figcaption>
           <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Checks by what they guard: what a page says 11, how pages behave in a browser 10, colour, type and shape 8, the prototypes' own parts 7, the build and the integrations 4">
-            <div class="vc-bars__row is-point"><span class="vc-bars__label">What a page says<small>Byline, guide, names, short forms</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 73.3"></span></span><span class="vc-bars__value">11 checks</span></div>
-            <div class="vc-bars__row"><span class="vc-bars__label">How pages behave<small>Rendered in a browser</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 66.7"></span></span><span class="vc-bars__value">10 checks</span></div>
-            <div class="vc-bars__row"><span class="vc-bars__label">Colour, type and shape<small>Tokens, fonts, icons</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 53.3"></span></span><span class="vc-bars__value">8 checks</span></div>
-            <div class="vc-bars__row"><span class="vc-bars__label">The prototypes' parts<small>Risk matrix, ring, report</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 46.7"></span></span><span class="vc-bars__value">7 checks</span></div>
-            <div class="vc-bars__row"><span class="vc-bars__label">Build and integrations<small>Docs, exports, policy</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 26.7"></span></span><span class="vc-bars__value">4 checks</span></div>
+            <div class="vc-bars__row is-point"><span class="vc-bars__label">What a page says</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 73.3"></span></span><span class="vc-bars__value">11 checks</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">How pages behave</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 66.7"></span></span><span class="vc-bars__value">10 checks</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Colour, type and shape</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 53.3"></span></span><span class="vc-bars__value">8 checks</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">The prototypes' parts</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 46.7"></span></span><span class="vc-bars__value">7 checks</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Build and integrations</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 26.7"></span></span><span class="vc-bars__value">4 checks</span></div>
             <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span></div>
           </div>
-          <p class="vc-exhibit__source">Source: the <code>scripts/check-*.mjs</code> files, each in <code>npm run check</code> or <code>npm run check:render</code>, grouped by the rule each one's first line names.</p>
-        </figure>
-        <figure class="vc-exhibit">
-          <figcaption><span class="vc-exhibit__no">Exhibit 5.2</span> Every check, by group</figcaption>
-          <div class="vc-accordion vc-accordion--boxed">
-            <details name="checks">
-              <summary>What a page says, 11 checks</summary>
-              <div class="vc-accordion__content"><p><code>advance</code>, <code>ai</code>, <code>byline</code>, <code>counts</code>, <code>exhibit</code>, <code>guide</code>, <code>ids</code>, <code>panels</code>, <code>profile</code>, <code>provisional</code>, <code>shortforms</code></p></div>
-            </details>
-            <details name="checks">
-              <summary>How pages behave, 10 checks</summary>
-              <div class="vc-accordion__content"><p><code>deck</code>, <code>dialog-render</code>, <code>guide-render</code>, <code>live-fit</code>, <code>render</code>, <code>report-print</code>, <code>starter-copy</code>, <code>starter-fit</code>, <code>targets</code>, <code>trunk</code></p></div>
-            </details>
-            <details name="checks">
-              <summary>Colour, type and shape, 8 checks</summary>
-              <div class="vc-accordion__content"><p><code>callout</code>, <code>craft</code>, <code>figures</code>, <code>fonts</code>, <code>icons</code>, <code>logo</code>, <code>shape</code>, <code>tokens</code></p></div>
-            </details>
-            <details name="checks">
-              <summary>The prototypes' parts, 7 checks</summary>
-              <div class="vc-accordion__content"><p><code>dropzone</code>, <code>framework</code>, <code>horizon</code>, <code>live</code>, <code>report</code>, <code>ring</code>, <code>risk</code></p></div>
-            </details>
-            <details name="checks">
-              <summary>Build and integrations, 4 checks</summary>
-              <div class="vc-accordion__content"><p><code>docs</code>, <code>integrations</code>, <code>policy</code>, <code>storage</code></p></div>
-            </details>
-          </div>
-          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/scripts"><code>scripts/</code></a>; each name is <code>check-</code> and the name, such as <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/scripts/check-deck.mjs"><code>scripts/check-deck.mjs</code></a>.</p>
+          <p class="vc-exhibit__source">Source: the 40 <a href="https://github.com/VictorPflueger/ViciDesign/tree/main/scripts"><code>scripts/check-*.mjs</code></a> files, each in <code>npm run check</code> or <code>npm run check:render</code>, grouped by the rule each one's first line names.</p>
         </figure>
       </div>
-      <p class="deck-page__no">5 of 8</p>
+      <p class="deck-slide__no">6 of 12</p>
     </section>
 
-    <section class="deck-page" id="themes" tabindex="-1" aria-labelledby="themes-claim">
+    <section class="deck-slide" id="themes" data-layout="exhibit" role="group" aria-roledescription="slide" aria-labelledby="themes-claim" tabindex="-1">
       <div>
-        <h2 class="vc-claim deck-page__claim" id="themes-claim">Both themes keep all <mark>186 colour pairs</mark> readable.</h2>
-        <p class="deck-page__account">The build measures every pair of words, marks and grounds against the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA (the middle of its three levels), in the light and the dark theme, and fails when one falls under its minimum.</p>
+        <h2 class="vc-claim deck-slide__claim" id="themes-claim">Both themes keep all <mark>186 colour pairs</mark> readable.</h2>
+        <p class="deck-slide__account">The build measures every pair of words, marks and grounds against the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA (the middle of its three levels), in the light and the dark theme, and fails when one falls under its minimum.</p>
       </div>
       <figure class="vc-exhibit">
-        <figcaption><span class="vc-exhibit__no">Exhibit 6.1</span> Six of the pairs, measured in the theme you choose</figcaption>
-        <div class="pairs-row">
-        <div class="pairs" data-theme="light">
-          <div class="vc-table-wrap">
-            <table class="vc-table vc-table--compact">
-              <thead><tr><th scope="col">Pair</th><th scope="col">Sample</th><th scope="col" class="vc-num">Contrast</th><th scope="col" class="vc-num">Minimum</th></tr></thead>
-              <tbody>
-                <tr class="is-point"><th scope="row">Body text on the page</th><td><span class="sample sample--text">The claim and its account</span></td><td class="vc-num"><span class="in-light">19.3:1</span><span class="in-dark">18.4:1</span></td><td class="vc-num">4.5:1</td></tr>
-                <tr><th scope="row">Secondary text</th><td><span class="sample sample--muted">A source line</span></td><td class="vc-num"><span class="in-light">8.2:1</span><span class="in-dark">12.3:1</span></td><td class="vc-num">4.5:1</td></tr>
-                <tr><th scope="row">A link</th><td><span class="sample sample--link">Read the source</span></td><td class="vc-num"><span class="in-light">7.9:1</span><span class="in-dark">13.8:1</span></td><td class="vc-num">4.5:1</td></tr>
-                <tr><th scope="row">The point in an exhibit</th><td><span class="sample sample--point">€21,300</span></td><td class="vc-num"><span class="in-light">13.3:1</span><span class="in-dark">12.0:1</span></td><td class="vc-num">4.5:1</td></tr>
-                <tr><th scope="row">Words on the band</th><td><span class="sample sample--band">Vici in eight pages</span></td><td class="vc-num"><span class="in-light">17.9:1</span><span class="in-dark">17.9:1</span></td><td class="vc-num">4.5:1</td></tr>
-                <tr><th scope="row">The focus ring</th><td><span class="sample sample--focus">A focused control</span></td><td class="vc-num"><span class="in-light">7.9:1</span><span class="in-dark">12.0:1</span></td><td class="vc-num">3:1</td></tr>
-              </tbody>
-            </table>
+        <figcaption><span class="vc-exhibit__no">Exhibit 7.1</span> Six of the pairs, measured in the theme you choose</figcaption>
+        <div class="deck-slide__body">
+          <div class="pairs" data-theme="light">
+            <div class="vc-table-wrap">
+              <table class="vc-table vc-table--compact">
+                <thead><tr><th scope="col">Pair</th><th scope="col">Sample</th><th scope="col" class="vc-num">Contrast</th><th scope="col" class="vc-num">Minimum</th></tr></thead>
+                <tbody>
+                  <tr class="is-point"><th scope="row">Body text on the page</th><td><span class="sample sample--text">The claim and its account</span></td><td class="vc-num"><span class="in-light">19.3:1</span><span class="in-dark">18.4:1</span></td><td class="vc-num">4.5:1</td></tr>
+                  <tr><th scope="row">Secondary text</th><td><span class="sample sample--muted">A source line</span></td><td class="vc-num"><span class="in-light">8.2:1</span><span class="in-dark">12.3:1</span></td><td class="vc-num">4.5:1</td></tr>
+                  <tr><th scope="row">A link</th><td><span class="sample sample--link">Read the source</span></td><td class="vc-num"><span class="in-light">7.9:1</span><span class="in-dark">13.8:1</span></td><td class="vc-num">4.5:1</td></tr>
+                  <tr><th scope="row">The point in an exhibit</th><td><span class="sample sample--point">€21,300</span></td><td class="vc-num"><span class="in-light">13.3:1</span><span class="in-dark">12.0:1</span></td><td class="vc-num">4.5:1</td></tr>
+                  <tr><th scope="row">Words on the band</th><td><span class="sample sample--band">Vici in twelve slides</span></td><td class="vc-num"><span class="in-light">17.9:1</span><span class="in-dark">17.9:1</span></td><td class="vc-num">4.5:1</td></tr>
+                  <tr><th scope="row">The focus ring</th><td><span class="sample sample--focus">A focused control</span></td><td class="vc-num"><span class="in-light">7.9:1</span><span class="in-dark">12.0:1</span></td><td class="vc-num">3:1</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
           <div class="pairs-side">
             <div class="vc-segmented theme-switch" role="radiogroup" aria-label="Show the pairs in">
               <label><input type="radio" name="pair-theme" value="light" checked><span>Light</span></label>
@@ -394,17 +502,17 @@
         </div>
         <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/src/tokens/tokens.json"><code>src/tokens/tokens.json</code></a>, measured by <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/scripts/check-tokens.mjs"><code>scripts/check-tokens.mjs</code></a> as WCAG 2.2 defines contrast; 186 pairs on 9 December 2026.</p>
       </figure>
-      <p class="deck-page__no">6 of 8</p>
+      <p class="deck-slide__no">7 of 12</p>
     </section>
 
-    <section class="deck-page" id="reach" tabindex="-1" aria-labelledby="reach-claim">
+    <section class="deck-slide" id="reach" data-layout="two-exhibits" role="group" aria-roledescription="slide" aria-labelledby="reach-claim" tabindex="-1">
       <div>
-        <h2 class="vc-claim deck-page__claim" id="reach-claim">The same look reaches <mark>six places</mark> beyond the web page.</h2>
-        <p class="deck-page__account">Five are generated from the same tokens as the stylesheet and the sixth is checked against them, so a chart in <span data-vc-verbatim>Power BI</span> or Python greys the rest and marks one point, as an exhibit does.</p>
+        <h2 class="vc-claim deck-slide__claim" id="reach-claim">The same look reaches <mark>six places</mark> beyond the web page.</h2>
+        <p class="deck-slide__account">Five are generated from the same tokens as the stylesheet and the sixth is checked against them, so a chart in <span data-vc-verbatim>Power BI</span> or Python greys the rest and marks one point, as an exhibit does.</p>
       </div>
-      <div class="deck-page__body">
+      <div class="deck-slide__body">
         <figure class="vc-exhibit">
-          <figcaption><span class="vc-exhibit__no">Exhibit 7.1</span> Where Vici travels, and what each place takes</figcaption>
+          <figcaption><span class="vc-exhibit__no">Exhibit 8.1</span> Where Vici travels, and what each place takes</figcaption>
           <div class="vc-tabs">
             <div class="vc-tabs__list" role="tablist" aria-label="Places">
               <button type="button" role="tab" id="tab-streamlit" aria-controls="panel-streamlit" aria-selected="true">Streamlit</button>
@@ -456,11 +564,11 @@
                 <div><dt>Start with</dt><dd>Copy <code>vici.md</code> to <code>~/.diagram-design/profiles/</code></dd></div>
               </dl>
             </div>
-            </div>
+          </div>
           <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/integrations/README.md"><code>integrations/README.md</code></a> and the six folders beside it.</p>
         </figure>
         <figure class="vc-exhibit">
-          <figcaption><span class="vc-exhibit__no">Exhibit 7.2</span> How the six places stay in step with the stylesheet</figcaption>
+          <figcaption><span class="vc-exhibit__no">Exhibit 8.2</span> How the six places stay in step with the stylesheet</figcaption>
           <div class="vc-table-wrap">
             <table class="vc-table">
               <thead><tr><th scope="col">Kept</th><th scope="col" class="vc-num">Places</th></tr></thead>
@@ -470,19 +578,82 @@
               </tbody>
             </table>
           </div>
-          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/integrations/README.md"><code>integrations/README.md</code></a>; <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/scripts/check-integrations.mjs"><code>scripts/check-integrations.mjs</code></a> holds diagram-design's profile to the tokens.</p>
+          <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/scripts/check-integrations.mjs"><code>scripts/check-integrations.mjs</code></a> holds diagram-design's profile to the tokens.</p>
         </figure>
       </div>
-      <p class="deck-page__no">7 of 8</p>
+      <p class="deck-slide__no">8 of 12</p>
     </section>
 
-    <section class="deck-page deck-page--ground vc-band" id="start" tabindex="-1" aria-labelledby="start-claim">
+    <section class="deck-slide" id="pace" data-layout="timeline" role="group" aria-roledescription="slide" aria-labelledby="pace-claim" tabindex="-1">
+      <div>
+        <h2 class="vc-claim deck-slide__claim" id="pace-claim">Vici went from its first release to a rebuilt 2.0 in <mark>42 days</mark>.</h2>
+        <p class="deck-slide__account">2.0 kept 526 of 1.x's 603 classes, and Move from 1.x gives every one it removed a replacement.</p>
+      </div>
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 9.1</span> Vici's releases</figcaption>
+        <ol class="vc-timeline">
+          <li class="vc-timeline__item--done" data-build><span class="vc-timeline__date">23 October 2026</span><p class="vc-timeline__title">1.0.0, the first release</p><p class="vc-timeline__text">Colour ramps anchored on merlot, a hexagon shape system, more than forty components, 64 icons.</p></li>
+          <li class="vc-timeline__item--done is-point" data-build><span class="vc-timeline__date">4 December 2026</span><p class="vc-timeline__title">2.0.0, rebuilt as a consulting exhibit</p><p class="vc-timeline__text">White paper, merlot as ink and band, one rose highlighter on the point, the Source faces, square corners.</p></li>
+          <li class="vc-timeline__item--current" data-build><span class="vc-timeline__date">Unreleased</span><p class="vc-timeline__title">Build a presentation</p><p class="vc-timeline__text">This deck as the fifth starter, with its guide and its check.</p></li>
+        </ol>
+        <p class="vc-exhibit__source">Source: <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a>; 42 days from 23 October to 4 December 2026.</p>
+      </figure>
+      <p class="deck-slide__no">9 of 12</p>
+    </section>
+
+    <section class="deck-slide" id="markup" data-layout="code" role="group" aria-roledescription="slide" aria-labelledby="markup-claim" tabindex="-1">
+      <div>
+        <h2 class="vc-claim deck-slide__claim" id="markup-claim">A slide is <mark>one section</mark> with one claim and the evidence for it.</h2>
+        <p class="deck-slide__account">The script finds the sections, so a new slide is a copy of one beside it with a layout from the list.</p>
+      </div>
+      <div class="deck-slide__body">
+        <div class="vc-code">
+          <div class="vc-code__header"><span>A slide</span><button type="button" class="vc-icon-button vc-icon-button--sm" data-vc-copy="#slide-markup" data-vc-label="Copy the slide" aria-label="Copy the slide"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span></button></div>
+          <pre><code id="slide-markup">&lt;section class="deck-slide" id="cause" data-layout="exhibit"
+  role="group" aria-roledescription="slide"
+  aria-labelledby="cause-claim" tabindex="-1"&gt;
+  &lt;h2 class="vc-claim deck-slide__claim" id="cause-claim"&gt;
+    The reviews changed Vici &lt;mark&gt;44 times&lt;/mark&gt;.&lt;/h2&gt;
+  &lt;figure class="vc-exhibit" data-build&gt;…&lt;/figure&gt;
+  &lt;aside class="deck-notes" aria-label="Notes"&gt;…&lt;/aside&gt;
+  &lt;p class="deck-slide__no"&gt;4 of 12&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+        <div>
+          <p>Nine layouts, each on one of these slides:</p>
+          <ul class="layouts">
+            <li><span class="vc-tag">title</span></li>
+            <li><span class="vc-tag">exhibit</span></li>
+            <li><span class="vc-tag">two-exhibits</span></li>
+            <li><span class="vc-tag">cards</span></li>
+            <li><span class="vc-tag">timeline</span></li>
+            <li><span class="vc-tag">code</span></li>
+            <li><span class="vc-tag">quote</span></li>
+            <li><span class="vc-tag">statement</span></li>
+            <li><span class="vc-tag">close</span></li>
+          </ul>
+          <p><code>data-build</code> holds a part back until the next key.</p>
+        </div>
+      </div>
+      <p class="deck-slide__no">10 of 12</p>
+    </section>
+
+    <section class="deck-slide" id="brief" data-layout="quote" role="group" aria-roledescription="slide" aria-labelledby="brief-claim" tabindex="-1">
+      <h2 class="vc-visually-hidden" id="brief-claim">What Vici's brief asks of every surface</h2>
+      <figure>
+        <blockquote><p>Every surface built with it says Victor built it …</p></blockquote>
+        <figcaption>Vici's brief, <a href="https://github.com/VictorPflueger/ViciDesign/blob/main/PRODUCT.md"><code>PRODUCT.md</code></a>, Positioning</figcaption>
+      </figure>
+      <p class="deck-slide__no">11 of 12</p>
+    </section>
+
+    <section class="deck-slide deck-slide--close" id="start" data-layout="close" role="group" aria-roledescription="slide" aria-labelledby="start-claim" tabindex="-1">
       <h2 class="vc-claim" id="start-claim">Start your next deck from the <mark>deck starter</mark>.</h2>
-      <p>Copy it beside a <code>vici/</code> folder, replace the pages with your own claims, and run the vici skill's check with <code>--website</code>.</p>
+      <p>Copy it beside a <code>vici/</code> folder, replace the slides with your own claims, and run the vici skill's check with <code>--website</code>.</p>
       <div class="vc-cluster">
         <a class="vc-button vc-button--lg" href="https://victorpflueger.github.io/ViciDesign/start/presentations.html">Read Build a presentation</a>
       </div>
-      <p class="deck-page__no">8 of 8</p>
+      <p class="deck-slide__no">12 of 12</p>
     </section>
   </main>
 
@@ -502,6 +673,39 @@
 </p>
     <span>© Victor Pflüger</span>
   </footer>
+
+  <p class="vc-visually-hidden" aria-live="polite" data-deck-status></p>
+
+  <dialog class="vc-dialog" id="contents" aria-labelledby="contents-title">
+    <header class="vc-dialog__header">
+      <h2 class="vc-dialog__title" id="contents-title">Contents</h2>
+      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close the contents"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+    </header>
+    <div class="vc-dialog__body">
+      <ol class="deck-contents">
+        <li><a href="#promise">Five minutes from a cold start</a></li>
+        <li><a href="#inventory">151 blocks in one stylesheet</a></li>
+        <li><a href="#exhibit">One claim a screen</a></li>
+        <li><a href="#rules">44 changes from the reviews</a></li>
+        <li><a href="#lessons">What a room misread</a></li>
+        <li><a href="#checks">40 checks</a></li>
+        <li><a href="#themes">186 colour pairs</a></li>
+        <li><a href="#reach">Six places beyond the page</a></li>
+        <li><a href="#pace">42 days to 2.0</a></li>
+        <li><a href="#markup">One section a slide</a></li>
+        <li><a href="#brief">What the brief asks</a></li>
+        <li><a href="#start">Start from the deck starter</a></li>
+      </ol>
+      <dl class="deck-keys">
+        <dt><kbd>→</kbd> <kbd>Space</kbd></dt><dd>Next part or slide</dd>
+        <dt><kbd>←</kbd> <kbd>Shift</kbd> <kbd>Space</kbd></dt><dd>Back</dd>
+        <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First or last slide</dd>
+        <dt><kbd>T</kbd></dt><dd>These contents</dd>
+        <dt><kbd>V</kbd></dt><dd>Slides or read as a page</dd>
+        <dt><kbd>F</kbd></dt><dd>Full screen</dd>
+      </dl>
+    </div>
+  </dialog>
 
   <dialog class="vc-dialog vc-dialog--drawer" id="blocks" aria-labelledby="blocks-title">
     <header class="vc-dialog__header">
@@ -728,75 +932,173 @@
   </dialog>
 
   <script>
-    // The deck's keys, tracker and fragment, and printing in the light theme. No timers: nothing moves without a
-    // key, a click or a clicker (which sends the same keys). Jumps are instant.
+    // The deck: slides or read, the keys, builds, the contents, and printing in the light theme. No timers and
+    // nothing on its own: a slide, a build or a card moves only on a key, a click, a tap or a clicker (which
+    // sends the same keys), and under reduced motion it is simply there.
     (() => {
-      const pages = [...document.querySelectorAll('.deck-page')];
-      const steps = [...document.querySelectorAll('.deck-tracker .vc-step__button')];
-      const band = () => document.querySelector('.vc-header').offsetHeight;
-      // A jump lands each page right under the band, however many rows the band takes.
-      const offset = () => document.documentElement.style.setProperty('--deck-band', `${band()}px`);
-      offset();
-      let current = -1;
+      const root = document.documentElement;
+      const slides = [...document.querySelectorAll('.deck-slide')];
+      const status = document.querySelector('[data-deck-status]');
+      const contents = document.getElementById('contents');
+      const viewButton = document.querySelector('.deck-view-button');
+      const roomy = matchMedia('(min-width: 1280px) and (min-height: 720px)');
+      const reading = new URLSearchParams(location.search).get('view') === 'read';
+      let chosen = reading ? 'read' : null;   // the view the reader picked with V or the band's button
+      let current = 0;
 
-      // The page in view is the last one whose top has passed a line a third of the way down the window.
+      const slidesView = () => root.dataset.deckView === 'slides';
+      const builds = (s) => [...s.querySelectorAll('[data-build]')];
+      const built = (s) => s.querySelectorAll('[data-build].is-built').length;
+      const setBuilt = (s, n) => builds(s).forEach((b, i) => b.classList.toggle('is-built', i < n));
+
+      // Where the room is: the band's count and rule, the contents' current link, the address.
+      const mark = (i) => {
+        current = i;
+        document.querySelectorAll('[data-deck-at]').forEach((e) => { e.textContent = i + 1; });
+        root.style.setProperty('--deck-progress', (i + 1) / slides.length);
+        contents.querySelectorAll('a').forEach((a, n) => { if (n === i) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+        // Opened at the first slide with no fragment, the address stays bare: a fragment would also move the
+        // browser's starting point for Tab past the skip link and the band.
+        if (i > 0 || location.hash) history.replaceState(null, '', `${location.search}#${slides[i].id}`);
+      };
+
+      // Slides: one slide is current; the others are hidden and inert. When a key brings a slide in, its claim's
+      // highlighter is drawn; on opening the page nothing moves.
+      const show = (i, { from = 'start', announce = true } = {}) => {
+        slides.forEach((s, n) => {
+          s.classList.toggle('is-current', n === i);
+          s.inert = slidesView() && n !== i;
+        });
+        setBuilt(slides[i], from === 'end' ? builds(slides[i]).length : 0);
+        if (announce) slides[i].querySelectorAll('.vc-claim mark').forEach((m) => { m.removeAttribute('data-vc-draw'); void m.offsetWidth; m.setAttribute('data-vc-draw', ''); });
+        if (announce) status.textContent = `Slide ${i + 1} of ${slides.length}: ${slides[i].querySelector('[id$="-claim"]').textContent}`;
+        mark(i);
+      };
+
+      const go = (i, { focus = false, from } = {}) => {
+        const n = Math.max(0, Math.min(slides.length - 1, i));
+        if (slidesView()) {
+          const lost = slides[current].contains(document.activeElement);
+          show(n, { from });
+          if (focus || lost) slides[n].focus({ preventScroll: true });
+        } else {
+          slides[n].scrollIntoView({ block: 'start', behavior: 'instant' });
+          if (focus) slides[n].focus({ preventScroll: true });
+          mark(n);
+        }
+      };
+
+      // Next brings in the slide's next build, then the next slide; back takes the last build away, then goes back.
+      const step = (d) => {
+        if (slidesView()) {
+          const s = slides[current];
+          const n = built(s);
+          if (d > 0 && n < builds(s).length) return setBuilt(s, n + 1);
+          if (d < 0 && n > 0) return setBuilt(s, n - 1);
+          if (current + d < 0 || current + d >= slides.length) return;
+          return go(current + d, { from: d < 0 ? 'end' : 'start' });
+        }
+        go(current + d);
+      };
+
+      // Read: the slide in view is the last one whose top has passed a line a third of the way down the window.
       const inView = () => {
-        const line = band() + (innerHeight - band()) / 3;
+        const band = document.querySelector('.vc-header').offsetHeight;
+        const line = band + (innerHeight - band) / 3;
         let i = 0;
-        pages.forEach((p, n) => { if (p.getBoundingClientRect().top <= line) i = n; });
-        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = pages.length - 1;
+        slides.forEach((s, n) => { if (s.getBoundingClientRect().top <= line) i = n; });
+        if (innerHeight + scrollY >= root.scrollHeight - 2) i = slides.length - 1;
         return i;
       };
-      const mark = (i) => {
-        if (i === current) return;
-        current = i;
-        steps.forEach((a, n) => {
-          a.parentElement.classList.toggle('vc-step--current', n === i);
-          if (n === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
-        });
-        // Opened at the cover with no fragment, the address stays bare: a fragment would also move the browser's
-        // starting point for Tab to the cover, past the skip link and the band.
-        if (i > 0 || location.hash) history.replaceState(null, '', `#${pages[i].id}`);
-      };
-      const go = (i, focus) => {
-        const n = Math.max(0, Math.min(pages.length - 1, i));
-        pages[n].scrollIntoView({ block: 'start', behavior: 'instant' });
-        if (focus) pages[n].focus({ preventScroll: true });
-        mark(n);
+
+      const setView = () => {
+        const view = roomy.matches && chosen !== 'read' ? 'slides' : 'read';
+        viewButton.hidden = !roomy.matches;
+        viewButton.querySelector('[role="tooltip"]').textContent = view === 'slides' ? 'Read as a page' : 'Present as slides';
+        if (root.dataset.deckView === view) return;
+        const at = current;
+        root.dataset.deckView = view;
+        if (view === 'slides') show(at, { announce: false });
+        else {
+          slides.forEach((s) => { s.inert = false; s.classList.remove('is-current'); setBuilt(s, builds(s).length); });
+          slides[at].scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
       };
 
       const FORWARD = ['ArrowDown', 'ArrowRight', 'PageDown', ' '];
       const BACK = ['ArrowUp', 'ArrowLeft', 'PageUp'];
-      const CONTROL = 'a[href], button, input, select, textarea, summary, [role="tab"], [role="radio"], [contenteditable], dialog[open]';
+      const CONTROL = 'a[href], button, input, select, textarea, summary, [role="tab"], [role="radio"], [contenteditable]';
       addEventListener('keydown', (e) => {
         if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-        if (e.target.closest?.(CONTROL) || document.querySelector('dialog[open]')) return;   // a control keeps its keys
+        if (document.querySelector('dialog[open]')) return;   // a dialog keeps its keys
+        const control = e.target.closest?.(CONTROL);
+        const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+        if (key === 't') { e.preventDefault(); document.querySelector('[data-vc-open="contents"]').click(); return; }
+        if (key === 'v' && roomy.matches) { e.preventDefault(); chosen = slidesView() ? 'read' : 'slides'; setView(); return; }
+        if (key === 'f' && root.requestFullscreen) { e.preventDefault(); (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen()).catch(() => {}); return; }
+        if (control) return;   // a control keeps its keys
         let to = null;
-        if (e.key === ' ' && e.shiftKey) to = current - 1;
-        else if (FORWARD.includes(e.key)) to = current + 1;
-        else if (BACK.includes(e.key)) to = current - 1;
-        else if (e.key === 'Home') to = 0;
-        else if (e.key === 'End') to = pages.length - 1;
+        if (key === ' ' && e.shiftKey) to = -1;
+        else if (FORWARD.includes(key)) to = 1;
+        else if (BACK.includes(key)) to = -1;
+        if (key === 'Home' || key === 'End') { e.preventDefault(); go(key === 'Home' ? 0 : slides.length - 1, { from: key === 'End' ? 'end' : 'start' }); return; }
         if (to === null) return;
         e.preventDefault();
-        go(to);
+        step(to);
       });
-      steps.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); go(n, true); }));
-      addEventListener('scroll', () => mark(inView()), { passive: true });
-      addEventListener('resize', () => { offset(); mark(inView()); });
 
-      const start = pages.findIndex((p) => `#${p.id}` === location.hash);
-      if (start > 0) go(start); else mark(inView());
+      document.querySelectorAll('[data-deck-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.deckStep))));
+      document.querySelector('[data-deck-view]').addEventListener('click', () => { chosen = slidesView() ? 'read' : 'slides'; setView(); });
 
-      // Exhibit 6.1's segmented control shows the pairs in the theme it names (an example; a deck without it drops this).
+      // The wheel and a swipe turn slides only on the stage; in Read they scroll the page as they always do.
+      // A wheel's turn moves one slide, and the slide holds until the wheel has rested for 600 ms.
+      let wheelUntil = 0;
+      addEventListener('wheel', (e) => {
+        if (!slidesView() || document.querySelector('dialog[open]') || Math.abs(e.deltaY) < 8) return;
+        const now = performance.now();
+        const free = now > wheelUntil;
+        wheelUntil = now + 600;
+        if (free) step(e.deltaY > 0 ? 1 : -1);
+      }, { passive: true });
+      let touch = null;
+      addEventListener('touchstart', (e) => { touch = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+      addEventListener('touchend', (e) => {
+        if (!touch || !slidesView()) return;
+        const dx = e.changedTouches[0].clientX - touch.clientX;
+        const dy = e.changedTouches[0].clientY - touch.clientY;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+        touch = null;
+      }, { passive: true });
+
+      // The contents: a link goes to its slide once the dialog has closed and given the focus back.
+      contents.querySelectorAll('a').forEach((a, n) => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        contents.addEventListener('close', () => go(n, { focus: true }), { once: true });
+        contents.close();
+      }));
+      document.querySelector('.vc-header__brand').addEventListener('click', (e) => { e.preventDefault(); go(0, { focus: true }); });
+
+      addEventListener('scroll', () => { if (!slidesView()) { const i = inView(); if (i !== current) mark(i); } }, { passive: true });
+      roomy.addEventListener('change', setView);
+
+      // The cards turn on a click, Enter or Space, as any button does.
+      document.querySelectorAll('.flip').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+
+      // Slide 7's segmented control shows the pairs in the theme it names (an example; a deck without it drops this).
       document.querySelectorAll('.theme-switch input').forEach((r) => r.addEventListener('change', () => {
         r.closest('.vc-exhibit').querySelector('.pairs').dataset.theme = r.value;
       }));
 
       // Paper is light: print in the light theme, then give the reader's theme back.
       let theme = null;
-      addEventListener('beforeprint', () => { theme = document.documentElement.dataset.theme; document.documentElement.dataset.theme = 'light'; });
-      addEventListener('afterprint', () => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme; });
+      addEventListener('beforeprint', () => { theme = root.dataset.theme; root.dataset.theme = 'light'; });
+      addEventListener('afterprint', () => { if (theme) root.dataset.theme = theme; else delete root.dataset.theme; });
+
+      const start = Math.max(0, slides.findIndex((s) => `#${s.id}` === location.hash));
+      current = start;
+      setView();
+      if (slidesView()) show(start, { from: 'start', announce: false });
+      else if (start > 0) go(start); else mark(inView());
     })();
   </script>
 </body>
