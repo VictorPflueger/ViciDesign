@@ -1032,6 +1032,7 @@
         if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
         if (document.querySelector('dialog[open]')) return;   // a dialog keeps its keys
         const control = e.target.closest?.(CONTROL);
+        if (e.target.closest?.('input:not([type="radio"]):not([type="checkbox"]), textarea, select, [contenteditable]')) return;   // a field keeps every key
         const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
         if (key === 't') { e.preventDefault(); document.querySelector('[data-vc-open="contents"]').click(); return; }
         if (key === 'v' && roomy.matches) { e.preventDefault(); chosen = slidesView() ? 'read' : 'slides'; setView(); return; }
@@ -1080,6 +1081,8 @@
 
       addEventListener('scroll', () => { if (!slidesView()) { const i = inView(); if (i !== current) mark(i); } }, { passive: true });
       roomy.addEventListener('change', setView);
+      // A fragment typed into the address, or a link to a slide elsewhere on the page, goes to that slide.
+      addEventListener('hashchange', () => { const n = slides.findIndex((s) => `#${s.id}` === location.hash); if (n >= 0 && n !== current) go(n, { focus: true }); });
 
       // The cards turn on a click, Enter or Space, as any button does.
       document.querySelectorAll('.flip').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
