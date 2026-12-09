@@ -4,7 +4,7 @@ nav: Build a presentation
 section: Start
 order: 4
 icon: megaphone
-description: How a presentation is built with Vici: one web page that you present one slide at a time, that people read as a page and that prints as a handout. Its two views, anatomy, layouts, keys and builds, interaction, motion, printing and sharing, words, how to start one from the deck starter and how to check it.
+description: How a presentation is built with Vici: one web page that you present one slide at a time, that people read as a page and that prints as a handout. Its two views, anatomy, layouts, keys and builds, interaction, motion, printing, words, how to start one from the deck starter, how to check it, and how to deliver it as an HTML file and a PDF.
 -->
 <header class="doc-hero">
   <h1>Build a presentation</h1>
@@ -147,7 +147,7 @@ description: How a presentation is built with Vici: one web page that you presen
 </ul>
 <p>Nothing moves on its own: no count-up, no page-load or scroll animation, no parallax, no autoplay, timer or countdown, as <a href="{{root}}components/guide.html#no-auto-advance">Presenting step by step</a> sets out for every page built with Vici. Opening the deck shows the first slide still. Under reduced motion every slide, build and card is simply there and the highlighter is already drawn.</p>
 
-<h2 id="printing">Printing and sharing</h2>
+<h2 id="printing">Printing</h2>
 <p>Printed, each slide is one A4 landscape sheet, the title and the close included, in the light theme, without the band, with every build in and both sides of each card. The sheet is laid out as the stage is, at a root size that makes its 80&nbsp;rem the sheet's 265&nbsp;mm. The sides keep the <a href="{{root}}components/report.html#printing">report's</a> 16&nbsp;mm; the top and the foot are 11&nbsp;mm each, so a slide has 186&nbsp;mm of height:</p>
 <pre><code>@page deck { size: A4 landscape; margin: 11mm 16mm; }
 @media print {
@@ -157,7 +157,7 @@ description: How a presentation is built with Vici: one web page that you presen
   .deck-slide { height: 186mm !important; break-after: page; }
 }</code></pre>
 <p>The print rules carry <code>!important</code> because the stage's own rules are more specific. The script sets the light theme on <code>beforeprint</code> and gives the reader's theme back on <code>afterprint</code>. On paper the highlighter is drawn in opaque stops, over the ground's own colour, because some PDF viewers fill a gradient's transparent stops with a solid colour.</p>
-<p>Present from the file or a link, and leave the PDF behind. Share a link to the page on GitHub Pages or in a private Claude artifact; don't send the HTML file as an attachment, because some mail filters block it and without its <code>vici/</code> folder it has no styles. A deck that a client must edit in PowerPoint is a different job: agree it before you start, since no route from HTML to an editable PPTX file keeps the layout.</p>
+<p>Every deck leaves as two files, the page and its PDF, as <a href="#deliver">Deliver it</a> sets out.</p>
 
 <h2 id="words">Words</h2>
 <p>A deck keeps <a href="{{root}}guidelines/writing.html">Vici's writing rules</a>: British English or German throughout, a unit with every number, every short form written out where it first appears, sentence case, no dashes as punctuation, and a source line that names its source and links it where the reader can open it. A claim is a sentence that could be wrong, not a topic: “Fuel surcharges make up €21,300 of the overcharges”, not “Overcharges”. Write it whole in the serif, with no label above it.</p>
@@ -176,3 +176,9 @@ description: How a presentation is built with Vici: one web page that you presen
 <pre><code>node &lt;skill&gt;/scripts/check-page.mjs index.html --website</code></pre>
 <p>Replace <code>&lt;skill&gt;</code> with the vici skill's folder. In Vici's repository, <code>scripts/check-deck.mjs</code> holds the deck starter to the rules a script can see in a browser: each key brings in one build or one slide and leaves controls alone, hidden slides are inert, a burst of wheel turns moves one step, the fragment opens its slide, nothing changes in 30&nbsp;seconds without input, every slide fits the stage from 1280&nbsp;×&nbsp;720 to 1920&nbsp;×&nbsp;1080, and printing gives one sheet a slide.</p>
 <p>Then present it once, at the size of the room's screen, from the title to the close with the keys alone.</p>
+
+<h2 id="deliver">Deliver it</h2>
+<p>Deliver every presentation as two files, always together: the deck as one HTML file and its PDF handout. The HTML file is for presenting and reading on a screen, with its keys, builds and cards. The PDF is what people keep, print and forward. Hand over both in the same message, with a link where the deck is published.</p>
+<p><code>scripts/deck-files.mjs</code> in Vici's repository writes both from the deck beside its <code>vici/</code> folder. The HTML file carries Vici inside it: the stylesheet with its fonts, the scripts, the favicon and the images. So it opens from a download or an attachment, offline, with no folder beside it. The PDF is printed from that file in the light theme, one A4 landscape sheet a slide, and the script fails when the sheets and the slides differ. It ends with FILES OK:</p>
+<pre><code>node ../ViciDesign/scripts/deck-files.mjs index.html</code></pre>
+<p>It writes <code>index.single.html</code> and <code>index.pdf</code> beside the deck; a folder after the deck's name writes them there. Some mail filters block an HTML attachment: then send a link to the deck on GitHub Pages or in a private Claude artifact, with the PDF attached. A deck that a client must edit in PowerPoint is a different job: agree it before you start, since no route from HTML to an editable PPTX file keeps the layout.</p>

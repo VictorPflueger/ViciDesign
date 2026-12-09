@@ -108,6 +108,14 @@ The steps need git and Node.js 18 or later in a POSIX shell (on Windows, the Git
      ```
 
      How a presentation is built, its two views, layouts, keys and builds, printing and the rest, is in [references/start-presentations.md](references/start-presentations.md).
+
+     Deliver a presentation as two files, always: the deck as one HTML file and its PDF handout, together in the same reply, with a link where the deck is published. Once the page check ends on PAGE OK, write both from the deck's folder:
+
+     ```sh
+     node ../ViciDesign/scripts/deck-files.mjs index.html
+     ```
+
+     It writes `index.single.html`, with Vici's stylesheet, fonts, scripts and images inside it so it opens with no `vici/` folder, and `index.pdf`, printed from that file in the light theme, one A4 landscape sheet a slide. It ends on FILES OK. How and why is in [references/start-presentations.md#deliver](references/start-presentations.md#deliver).
    - `--storage-allow <file>[,<file>…]` (or `--storage-allow=<file>…`) names the files that may use web storage, a prototype's language choice and nothing else. Name a file by its path from the page's folder, without `?…`, `#…` or a leading `./` (`js/lang.js` matches `src="./js/lang.js"`); a module by the path it resolves to (`./lang.js` imported from `js/app.js` is `js/lang.js`); and the page's own inline scripts by the page's file name (`index.html`).
    - `--vici <clone>` (or `--vici=<clone>`) names the clone, for a page whose folder doesn't sit beside `../ViciDesign`: a page in a subfolder, checked from its own folder, passes `--vici ../../ViciDesign`, and a clone kept elsewhere its path. Without it the script takes the folder in `VICI_DIR`, else `../ViciDesign` beside the page's folder. A path in `--vici` or `VICI_DIR` is read from the folder you run the check in.
 
