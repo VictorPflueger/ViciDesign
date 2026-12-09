@@ -98,6 +98,10 @@
       .deck-page:last-child { height: auto; min-height: 150mm; break-after: auto; }
       .deck-page__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
       .anatomy { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+      /* The highlighter in opaque stops: some PDF viewers fill a gradient's transparent stops with another colour
+         (a solid pink or black box), so on paper the band is drawn over the ground's own colour instead. */
+      .deck-page mark { background-image: linear-gradient(var(--vc-bg) 40%, var(--vc-highlight) 40% 88%, var(--vc-bg) 88%); }
+      .deck-page--ground mark { background-image: linear-gradient(var(--vc-band) 40%, var(--vc-highlight) 40% 88%, var(--vc-band) 88%); }
       .deck-page__no { display: block; margin: auto 0 0; color: var(--vc-text-muted); font-size: 9pt; }
       .deck-page--ground .deck-page__no { color: var(--vc-on-band-muted); }
       .deck-foot { page: deck; break-before: avoid; padding-inline: 0; }
