@@ -7,6 +7,8 @@
 //             the next slide, the back keys (←, ↑, Page Up, Shift+Space) take them away again, Home and End go to the
 //             ends; one slide shows at a time, the others are hidden and inert, the band counts it, the address
 //             holds its id and a polite live region names it;
+//   dots      on the stage one dot a slide: those before the current one filled, the current one larger, each
+//             named; a click on a dot goes to its slide; in the read view the dots hide;
 //   controls  a focused control keeps its keys: an arrow on a radio moves no slide, Space on a card turns it;
 //   contents  T opens the contents, and a link in it goes to its slide and puts the focus there;
 //   wheel     a burst of wheel turns moves one step, not one a turn;
@@ -18,7 +20,7 @@
 //             builds in and both sides of a card, and its words fit on it;
 //   fit       on the stage every slide fits at 1920 × 1080, 1440 × 900, 1366 × 768 and 1280 × 720 with all its builds,
 //             the byline shows on the last; at 1100, 375 and 320 px wide nothing scrolls sideways.
-// Ten planted mistakes come first, each a copy of the deck with one fault, and each must be caught. Prints DECK OK.
+// Eleven planted mistakes come first, each a copy of the deck with one fault, and each must be caught. Prints DECK OK.
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -58,6 +60,20 @@ const state = () => {
     band: document.querySelector('.vc-header').offsetHeight,
     tops: slides.map((x) => Math.round(x.getBoundingClientRect().top)),
     atEnd: innerHeight + scrollY >= document.documentElement.scrollHeight - 2,
+    // The dots: how many, which are done, which is current, the current one's size against the others', shown or not.
+    dots: (() => {
+      const d = [...document.querySelectorAll('.deck-dots a')];
+      const size = (x) => parseFloat(getComputedStyle(x, '::before').width);
+      const now = d.filter((y) => y.getAttribute('aria-current') === 'step').map(size);
+      return {
+        n: d.length,
+        shown: d.length > 0 && getComputedStyle(document.querySelector('.deck-dots')).display !== 'none',
+        done: d.map((x, i) => (x.classList.contains('is-done') ? i : -1)).filter((i) => i >= 0),
+        current: d.map((x, i) => (x.getAttribute('aria-current') === 'step' ? i : -1)).filter((i) => i >= 0),
+        bigger: now.length === 1 && d.every((x) => x.getAttribute('aria-current') === 'step' || size(x) < now[0]),
+        named: d.every((x) => x.getAttribute('aria-labelledby') && document.getElementById(x.getAttribute('aria-labelledby'))?.textContent.trim()),
+      };
+    })(),
   };
 };
 
@@ -85,6 +101,12 @@ async function deckProblems(browser, url) {
     if (s.open) return `${how}: ${s.open} hidden slide(s) are not inert`;
     if (s.count !== String(n + 1)) return `${how}: the band counts slide ${s.count}, not ${n + 1}`;
     if (s.hash !== `#${s.ids[n]}` && !(n === 0 && s.hash === '')) return `${how}: the address says ${s.hash || '(nothing)'}, not #${s.ids[n]}`;
+    const d = s.dots;
+    if (!d.shown || d.n !== s.ids.length) return `${how}: ${d.shown ? d.n : 'no'} dots show for ${s.ids.length} slides`;
+    if (d.current.length !== 1 || d.current[0] !== n) return `${how}: the dots mark slide ${d.current.map((i) => i + 1).join(', ') || 'none'} as current, not ${n + 1}`;
+    if (d.done.length !== n || d.done.some((i) => i >= n)) return `${how}: the dots fill ${d.done.length} slide(s) as done, not the ${n} before slide ${n + 1}`;
+    if (!d.bigger) return `${how}: the current dot is not larger than the others`;
+    if (!d.named) return `${how}: a dot has no name`;
     return null;
   };
 
@@ -169,6 +191,16 @@ async function deckProblems(browser, url) {
       await settle(page);
       const c = await page.evaluate(() => ({ ...((() => { const sl = [...document.querySelectorAll('.deck-slide')]; return { current: sl.findIndex((x) => x.classList.contains('is-current')) }; })()), focus: document.activeElement?.id, open: document.getElementById('contents').open }));
       if (c.open || c.current !== 5 || c.focus !== 'checks') out.push(`the contents' sixth link leaves slide ${c.current + 1} current with the focus on ${c.focus || 'nothing'}, not slide 6 with the focus on it`);
+    }
+
+    // ----------------------------------------------------------- a dot goes to its slide
+    await page.locator('.deck-dots a').nth(8).click();
+    await settle(page);
+    {
+      const p = onStage(await page.evaluate(state), 8, 0, 'after a click on the ninth dot');
+      const focus = await page.evaluate(() => document.activeElement?.id);
+      if (p) out.push(p);
+      else if (focus !== (await page.evaluate(state)).ids[8]) out.push(`after a click on the ninth dot the focus is on ${focus || 'nothing'}, not the slide`);
     }
 
     // ----------------------------------------------------------- a burst of wheel turns moves one step
@@ -258,6 +290,7 @@ async function deckProblems(browser, url) {
     await settle(page);
     const p = at(await page.evaluate(state), 4, 'in the read view after scrolling to slide 5');
     if (p) out.push(p);
+    if ((await page.evaluate(state)).dots.shown) out.push('the dots show in the read view, where the page scrolls');
     await context.close();
   }
 
@@ -343,6 +376,7 @@ try {
     ['a fragment that opens the first slide', "const start = Math.max(0, slides.findIndex((s) => `#${s.id}` === location.hash));", 'const start = 0;', /opened at #checks/],
     ['a timer that turns the slide', '      setView();\n      if (slidesView())', "      setView();\n      setTimeout(() => step(1), 20000);\n      if (slidesView())", /left alone for 30 s/],
     ['a deck that prints in the dark theme', "root.dataset.theme = 'light'; });", '});', /prints in dark, not light/],
+    ['dots that run a slide ahead', "a.classList.toggle('is-done', n < i);", "a.classList.toggle('is-done', n <= i);", /the dots fill \d+ slide\(s\) as done/],
     ['a slide that prints on two sheets', 'height: 186mm !important;', 'height: 300mm !important;', /printed on \d+ sheets/],
   ];
   for (const [what, from, to, expect] of planted) {
@@ -366,6 +400,6 @@ if (fails.length) {
   console.error(`\n${fails.length} problem(s) with the deck`);
   process.exit(1);
 }
-console.log('Ten planted mistakes caught first: a key that skips a slide, a key taken from a focused control, a slide that skips its builds, hidden slides left open to the keyboard, a wheel turn for every step, slides on a window too small for them, a fragment that opens the first slide, a timer that turns the slide within 30 s, a deck that prints in the dark theme and a slide that prints on two sheets.');
-console.log(`${DECK}: the first Tab reaches the skip link; slides at 1280 × 720 and above, read below and with ?view=read, V switching; every key brings in one build or one slide, alone, its neighbours inert, counted, in the address and named in the live region; a focused radio keeps its arrow and Space turns a card; T opens the contents and a link goes to its slide; ten wheel turns move one step; #checks opens on its slide; left alone for 30 s nothing changes; under reduced motion a build is simply there; in read the keys and a scroll by hand move the count; printed in light from the dark theme and back, one sheet for each slide with every build in and both sides of each card one under the other; every slide fits the stage from 1280 × 720 to 1920 × 1080, the byline shows on the last, and nothing scrolls sideways at 1100, 375 and 320 px.`);
+console.log('Eleven planted mistakes caught first: dots that run a slide ahead, a key that skips a slide, a key taken from a focused control, a slide that skips its builds, hidden slides left open to the keyboard, a wheel turn for every step, slides on a window too small for them, a fragment that opens the first slide, a timer that turns the slide within 30 s, a deck that prints in the dark theme and a slide that prints on two sheets.');
+console.log(`${DECK}: the first Tab reaches the skip link; slides at 1280 × 720 and above, read below and with ?view=read, V switching; every key brings in one build or one slide, alone, its neighbours inert, counted, in the address, named in the live region and marked by the dots (those before filled, the current one larger); a focused radio keeps its arrow and Space turns a card; T opens the contents and a link goes to its slide; a dot goes to its slide; the dots hide in read; ten wheel turns move one step; #checks opens on its slide; left alone for 30 s nothing changes; under reduced motion a build is simply there; in read the keys and a scroll by hand move the count; printed in light from the dark theme and back, one sheet for each slide with every build in and both sides of each card one under the other; every slide fits the stage from 1280 × 720 to 1920 × 1080, the byline shows on the last, and nothing scrolls sideways at 1100, 375 and 320 px.`);
 console.log('DECK OK');

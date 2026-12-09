@@ -20,14 +20,15 @@ breaking changes to class names or token names bump the major version.
   every build in; sharing and a PDF left behind; words, and what makes a deck look generated; and how to start and
   check one.
 - The deck starter (`starters/deck.html`), the fifth starter: Vici in twelve slides, a deck about Vici whose every
-  figure is counted from the repository file its source line names, with one slide for each layout. Its layout CSS
-  and its script stay in the page, as the landing keeps its layout. Copy it from the starters, or the vici skill
-  copies `references/starter-deck.html`.
-- `scripts/check-deck.mjs`, in `npm run check:render`: the view by window and address, each key one build or one
-  slide with the others hidden and inert, a focused control's keys its own, the contents, a burst of wheel turns one
-  step, the fragment, nothing changing in 30 s without input, reduced motion, the read view's keys and scroll,
-  printing one sheet a slide with every build in, and every slide fitting the stage from 1280 × 720 to 1920 × 1080;
-  it catches ten planted mistakes first.
+  figure is counted from the repository file its source line names, with one slide for each layout. On the stage a
+  column of dots down the right edge shows where the talk is: the slides shown filled, the current one larger, the
+  ones to come open, each a link to its slide. Its layout CSS and its script stay in the page, as the landing keeps
+  its layout. Copy it from the starters, or the vici skill copies `references/starter-deck.html`.
+- `scripts/check-deck.mjs`, in `npm run check:render`: the view by window and address, each key one build or one slide
+  with the others hidden and inert, the dots marking it, a focused control's keys its own, the contents, a burst of
+  wheel turns one step, the fragment, nothing changing in 30 s without input, reduced motion, the read view's keys and
+  scroll, printing one sheet a slide with every build in, and every slide fitting the stage from 1280 × 720 to
+  1920 × 1080; it catches eleven planted mistakes first.
 
 ### Changed
 
