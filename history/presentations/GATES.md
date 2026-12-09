@@ -124,5 +124,5 @@ Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints i
 - [x] G22: screenshots of the page and of every deck page at 1920 × 1080, 1280 × 720 and 375 px in both themes, and the deck's PDF, are attached to the pull request
   EVIDENCE: 48 deck shots, 6 page shots and the 8 PDF sheets on a private artifact linked from the pull request (https://claude.ai/artifact/GEhXW7sZwsyQw4WKmQWGkq); the PDF itself in the project files (presentations/final/vici-deck.pdf). Screenshots are kept out of the repository.
 
-- [ ] G23: a pull request from claude/project-thread-2h67ns lists what changed, these gate counts, baseline and final check results, the skills used and their findings, the proposed later components, the "For Vici" list and what needs syncing after the merge; it is not merged
-  EVIDENCE: pending
+- [x] G23: a pull request from claude/project-thread-2h67ns lists what changed, these gate counts, baseline and final check results, the skills used and their findings, the proposed later components, the "For Vici" list and what needs syncing after the merge; it is not merged
+  EVIDENCE: https://github.com/VictorPflueger/ViciDesign/pull/70, opened 9 December 2026, assigned to Victor, not merged; its body holds each part the gate names.
