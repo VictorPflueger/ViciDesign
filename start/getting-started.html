@@ -48,7 +48,7 @@
 
   <div class="doc-shell">
     <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
-      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html" aria-current="true">Start</a></li><li><a href="../guidelines/principles.html">Guidelines</a></li><li><a href="../components/exhibits.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Start</p><ul><li><a href="../start/getting-started.html" aria-current="page">Getting started</a></li><li><a href="../start/starters.html">Starters</a></li><li><a href="../start/prototypes.html">Build a prototype</a></li><li><a href="../start/theming.html">Theming</a></li><li><a href="../start/integrations.html">Integrations</a></li><li><a href="../start/tokens.html">Tokens</a></li><li><a href="../start/migration.html">Move from 1.x</a></li><li><a href="../start/licence.html">Licence</a></li></ul></nav>
+      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html" aria-current="true">Start</a></li><li><a href="../guidelines/principles.html">Guidelines</a></li><li><a href="../components/exhibits.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Start</p><ul><li><a href="../start/getting-started.html" aria-current="page">Getting started</a></li><li><a href="../start/starters.html">Starters</a></li><li><a href="../start/prototypes.html">Build a prototype</a></li><li><a href="../start/presentations.html">Build a presentation</a></li><li><a href="../start/theming.html">Theming</a></li><li><a href="../start/integrations.html">Integrations</a></li><li><a href="../start/tokens.html">Tokens</a></li><li><a href="../start/migration.html">Move from 1.x</a></li><li><a href="../start/licence.html">Licence</a></li></ul></nav>
     </aside>
     <div class="doc-scrim" data-doc-close-sidebar hidden></div>
 
@@ -73,7 +73,7 @@
   <pre><code id="get-vici-powershell"><span class="doc-line">Copy-Item -Recurse ../ViciDesign/dist, ../ViciDesign/assets vici/</span></code></pre>
 </div>
 <p>Without git, download the <a href="https://github.com/VictorPflueger/ViciDesign/releases/latest">latest release</a> as a ZIP and copy the two folders by hand.</p></li>
-  <li><h2 data-toc="false" id="copy-a-starter">Copy a starter</h2><p>This writes the app starter as <code>index.html</code>, with its links pointing into <code>vici/</code>. For another starter, put <code>dashboard</code>, <code>landing</code> or <code>blank</code> in place of <code>app</code>:</p>
+  <li><h2 data-toc="false" id="copy-a-starter">Copy a starter</h2><p>This writes the app starter as <code>index.html</code>, with its links pointing into <code>vici/</code>. For another starter, put <code>dashboard</code>, <code>blank</code>, <code>landing</code> or <code>deck</code> in place of <code>app</code>:</p>
 <div class="vc-code">
   <div class="vc-code__header"><span>Terminal</span><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-copy" data-vc-copy="#get-starter" aria-label="Copy the command"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div>
   <pre><code id="get-starter"><span class="doc-line">sed 's#="\.\./#="vici/#g' ../ViciDesign/starters/app.html &gt; index.html</span></code></pre>

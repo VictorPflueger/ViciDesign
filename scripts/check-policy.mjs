@@ -3,7 +3,7 @@
 // that lets in only the site's own scripts and styles, and has no inline script, style or event handler,
 // so it runs unchanged under the policy. Prototypes import policyProblems() from scripts/lib/policy.mjs.
 // A self-test first proves that the checker catches planted mistakes and passes a page that keeps the rule.
-// The app, dashboard and landing starters still inline their theme line and a few styles, and are not
+// The app, dashboard, landing and deck starters still inline their theme line and a few styles, and are not
 // held to it.
 import { read } from './lib/files.mjs';
 import { policyProblems } from './lib/policy.mjs';

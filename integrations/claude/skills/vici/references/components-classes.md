@@ -588,7 +588,7 @@ On this page: [A](#letter-a) · [B](#letter-b) · [C](#letter-c) · [D](#letter-
 | `vc-step` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step--current` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step--done` | [Navigation, Stepper](components-navigation.md#stepper) |
-| `vc-step__button` | [Navigation, Band](components-navigation.md#band) |
+| `vc-step__button` | [Build a presentation, The tracker and the keys](start-presentations.md#tracker) |
 | `vc-step__hint` | [Navigation, Stepper](components-navigation.md#stepper) |
 | `vc-step__label` | [Navigation, Band](components-navigation.md#band) |
 | `vc-step__marker` | [Navigation, Band](components-navigation.md#band) |

@@ -2,7 +2,7 @@
 
 # Starters
 
-Four whole pages in `starters/`, each ending with the byline, and each prototype or demo opening with its How it works guide. Copy one, open it beside your copy of Vici and replace its content, as [Getting started](start-getting-started.md) shows.
+Five whole pages in `starters/`, each ending with the byline, and each prototype or demo opening with its How it works guide. Copy one, open it beside your copy of Vici and replace its content, as [Getting started](start-getting-started.md) shows.
 
 On this page: [What to keep and what to replace](#keep-and-replace) · [What each starter holds](#each-starter)
 
@@ -52,3 +52,7 @@ The band, one claim, an empty exhibit, the guide's chapters with what to write i
 ### Landing
 
 A personal website, the template for Victor's own: the merlot cover with the claim and two actions beside Exhibit 1 of the work, then topics, experience and a way to get in touch, and the byline. Its example text stays an example to replace. A website doesn't open with a guide.
+
+### Deck
+
+A presentation, Vici in eight pages: a cover and a close on the merlot ground and six deck pages between them, each one claim with at most two exhibits, then the byline. The band's tracker marks the page in view, the arrow keys, Page Down, Space or a clicker move a page at a time, and it prints one A4 landscape sheet a page. Its layout and its small script stay in the page. Like a website, it doesn't open with a guide; [Build a presentation](start-presentations.md) sets out the rest.

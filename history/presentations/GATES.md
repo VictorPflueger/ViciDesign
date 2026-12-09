@@ -13,8 +13,8 @@ Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints i
 - [x] G1: Victor approved the Stop 1 plan (page, deck storyline, starter, files, checks), or his changes are folded in
   EVIDENCE: Victor chose "Approve as planned" on the Stop 1 decision card, 9 December 2026 09:14 UTC (plan: https://claude.ai/artifact/9hof5qG1ALgyJ6iGMdaN4J)
 
-- [ ] G2: Victor saw the cover and the first two deck pages at 1920 × 1080, 1280 × 720 and 375 px in both themes and gave the go-ahead (Stop 2)
-  EVIDENCE: pending
+- [x] G2: Victor saw the cover and the first two deck pages at 1920 × 1080, 1280 × 720 and 375 px in both themes and gave the go-ahead (Stop 2)
+  EVIDENCE: Victor, 9 December 2026: "Go ahead, but make sure to colouring is right - this is way more pink than on the website". The highlighter now prints in opaque stops (#622b31 on the merlot ground, measured in poppler and cairo renders of the PDF); his go-ahead covers the rest of the deck.
 
 ## The deck starter
 

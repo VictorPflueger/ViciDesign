@@ -73,7 +73,7 @@ The fonts come with `vici/dist/vici.css`; link it beside the theme, and you have
 
 ## Claude
 
-The repository is also a plugin marketplace for Claude. Its one plugin, `vici`, gives every session the Vici skill: how to put a release in a page's `vici/` folder, the four starters, the agent brief, every page of these docs as a reference, the byline, the How it works guide, and a script that runs the checks on a page. In Claude Code:
+The repository is also a plugin marketplace for Claude. Its one plugin, `vici`, gives every session the Vici skill: how to put a release in a page's `vici/` folder, the five starters, the agent brief, every page of these docs as a reference, the byline, the How it works guide, and a script that runs the checks on a page. In Claude Code:
 
 ```
 /plugin marketplace add VictorPflueger/ViciDesign

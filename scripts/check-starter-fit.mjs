@@ -16,6 +16,11 @@
 // screen the page holds the band's measure instead of running to the window's edges; and no name in Exhibit 1
 // runs past two lines (Task 19, from Hallmark's audit: gates 44d and 49b).
 //
+// The deck starter is a presentation: at 1920 × 1080, 1280 × 720 and 1024 × 768 its band keeps one row of 60 px
+// with every deck page's step showing, the cover's claim is in view and nothing scrolls sideways; on a small phone
+// (320 × 640) the band may take a second row for the tracker, as the band does on every phone, and still nothing
+// scrolls sideways. check-deck.mjs measures each deck page against the window.
+//
 // German is put into each starter before it is measured, by selector, as a German prototype writes it: the
 // band's steps and So funktioniert's, the claim, the key figures, "Abbildung" captions and "Quelle" lines, the
 // decision bar and "Erstellt von". A selector that matches a different number of elements than the German gives
@@ -41,6 +46,8 @@ const SIZES = [[1280, 720], [1024, 768]];
 const SCREENS = ['app', 'dashboard', 'blank'];
 const WEBSITES = ['landing'];
 const WEBSITE_SIZES = [[1920, 1080], [320, 640]];
+const DECKS = ['deck'];
+const DECK_SIZES = [[1920, 1080], [1280, 720], [1024, 768], [320, 640]];
 // The agent brief tests every prototype at 1920 × 1080 as well (Task 20's skill test found the band's words
 // centred there while the screen ran to the window's edges).
 const SCREEN_SIZES = [[1920, 1080]];
@@ -114,6 +121,22 @@ const GERMAN = {
     ['.vc-exhibit__no', ['Abbildung 1']],
     ['.vc-exhibit > figcaption', ['Zwölf Prototypen und ein Showcase, nach Thema']],
   ],
+  deck: [
+    ['.vc-header__brand', ['Vici auf acht Seiten']],
+    ['.deck-tracker .vc-step__label', ['Versprechen', 'Bestand', 'Abbildung', 'Regeln', 'Prüfungen', 'Themes', 'Reichweite', 'Start']],
+    ['h1.vc-claim', ['Vici ist so gebaut, dass ein kalter Start in <mark>fünf Minuten</mark> zu einer Seite führt, die sichtbar Victors ist.'], 'html'],
+    ['h2.vc-claim', [
+      'Ein Stylesheet gestaltet <mark>151 Blöcke</mark>, vom Button bis zur Risikomatrix.',
+      'Jeder Bildschirm macht <mark>eine Aussage</mark> und belegt sie mit höchstens zwei Abbildungen.',
+      'Die Reviews von acht Prototypen haben Vici <mark>44-mal</mark> verändert.',
+      '<mark>40 Prüfungen</mark> halten Vici bei jedem Build an diese Regeln.',
+      'Beide Themes halten alle <mark>186 Farbpaare</mark> lesbar.',
+      'Derselbe Look erreicht <mark>sechs Orte</mark> jenseits der Webseite.',
+      'Beginne dein nächstes Deck mit dem <mark>Deck-Starter</mark>.',
+    ], 'html'],
+    ['figure > figcaption > .vc-exhibit__no', ['Abbildung 2.1', 'Abbildung 2.2', 'Abbildung 3.1', 'Abbildung 4.1', 'Abbildung 4.2', 'Abbildung 5.1', 'Abbildung 5.2', 'Abbildung 6.1', 'Abbildung 7.1', 'Abbildung 7.2']],
+    ...BYLINE,
+  ],
 };
 
 /** Puts the German into the page; returns a problem when a selector's count doesn't match. */
@@ -154,7 +177,8 @@ function measure(kind) {
   if (!band) out.push('no band (header.vc-header)');
   else {
     const b = band.getBoundingClientRect();
-    if (b.height > 60.5) out.push(`the band wraps: it is ${Math.round(b.height)} px high, not one row of 60 px`);
+    // A deck's tracker takes a row of its own on a phone, as the band's steps do on every phone.
+    if (b.height > 60.5 && !(kind === 'deck' && vw < 768)) out.push(`the band wraps: it is ${Math.round(b.height)} px high, not one row of 60 px`);
     for (const el of band.querySelectorAll('*')) {
       if (el.closest('[role="tooltip"], .vc-tooltip, [popover], .vc-visually-hidden') || !shows(el)) continue;
       const r = el.getBoundingClientRect();
@@ -199,6 +223,10 @@ function measure(kind) {
         if (r.top < -0.5 || r.bottom > t.top + 0.5) out.push(`the exhibit the decision asks about runs from ${Math.round(r.top)} to ${Math.round(r.bottom)} px, not in full above the decision bar at ${Math.round(t.top)} px`);
       }
     }
+  } else if (kind === 'deck') {
+    // The cover's claim is in view, and on a desk the cover fills the window under the band (on a phone a page is as long as its words).
+    const cover = claim && claim.closest('section');
+    if (cover && vw >= 768 && Math.abs(cover.getBoundingClientRect().bottom - vh) > 1) out.push(`the cover ends at ${Math.round(cover.getBoundingClientRect().bottom)} px, not at the window's foot at ${vh} px`);
   } else {
     const inner = document.querySelector('.vc-header__inner');
     if (inner && claim) {
@@ -243,7 +271,7 @@ async function render(starter, [width, height], lang, plant) {
   }
   if (plant) await page.evaluate(plant);
   await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
-  problems.push(...await page.evaluate(measure, SCREENS.includes(starter) ? 'screen' : 'website'));
+  problems.push(...await page.evaluate(measure, SCREENS.includes(starter) ? 'screen' : DECKS.includes(starter) ? 'deck' : 'website'));
   // STARTER_FIT_SHOTS=<folder> keeps a screenshot of each render, to see what doesn't fit.
   if (process.env.STARTER_FIT_SHOTS && !plant) await page.screenshot({ path: join(process.env.STARTER_FIT_SHOTS, `${starter}-${width}x${height}-${lang}.png`) });
   problems.push(...errors.map((e) => `page error: ${e}`));
@@ -273,8 +301,8 @@ try {
     const found = await render('app', SIZES[0], 'en', plant);
     if (!found.some((p) => expect.test(p))) failures.push(`self-test: ${what} was not caught (found: ${found.join('; ') || 'nothing'})`);
   }
-  for (const starter of [...SCREENS, ...WEBSITES]) {
-    for (const size of WEBSITES.includes(starter) ? [...SIZES, ...WEBSITE_SIZES] : [...SIZES, ...SCREEN_SIZES]) {
+  for (const starter of [...SCREENS, ...WEBSITES, ...DECKS]) {
+    for (const size of DECKS.includes(starter) ? DECK_SIZES : WEBSITES.includes(starter) ? [...SIZES, ...WEBSITE_SIZES] : [...SIZES, ...SCREEN_SIZES]) {
       for (const lang of ['en', 'de']) {
         const problems = await render(starter, size, lang);
         renders++;
@@ -292,5 +320,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(`Three planted mistakes caught first: a brand too long for the band, a head that pushes the decision bar and the byline out of view, and a band whose words stop short of the screen's edges.`);
-console.log(`${renders} renders of the four starters at 1280 × 720 and 1024 × 768 in English and German, of the app, dashboard and blank starters also at 1920 × 1080, and of the landing at 1920 × 1080 and 320 × 640: the band one row of 60 px with every step showing and nothing sticking out; the app, dashboard and blank starters fit their screen with the claim, the key figures, the decision bar and the byline in view, the exhibit the decision asks about in full above the bar, and the band's words starting with the claim and ending with the screen's body; the landing's claim and both actions in view, its cover's words and Exhibit 1 within the band's measure and no name in Exhibit 1 past two lines; nothing scrolls sideways.`);
+console.log(`${renders} renders of the five starters at 1280 × 720 and 1024 × 768 in English and German, of the app, dashboard and blank starters also at 1920 × 1080, of the landing and the deck at 1920 × 1080 and 320 × 640: the band one row of 60 px (on a phone the deck's tracker takes a second) with every step showing and nothing sticking out; the app, dashboard and blank starters fit their screen with the claim, the key figures, the decision bar and the byline in view, the exhibit the decision asks about in full above the bar, and the band's words starting with the claim and ending with the screen's body; the landing's claim and both actions in view, its cover's words and Exhibit 1 within the band's measure and no name in Exhibit 1 past two lines; the deck's cover filling the window under the band on a desk; nothing scrolls sideways.`);
 console.log('STARTER FIT OK');

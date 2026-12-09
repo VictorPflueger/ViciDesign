@@ -5,6 +5,31 @@ breaking changes to class names or token names bump the major version.
 
 ## Unreleased
 
+### Added
+
+- Build a presentation (`start/presentations.html`, after Build a prototype): how a presentation is built with Vici,
+  one page that people read by scrolling, that a presenter shows page by page and that prints as a handout. It sets out
+  when a deck is a presentation, a showcase, a report or a prototype; its anatomy (a cover and a close on the merlot
+  ground, deck pages of one claim and at most two numbered exhibits each, the byline at the end); the band's stepper as
+  a tracker that follows the page in view; the keys (Down, Right, Page Down and Space forward, Up, Left and Page Up
+  back, Home and End, a clicker's keys the same, a control's keys its own); the fragment kept with
+  `history.replaceState`; sizes without a fixed 16:9 stage; five interaction patterns on Vici's components; motion;
+  printing one A4 landscape sheet a page in the light theme; sharing; words; and how to start and check one.
+- The deck starter (`starters/deck.html`), the fifth starter: Vici in eight pages, a deck about Vici whose every
+  figure is counted from the repository file its source line names. Its layout CSS and its script stay in the page, as
+  the landing keeps its layout. Copy it from the starters, or the vici skill copies `references/starter-deck.html`.
+- `scripts/check-deck.mjs`, in `npm run check:render`: each key moves one deck page and leaves a focused control
+  alone, the tracker marks the page in view, the fragment opens its page, nothing changes in 30 s without input, and
+  printing gives one sheet a page; it catches planted mistakes first.
+
+### Changed
+
+- The vici skill names a presentation in "Name the surface first" (the deck starter, no guide, no key figures) and
+  checks it with `--website`; the project instructions send decks to the deck starter and Build a presentation instead
+  of frontend-slides and ui-ux-pro-max:slides, which bring a look of their own.
+- Four starters are five on the home page, Starters, Getting started, `DESIGN.md`'s Terms, the skill and llms.txt.
+  The home page's starters exhibit says "No guide" for the landing and the deck.
+
 ### Rules from the prototypes' reviews
 
 - From Sovereignty Assessment 2.2.0: a key figure's name means one thing to a stranger (How it works guide, Key

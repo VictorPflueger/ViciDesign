@@ -29,7 +29,7 @@ On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-p
    Without git, download the [latest release](https://github.com/VictorPflueger/ViciDesign/releases/latest) as a ZIP and copy the two folders by hand.
 2. **Copy a starter**
 
-   This writes the app starter as `index.html`, with its links pointing into `vici/`. For another starter, put `dashboard`, `landing` or `blank` in place of `app`:
+   This writes the app starter as `index.html`, with its links pointing into `vici/`. For another starter, put `dashboard`, `blank`, `landing` or `deck` in place of `app`:
 
    Terminal
 

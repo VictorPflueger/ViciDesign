@@ -4,7 +4,7 @@
 //   integrations/claude/.claude-plugin/plugin.json, README.md, LICENSE
 //   integrations/claude/skills/vici/SKILL.md     from src/skill/SKILL.md, with the version and the addresses filled in
 //   integrations/claude/skills/vici/scripts/     from src/skill/scripts/, as they are
-//   integrations/claude/skills/vici/references/  every docs page as Markdown, the agent brief, the four starters as a
+//   integrations/claude/skills/vici/references/  every docs page as Markdown, the agent brief, the five starters as a
 //                                                page copies them, DESIGN.md and the diagram-design profile
 // check-docs holds the plugin to its shape and every link in it to a file and a section (pluginProblems,
 // markdownLinkProblems).
@@ -344,7 +344,7 @@ export function pluginFiles({ root, version, docsUrl, repo, profile, pages, star
     .replace(/\{\{version\}\}/g, version);
   out.push([`${REFS}/brief.md`, `${generatedNote('src/docs/prototype-brief.md', docsUrl, 'start/prototype-brief.md')}\n\n${brief.trim()}\n`]);
 
-  // The four starters, as a page copies them: their links lead into vici/ beside the page.
+  // The five starters, as a page copies them: their links lead into vici/ beside the page.
   for (const [name, html] of Object.entries(starterCopies)) out.push([`${REFS}/starter-${name}.html`, html]);
 
   // The design contract, its links to the docs leading into these references, and the diagram-design profile as it is.

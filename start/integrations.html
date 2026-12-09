@@ -48,7 +48,7 @@
 
   <div class="doc-shell">
     <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
-      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html" aria-current="true">Start</a></li><li><a href="../guidelines/principles.html">Guidelines</a></li><li><a href="../components/exhibits.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Start</p><ul><li><a href="../start/getting-started.html">Getting started</a></li><li><a href="../start/starters.html">Starters</a></li><li><a href="../start/prototypes.html">Build a prototype</a></li><li><a href="../start/theming.html">Theming</a></li><li><a href="../start/integrations.html" aria-current="page">Integrations</a></li><li><a href="../start/tokens.html">Tokens</a></li><li><a href="../start/migration.html">Move from 1.x</a></li><li><a href="../start/licence.html">Licence</a></li></ul></nav>
+      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html" aria-current="true">Start</a></li><li><a href="../guidelines/principles.html">Guidelines</a></li><li><a href="../components/exhibits.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Start</p><ul><li><a href="../start/getting-started.html">Getting started</a></li><li><a href="../start/starters.html">Starters</a></li><li><a href="../start/prototypes.html">Build a prototype</a></li><li><a href="../start/presentations.html">Build a presentation</a></li><li><a href="../start/theming.html">Theming</a></li><li><a href="../start/integrations.html" aria-current="page">Integrations</a></li><li><a href="../start/tokens.html">Tokens</a></li><li><a href="../start/migration.html">Move from 1.x</a></li><li><a href="../start/licence.html">Licence</a></li></ul></nav>
     </aside>
     <div class="doc-scrim" data-doc-close-sidebar hidden></div>
 
@@ -105,7 +105,7 @@ fig.update_layout(template=plotly_template("dark"))</code></pre>
 <p>The fonts come with <code>vici/dist/vici.css</code>; link it beside the theme, and you have the components too.</p>
 
 <h2 id="claude">Claude</h2>
-<p>The repository is also a plugin marketplace for Claude. Its one plugin, <code>vici</code>, gives every session the Vici skill: how to put a release in a page's <code>vici/</code> folder, the four starters, the agent brief, every page of these docs as a reference, the byline, the How it works guide, and a script that runs the checks on a page. In Claude Code:</p>
+<p>The repository is also a plugin marketplace for Claude. Its one plugin, <code>vici</code>, gives every session the Vici skill: how to put a release in a page's <code>vici/</code> folder, the five starters, the agent brief, every page of these docs as a reference, the byline, the How it works guide, and a script that runs the checks on a page. In Claude Code:</p>
 <pre><code>/plugin marketplace add VictorPflueger/ViciDesign
 /plugin install vici@vicidesign</code></pre>
 <p>In Claude's apps, add the repository <code>VictorPflueger/ViciDesign</code> as a plugin marketplace and install <code>vici</code> from it. The build writes the plugin into <code>integrations/claude/</code> from <code>src/skill/</code> and these pages, so it always describes the release it ships with.</p>

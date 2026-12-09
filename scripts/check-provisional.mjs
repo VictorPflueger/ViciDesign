@@ -44,7 +44,7 @@ console.log(`Self-test: ${np}/${np} planted pages caught, ${nc}/${nc} clean page
 
 // The starters and the pages that show the state hold to it.
 const failures = [];
-const pages = ['starters/app.html', 'starters/dashboard.html', 'starters/blank.html', 'starters/landing.html', 'guidelines/data-viz.html', 'components/exhibits.html'];
+const pages = ['starters/app.html', 'starters/dashboard.html', 'starters/blank.html', 'starters/landing.html', 'starters/deck.html', 'guidelines/data-viz.html', 'components/exhibits.html'];
 for (const page of pages) {
   if (!existsSync(join(ROOT, page))) { failures.push(`${page} is missing: run node scripts/build.mjs first`); continue; }
   const html = read(page).replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(pre|code)\b[\s\S]*?<\/\1>/g, ' ');

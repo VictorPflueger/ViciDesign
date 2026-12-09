@@ -27,6 +27,22 @@
     }
     .vc-header__brand > svg { height: 1.75rem; }
     .deck-tracker a { text-decoration: none; }
+    /* The steps' links fill the band's height and stop at its edges. */
+    .deck-tracker .vc-step__button { margin-block: 0; }
+    /* Eight steps: on a desk narrower than 80 rem the pages that aren't in view show their number alone, as the band does on a phone (their names stay for screen readers). */
+    @media (max-width: 79.99em) {
+      .deck-tracker .vc-step:not(.vc-step--current) .vc-step__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .deck-tracker .vc-step:not(.vc-step--current) { padding-inline: var(--vc-space-2); }
+    }
+    /* On a phone the tracker is a row of its own across the whole width: eight numbers in equal cells, each a 40 px target at 320 px. */
+    @media (max-width: 47.99em) {
+      .vc-header__inner { row-gap: 0; }
+      .deck-tracker { order: 3; display: grid; flex: 1 0 100%; grid-template-columns: repeat(8, minmax(0, 1fr)); min-height: var(--vc-control-md); margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); overflow: visible; }
+      .deck-tracker .vc-step,
+      .deck-tracker .vc-step:not(.vc-step--current) { justify-content: center; padding-inline: 0; }
+      .deck-tracker .vc-step__button { justify-content: center; margin: 0; padding: 0; }
+      .deck-tracker .vc-step--current .vc-step__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
     .deck-page {
       box-sizing: border-box;
       display: flex;
@@ -51,9 +67,9 @@
     .deck-meta dt { color: var(--vc-on-band-muted); font-size: var(--vc-font-size-sm); }
     .deck-meta dd { margin: 0; color: var(--vc-on-band); font-weight: var(--vc-weight-semibold); }
 
-    /* The drawer behind Exhibit 2.1's count of icons */
-    .icon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--vc-space-2) var(--vc-space-4); margin: 0; padding: 0; list-style: none; }
-    .icon-list li { display: flex; align-items: center; gap: var(--vc-space-2); margin: 0; font-size: var(--vc-font-size-sm); }
+    /* The drawer behind Exhibit 2.1's count of blocks */
+    .block-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: var(--vc-space-1) var(--vc-space-4); margin: var(--vc-space-4) 0 0; padding: 0; list-style: none; }
+    .block-list li { margin: 0; font-size: var(--vc-font-size-sm); }
 
     /* Exhibit 3.1: a screen drawn from Vici's parts, each numbered as the list beside it reads */
     .anatomy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-6); align-items: start; }
@@ -114,13 +130,13 @@
 
     /* Printed, each deck page is one A4 landscape sheet in the light theme (the script sets it before printing),
        the cover and the close included, without the band; the byline ends the last sheet. Margins as the report's. */
-    @page deck { size: A4 landscape; margin: 14mm 16mm 18mm; }
+    @page deck { size: A4 landscape; margin: 11mm 16mm; }
     @media print {
       html, body { background: var(--vc-bg); }
       .vc-header,
       .vc-skip-link { display: none !important; }
       main { page: deck; }
-      .deck-page { min-height: 0; height: 176mm; padding: 0; overflow: hidden; break-after: page; border: 0; }
+      .deck-page { min-height: 0; height: 186mm; padding: 0; overflow: hidden; break-after: page; border: 0; }
       .deck-page--ground { padding: 0 12mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       .deck-page:last-child { height: auto; min-height: 150mm; break-after: auto; }
       .deck-page__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
@@ -184,8 +200,8 @@
             <table class="vc-table">
               <thead><tr><th scope="col">Part</th><th scope="col" class="vc-num">Count</th></tr></thead>
               <tbody>
-                <tr class="is-point"><th scope="row">Blocks the stylesheet styles</th><td class="vc-num">151 blocks</td></tr>
-                <tr><th scope="row">Icons</th><td class="vc-num"><button type="button" class="vc-count" data-vc-open="icons" aria-haspopup="dialog">86 icons</button></td></tr>
+                <tr class="is-point"><th scope="row">Blocks the stylesheet styles</th><td class="vc-num"><button type="button" class="vc-count" data-vc-open="blocks" aria-haspopup="dialog">151 blocks</button></td></tr>
+                <tr><th scope="row">Icons</th><td class="vc-num">86 icons</td></tr>
                 <tr><th scope="row">Documentation pages</th><td class="vc-num">32 pages</td></tr>
                 <tr><th scope="row">Integrations</th><td class="vc-num">6 integrations</td></tr>
                 <tr><th scope="row">Starters</th><td class="vc-num">5 starters</td></tr>
@@ -193,7 +209,7 @@
               </tbody>
             </table>
           </div>
-          <p class="vc-exhibit__source">Source: the ViciDesign repository on 9 December 2026: Blocks in <code>DESIGN.md</code>, <code>src/icons/</code>, <code>src/docs/pages/</code> without the home page, <code>integrations/</code>, <code>src/starters/</code> and the themes in <code>src/tokens/tokens.json</code>.</p>
+          <p class="vc-exhibit__source">Source: Vici's repository on 9 December 2026: Blocks in <code>DESIGN.md</code>, <code>src/icons/</code>, <code>src/docs/pages/</code> without the home page, <code>integrations/</code>, <code>src/starters/</code> and the themes in <code>src/tokens/tokens.json</code>.</p>
         </figure>
         <figure class="vc-exhibit">
           <figcaption><span class="vc-exhibit__no">Exhibit 2.2</span> What <code>vici/</code> holds for a page, in kilobytes (kB)</figcaption>
@@ -204,7 +220,7 @@
             <div class="vc-bars__row"><span class="vc-bars__label">Theme script<small>Before the first paint</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0.2"></span></span><span class="vc-bars__value">1 kB</span></div>
             <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
           </div>
-          <p class="vc-exhibit__source">Source: <code>dist/vici.min.css</code>, <code>dist/vici.js</code>, <code>dist/vici-theme.js</code> and the WOFF2 files in <code>assets/fonts/</code>, 1 kB = 1,000 bytes.</p>
+          <p class="vc-exhibit__source">Source: <code>dist/vici.min.css</code>, <code>dist/vici.js</code>, <code>dist/vici-theme.js</code> and the font files in <code>assets/fonts/</code>, 1 kB = 1,000 bytes.</p>
         </figure>
       </div>
       <p class="deck-page__no">2 of 8</p>
@@ -238,7 +254,7 @@
           </div>
           <div class="anatomy__side">
           <ol class="anatomy__key">
-            <li><p><strong>The band</strong> with the name, SIMULATION or LIVE and the steps</p></li>
+            <li><p><strong>The band</strong> with the name, whether the run is simulated or live, and the steps</p></li>
             <li><p><strong>The claim</strong>, its figure under the highlighter, and two to four key figures beside it</p></li>
             <li><p><strong>The exhibits</strong>, numbered, one point each, a source line under each</p></li>
             <li><p><strong>The decision bar</strong>: what to decide, and the one filled button</p></li>
@@ -267,9 +283,9 @@
           <figcaption><span class="vc-exhibit__no">Exhibit 4.1</span> Changes to Vici by the prototype whose review asked for them</figcaption>
           <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Changes by prototype: Sovereignty Assessment 12, PESTEL Challenger 10, Prototype Ideator 7, SWOT Challenger 5, Duty Radar 4, Business Model Canvas Challenger 4, Repack Pilot 1, Navigator 1">
             <div class="vc-bars__row is-point"><span class="vc-bars__label">Sovereignty Assessment</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 80"></span></span><span class="vc-bars__value">12 changes</span></div>
-            <div class="vc-bars__row"><span class="vc-bars__label">PESTEL Challenger</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 66.7"></span></span><span class="vc-bars__value">10 changes</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label" data-vc-verbatim>PESTEL Challenger</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 66.7"></span></span><span class="vc-bars__value">10 changes</span></div>
             <div class="vc-bars__row"><span class="vc-bars__label">Prototype Ideator</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 46.7"></span></span><span class="vc-bars__value">7 changes</span></div>
-            <div class="vc-bars__row"><span class="vc-bars__label">SWOT Challenger</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 33.3"></span></span><span class="vc-bars__value">5 changes</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label" data-vc-verbatim>SWOT Challenger</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 33.3"></span></span><span class="vc-bars__value">5 changes</span></div>
             <div class="vc-bars__row"><span class="vc-bars__label">Duty Radar</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 26.7"></span></span><span class="vc-bars__value">4 changes</span></div>
             <div class="vc-bars__row"><span class="vc-bars__label">Business Model Canvas Challenger</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 26.7"></span></span><span class="vc-bars__value">4 changes</span></div>
             <div class="vc-bars__row"><span class="vc-bars__label">Repack Pilot</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 6.7"></span></span><span class="vc-bars__value">1 change</span></div>
@@ -346,7 +362,7 @@
     <section class="deck-page" id="themes" tabindex="-1" aria-labelledby="themes-claim">
       <div>
         <h2 class="vc-claim deck-page__claim" id="themes-claim">Both themes keep all <mark>186 colour pairs</mark> readable.</h2>
-        <p class="deck-page__account">The build measures every pair of words, marks and grounds against the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, in light and in night, and fails when one falls under its minimum.</p>
+        <p class="deck-page__account">The build measures every pair of words, marks and grounds against the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA (the middle of its three levels), in light and in night, and fails when one falls under its minimum.</p>
       </div>
       <figure class="vc-exhibit">
         <figcaption><span class="vc-exhibit__no">Exhibit 6.1</span> Six of the pairs, measured in the theme you choose</figcaption>
@@ -382,7 +398,7 @@
     <section class="deck-page" id="reach" tabindex="-1" aria-labelledby="reach-claim">
       <div>
         <h2 class="vc-claim deck-page__claim" id="reach-claim">The same look reaches <mark>six places</mark> beyond the web page.</h2>
-        <p class="deck-page__account">Five are generated from the same tokens as the stylesheet and the sixth is checked against them, so a chart in Power BI or Python greys the rest and marks one point, as an exhibit does.</p>
+        <p class="deck-page__account">Five are generated from the same tokens as the stylesheet and the sixth is checked against them, so a chart in <span data-vc-verbatim>Power BI</span> or Python greys the rest and marks one point, as an exhibit does.</p>
       </div>
       <div class="deck-page__body">
         <figure class="vc-exhibit">
@@ -390,7 +406,7 @@
           <div class="vc-tabs">
             <div class="vc-tabs__list" role="tablist" aria-label="Places">
               <button type="button" role="tab" id="tab-streamlit" aria-controls="panel-streamlit" aria-selected="true">Streamlit</button>
-              <button type="button" role="tab" id="tab-powerbi" aria-controls="panel-powerbi" aria-selected="false">Power BI</button>
+              <button type="button" role="tab" id="tab-powerbi" aria-controls="panel-powerbi" aria-selected="false"><span data-vc-verbatim>Power BI</span></button>
               <button type="button" role="tab" id="tab-python" aria-controls="panel-python" aria-selected="false">Python</button>
               <button type="button" role="tab" id="tab-tailwind" aria-controls="panel-tailwind" aria-selected="false">Tailwind</button>
               <button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false">Claude plugin</button>
@@ -419,7 +435,7 @@
             </div>
             <div class="vc-tabs__panel" role="tabpanel" id="panel-tailwind" aria-labelledby="tab-tailwind" tabindex="0" hidden>
               <dl class="reach">
-                <div><dt>What it takes</dt><dd>The ramps and the roles ink, paper, band, point, rest, highlight, marker, link and rule, for Tailwind CSS 4</dd></div>
+                <div><dt>What it takes</dt><dd>The ramps and the roles ink, paper, band, point, rest, highlight, marker, link and rule, for <span data-vc-verbatim>Tailwind CSS</span> 4</dd></div>
                 <div><dt>Where it is</dt><dd><code>integrations/tailwind/</code></dd></div>
                 <div><dt>Start with</dt><dd><code>@import "./vici-theme.css";</code></dd></div>
               </dl>
@@ -473,99 +489,165 @@
     <span>© Victor Pflüger</span>
   </footer>
 
-  <dialog class="vc-dialog vc-dialog--drawer" id="icons" aria-labelledby="icons-title">
+  <dialog class="vc-dialog vc-dialog--drawer" id="blocks" aria-labelledby="blocks-title">
     <header class="vc-dialog__header">
-      <h2 class="vc-dialog__title" id="icons-title">86 icons</h2>
-      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close the icons"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+      <h2 class="vc-dialog__title" id="blocks-title">151 blocks</h2>
+      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close the blocks"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
     </header>
     <div class="vc-dialog__body">
-      <ul class="icon-list">
-        <li><span class="vc-icon vc-icon--accessibility" aria-hidden="true"></span>accessibility</li>
-        <li><span class="vc-icon vc-icon--arrow-down" aria-hidden="true"></span>arrow-down</li>
-        <li><span class="vc-icon vc-icon--arrow-left" aria-hidden="true"></span>arrow-left</li>
-        <li><span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span>arrow-right</li>
-        <li><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>arrow-up</li>
-        <li><span class="vc-icon vc-icon--bell" aria-hidden="true"></span>bell</li>
-        <li><span class="vc-icon vc-icon--book" aria-hidden="true"></span>book</li>
-        <li><span class="vc-icon vc-icon--briefcase" aria-hidden="true"></span>briefcase</li>
-        <li><span class="vc-icon vc-icon--building" aria-hidden="true"></span>building</li>
-        <li><span class="vc-icon vc-icon--calendar" aria-hidden="true"></span>calendar</li>
-        <li><span class="vc-icon vc-icon--camera" aria-hidden="true"></span>camera</li>
-        <li><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>chart-bar</li>
-        <li><span class="vc-icon vc-icon--chart-line" aria-hidden="true"></span>chart-line</li>
-        <li><span class="vc-icon vc-icon--check" aria-hidden="true"></span>check</li>
-        <li><span class="vc-icon vc-icon--chevron-down" aria-hidden="true"></span>chevron-down</li>
-        <li><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>chevron-left</li>
-        <li><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span>chevron-right</li>
-        <li><span class="vc-icon vc-icon--chevron-up" aria-hidden="true"></span>chevron-up</li>
-        <li><span class="vc-icon vc-icon--clock" aria-hidden="true"></span>clock</li>
-        <li><span class="vc-icon vc-icon--close" aria-hidden="true"></span>close</li>
-        <li><span class="vc-icon vc-icon--code" aria-hidden="true"></span>code</li>
-        <li><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>copy</li>
-        <li><span class="vc-icon vc-icon--cube" aria-hidden="true"></span>cube</li>
-        <li><span class="vc-icon vc-icon--download" aria-hidden="true"></span>download</li>
-        <li><span class="vc-icon vc-icon--drop" aria-hidden="true"></span>drop</li>
-        <li><span class="vc-icon vc-icon--edit" aria-hidden="true"></span>edit</li>
-        <li><span class="vc-icon vc-icon--error" aria-hidden="true"></span>error</li>
-        <li><span class="vc-icon vc-icon--external" aria-hidden="true"></span>external</li>
-        <li><span class="vc-icon vc-icon--eye" aria-hidden="true"></span>eye</li>
-        <li><span class="vc-icon vc-icon--eye-off" aria-hidden="true"></span>eye-off</li>
-        <li><span class="vc-icon vc-icon--factory" aria-hidden="true"></span>factory</li>
-        <li><span class="vc-icon vc-icon--filter" aria-hidden="true"></span>filter</li>
-        <li><span class="vc-icon vc-icon--flag" aria-hidden="true"></span>flag</li>
-        <li><span class="vc-icon vc-icon--globe" aria-hidden="true"></span>globe</li>
-        <li><span class="vc-icon vc-icon--grid" aria-hidden="true"></span>grid</li>
-        <li><span class="vc-icon vc-icon--grip" aria-hidden="true"></span>grip</li>
-        <li><span class="vc-icon vc-icon--gripper" aria-hidden="true"></span>gripper</li>
-        <li><span class="vc-icon vc-icon--hand" aria-hidden="true"></span>hand</li>
-        <li><span class="vc-icon vc-icon--help" aria-hidden="true"></span>help</li>
-        <li><span class="vc-icon vc-icon--home" aria-hidden="true"></span>home</li>
-        <li><span class="vc-icon vc-icon--info" aria-hidden="true"></span>info</li>
-        <li><span class="vc-icon vc-icon--key" aria-hidden="true"></span>key</li>
-        <li><span class="vc-icon vc-icon--layers" aria-hidden="true"></span>layers</li>
-        <li><span class="vc-icon vc-icon--layout" aria-hidden="true"></span>layout</li>
-        <li><span class="vc-icon vc-icon--link" aria-hidden="true"></span>link</li>
-        <li><span class="vc-icon vc-icon--list" aria-hidden="true"></span>list</li>
-        <li><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>lock</li>
-        <li><span class="vc-icon vc-icon--mail" aria-hidden="true"></span>mail</li>
-        <li><span class="vc-icon vc-icon--megaphone" aria-hidden="true"></span>megaphone</li>
-        <li><span class="vc-icon vc-icon--memo" aria-hidden="true"></span>memo</li>
-        <li><span class="vc-icon vc-icon--menu" aria-hidden="true"></span>menu</li>
-        <li><span class="vc-icon vc-icon--minus" aria-hidden="true"></span>minus</li>
-        <li><span class="vc-icon vc-icon--moon" aria-hidden="true"></span>moon</li>
-        <li><span class="vc-icon vc-icon--more" aria-hidden="true"></span>more</li>
-        <li><span class="vc-icon vc-icon--pallet" aria-hidden="true"></span>pallet</li>
-        <li><span class="vc-icon vc-icon--pause" aria-hidden="true"></span>pause</li>
-        <li><span class="vc-icon vc-icon--pin" aria-hidden="true"></span>pin</li>
-        <li><span class="vc-icon vc-icon--play" aria-hidden="true"></span>play</li>
-        <li><span class="vc-icon vc-icon--plus" aria-hidden="true"></span>plus</li>
-        <li><span class="vc-icon vc-icon--pulse" aria-hidden="true"></span>pulse</li>
-        <li><span class="vc-icon vc-icon--radar" aria-hidden="true"></span>radar</li>
-        <li><span class="vc-icon vc-icon--receipt" aria-hidden="true"></span>receipt</li>
-        <li><span class="vc-icon vc-icon--refresh" aria-hidden="true"></span>refresh</li>
-        <li><span class="vc-icon vc-icon--scale" aria-hidden="true"></span>scale</li>
-        <li><span class="vc-icon vc-icon--search" aria-hidden="true"></span>search</li>
-        <li><span class="vc-icon vc-icon--settings" aria-hidden="true"></span>settings</li>
-        <li><span class="vc-icon vc-icon--shield" aria-hidden="true"></span>shield</li>
-        <li><span class="vc-icon vc-icon--sort" aria-hidden="true"></span>sort</li>
-        <li><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>sparkle</li>
-        <li><span class="vc-icon vc-icon--square" aria-hidden="true"></span>square</li>
-        <li><span class="vc-icon vc-icon--stop" aria-hidden="true"></span>stop</li>
-        <li><span class="vc-icon vc-icon--success" aria-hidden="true"></span>success</li>
-        <li><span class="vc-icon vc-icon--sun" aria-hidden="true"></span>sun</li>
-        <li><span class="vc-icon vc-icon--swap" aria-hidden="true"></span>swap</li>
-        <li><span class="vc-icon vc-icon--timetable" aria-hidden="true"></span>timetable</li>
-        <li><span class="vc-icon vc-icon--tote" aria-hidden="true"></span>tote</li>
-        <li><span class="vc-icon vc-icon--trash" aria-hidden="true"></span>trash</li>
-        <li><span class="vc-icon vc-icon--trend-down" aria-hidden="true"></span>trend-down</li>
-        <li><span class="vc-icon vc-icon--trend-up" aria-hidden="true"></span>trend-up</li>
-        <li><span class="vc-icon vc-icon--truck" aria-hidden="true"></span>truck</li>
-        <li><span class="vc-icon vc-icon--type" aria-hidden="true"></span>type</li>
-        <li><span class="vc-icon vc-icon--upload" aria-hidden="true"></span>upload</li>
-        <li><span class="vc-icon vc-icon--user" aria-hidden="true"></span>user</li>
-        <li><span class="vc-icon vc-icon--users" aria-hidden="true"></span>users</li>
-        <li><span class="vc-icon vc-icon--warning" aria-hidden="true"></span>warning</li>
-        <li><span class="vc-icon vc-icon--zap" aria-hidden="true"></span>zap</li>
+      <p>Every block the stylesheet styles, as <code>DESIGN.md</code> lists them under Blocks, with its parts and variants there.</p>
+      <ul class="block-list">
+        <li><code>.vc-accordion</code></li>
+        <li><code>.vc-alert</code></li>
+        <li><code>.vc-align-center</code></li>
+        <li><code>.vc-align-end</code></li>
+        <li><code>.vc-attention</code></li>
+        <li><code>.vc-avatar</code></li>
+        <li><code>.vc-avatar-group</code></li>
+        <li><code>.vc-avatar-wrap</code></li>
+        <li><code>.vc-badge</code></li>
+        <li><code>.vc-badge-anchor</code></li>
+        <li><code>.vc-balance</code></li>
+        <li><code>.vc-band</code></li>
+        <li><code>.vc-bars</code></li>
+        <li><code>.vc-border</code></li>
+        <li><code>.vc-breadcrumb</code></li>
+        <li><code>.vc-button</code></li>
+        <li><code>.vc-button-group</code></li>
+        <li><code>.vc-byline</code></li>
+        <li><code>.vc-callout</code></li>
+        <li><code>.vc-caption</code></li>
+        <li><code>.vc-card</code></li>
+        <li><code>.vc-carousel</code></li>
+        <li><code>.vc-center</code></li>
+        <li><code>.vc-chart</code></li>
+        <li><code>.vc-checkbox</code></li>
+        <li><code>.vc-chip</code></li>
+        <li><code>.vc-chip-group</code></li>
+        <li><code>.vc-claim</code></li>
+        <li><code>.vc-cluster</code></li>
+        <li><code>.vc-code</code></li>
+        <li><code>.vc-container</code></li>
+        <li><code>.vc-count</code></li>
+        <li><code>.vc-dialog</code></li>
+        <li><code>.vc-display</code></li>
+        <li><code>.vc-divider</code></li>
+        <li><code>.vc-dropzone</code></li>
+        <li><code>.vc-empty</code></li>
+        <li><code>.vc-exhibit</code></li>
+        <li><code>.vc-field</code></li>
+        <li><code>.vc-fieldset</code></li>
+        <li><code>.vc-figures</code></li>
+        <li><code>.vc-flow</code></li>
+        <li><code>.vc-footer</code></li>
+        <li><code>.vc-framework</code></li>
+        <li><code>.vc-grid</code></li>
+        <li><code>.vc-grid-12</code></li>
+        <li><code>.vc-guide</code></li>
+        <li><code>.vc-h1</code></li>
+        <li><code>.vc-h2</code></li>
+        <li><code>.vc-h3</code></li>
+        <li><code>.vc-h4</code></li>
+        <li><code>.vc-h5</code></li>
+        <li><code>.vc-h6</code></li>
+        <li><code>.vc-header</code></li>
+        <li><code>.vc-help</code></li>
+        <li><code>.vc-hide</code></li>
+        <li><code>.vc-hide-desktop</code></li>
+        <li><code>.vc-hide-mobile</code></li>
+        <li><code>.vc-horizon</code></li>
+        <li><code>.vc-icon</code></li>
+        <li><code>.vc-icon-button</code></li>
+        <li><code>.vc-input</code></li>
+        <li><code>.vc-input-group</code></li>
+        <li><code>.vc-item</code></li>
+        <li><code>.vc-label</code></li>
+        <li><code>.vc-lead</code></li>
+        <li><code>.vc-legend</code></li>
+        <li><code>.vc-link</code></li>
+        <li><code>.vc-list</code></li>
+        <li><code>.vc-list-group</code></li>
+        <li><code>.vc-list-item</code></li>
+        <li><code>.vc-live</code></li>
+        <li><code>.vc-mark</code></li>
+        <li><code>.vc-medium</code></li>
+        <li><code>.vc-menu</code></li>
+        <li><code>.vc-mono</code></li>
+        <li><code>.vc-nowrap</code></li>
+        <li><code>.vc-num</code></li>
+        <li><code>.vc-pagination</code></li>
+        <li><code>.vc-panel-label</code></li>
+        <li><code>.vc-platform-mark</code></li>
+        <li><code>.vc-popover</code></li>
+        <li><code>.vc-presence</code></li>
+        <li><code>.vc-progress</code></li>
+        <li><code>.vc-progress-field</code></li>
+        <li><code>.vc-prose</code></li>
+        <li><code>.vc-radio</code></li>
+        <li><code>.vc-rating</code></li>
+        <li><code>.vc-report</code></li>
+        <li><code>.vc-report-file</code></li>
+        <li><code>.vc-ring</code></li>
+        <li><code>.vc-risk</code></li>
+        <li><code>.vc-screen</code></li>
+        <li><code>.vc-section</code></li>
+        <li><code>.vc-segmented</code></li>
+        <li><code>.vc-select</code></li>
+        <li><code>.vc-semibold</code></li>
+        <li><code>.vc-shadow-lg</code></li>
+        <li><code>.vc-sidenav</code></li>
+        <li><code>.vc-skeleton</code></li>
+        <li><code>.vc-skeleton-lines</code></li>
+        <li><code>.vc-skip-link</code></li>
+        <li><code>.vc-slider</code></li>
+        <li><code>.vc-slider-field</code></li>
+        <li><code>.vc-span-1</code></li>
+        <li><code>.vc-span-10</code></li>
+        <li><code>.vc-span-11</code></li>
+        <li><code>.vc-span-12</code></li>
+        <li><code>.vc-span-2</code></li>
+        <li><code>.vc-span-3</code></li>
+        <li><code>.vc-span-4</code></li>
+        <li><code>.vc-span-5</code></li>
+        <li><code>.vc-span-6</code></li>
+        <li><code>.vc-span-7</code></li>
+        <li><code>.vc-span-8</code></li>
+        <li><code>.vc-span-9</code></li>
+        <li><code>.vc-sparkline</code></li>
+        <li><code>.vc-spinner</code></li>
+        <li><code>.vc-split</code></li>
+        <li><code>.vc-stack</code></li>
+        <li><code>.vc-stat</code></li>
+        <li><code>.vc-step</code></li>
+        <li><code>.vc-stepper</code></li>
+        <li><code>.vc-surface</code></li>
+        <li><code>.vc-surface-inverse</code></li>
+        <li><code>.vc-surface-subtle</code></li>
+        <li><code>.vc-switch</code></li>
+        <li><code>.vc-table</code></li>
+        <li><code>.vc-table-toolbar</code></li>
+        <li><code>.vc-table-wrap</code></li>
+        <li><code>.vc-tabs</code></li>
+        <li><code>.vc-tabular</code></li>
+        <li><code>.vc-tag</code></li>
+        <li><code>.vc-text-accent</code></li>
+        <li><code>.vc-text-lg</code></li>
+        <li><code>.vc-text-md</code></li>
+        <li><code>.vc-text-muted</code></li>
+        <li><code>.vc-text-sm</code></li>
+        <li><code>.vc-text-subtle</code></li>
+        <li><code>.vc-text-xs</code></li>
+        <li><code>.vc-textarea</code></li>
+        <li><code>.vc-timeline</code></li>
+        <li><code>.vc-toast</code></li>
+        <li><code>.vc-toast-region</code></li>
+        <li><code>.vc-tooltip</code></li>
+        <li><code>.vc-tooltip-anchor</code></li>
+        <li><code>.vc-truncate</code></li>
+        <li><code>.vc-turn</code></li>
+        <li><code>.vc-visually-hidden</code></li>
+        <li><code>.vc-when-dark</code></li>
+        <li><code>.vc-when-light</code></li>
       </ul>
     </div>
   </dialog>
@@ -599,28 +681,28 @@
               <tr><td>Business Model Canvas Challenger</td><td class="vc-num">1.0.0</td><td><code>.vc-framework__area--compact</code> shows the first line of each closed item in one area alone, as <code>.vc-framework--compact</code> does for the whole framework</td></tr>
               <tr><td>Business Model Canvas Challenger</td><td class="vc-num">1.0.0</td><td>The live-run dialog's acknowledgement takes 40 px each way, as every target at the default size does</td></tr>
               <tr><td>Prototype Ideator</td><td class="vc-num">0.4.0</td><td>A honeycomb's first column starts at the comb's edge</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>Every target takes at least 40 px each way at the default size, as Layout's Density sets for controls</td></tr>
-              <tr><td>SWOT Challenger</td><td class="vc-num">1.0.0</td><td>A report printed from the dark theme with its background graphics on sat in a black frame</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>In the dark theme a report's sheets lie on the page's own background</td></tr>
-              <tr><td>SWOT Challenger</td><td class="vc-num">1.0.0</td><td>The live-run dialog fits every window from 1280 × 720 to 1920 × 1080</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>Reduced motion stills a dialog's backdrop too</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">0.4.0</td><td>The report, the document a run ends in</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>Every target takes at least 40 px each way at the default size, as Layout's Density sets for controls</td></tr>
+              <tr><td data-vc-verbatim>SWOT Challenger</td><td class="vc-num">1.0.0</td><td>A report printed from the dark theme with its background graphics on sat in a black frame</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>In the dark theme a report's sheets lie on the page's own background</td></tr>
+              <tr><td data-vc-verbatim>SWOT Challenger</td><td class="vc-num">1.0.0</td><td>The live-run dialog fits every window from 1280 × 720 to 1920 × 1080</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">1.0.0</td><td>Reduced motion stills a dialog's backdrop too</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">0.4.0</td><td>The report, the document a run ends in</td></tr>
               <tr><td>Prototype Ideator</td><td class="vc-num">0.3.0</td><td>The live-run dialog fits 1280 × 720</td></tr>
               <tr><td>Prototype Ideator</td><td class="vc-num">0.3.0</td><td>A callout's actions keep to its ink as well</td></tr>
               <tr><td>Prototype Ideator</td><td class="vc-num">0.3.0</td><td>Tables set tabular figures in number cells only</td></tr>
               <tr><td>Prototype Ideator</td><td class="vc-num">0.3.0</td><td>A callout gives its content every text and surface token in its own ink</td></tr>
-              <tr><td>SWOT Challenger</td><td class="vc-num">0.3.0</td><td>The live-run dialog, on the Overlays page</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The risk matrix and the horizon strip keep one column as wide as the figure</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The segmented control's radios take square corners</td></tr>
+              <tr><td data-vc-verbatim>SWOT Challenger</td><td class="vc-num">0.3.0</td><td>The live-run dialog, on the Overlays page</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The risk matrix and the horizon strip keep one column as wide as the figure</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The segmented control's radios take square corners</td></tr>
               <tr><td>Business Model Canvas Challenger</td><td class="vc-num">0.2.0</td><td>Risk-matrix markers sized by what an issue puts at stake</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The horizon strip, on Data display</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The horizon strip, on Data display</td></tr>
               <tr><td>Prototype Ideator</td><td class="vc-num">0.2.0</td><td>The drop zone, on the Forms page</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The ring, on the Framework view page</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">0.2.0</td><td>The ring, on the Framework view page</td></tr>
               <tr><td>Business Model Canvas Challenger</td><td class="vc-num">0.2.0</td><td>Block states on the framework view</td></tr>
-              <tr><td>SWOT Challenger</td><td class="vc-num">0.2.0</td><td>The risk matrix, on Data display</td></tr>
-              <tr><td>SWOT Challenger</td><td class="vc-num">0.2.0</td><td>The framework view, a new component page</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">0.1.0</td><td>The blank starter runs under a strict security policy</td></tr>
-              <tr><td>PESTEL Challenger</td><td class="vc-num">0.1.0</td><td>Nothing is kept, on Build a prototype</td></tr>
+              <tr><td data-vc-verbatim>SWOT Challenger</td><td class="vc-num">0.2.0</td><td>The risk matrix, on Data display</td></tr>
+              <tr><td data-vc-verbatim>SWOT Challenger</td><td class="vc-num">0.2.0</td><td>The framework view, a new component page</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">0.1.0</td><td>The blank starter runs under a strict security policy</td></tr>
+              <tr><td data-vc-verbatim>PESTEL Challenger</td><td class="vc-num">0.1.0</td><td>Nothing is kept, on Build a prototype</td></tr>
               <tr><td>Duty Radar</td><td class="vc-num">2.1.0</td><td>Short forms and unfamiliar names in the Writing guideline</td></tr>
               <tr><td>Repack Pilot</td><td class="vc-num">0.7.0</td><td>Where the story runs on between two steps, as its night does from one clock time to the next, Play counts that stretch in the step's reading time</td></tr>
               <tr><td>Navigator</td><td class="vc-num">2.1.1</td><td>The bar under the story never covers what it asks about, so at a decision every option, doing nothing included, shows in full above it at 1280 × 720</td></tr>

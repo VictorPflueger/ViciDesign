@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="vici-build">
+  <title>Build a presentation · Vici Design System</title>
+  <meta name="description" content="How a presentation is built with Vici: one web page that people read by scrolling, that you present page by page and that prints as a handout. Its anatomy, the tracker and the keys, sizes, the interaction patterns, motion, printing and sharing, words, how to start one from the deck starter and how to check it.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#250010">
+  <link rel="icon" href="../assets/brand/icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/brand/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/brand/icons/site.webmanifest">
+  <link rel="stylesheet" href="../dist/vici.css">
+  <link rel="stylesheet" href="../assets/docs/docs.css">
+  <script>try{var t=localStorage.getItem('vc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <script src="../dist/vici.js" defer></script>
+  <script src="../assets/docs/docs.js" defer></script>
+</head>
+<body class="doc">
+  <a class="vc-skip-link" href="#main">Skip to content</a>
+  <header class="vc-header doc-header">
+    <div class="vc-header__inner">
+      <span class="vc-tooltip-anchor doc-sidebar-toggle-anchor">
+        <button type="button" class="vc-icon-button doc-sidebar-toggle" aria-controls="doc-sidebar" aria-expanded="false" aria-labelledby="doc-tip-nav">
+          <span class="vc-icon vc-icon--menu" aria-hidden="true"></span>
+        </button>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-nav">Open navigation</span>
+      </span>
+      <a class="vc-header__brand doc-brand" href="../index.html" aria-label="Vici, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 -32 230 207.96" width="28.76" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M40.9 31H78.9L128.52 116.96H90.52Z M172.6 38.8H210.6L165.48 116.96H127.48Z M20 -22H64V22H20Z M105 125.96H151V171.96H105Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M186 -28H242V28H186Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="4 -684.5 1550 706.6" width="46.07" height="21" role="img" class="vc-wordmark"><title>Vici</title><path d="M274.24072265625 3.84814453125H336.5694580078125L537.0936889648438 -631.8232421875L599.4810180664062 -640.5064697265625V-660.6583251953125H424.05047607421875V-640.5064697265625L504.13189697265625 -631.1005249023438L352.5350036621094 -132.22816467285156L203.558837890625 -630.665771484375L282.3287353515625 -640.5064697265625V-660.6583251953125H12.0V-640.5064697265625L72.92404174804688 -629.9719848632812ZM1089.0379638671875 14.075927734375Q1128.1138916015625 14.075927734375 1160.6708374023438 2.335418701171875Q1193.227783203125 -9.40509033203125 1219.2847290039062 -33.8861083984375Q1245.3416748046875 -58.36712646484375 1263.379638671875 -96.8861083984375L1248.860595703125 -108.0Q1234.4176025390625 -91.1898193359375 1217.5125122070312 -78.82269287109375Q1200.607421875 -66.45556640625 1180.75927734375 -59.772003173828125Q1160.9111328125 -53.08843994140625 1137.138916015625 -53.08843994140625Q1091.36669921875 -53.08843994140625 1060.2210693359375 -76.95556640625Q1029.075439453125 -100.82269287109375 1013.0944519042969 -143.96829223632812Q997.1134643554688 -187.1138916015625 997.1134643554688 -243.74676513671875Q997.1134643554688 -310.683349609375 1012.8349914550781 -355.3669128417969Q1028.5565185546875 -400.05047607421875 1055.6072387695312 -422.5821838378906Q1082.657958984375 -445.1138916015625 1115.607421875 -445.1138916015625Q1128.4669189453125 -445.1138916015625 1141.1124267578125 -443.0850524902344L1149.949462890625 -378.12640380859375Q1153.392578125 -338.924072265625 1170.36083984375 -322.9937438964844Q1187.3291015625 -307.06341552734375 1209.0379638671875 -307.06341552734375Q1230.708740234375 -307.06341552734375 1243.3226318359375 -317.620361328125Q1255.9365234375 -328.17730712890625 1260.5694580078125 -349.84814453125Q1257.683349609375 -383.40509033203125 1238.7023315429688 -410.7405090332031Q1219.7213134765625 -438.075927734375 1186.6264038085938 -454.15185546875Q1153.531494140625 -470.227783203125 1107.3037109375 -470.227783203125Q1042.9620361328125 -470.227783203125 990.6076354980469 -441.9493103027344Q938.2532348632812 -413.67083740234375 907.0127258300781 -358.3923645019531Q875.772216796875 -303.1138916015625 875.772216796875 -222.075927734375Q875.772216796875 -146.0 903.5886535644531 -93.22152709960938Q931.4050903320312 -40.44305419921875 979.7215270996094 -13.183563232421875Q1028.0379638671875 14.075927734375 1089.0379638671875 14.075927734375ZM1314.21533203125 0.0H1546.012451171875V-20.15185546875L1493.20263671875 -28.882810592651367Q1492.4725341796875 -43.96123504638672 1491.987060546875 -61.778472900390625Q1490.987060546875 -98.48101806640625 1490.487060546875 -137.76970672607422Q1489.987060546875 -177.0583953857422 1489.987060546875 -210.16229248046875V-330.0L1493.987060546875 -460.1731872558594L1481.835205078125 -470.227783203125L1310.21533203125 -420.0V-402.8861083984375L1372.24072265625 -386.40509033203125Q1374.24072265625 -353.2745361328125 1374.481201171875 -321.6295471191406Q1374.7216796875 -289.98455810546875 1374.7216796875 -244.2770233154297V-210.12802124023438Q1374.7216796875 -177.0336151123047 1374.2216796875 -137.75731658935547Q1373.7216796875 -98.48101806640625 1372.962158203125 -61.778472900390625Q1372.599853515625 -44.26499557495117 1371.8369140625 -29.400556564331055L1314.21533203125 -20.15185546875ZM597.2152709960938 0.0H829.0125122070312V-20.15185546875L776.20263671875 -28.882816314697266Q775.4725341796875 -43.96125030517578 774.987060546875 -61.778472900390625Q773.987060546875 -98.48101806640625 773.487060546875 -137.76970672607422Q772.987060546875 -177.0583953857422 772.987060546875 -210.16229248046875V-330.0L776.987060546875 -460.1731872558594L764.835205078125 -470.227783203125L593.2152709960938 -420.0V-402.8861083984375L655.24072265625 -386.40509033203125Q657.24072265625 -353.2745361328125 657.4812316894531 -321.6295471191406Q657.7217407226562 -289.98455810546875 657.7217407226562 -244.2770233154297V-210.12802124023438Q657.7217407226562 -177.0336151123047 657.2217407226562 -137.75731658935547Q656.7217407226562 -98.48101806640625 655.9622802734375 -61.778472900390625Q655.599853515625 -44.265663146972656 654.8369140625 -29.400569915771484L597.2152709960938 -20.15185546875ZM655.2418212890625 -558.6976318359375H773.0618896484375V-676.5176391601562H655.2418212890625ZM1372.2418212890625 -558.6976318359375H1490.0618896484375V-676.5176391601562H1372.2418212890625ZM1168.93017578125 -435.058837890625Q1178.6395263671875 -430.4969787597656 1188.164306640625 -423.2657470703125L1168.93017578125 -435.058837890625Z" style="fill:currentColor"/></svg></a>
+      <nav class="vc-header__nav doc-header__nav" aria-label="Sections"><a href="../start/getting-started.html" aria-current="true">Start</a><a href="../guidelines/principles.html">Guidelines</a><a href="../components/exhibits.html">Components</a><a href="../brand/logo.html">Brand</a></nav>
+      <div class="vc-header__actions">
+        <button type="button" class="doc-search-open" data-doc-search-open aria-haspopup="dialog" aria-keyshortcuts="/">
+          <span class="vc-icon vc-icon--search" aria-hidden="true"></span><span class="doc-search-open__label">Search<span class="doc-search-open__more"> pages, classes and tokens</span></span><kbd class="doc-search-open__key" aria-hidden="true">/</kbd>
+        </button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="doc-tip-theme">
+            <span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span>
+            <span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span>
+          </button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-theme">Dark theme</span>
+        </span>
+      </div>
+    </div>
+  </header>
+  <nav class="vc-breadcrumb doc-here" aria-label="You are here"><ol><li><a href="../start/getting-started.html">Start</a></li><li><span aria-current="page">Build a presentation</span></li></ol></nav>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="doc-sidebar" aria-label="Documentation">
+      <nav class="doc-sections" aria-label="Sections"><ul><li><a href="../start/getting-started.html" aria-current="true">Start</a></li><li><a href="../guidelines/principles.html">Guidelines</a></li><li><a href="../components/exhibits.html">Components</a></li><li><a href="../brand/logo.html">Brand</a></li></ul></nav><nav class="vc-sidenav doc-pages" aria-labelledby="doc-pages-title"><p class="vc-sidenav__title" id="doc-pages-title">Start</p><ul><li><a href="../start/getting-started.html">Getting started</a></li><li><a href="../start/starters.html">Starters</a></li><li><a href="../start/prototypes.html">Build a prototype</a></li><li><a href="../start/presentations.html" aria-current="page">Build a presentation</a></li><li><a href="../start/theming.html">Theming</a></li><li><a href="../start/integrations.html">Integrations</a></li><li><a href="../start/tokens.html">Tokens</a></li><li><a href="../start/migration.html">Move from 1.x</a></li><li><a href="../start/licence.html">Licence</a></li></ul></nav>
+    </aside>
+    <div class="doc-scrim" data-doc-close-sidebar hidden></div>
+
+    <main class="doc-main" id="main" tabindex="-1">
+      <article class="doc-article">
+<header class="doc-hero">
+  <h1>Build a presentation</h1>
+  <p class="vc-lead">A presentation built with Vici is one web page. People read it by scrolling, you present it page by page with the arrow keys or a clicker, and it prints as a handout. This page says how one is built and how it is checked; the <a href="../starters/deck.html">deck starter</a>, a deck about Vici, shows every rule at work.</p>
+</header>
+
+<h2 id="what">What a presentation is</h2>
+<p>A presentation is a single HTML page beside its <code>vici/</code> folder. It opens from disk, works offline and loads nothing from another host. It replaces the slide file: the same page is the read-ahead, the deck on the projector and the PDF left behind.</p>
+<p>It is a page to read, so it takes the website's row in <a href="../start/starters.html">the starters</a>: it ends with the <a href="../brand/profile-links.html">byline</a> and has no How it works guide and no key figures. Three neighbours look alike and are built differently:</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>A presentation and the surfaces next to it</caption>
+  <thead><tr><th scope="col">When the page</th><th scope="col">It is</th><th scope="col">Build it with</th></tr></thead>
+  <tbody>
+    <tr class="is-point"><td>Makes a case in pages for a reader or a room</td><td>A presentation</td><td>The deck starter and this page</td></tr>
+    <tr><td>Has a what-if that moves key figures</td><td>A showcase</td><td>The app or dashboard starter, with the guide, two to four key figures and SIMULATION or LIVE in the band (<a href="../start/prototypes.html">Build a prototype</a>)</td></tr>
+    <tr><td>Is the document a prototype's run ends in</td><td>A report</td><td>The <a href="../components/report.html">report</a>, printed from its prototype</td></tr>
+    <tr><td>Lets an agent work and a person decide</td><td>A prototype</td><td>The app starter (<a href="../start/prototypes.html">Build a prototype</a>)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="anatomy">Anatomy</h2>
+<p>A presentation reads as a consulting deck, one claim a page:</p>
+<ol>
+  <li><strong>The cover</strong>, on the merlot ground (<code>.vc-band</code>): the title claim in the serif with its figure under the highlighter, one sentence on what the deck covers, and how to present it and print it.</li>
+  <li><strong>The deck pages</strong>, one claim each: the claim in the serif with its figure under the highlighter, a one-sentence account under it, and at most two numbered <a href="../components/exhibits.html">exhibits</a> (“Exhibit 3.1”, page and place), each over an ink rule with its source line under it. Every figure comes from a source the line names.</li>
+  <li><strong>The close</strong>, on the merlot ground again: the ask, one action the reader takes next.</li>
+  <li><strong>The byline</strong> at the end of the page, after the close.</li>
+</ol>
+<p>The miniature shows page 3 of a deck in view, its step marked in the band:</p>
+<div class="doc-demo doc-demo--flush"><div class="doc-demo__preview">
+<header class="vc-header" style="position:relative">
+  <div class="vc-header__inner" style="padding-inline:var(--vc-space-4); column-gap:var(--vc-space-3)">
+    <span class="vc-header__brand"><span class="vc-icon vc-icon--megaphone" aria-hidden="true"></span>Freight audit review</span>
+    <ol class="vc-stepper" aria-label="Deck pages"><li class="vc-step"><span class="vc-step__marker">1</span><span class="vc-step__label">Cover</span></li><li class="vc-step"><span class="vc-step__marker">2</span><span class="vc-step__label">Scale</span></li><li class="vc-step vc-step--current" aria-current="step"><span class="vc-step__marker">3</span><span class="vc-step__label">Cause</span></li><li class="vc-step"><span class="vc-step__marker">4</span><span class="vc-step__label">Ask</span></li></ol>
+  </div>
+</header>
+<section style="display:flex; flex-direction:column; gap:var(--vc-space-5); padding:var(--vc-space-6)" aria-label="Deck page 3">
+  <div>
+    <h3 class="vc-claim">Fuel surcharges make up <mark>€21,300</mark> of the overcharges.</h3>
+    <p class="vc-text-muted" style="margin:var(--vc-space-3) 0 0">An audit of 312 synthetic carrier invoices against their contracts found €48,200 charged too much.</p>
+  </div>
+  <figure class="vc-exhibit" style="margin:0">
+    <figcaption><span class="vc-exhibit__no">Exhibit 3.1</span> Overcharges by kind of charge, in euros</figcaption>
+    <div class="vc-bars" style="--vc-bars-ticks: 3" role="img" aria-label="Overcharges: fuel surcharge €21,300, waiting time €14,900, extra services €8,400">
+      <div class="vc-bars__row is-point"><span class="vc-bars__label">Fuel surcharge</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 71"></span></span><span class="vc-bars__value">€21,300</span></div>
+      <div class="vc-bars__row"><span class="vc-bars__label">Waiting time</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 49.7"></span></span><span class="vc-bars__value">€14,900</span></div>
+      <div class="vc-bars__row"><span class="vc-bars__label">Extra services</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 28"></span></span><span class="vc-bars__value">€8,400</span></div>
+      <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>10,000</span><span>20,000</span><span>30,000</span></div>
+    </div>
+    <p class="vc-exhibit__source">Source: the sample's 312 synthetic invoices and the four carrier contracts they are checked against.</p>
+  </figure>
+  <div class="vc-accordion">
+    <details>
+      <summary>Source and method</summary>
+      <div class="vc-accordion__content"><p>Each invoice line is compared with the rate its contract sets; a line above it counts as an overcharge in full.</p></div>
+    </details>
+  </div>
+</section>
+</div><div class="doc-demo__code"><details><summary>HTML</summary><pre><code id="demo-code-112"><span class="tk-punct">&lt;</span><span class="tk-tag">header</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-header&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;position:relative&quot;</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-header__inner&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;padding-inline:var(--vc-space-4); column-gap:var(--vc-space-3)&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-header__brand&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-icon vc-icon--megaphone&quot;</span> <span class="tk-attr">aria-hidden</span>=<span class="tk-str">&quot;true&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>Freight audit review<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">ol</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-stepper&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Deck pages&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">li</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step__marker&quot;</span><span class="tk-punct">&gt;</span>1<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step__label&quot;</span><span class="tk-punct">&gt;</span>Cover<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">li</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">li</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step__marker&quot;</span><span class="tk-punct">&gt;</span>2<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step__label&quot;</span><span class="tk-punct">&gt;</span>Scale<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">li</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">li</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step vc-step--current&quot;</span> <span class="tk-attr">aria-current</span>=<span class="tk-str">&quot;step&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step__marker&quot;</span><span class="tk-punct">&gt;</span>3<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step__label&quot;</span><span class="tk-punct">&gt;</span>Cause<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">li</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">li</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step__marker&quot;</span><span class="tk-punct">&gt;</span>4<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-step__label&quot;</span><span class="tk-punct">&gt;</span>Ask<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">li</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">ol</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">header</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;</span><span class="tk-tag">section</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;display:flex; flex-direction:column; gap:var(--vc-space-5); padding:var(--vc-space-6)&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Deck page 3&quot;</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">h3</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-claim&quot;</span><span class="tk-punct">&gt;</span>Fuel surcharges make up <span class="tk-punct">&lt;</span><span class="tk-tag">mark</span><span class="tk-punct">&gt;</span>€21,300<span class="tk-punct">&lt;/</span><span class="tk-tag">mark</span><span class="tk-punct">&gt;</span> of the overcharges.<span class="tk-punct">&lt;/</span><span class="tk-tag">h3</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-text-muted&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;margin:var(--vc-space-3) 0 0&quot;</span><span class="tk-punct">&gt;</span>An audit of 312 synthetic carrier invoices against their contracts found €48,200 charged too much.<span class="tk-punct">&lt;/</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">figure</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-exhibit&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;margin:0&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">figcaption</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-exhibit__no&quot;</span><span class="tk-punct">&gt;</span>Exhibit 3.1<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span> Overcharges by kind of charge, in euros<span class="tk-punct">&lt;/</span><span class="tk-tag">figcaption</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--vc-bars-ticks: 3&quot;</span> <span class="tk-attr">role</span>=<span class="tk-str">&quot;img&quot;</span> <span class="tk-attr">aria-label</span>=<span class="tk-str">&quot;Overcharges: fuel surcharge €21,300, waiting time €14,900, extra services €8,400&quot;</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__row is-point&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__label&quot;</span><span class="tk-punct">&gt;</span>Fuel surcharge<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__track&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__bar&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--value: 71&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__value&quot;</span><span class="tk-punct">&gt;</span>€21,300<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__row&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__label&quot;</span><span class="tk-punct">&gt;</span>Waiting time<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__track&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__bar&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--value: 49.7&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__value&quot;</span><span class="tk-punct">&gt;</span>€14,900<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__row&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__label&quot;</span><span class="tk-punct">&gt;</span>Extra services<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__track&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__bar&quot;</span> <span class="tk-attr">style</span>=<span class="tk-str">&quot;--value: 28&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__value&quot;</span><span class="tk-punct">&gt;</span>€8,400<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-bars__axis&quot;</span> <span class="tk-attr">aria-hidden</span>=<span class="tk-str">&quot;true&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>0<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>10,000<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>20,000<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span>30,000<span class="tk-punct">&lt;/</span><span class="tk-tag">span</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">p</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-exhibit__source&quot;</span><span class="tk-punct">&gt;</span>Source: the sample's 312 synthetic invoices and the four carrier contracts they are checked against.<span class="tk-punct">&lt;/</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">figure</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-accordion&quot;</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;</span><span class="tk-tag">details</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">summary</span><span class="tk-punct">&gt;</span>Source and method<span class="tk-punct">&lt;/</span><span class="tk-tag">summary</span><span class="tk-punct">&gt;</span>
+      <span class="tk-punct">&lt;</span><span class="tk-tag">div</span> <span class="tk-attr">class</span>=<span class="tk-str">&quot;vc-accordion__content&quot;</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span>Each invoice line is compared with the rate its contract sets; a line above it counts as an overcharge in full.<span class="tk-punct">&lt;/</span><span class="tk-tag">p</span><span class="tk-punct">&gt;</span><span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+    <span class="tk-punct">&lt;/</span><span class="tk-tag">details</span><span class="tk-punct">&gt;</span>
+  <span class="tk-punct">&lt;/</span><span class="tk-tag">div</span><span class="tk-punct">&gt;</span>
+<span class="tk-punct">&lt;/</span><span class="tk-tag">section</span><span class="tk-punct">&gt;</span></code></pre></details><button type="button" class="vc-button vc-button--ghost vc-button--sm doc-demo__copy" data-vc-copy="#demo-code-112" data-vc-label="Copy code" aria-label="Copy code"><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>Copy</button></div></div>
+
+<h2 id="tracker">The tracker and the keys</h2>
+<p>The band lists the deck pages as numbered steps, the band's <a href="../components/navigation.html#stepper">stepper</a> as the deck's tracker. Each step is a link to its page:</p>
+<pre><code>&lt;ol class="vc-stepper deck-tracker" aria-label="Deck pages"&gt;
+  &lt;li class="vc-step vc-step--current"&gt;&lt;a class="vc-step__button" href="#cover" aria-current="step"&gt;&lt;span class="vc-step__marker"&gt;1&lt;/span&gt;&lt;span class="vc-step__label"&gt;Promise&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li class="vc-step"&gt;&lt;a class="vc-step__button" href="#inventory"&gt;&lt;span class="vc-step__marker"&gt;2&lt;/span&gt;&lt;span class="vc-step__label"&gt;Inventory&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<p>The deck starter's script, about 70 lines at the end of the page, does the rest:</p>
+<ul>
+  <li>The page in view carries the rose mark (<code>vc-step--current</code> and <code>aria-current="step"</code>) and follows the scroll: it is the last page whose top has passed a line a third of the way down the window.</li>
+  <li>A click on a step jumps to its page and puts the focus there, so the keys go on from it.</li>
+  <li>The address's fragment follows the page in view through <code>history.replaceState</code>, so a link such as <code>deck.html#themes</code> opens that page, and the browser's history gains no entry for each page.</li>
+  <li>Every jump is instant.</li>
+</ul>
+<p>A presenter moves with these keys. A clicker sends the same keys, so it needs no setting:</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>The deck's keys</caption>
+  <thead><tr><th scope="col">Keys</th><th scope="col">Move</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>↓</kbd> <kbd>→</kbd> <kbd>Page Down</kbd> <kbd>Space</kbd></td><td>Forward one deck page</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>←</kbd> <kbd>Page Up</kbd> <kbd>Shift</kbd>+<kbd>Space</kbd></td><td>Back one deck page</td></tr>
+    <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>The first page, the cover, and the last, the close</td></tr>
+  </tbody>
+</table>
+</div>
+<p>While the focus is on a control (a button, a link, a tab, a radio, a field or a summary) or a dialog is open, its keys stay its own: the arrow keys move between tabs, Space presses the button. A key with <kbd>Ctrl</kbd>, <kbd>Alt</kbd> or <kbd>Cmd</kbd> is the browser's.</p>
+
+<h2 id="sizes">Sizes</h2>
+<p>At 1920&nbsp;×&nbsp;1080 and 1280&nbsp;×&nbsp;720, a deck page fills the window under the band with nothing cut off, so presenting shows one page a screen. From 1600&nbsp;px wide and 900&nbsp;px high the whole deck grows by a quarter, so a page on a projector fills the screen rather than its top half. Narrower than 1000&nbsp;px or lower than 600&nbsp;px, a page flows as one column and may run taller than the screen.</p>
+<p>There is no fixed 16:9 stage. A stage scaled to fit the window shrinks its text with it: in Vici's own test of a slide skill, text reached about 4&nbsp;px on a phone, under Vici's 13&nbsp;px floor. A deck page keeps its text size and reflows instead, down to 320&nbsp;px.</p>
+
+<h2 id="interaction">Interaction</h2>
+<p>A page responds to a click or a key, never to the scroll. Choose from Vici's own components:</p>
+<div class="vc-table-wrap">
+<table class="vc-table">
+  <caption>Interaction patterns for a deck page</caption>
+  <thead><tr><th scope="col">Pattern</th><th scope="col">Component</th><th scope="col">In the deck starter</th></tr></thead>
+  <tbody>
+    <tr><td>Switch an exhibit's view</td><td><a href="../components/navigation.html#tabs">Tabs</a> or a <a href="../components/actions.html#segmented-control">segmented control</a></td><td>Page 7's places; page 6's light and night</td></tr>
+    <tr><td>Open the breakdown behind a figure</td><td>A <a href="../components/content.html#accordion">boxed accordion</a>, one group each</td><td>Page 5's checks by group</td></tr>
+    <tr><td>“Source and method” under an exhibit</td><td>An <a href="../components/content.html#accordion">accordion</a>, closed</td><td>Page 3</td></tr>
+    <tr><td>The full table</td><td>A <a href="../components/overlays.html">dialog</a> or a drawer (<code>vc-dialog--drawer</code>)</td><td>Page 4's 44 changes; page 2's 151 blocks</td></tr>
+    <tr><td>A count that opens what it counts</td><td>A <a href="../components/data.html#count">count</a> (<code>vc-count</code>)</td><td>Pages 2 and 4</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Whatever opens stays on its page: the deck page grows, or a dialog opens over it, and the keys wait until it closes.</p>
+
+<h2 id="motion">Motion</h2>
+<p>A presentation moves with <a href="../guidelines/motion.html">Vici's own motion</a> only: a dialog, a drawer or an accordion opening. It has no scroll-triggered reveal, parallax, count-up, page-load animation, scroll snapping, smooth scrolling, autoplay, timer or countdown. Nothing changes without a key, a click or a clicker, as <a href="../components/guide.html#no-auto-advance">Presenting step by step</a> sets out for every page built with Vici.</p>
+
+<h2 id="printing">Printing and sharing</h2>
+<p>Printed, each deck page is one A4 landscape sheet, the cover and the close included, in the light theme, without the band; the byline ends the last sheet and each sheet carries its page number. The margins are the <a href="../components/report.html#printing">report's</a>, 14&nbsp;mm at the top, 16&nbsp;mm at the sides and 18&nbsp;mm at the foot:</p>
+<pre><code>@page deck { size: A4 landscape; margin: 11mm 16mm; }
+@media print {
+  .vc-header { display: none !important; }
+  main { page: deck; }
+  .deck-page { height: 186mm; break-after: page; }
+}</code></pre>
+<p>The script sets the light theme on <code>beforeprint</code> and gives the reader's theme back on <code>afterprint</code>. On paper the highlighter is drawn in opaque stops, over the ground's own colour, because some PDF viewers fill a gradient's transparent stops with a solid colour.</p>
+<p>Share a link, to the page on GitHub Pages or in a private Claude artifact, and the PDF. Don't send the HTML file as an attachment: some mail filters block it, and without its <code>vici/</code> folder it has no styles.</p>
+
+<h2 id="words">Words</h2>
+<p>A deck keeps <a href="../guidelines/writing.html">Vici's writing rules</a>: British English or German throughout, a unit with every number, every short form written out where it first appears, sentence case, no dashes as punctuation, and a source line that names its source. A claim is a sentence that could be wrong, not a topic: “Fuel surcharges make up €21,300 of the overcharges”, not “Overcharges”.</p>
+
+<h2 id="start">Start one</h2>
+<p>Copy the deck starter beside a <code>vici/</code> folder, as <a href="../start/getting-started.html">Getting started</a> sets one up, and replace its pages with your own:</p>
+<ol>
+  <li>Copy the deck from <a href="../start/starters.html">the starters</a>, or ask the vici skill for a presentation: it copies <code>references/starter-deck.html</code>.</li>
+  <li>Keep the cover, the close, the tracker and the script; replace the claims, the exhibits and the steps' names, one step for each page.</li>
+  <li>Delete what your deck doesn't use, such as page 6's theme switch and the dialogs.</li>
+</ol>
+
+<h2 id="check">Check one</h2>
+<p>Run the vici skill's page check with <code>--website</code>, since a presentation has no guide. It checks the byline, the writing, the exhibits, the counts and the short forms, among others, and ends with PAGE OK:</p>
+<pre><code>node &lt;skill&gt;/scripts/check-page.mjs index.html --website</code></pre>
+<p>Replace <code>&lt;skill&gt;</code> with the vici skill's folder. In Vici's repository, <code>scripts/check-deck.mjs</code> holds the deck starter to the rules a script can see in a browser: each key moves one page and leaves controls alone, the tracker marks the page in view, the fragment opens its page, nothing changes in 30&nbsp;seconds without input, and printing gives one sheet a page.</p>
+<p>Then present it once, at the size of the room's screen, from the cover to the close with the keys alone.</p>
+
+<nav class="doc-pager" aria-label="Previous and next page"><a class="doc-pager__link" href="../start/prototypes.html" rel="prev"><span class="doc-pager__dir">Previous</span><span>Build a prototype</span></a><a class="doc-pager__link doc-pager__link--next" href="../start/theming.html" rel="next"><span class="doc-pager__dir">Next</span><span>Theming</span></a></nav>
+      </article>
+<nav class="doc-toc" aria-labelledby="doc-toc-title"><p class="vc-sidenav__title" id="doc-toc-title">On this page</p><ul><li><a href="#what">What a presentation is</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#tracker">The tracker and the keys</a></li><li><a href="#sizes">Sizes</a></li><li><a href="#interaction">Interaction</a></li><li><a href="#motion">Motion</a></li><li><a href="#printing">Printing and sharing</a></li><li><a href="#words">Words</a></li><li><a href="#start">Start one</a></li><li><a href="#check">Check one</a></li></ul></nav>
+    </main>
+  </div>
+
+  <footer class="vc-footer doc-footer">
+    <div class="vc-container vc-container--wide">
+      <div class="vc-footer__bottom">
+        <p class="vc-byline">
+  <span class="vc-byline__label">Built by</span>
+  <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+    <span class="vc-avatar vc-avatar--xs"><img src="../assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-byline__name">Victor Pflüger</span>
+    <img class="vc-platform-mark" src="../assets/marks/linkedin.png" alt="" width="840" height="779">
+    <span class="vc-visually-hidden"> on LinkedIn</span>
+  </a>
+  <span class="vc-tooltip-anchor">
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+    <span class="vc-tooltip" aria-hidden="true">Website</span>
+  </span>
+</p>
+        <span>Vici Design System v2.0.0 · <a href="../llms.txt">llms.txt</a> for agents · code under the <a href="../start/licence.html">MIT licence</a>, logo and name reserved · fonts under SIL OFL 1.1, served from this site</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="vc-dialog doc-search" id="doc-search" aria-labelledby="doc-search-label" data-doc-index="../assets/docs/search-index.js" data-doc-root="../">
+    <div class="doc-search__head">
+      <label class="doc-search__label" id="doc-search-label" for="doc-search-field">Search the docs</label>
+      <span class="vc-tooltip-anchor">
+        <button type="button" class="vc-icon-button" data-vc-close aria-labelledby="doc-tip-search-close"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="doc-tip-search-close">Close</span>
+      </span>
+    </div>
+    <div class="doc-search__field">
+      <span class="vc-icon vc-icon--search" aria-hidden="true"></span>
+      <input class="vc-input" id="doc-search-field" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="doc-search-results" aria-describedby="doc-search-status" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="vc-stat, --vc-highlight or colour">
+    </div>
+    <p class="doc-search__status" id="doc-search-status" role="status">A page, a section, a class or a token, by its name.</p>
+    <ul class="doc-search__results" id="doc-search-results" role="listbox" aria-label="Results"></ul>
+    <p class="doc-search__none" hidden>Every class is listed on <a href="../components/classes.html">Classes A–Z</a>, and every token on <a href="../start/tokens.html#all-tokens">Tokens</a>.</p>
+  </dialog>
+</body>
+</html>
