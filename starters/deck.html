@@ -29,6 +29,8 @@
     .deck-tracker a { text-decoration: none; }
     /* The steps' links fill the band's height and stop at its edges. */
     .deck-tracker .vc-step__button { margin-block: 0; }
+    /* Inside the band, so the focus ring shows all round instead of past the window's top edge, as the band's sections do. */
+    .deck-tracker .vc-step__button:focus-visible { outline-offset: calc(-1 * var(--vc-stroke-focus)); }
     /* Eight steps: on a desk narrower than 80 rem the pages that aren't in view show their number alone, as the band does on a phone (their names stay for screen readers). */
     @media (max-width: 79.99em) {
       .deck-tracker .vc-step:not(.vc-step--current) .vc-step__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -752,7 +754,9 @@
           a.parentElement.classList.toggle('vc-step--current', n === i);
           if (n === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
         });
-        history.replaceState(null, '', `#${pages[i].id}`);
+        // Opened at the cover with no fragment, the address stays bare: a fragment would also move the browser's
+        // starting point for Tab to the cover, past the skip link and the band.
+        if (i > 0 || location.hash) history.replaceState(null, '', `#${pages[i].id}`);
       };
       const go = (i, focus) => {
         const n = Math.max(0, Math.min(pages.length - 1, i));

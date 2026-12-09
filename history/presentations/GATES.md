@@ -6,7 +6,7 @@ Scope: Vici gains a docs page, Build a presentation, and a fifth starter, the de
 
 Baseline on main at bc5a0e6, 9 December 2026: `node scripts/build.mjs --check` BUILD UP TO DATE; `npm run check` exit 0 (INTEGRATIONS OK last); `npm run check:render` exit 0. Raw logs are not kept; rerun on main to compare.
 
-Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints its token only after every assertion passed.
+Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints its token only after every assertion passed. Run the ledger from the repository's root with `node <unlazy>/scripts/gate-check.mjs --cwd . --timeout 900 history/presentations/GATES.md` (check:render takes about 6 minutes).
 
 ## Plan and stops
 
@@ -18,85 +18,103 @@ Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints i
 
 ## The deck starter
 
-- [ ] G3: src/starters/deck.html exists, is in STARTER_ROWS as deck/Deck, and the build publishes starters/deck.html, the skill's references/starter-deck.html and a deck line in llms.txt
+- [x] G3: src/starters/deck.html exists, is in STARTER_ROWS as deck/Deck, and the build publishes starters/deck.html, the skill's references/starter-deck.html and a deck line in llms.txt
   CHECK: node history/presentations/gates.mjs starter
   EXPECT: GATE STARTER OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=98e2cba88fb3f003738f3a4391817856e5935bdfeb9429be685e324c6eec5c18; exit=0; EXPECT=matched; output-sha256=a02daaec762d524e54dcdadb6de04632c1bf202e557f9adb94a0bb6a63460efc; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G4: the deck has a cover and a close on the merlot ground, eight deck pages in all, one claim per page in the serif with a mark, at most two numbered exhibits per page each with a source line, and the byline with both rel="author" links at the end; no How it works guide and no key figures
+- [x] G4: the deck has a cover and a close on the merlot ground, eight deck pages in all, one claim per page in the serif with a mark, at most two numbered exhibits per page each with a source line, and the byline with both rel="author" links at the end; no How it works guide and no key figures
   CHECK: node history/presentations/gates.mjs anatomy
   EXPECT: GATE ANATOMY OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=57957e44276ee97ad6d136ce25058ccc147593edb46edda7a39bf5de887b34d0; exit=0; EXPECT=matched; output-sha256=f29c6ed24dd88913ca8917189500c0d1bcb2e3ed560d19404811342ee810d92e; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G5: every figure under a deck page's highlighter is recomputed from the repository file its source line names, and matches
+- [x] G5: every figure under a deck page's highlighter is recomputed from the repository file its source line names, and matches
   CHECK: node history/presentations/gates.mjs figures
   EXPECT: GATE FIGURES OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=f66762c62721b3d9185c03d8fbf58092db28c304a5289ee131208c4ec1092680; exit=0; EXPECT=matched; output-sha256=c768eeb1a3425a22b268b6e59cda47b25dcaca0e91ec9fae092bebb980f78a46; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G6: the deck uses only vc- classes the stylesheet defines, its own classes carry no vc- prefix, it loads nothing from another host and names no slide or animation library
+- [x] G6: the deck uses only vc- classes the stylesheet defines, its own classes carry no vc- prefix, it loads nothing from another host and names no slide or animation library
   CHECK: node history/presentations/gates.mjs hygiene
   EXPECT: GATE HYGIENE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=467b853319a8f83cdd59db2455e78e4951e470eb012fd0f711a56d0132ca2d67; exit=0; EXPECT=matched; output-sha256=49152befe0a6c8fc3099a378bf107219cd9527066f09ab58a196035acc2f53db; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G7: the deck's motion is Vici's own: no smooth scrolling, scroll snapping, scroll-triggered reveal, keyframes, timers or intervals in its own CSS and script
+- [x] G7: the deck's motion is Vici's own: no smooth scrolling, scroll snapping, scroll-triggered reveal, keyframes, timers or intervals in its own CSS and script
   CHECK: node history/presentations/gates.mjs motion
   EXPECT: GATE MOTION OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=41501660dd57aae97c2ac8c1dd5d80d464a46a2d4459d79504dbe6f87db588e1; exit=0; EXPECT=matched; output-sha256=6d2a9ff00a95bbb02fba3cf4fbf113e0ca8c2611c1ed6b931817652e4c55baf5; output-bytes=15; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G8: the deck's and the page's words keep Vici's writing rules: no dash as punctuation, no American spellings from the check's list, sentence-case headings
+- [x] G8: the deck's and the page's words keep Vici's writing rules: no dash as punctuation, no American spellings from the check's list, sentence-case headings
   CHECK: node history/presentations/gates.mjs words
   EXPECT: GATE WORDS OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=12adc0e219222745262e06a2a6131027722c95897bd9734e34d4286a4f0c023a; exit=0; EXPECT=matched; output-sha256=bab7daf24f3e77955a295edd069452de066e994385811e17a1ef0c48e50d7627; output-bytes=14; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G9: the deck uses at least four of the five interaction patterns (tabs or segmented control, toggle, Source and method accordion, dialog or drawer, a count that opens what it counts)
+- [x] G9: the deck uses at least four of the five interaction patterns (tabs or segmented control, toggle, Source and method accordion, dialog or drawer, a count that opens what it counts)
   CHECK: node history/presentations/gates.mjs interactions
   EXPECT: GATE INTERACTIONS OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=7ea7ad693c43b501db72d63482666c0666b268afa59eda8921f20ba7921ae444; exit=0; EXPECT=matched; output-sha256=8c7bf7cc593421db01be6e1248defcc3e632c74285245e1494534d32b623ff55; output-bytes=144; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
 ## The deck check
 
-- [ ] G10: scripts/check-deck.mjs catches planted mistakes first (a key that skips a page, a key taken from a focused control, a tracker that doesn't follow, a fragment that opens the wrong page, a timer that changes the page, a page that prints on two sheets) and then passes the deck starter: keys, tracker, fragment, 30 s without input, one A4 landscape sheet per page in light, fit at 1920 × 1080 and 1280 × 720, no sideways scroll at 375 and 320 px
+- [x] G10: scripts/check-deck.mjs catches planted mistakes first (a key that skips a page, a key taken from a focused control, a tracker that doesn't follow, a fragment that opens the wrong page, a timer that changes the page, a page that prints on two sheets) and then passes the deck starter: keys, tracker, fragment, 30 s without input, one A4 landscape sheet per page in light, fit at 1920 × 1080 and 1280 × 720, no sideways scroll at 375 and 320 px
   CHECK: node scripts/check-deck.mjs
   EXPECT: DECK OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=7bf0bd856a581bf9757c1088beffcacb64cc67fb3d951933eec911b274c96b82; exit=0; EXPECT=matched; output-sha256=ff960409293b1b0e14a87abc126446ab7799e775d886b2e8e460f591412245c8; output-bytes=689; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G11: npm run check:render runs check-deck
+- [x] G11: npm run check:render runs check-deck
   CHECK: node history/presentations/gates.mjs wiring
   EXPECT: GATE WIRING OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=01c5cbf7a7cb4ee79cb78baa734a4789cdfba95b08dca58169ef868314fe8026; exit=0; EXPECT=matched; output-sha256=49912ecf42f8f4b8a5a3c06c47cea91648e2b37e6f83ae978ade137747c13a15; output-bytes=15; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G12: the deck copied as a new deck starts (a temporary folder with a vici/ copy, as the skill's steps 2 and 3) passes the vici skill's check-page.mjs with --website
+- [x] G12: the deck copied as a new deck starts (a temporary folder with a vici/ copy, as the skill's steps 2 and 3) passes the vici skill's check-page.mjs with --website
   CHECK: node history/presentations/gates.mjs newdeck
   EXPECT: GATE NEWDECK OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=ca6dbf03f72ec9d237f39b939bc962fa50ee98a355aefbb9135a3a953e00d4f1; exit=0; EXPECT=matched; output-sha256=730f97e57aa52c47f2d3d211b1d15b390b59059ddcd867992cb8977f89748ec2; output-bytes=16; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
 ## The page
 
-- [ ] G13: src/docs/pages/start/presentations.html exists with nav "Build a presentation", icon megaphone, ordered right after Build a prototype, covers every section the handover lists, links starters/deck.html, shows a miniature built from Vici's components and no image or screenshot; the build publishes start/presentations.html and the skill's start-presentations.md
+- [x] G13: src/docs/pages/start/presentations.html exists with nav "Build a presentation", icon megaphone, ordered right after Build a prototype, covers every section the handover lists, links starters/deck.html, shows a miniature built from Vici's components and no image or screenshot; the build publishes start/presentations.html and the skill's start-presentations.md
   CHECK: node history/presentations/gates.mjs page
   EXPECT: GATE PAGE OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=41ccf88a538b193c56d859a473be86264213a7037ef22cbbba1e746f624a7795; exit=0; EXPECT=matched; output-sha256=8ab745a49f472beee97d2e63282d0498fb63426aff404fd75ec2c827836af945; output-bytes=13; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
 ## Wired into Vici
 
-- [ ] G14: SKILL.md names a presentation in "Name the surface first" with the deck starter, no guide and no key figures, runs the check with --website for it, and says five starters; no "four starters" is left in src, scripts, DESIGN.md or README.md, and PRODUCT.md's only mention is its 1.x inventory
+- [x] G14: SKILL.md names a presentation in "Name the surface first" with the deck starter, no guide and no key figures, runs the check with --website for it, and says five starters; no "four starters" is left in src, scripts, DESIGN.md or README.md, and PRODUCT.md's only mention is its 1.x inventory
   CHECK: node history/presentations/gates.mjs skill
   EXPECT: GATE SKILL OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=fb01137a11a36af2217f04e9c59cfdb57730091ef58e964e5b3b5d1643d0a1e9; exit=0; EXPECT=matched; output-sha256=15b3645b854b159f7875a310b3573bbbee5019a62833c1593130511cbbf2e019; output-bytes=14; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G15: project-instructions.md's Present names the deck starter and Build a presentation, and no longer frontend-slides or ui-ux-pro-max:slides
+- [x] G15: project-instructions.md's Present names the deck starter and Build a presentation, and no longer frontend-slides or ui-ux-pro-max:slides
   CHECK: node history/presentations/gates.mjs instructions
   EXPECT: GATE INSTRUCTIONS OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=0682f4e1165184a1c8d2f29c2f40ad8040659fe613ac6f531b1d602ce1e0b5b0; exit=0; EXPECT=matched; output-sha256=701c691f5e5a2cc5bb9d31184a1af66cf1cbe26b5f43a1b07660b10eeff19311; output-bytes=21; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G16: CHANGELOG.md has an Unreleased entry for Build a presentation and the deck starter, and package.json's version is still 2.0.0
+- [x] G16: CHANGELOG.md has an Unreleased entry for Build a presentation and the deck starter, and package.json's version is still 2.0.0
   CHECK: node history/presentations/gates.mjs changelog
   EXPECT: GATE CHANGELOG OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=6d572c9c808fb2924d0e0f61c2cacbee9637aac9f599e52bc40d82b10b595a9d; exit=0; EXPECT=matched; output-sha256=e6729fd870724822a2ae54e17a0f0e0916feb3cb9e7582bf1379df54d6436f3d; output-bytes=18; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G17: DESIGN.md's Terms name the presentation as a surface and five starters, the deck among them
+- [x] G17: DESIGN.md's Terms name the presentation as a surface and five starters, the deck among them
   CHECK: node history/presentations/gates.mjs design
   EXPECT: GATE DESIGN OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=9613692812d8c44447bbe7dfbcb2bf4119393abecc77c3e7f076effc5b7362f4; exit=0; EXPECT=matched; output-sha256=17ed5918936443e244cb66cc0a0b045078e601f0cc5d9bba675f5b8033cc860f; output-bytes=15; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
 ## Repository checks
 
-- [ ] G18: generated files match their sources
+- [x] G18: generated files match their sources
   CHECK: node scripts/build.mjs --check
   EXPECT: BUILD UP TO DATE
+  EVIDENCE: automatic-evidence=v1; definition-sha256=40d58e0dd4bdc595b57a373768a461f57203917838c94dcb4e7fc22fc68fd809; exit=0; EXPECT=matched; output-sha256=8248cb555c0ad0fa6696ec727c913d23306443bea69db682c56db5ea4194744c; output-bytes=96; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G19: npm run check passes
+- [x] G19: npm run check passes
   CHECK: npm run check
   EXPECT: INTEGRATIONS OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=de135333256144771f953b4705a9f95c6a3820ed44657956bfabce0dbe984247; exit=0; EXPECT=matched; output-sha256=c44765bdf2e1b2425f63da7b54af8f292fd6b57cc5cdc3a95d303b736ac40c39; output-bytes=11131; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
-- [ ] G20: npm run check:render passes, check-deck included
+- [x] G20: npm run check:render passes, check-deck included
   CHECK: npm run check:render
   EXPECT: DECK OK
+  EVIDENCE: automatic-evidence=v1; definition-sha256=a5f87168ff30d21ba30ce2209713b8c65a3cf403afd1cd3096d0b5a06c573fa8; exit=0; EXPECT=matched; output-sha256=0868be61549179b94e84fcaad9bee7472e45a4f79a537ae12cdaa9f31f3f145d; output-bytes=10603; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
 ## Review and delivery
 

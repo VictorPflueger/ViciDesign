@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Part of npm run check:render. The deck starter behaves as Build a presentation says a deck does
 // (start/presentations.html: The tracker, Motion, Printing):
+//   start     opened fresh, the first Tab reaches the skip link;
 //   keys      the forward keys (→, ↓, Page Down, Space) and the back keys (←, ↑, Page Up, Shift+Space) move one
 //             page, Home and End go to the ends; each lands the page right under the band, marks its step in the
 //             tracker and puts its id in the address;
@@ -65,7 +66,7 @@ async function deckProblems(browser, url) {
   const settle = (page) => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
   const at = (s, n, how) => {
     const want = `#${s.ids[n]}`;
-    if (s.current !== n || s.hash !== want || s.marked !== 1) return `${how}: the tracker marks step ${s.current + 1} and the address says ${s.hash || '(nothing)'}, not step ${n + 1} and ${want}`;
+    if (s.current !== n || (s.hash !== want && !(n === 0 && s.hash === '')) || s.marked !== 1) return `${how}: the tracker marks step ${s.current + 1} and the address says ${s.hash || '(nothing)'}, not step ${n + 1} and ${want}`;
     if (Math.abs(s.tops[n] - s.band) > 2 && !(n === s.ids.length - 1 && s.atEnd)) return `${how}: page ${n + 1} starts at ${s.tops[n]} px, not under the band at ${s.band} px`;
     return null;
   };
@@ -73,6 +74,11 @@ async function deckProblems(browser, url) {
   // ------------------------------------------------------------- keys
   {
     const { context, page } = await open({ width: 1280, height: 720 });
+    // Opened fresh, the first Tab reaches the skip link, so the band is reachable before the pages.
+    await page.keyboard.press('Tab');
+    const first = await page.evaluate(() => document.activeElement?.className || document.activeElement?.tagName);
+    if (!/vc-skip-link/.test(first)) out.push(`opened fresh, the first Tab reaches ${first}, not the skip link`);
+    await page.evaluate(() => document.activeElement?.blur());
     let n = 0;
     const s0 = await page.evaluate(state);
     const last = s0.ids.length - 1;
@@ -215,5 +221,5 @@ if (fails.length) {
   process.exit(1);
 }
 console.log('Six planted mistakes caught first: a key that skips a page, a key taken from a focused control, a tracker that sticks, a fragment that opens the cover, a timer that turns the page within 30 s and a page that prints on two sheets.');
-console.log(`${DECK}: every key moves one page and lands it under the band with its step marked and its id in the address; a focused radio and disclosure keep their keys; a scroll by hand moves the mark; #checks opens on its page; left alone for 30 s nothing changes and no animation runs; printed, one sheet for each page with its words on it; every page fits the window at 1920 × 1080 and 1280 × 720, and nothing scrolls sideways at 375 and 320 px.`);
+console.log(`${DECK}: the first Tab reaches the skip link; every key moves one page and lands it under the band with its step marked and its id in the address; a focused radio and disclosure keep their keys; a scroll by hand moves the mark; #checks opens on its page; left alone for 30 s nothing changes and no animation runs; printed, one sheet for each page with its words on it; every page fits the window at 1920 × 1080 and 1280 × 720, and nothing scrolls sideways at 375 and 320 px.`);
 console.log('DECK OK');
