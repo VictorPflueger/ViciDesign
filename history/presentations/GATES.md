@@ -58,7 +58,7 @@ Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints i
 - [x] G10: scripts/check-deck.mjs catches planted mistakes first (a key that skips a page, a key taken from a focused control, a tracker that doesn't follow, a fragment that opens the wrong page, a timer that changes the page, a page that prints on two sheets) and then passes the deck starter: keys, tracker, fragment, 30 s without input, one A4 landscape sheet per page in light, fit at 1920 × 1080 and 1280 × 720, no sideways scroll at 375 and 320 px
   CHECK: node scripts/check-deck.mjs
   EXPECT: DECK OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=7bf0bd856a581bf9757c1088beffcacb64cc67fb3d951933eec911b274c96b82; exit=0; EXPECT=matched; output-sha256=ff960409293b1b0e14a87abc126446ab7799e775d886b2e8e460f591412245c8; output-bytes=689; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=7bf0bd856a581bf9757c1088beffcacb64cc67fb3d951933eec911b274c96b82; exit=0; EXPECT=matched; output-sha256=eedbc15654bf6c3451777a2d7a5ecc1b66b01ea29dc05182cb1b017ec2b7f27c; output-bytes=804; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
 - [x] G11: npm run check:render runs check-deck
   CHECK: node history/presentations/gates.mjs wiring
@@ -114,15 +114,15 @@ Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints i
 - [x] G20: npm run check:render passes, check-deck included
   CHECK: npm run check:render
   EXPECT: DECK OK
-  EVIDENCE: automatic-evidence=v1; definition-sha256=a5f87168ff30d21ba30ce2209713b8c65a3cf403afd1cd3096d0b5a06c573fa8; exit=0; EXPECT=matched; output-sha256=0868be61549179b94e84fcaad9bee7472e45a4f79a537ae12cdaa9f31f3f145d; output-bytes=10603; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=a5f87168ff30d21ba30ce2209713b8c65a3cf403afd1cd3096d0b5a06c573fa8; exit=0; EXPECT=matched; output-sha256=790833575a997fa71cc94ed654bdc513f7731687991a52dfe0bb9e29f9b5a9fe; output-bytes=10718; shell=/bin/sh; cwd=/home/user/ViciDesign; path=181afe453295/16 entries
 
 ## Review and delivery
 
-- [ ] G21: the reviews ran and what they found is fixed or listed: impeccable audit and critique, accessibility review (WCAG 2.2 AA, keyboard only, reduced motion, 320 px), steve-jobs-design-review, humanizer, code-review, verification-before-completion
-  EVIDENCE: pending
+- [x] G21: the reviews ran and what they found is fixed or listed: impeccable audit and critique, accessibility review (WCAG 2.2 AA, keyboard only, reduced motion, 320 px), steve-jobs-design-review, humanizer, code-review, verification-before-completion
+  EVIDENCE: 9 December 2026. impeccable detect: 0 anti-patterns on the deck; 2 on the page are the docs shell's flush demo frame and its spacing scale (kept). Accessibility: first Tab skipped the skip link and band (replaceState moved the starting point; fixed, now in check-deck) and the tracker's focus ring was cut at the window's top (fixed). code-review, two axes: margins text contradicted the code, phone tracker fixed at 8 columns, print theme untested, German sources missing, skill gate too loose, Shift+Space missing in CHANGELOG, a stray screenshot committed: all fixed (966e7f1). Humanizer: no tells; restored "sources linked" by linking every source path. Cold look: miniature's inner "Exhibit 2.1" renamed; the 375 px pairs table scrolls inside its frame (listed). Verification: gate-check --reverify, 18 of 18 runnable gates pass.
 
-- [ ] G22: screenshots of the page and of every deck page at 1920 × 1080, 1280 × 720 and 375 px in both themes, and the deck's PDF, are attached to the pull request
-  EVIDENCE: pending
+- [x] G22: screenshots of the page and of every deck page at 1920 × 1080, 1280 × 720 and 375 px in both themes, and the deck's PDF, are attached to the pull request
+  EVIDENCE: 48 deck shots, 6 page shots and the 8 PDF sheets on a private artifact linked from the pull request (https://claude.ai/artifact/GEhXW7sZwsyQw4WKmQWGkq); the PDF itself in the project files (presentations/final/vici-deck.pdf). Screenshots are kept out of the repository.
 
 - [ ] G23: a pull request from claude/project-thread-2h67ns lists what changed, these gate counts, baseline and final check results, the skills used and their findings, the proposed later components, the "For Vici" list and what needs syncing after the merge; it is not merged
   EVIDENCE: pending
