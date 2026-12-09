@@ -282,9 +282,11 @@ async function deckProblems(browser, url) {
     await settle(page);
     const paper = await page.evaluate(() => ({
       over: [...document.querySelectorAll('.deck-slide')].slice(0, -1).map((p, i) => [i + 1, p.scrollHeight - p.clientHeight]).filter(([, d]) => d > 1),
+      overlap: [...document.querySelectorAll('.flip')].filter((f) => { const [a, b] = [...f.querySelectorAll('.flip__face')].map((x) => x.getBoundingClientRect()); return a && b && a.bottom > b.top + 1; }).length,
       hidden: [...document.querySelectorAll('.deck-slide, [data-build], .flip__face')].filter((e) => getComputedStyle(e).visibility !== 'visible' || getComputedStyle(e).opacity !== '1').length,
     }));
     for (const [i, d] of paper.over) out.push(`printed, slide ${i}'s words run ${d} px past its sheet`);
+    if (paper.overlap) out.push(`printed, ${paper.overlap} card(s) print one side over the other`);
     if (paper.hidden) out.push(`printed, ${paper.hidden} slide(s), build(s) or card side(s) stay hidden`);
     await context.close();
   }
@@ -363,5 +365,5 @@ if (fails.length) {
   process.exit(1);
 }
 console.log('Ten planted mistakes caught first: a key that skips a slide, a key taken from a focused control, a slide that skips its builds, hidden slides left open to the keyboard, a wheel turn for every step, slides on a window too small for them, a fragment that opens the first slide, a timer that turns the slide within 30 s, a deck that prints in the dark theme and a slide that prints on two sheets.');
-console.log(`${DECK}: the first Tab reaches the skip link; slides at 1280 × 720 and above, read below and with ?view=read, V switching; every key brings in one build or one slide, alone, its neighbours inert, counted, in the address and named in the live region; a focused radio keeps its arrow and Space turns a card; T opens the contents and a link goes to its slide; ten wheel turns move one step; #checks opens on its slide; left alone for 30 s nothing changes; under reduced motion a build is simply there; in read the keys and a scroll by hand move the count; printed in light from the dark theme and back, one sheet for each slide with every build and card side in; every slide fits the stage from 1280 × 720 to 1920 × 1080, the byline shows on the last, and nothing scrolls sideways at 1100, 375 and 320 px.`);
+console.log(`${DECK}: the first Tab reaches the skip link; slides at 1280 × 720 and above, read below and with ?view=read, V switching; every key brings in one build or one slide, alone, its neighbours inert, counted, in the address and named in the live region; a focused radio keeps its arrow and Space turns a card; T opens the contents and a link goes to its slide; ten wheel turns move one step; #checks opens on its slide; left alone for 30 s nothing changes; under reduced motion a build is simply there; in read the keys and a scroll by hand move the count; printed in light from the dark theme and back, one sheet for each slide with every build in and both sides of each card one under the other; every slide fits the stage from 1280 × 720 to 1920 × 1080, the byline shows on the last, and nothing scrolls sideways at 1100, 375 and 320 px.`);
 console.log('DECK OK');

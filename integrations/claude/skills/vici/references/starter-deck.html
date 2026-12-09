@@ -230,8 +230,8 @@
       .deck-slide--close .vc-claim { font-size: 4rem !important; }
       [data-build] { opacity: 1 !important; visibility: visible !important; translate: none !important; }
       [data-build] .vc-bars__bar { scale: none !important; }
-      .flip { min-height: 0; }
-      .flip__face { position: static; transform: none !important; visibility: visible !important; backface-visibility: visible; }
+      .flip { display: flex !important; flex-direction: column; min-height: 0 !important; perspective: none; }
+      .flip__face { grid-area: auto; transform: none !important; visibility: visible !important; backface-visibility: visible; }
       .flip__face--back { margin-top: var(--vc-space-2); }
       .flip__turn { display: none; }
       /* The highlighter in opaque stops: some PDF viewers fill a gradient's transparent stops with another colour
