@@ -43,7 +43,7 @@ const nc = Object.keys(clean).length;
 console.log(`Self-test: ${np}/${np} planted pages caught, ${nc}/${nc} clean pages passed.`);
 
 const failures = [];
-const pages = ['starters/app.html', 'starters/dashboard.html', 'starters/blank.html'];
+const pages = ['starters/app.html', 'starters/dashboard.html', 'starters/blank.html', 'starters/deck.html'];
 for (const page of pages) {
   if (!existsSync(join(ROOT, page))) { failures.push(`${page} is missing: run node scripts/build.mjs first`); continue; }
   for (const p of shortFormProblems(read(page).replace(/<!--[\s\S]*?-->/g, ' '))) failures.push(`${page}: ${p}`);

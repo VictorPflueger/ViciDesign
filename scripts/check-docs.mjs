@@ -132,7 +132,7 @@ if (pages.includes('index.html')) {
   const words = visibleWords(home);
   if (words > HOME_WORDS) failures.push(`index.html: ${words} words in its main content, more than ${HOME_WORDS}; the release log belongs on changelog.html`);
   const homeMain = home.match(/<main[\s\S]*?<\/main>/)?.[0] || '';
-  for (const target of ['start/getting-started.html', 'starters/app.html', 'starters/dashboard.html', 'starters/blank.html', 'starters/landing.html', 'changelog.html', 'components/classes.html']) {
+  for (const target of ['start/getting-started.html', 'starters/app.html', 'starters/dashboard.html', 'starters/blank.html', 'starters/landing.html', 'starters/deck.html', 'changelog.html', 'components/classes.html']) {
     if (!homeMain.includes(`href="${target}`)) failures.push(`index.html does not link to ${target} from its main content`);
   }
 }

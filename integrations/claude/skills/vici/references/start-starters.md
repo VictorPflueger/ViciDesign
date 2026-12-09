@@ -2,18 +2,19 @@
 
 # Starters
 
-Four whole pages in `starters/`, each ending with the byline, and each prototype or demo opening with its How it works guide. Copy one, open it beside your copy of Vici and replace its content, as [Getting started](start-getting-started.md) shows.
+Five whole pages in `starters/`, each ending with the byline, and each prototype or demo opening with its How it works guide. Copy one, open it beside your copy of Vici and replace its content, as [Getting started](start-getting-started.md) shows.
 
 On this page: [What to keep and what to replace](#keep-and-replace) · [What each starter holds](#each-starter)
 
-**Exhibit 1: Four starters; a prototype screen starts from the app starter**
+**Exhibit 1: Five starters; a prototype screen starts from the app starter**
 
 | Starter | For | Opens with |
 | --- | --- | --- |
 | [App](starter-app.html) | A prototype screen: an agent's run, its decisions and the key figures they move | How the prototype works |
 | [Dashboard](starter-dashboard.html) | A demo of figures and charts | How the demo works |
 | [Blank](starter-blank.html) | A prototype you lay out yourself, under a strict content security policy | How the prototype works |
-| [Landing](starter-landing.html) | A personal website | No guide: websites don't get one |
+| [Landing](starter-landing.html) | A personal website | No guide |
+| [Deck](starter-deck.html) | A deck to present, read and print | No guide |
 
 Source: `starters/`. Copy gives a starter with its links into `vici/`.
 
@@ -51,3 +52,7 @@ The band, one claim, an empty exhibit, the guide's chapters with what to write i
 ### Landing
 
 A personal website, the template for Victor's own: the merlot cover with the claim and two actions beside Exhibit 1 of the work, then topics, experience and a way to get in touch, and the byline. Its example text stays an example to replace. A website doesn't open with a guide.
+
+### Deck
+
+A presentation, Vici in twelve slides: a title on the merlot ground, ten slides of one claim each with at most two exhibits, and a close with the byline, one slide for each layout. On a screen of at least 1280 × 720 it shows one slide at a time on a 16:9 stage, and the arrow keys, Page Down, Space or a clicker bring in each build and each slide; smaller, or with `V`, it reads as a page. It prints one A4 landscape sheet a slide. Its layout and its small script stay in the page. Like a website, it doesn't open with a guide; [Build a presentation](start-presentations.md) sets out the rest.

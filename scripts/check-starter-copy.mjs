@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Part of npm run check:render. Getting started hands over a starter that passes every check (Plan, section 4).
-// On the home page and on Getting started, Copy puts each of the four starters on the clipboard as it is in
-// starters/, with its links pointing into vici/ instead of ../, and both pages hand over the same four copies.
+// On the home page and on Getting started, Copy puts each of the five starters on the clipboard as it is in
+// starters/, with its links pointing into vici/ instead of ../, and both pages hand over the same five copies.
 // Each copy, saved as index.html beside a vici/ folder that holds dist/ and assets/, opens from disk without an
 // error, a failed request or a request outside its folder, loads Source Sans 3 and Source Serif 4, and passes the
 // byline, writing and AI-notice checks; the app, dashboard and blank starters also pass the guide's content check
-// and its browser test (check-guide-render), and the blank starter keeps its strict policy (policyProblems). The sed line
+// and its browser test (check-guide-render), the blank starter keeps its strict policy (policyProblems), and the
+// deck passes the skill's own page check (check-page.mjs --website) with PAGE OK. The sed line
 // that the brief and llms.txt give agents with a clone makes the same copy. Prints STARTER COPY OK.
 import { createRequire } from 'node:module';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -30,7 +31,9 @@ function loadPlaywright() {
   process.exit(2);
 }
 
-const STARTERS = ['app', 'dashboard', 'blank', 'landing'];
+const STARTERS = ['app', 'dashboard', 'blank', 'landing', 'deck'];
+const PAGE_CHECKED = ['deck'];
+const CHECK_PAGE = join(ROOT, 'integrations/claude/skills/vici/scripts/check-page.mjs');
 const WITH_GUIDE = ['app', 'dashboard', 'blank'];
 const PAGES = ['index.html', 'start/getting-started.html'];
 const FAMILIES = ['Source Sans 3', 'Source Serif 4'];
@@ -128,11 +131,15 @@ try {
       if (!/http-equiv="Content-Security-Policy"/i.test(text)) checks.policy.push('the strict content security policy is gone');
     }
     for (const [check, problems] of Object.entries(checks)) for (const p of problems) fails.push(`the ${name} starter's copy fails the ${check} check: ${p}`);
+    if (PAGE_CHECKED.includes(name)) {
+      const r = spawnSync(process.execPath, [CHECK_PAGE, join(dir, 'index.html'), '--website', '--vici', ROOT], { encoding: 'utf8' });
+      if (r.status !== 0 || !/PAGE OK/.test(r.stdout)) fails.push(`the ${name} starter's copy fails the skill's page check:\n${`${r.stdout}${r.stderr}`.trim().split('\n').slice(-8).join('\n')}`);
+    }
     if (WITH_GUIDE.includes(name)) {
       const r = spawnSync(process.execPath, [join(ROOT, 'scripts/check-guide-render.mjs'), dir, 'index.html'], { encoding: 'utf8' });
       if (r.status !== 0) fails.push(`the ${name} starter's copy fails the guide's browser test:\n${`${r.stdout}${r.stderr}`.trim().split('\n').slice(-6).join('\n')}`);
     }
-    lines.push(`${name}: copied from ${PAGES.filter((p) => copies.get(p).has(name)).join(' and ')}; opens from disk beside vici/ with ${FAMILIES.join(' and ')} and passes ${Object.keys(checks).join(', ')}${WITH_GUIDE.includes(name) ? ' and the guide\'s browser test' : ''}.`);
+    lines.push(`${name}: copied from ${PAGES.filter((p) => copies.get(p).has(name)).join(' and ')}; opens from disk beside vici/ with ${FAMILIES.join(' and ')} and passes ${Object.keys(checks).join(', ')}${WITH_GUIDE.includes(name) ? ' and the guide\'s browser test' : ''}${PAGE_CHECKED.includes(name) ? ' and the skill\'s page check with --website' : ''}.`);
   }
 } finally {
   await browser.close();

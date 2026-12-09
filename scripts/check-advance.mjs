@@ -50,7 +50,7 @@ console.log(`Self-test: ${np}/${np} planted walks caught, ${nc}/${nc} clean cont
 // The starters are what a prototype starts from, so none of them may carry a walk; nor may the guide page, whose
 // prose names what the rule bans only in <code> and in the rule itself, which are left out.
 const failures = [];
-const pages = ['starters/app.html', 'starters/dashboard.html', 'starters/blank.html', 'starters/landing.html'];
+const pages = ['starters/app.html', 'starters/dashboard.html', 'starters/blank.html', 'starters/landing.html', 'starters/deck.html'];
 for (const page of pages) {
   if (!existsSync(join(ROOT, page))) { failures.push(`${page} is missing: run node scripts/build.mjs first`); continue; }
   for (const p of autoAdvanceProblems(read(page))) failures.push(`${page}: ${p}`);

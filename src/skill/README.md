@@ -1,6 +1,6 @@
 # vici, a Claude plugin
 
-Vici is Victor Pflüger's design system for the prototypes, demos, challenges, showcases and websites he builds. This plugin gives Claude one skill, `vici`, so any session can build with Vici from a cold start: how to vendor a release into a page's `vici/` folder, the four starters, the agent brief, every token and class, each component's markup, the byline, the How it works guide and the checks a page runs before it is shared.
+Vici is Victor Pflüger's design system for the prototypes, demos, challenges, showcases and websites he builds. This plugin gives Claude one skill, `vici`, so any session can build with Vici from a cold start: how to vendor a release into a page's `vici/` folder, the five starters, the agent brief, every token and class, each component's markup, the byline, the How it works guide and the checks a page runs before it is shared.
 
 ## Install
 
@@ -16,7 +16,7 @@ In Claude's apps, add the GitHub repository `VictorPflueger/ViciDesign` as a plu
 ## What is in it
 
 - `skills/vici/SKILL.md`: when to use Vici and how to build a page with it, step by step.
-- `skills/vici/references/`: the Vici {{version}} documentation as Markdown, the agent brief, the four starters as a page copies them, DESIGN.md and the diagram-design profile. `references/index.md` lists every file.
+- `skills/vici/references/`: the Vici {{version}} documentation as Markdown, the agent brief, the five starters as a page copies them, DESIGN.md and the diagram-design profile. `references/index.md` lists every file.
 - `skills/vici/scripts/check-page.mjs`: runs Vici's checks on a page you built.
 
 ## Where it comes from

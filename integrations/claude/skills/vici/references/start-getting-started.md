@@ -29,7 +29,7 @@ On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-p
    Without git, download the [latest release](https://github.com/VictorPflueger/ViciDesign/releases/latest) as a ZIP and copy the two folders by hand.
 2. **Copy a starter**
 
-   This writes the app starter as `index.html`, with its links pointing into `vici/`. For another starter, put `dashboard`, `landing` or `blank` in place of `app`:
+   This writes the app starter as `index.html`, with its links pointing into `vici/`. For another starter, put `dashboard`, `blank`, `landing` or `deck` in place of `app`:
 
    Terminal
 
@@ -45,14 +45,15 @@ On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-p
 
    Keep the byline and the guide's order: what it does, how it works, how to present it. [Build a prototype](start-prototypes.md) says what else a prototype needs.
 
-**Exhibit 1: Four starters; a prototype screen starts from the app starter**
+**Exhibit 1: Five starters; a prototype screen starts from the app starter**
 
 | Starter | For | Opens with |
 | --- | --- | --- |
 | [App](starter-app.html) | A prototype screen: an agent's run, its decisions and the key figures they move | How the prototype works |
 | [Dashboard](starter-dashboard.html) | A demo of figures and charts | How the demo works |
 | [Blank](starter-blank.html) | A prototype you lay out yourself, under a strict content security policy | How the prototype works |
-| [Landing](starter-landing.html) | A personal website | No guide: websites don't get one |
+| [Landing](starter-landing.html) | A personal website | No guide |
+| [Deck](starter-deck.html) | A deck to present, read and print | No guide |
 
 Source: `starters/`. Copy gives a starter with its links into `vici/`.
 

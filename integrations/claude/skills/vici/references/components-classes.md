@@ -631,8 +631,8 @@ On this page: [A](#letter-a) · [B](#letter-b) · [C](#letter-c) · [D](#letter-
 | `vc-text-accent` | [Iconography, As a class (recommended)](guidelines-icons.md#as-a-class-recommended) |
 | `vc-text-lg` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
 | `vc-text-md` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
-| `vc-text-muted` | [Build a prototype, The screen, from top to bottom](start-prototypes.md#page-structure) |
-| `vc-text-sm` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
+| `vc-text-muted` | [Build a presentation, Anatomy](start-presentations.md#anatomy) |
+| `vc-text-sm` | [Build a presentation, Anatomy](start-presentations.md#anatomy) |
 | `vc-text-subtle` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
 | `vc-text-xs` | [Layout & spacing, Utility classes](guidelines-layout.md#utility-classes) |
 | `vc-textarea` | [Forms, Textarea](components-forms.md#textarea) |

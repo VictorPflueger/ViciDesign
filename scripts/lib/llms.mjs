@@ -1,5 +1,5 @@
 // llms.txt (llmstxt.org): the docs as an agent reads them first. What Vici is, what every page built with it keeps,
-// the four starters, then every docs page as a link with its description, grouped by section. It is written from the
+// the five starters, then every docs page as a link with its description, grouped by section. It is written from the
 // same front matter and starter files the site is built from, so it follows the pages, and its addresses are absolute,
 // under the docs' address (package.json's homepage), because an agent reads it away from the site.
 // The build writes it to the root; build --check fails when it is edited by hand (gate G37).

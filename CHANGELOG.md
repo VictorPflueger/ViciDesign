@@ -5,6 +5,38 @@ breaking changes to class names or token names bump the major version.
 
 ## Unreleased
 
+### Added
+
+- Build a presentation (`start/presentations.html`, after Build a prototype): how a presentation is built with Vici,
+  one page that a presenter shows one slide at a time, that people read as a page and that prints as a handout. It
+  sets out when a deck is a presentation, a showcase, a report or a prototype; its two views (slides on a 16:9 stage
+  from 1280 × 720 px up, sized by the root so text stays crisp, and a read view below that, with `?view=read`, under a
+  200 % zoom and without the script); its anatomy (a title on the merlot ground, slides of one claim and at most two
+  numbered exhibits each, a close with the byline); nine registered layouts in `data-layout` and how much each holds;
+  the keys (Right, Down, Page Down and Space forward, Left, Up, Page Up and Shift+Space back, Home and End, T for the
+  contents, V for the view, F for full screen, a clicker's keys the same, a control's keys its own), builds marked
+  `data-build`, the wheel and a swipe one step at a time; five interaction patterns, the turning card among them;
+  motion that moves only when the presenter does; printing one A4 landscape sheet a slide in the light theme with
+  every build in; sharing and a PDF left behind; words, and what makes a deck look generated; and how to start and
+  check one.
+- The deck starter (`starters/deck.html`), the fifth starter: Vici in twelve slides, a deck about Vici whose every
+  figure is counted from the repository file its source line names, with one slide for each layout. Its layout CSS
+  and its script stay in the page, as the landing keeps its layout. Copy it from the starters, or the vici skill
+  copies `references/starter-deck.html`.
+- `scripts/check-deck.mjs`, in `npm run check:render`: the view by window and address, each key one build or one
+  slide with the others hidden and inert, a focused control's keys its own, the contents, a burst of wheel turns one
+  step, the fragment, nothing changing in 30 s without input, reduced motion, the read view's keys and scroll,
+  printing one sheet a slide with every build in, and every slide fitting the stage from 1280 × 720 to 1920 × 1080;
+  it catches ten planted mistakes first.
+
+### Changed
+
+- The vici skill names a presentation in "Name the surface first" (the deck starter, no guide, no key figures) and
+  checks it with `--website`; the project instructions send decks to the deck starter and Build a presentation instead
+  of frontend-slides and ui-ux-pro-max:slides, which bring a look of their own.
+- Four starters are five on the home page, Starters, Getting started, `DESIGN.md`'s Terms, the skill and llms.txt.
+  The home page's starters exhibit says "No guide" for the landing and the deck.
+
 ### Rules from the prototypes' reviews
 
 - From Sovereignty Assessment 2.2.0: a key figure's name means one thing to a stranger (How it works guide, Key
