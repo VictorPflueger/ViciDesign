@@ -45,7 +45,7 @@ On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-p
 
    Keep the byline and the guide's order: what it does, how it works, how to present it. [Build a prototype](start-prototypes.md) says what else a prototype needs.
 
-**Exhibit 1: Four starters; a prototype screen starts from the app starter**
+**Exhibit 1: Five starters; a prototype screen starts from the app starter**
 
 | Starter | For | Opens with |
 | --- | --- | --- |
@@ -53,6 +53,7 @@ On this page: [Get Vici](#get-vici) · [Add Vici to a page you have](#existing-p
 | [Dashboard](starter-dashboard.html) | A demo of figures and charts | How the demo works |
 | [Blank](starter-blank.html) | A prototype you lay out yourself, under a strict content security policy | How the prototype works |
 | [Landing](starter-landing.html) | A personal website | No guide: websites don't get one |
+| [Deck](starter-deck.html) | A presentation: read by scrolling, presented page by page, printed as a handout | No guide: websites don't get one |
 
 Source: `starters/`. Copy gives a starter with its links into `vici/`.
 

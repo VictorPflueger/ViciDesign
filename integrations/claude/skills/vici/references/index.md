@@ -12,6 +12,7 @@ Vici 2.0.0. Every file here is written by the build from the repository, so it m
 | [starter-dashboard.html](starter-dashboard.html) | The dashboard starter, its links pointing into vici/ beside the page |
 | [starter-blank.html](starter-blank.html) | The blank starter, its links pointing into vici/ beside the page |
 | [starter-landing.html](starter-landing.html) | The landing starter, its links pointing into vici/ beside the page |
+| [starter-deck.html](starter-deck.html) | The deck starter, its links pointing into vici/ beside the page |
 | [start-getting-started.md](start-getting-started.md) | Start, Getting started: Copy a starter, put Vici beside it in a vici/ folder, open it and replace its content. Or add Vici to a page you already have. |
 | [start-starters.md](start-starters.md) | Start, Starters: Four whole pages to start from: an app prototype, a demo of figures, a blank prototype under a strict security policy and a personal website. What each holds, and what to keep and what to replace. |
 | [start-prototypes.md](start-prototypes.md) | Start, Build a prototype: The brief for an agent that builds a prototype, demo, challenge or showcase for Victor, the instructions for a Claude project that builds with Vici, and the rules behind them: who it is for, the byline, the talk track, key figures, the screen as an exhibit from top to bottom, what is never kept, the partner review and the checks. |

@@ -18,13 +18,14 @@ import { NAMES_1X, migrationEntries, entryFor, shippedNames, display, label } fr
 
 const SECTIONS = ['Start', 'Guidelines', 'Components', 'Brand'];
 
-// The four starters in the order the docs list them, with what each is for. The rest of a starter's row comes
+// The five starters in the order the docs list them, with what each is for. The rest of a starter's row comes
 // from its file in src/starters/: the title of its How it works guide, and its copy for a prototype's vici/ folder.
 const STARTER_ROWS = [
   { name: 'app', label: 'App', purpose: "A prototype screen: an agent's run, its decisions and the key figures they move" },
   { name: 'dashboard', label: 'Dashboard', purpose: 'A demo of figures and charts' },
   { name: 'blank', label: 'Blank', purpose: 'A prototype you lay out yourself, under a strict content security policy' },
   { name: 'landing', label: 'Landing', purpose: 'A personal website' },
+  { name: 'deck', label: 'Deck', purpose: 'A presentation: read by scrolling, presented page by page, printed as a handout' },
 ];
 /** Where a page that uses Vici keeps it: dist/ and assets/ copied into vici/ beside the page. */
 export const VENDOR_DIR = 'vici/';

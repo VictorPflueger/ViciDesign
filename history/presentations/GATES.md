@@ -10,8 +10,8 @@ Gate scripts live in `history/presentations/gates.mjs`; each subcommand prints i
 
 ## Plan and stops
 
-- [ ] G1: Victor approved the Stop 1 plan (page, deck storyline, starter, files, checks), or his changes are folded in
-  EVIDENCE: pending
+- [x] G1: Victor approved the Stop 1 plan (page, deck storyline, starter, files, checks), or his changes are folded in
+  EVIDENCE: Victor chose "Approve as planned" on the Stop 1 decision card, 9 December 2026 09:14 UTC (plan: https://claude.ai/artifact/9hof5qG1ALgyJ6iGMdaN4J)
 
 - [ ] G2: Victor saw the cover and the first two deck pages at 1920 × 1080, 1280 × 720 and 375 px in both themes and gave the go-ahead (Stop 2)
   EVIDENCE: pending

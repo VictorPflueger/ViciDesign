@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vici in eight pages · Vici deck starter</title>
+  <meta name="description" content="A presentation about Vici, Victor Pflüger's design system, built with Vici: read it by scrolling, present it page by page, print it as a handout.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- Vici: point these lines at your copy of dist/ (vici/dist/ beside this page) -->
+  <link rel="stylesheet" href="../dist/vici.css">
+  <script src="../dist/vici-theme.js"></script>
+  <script src="../dist/vici.js" defer></script>
+  <style>
+    /* The deck's layout only; every part is a Vici component (Build a presentation). A deck page fills the
+       window under the band on a desk, so presenting shows one page a screen; narrower or lower, it flows as
+       one column and may run taller than the screen. No fixed 16:9 stage: its text would shrink below Vici's
+       13 px floor on a phone. Jumps are instant, so the page turns off the stylesheet's smooth scrolling. */
+    html { scroll-behavior: auto; }
+    /* On a projector or a large screen the whole deck grows with it, so a page fills the window rather than its top half. */
+    @media (min-width: 1600px) and (min-height: 900px) { html { font-size: 125%; } }
+    .deck-page,
+    .deck-foot {
+      --_g: clamp(1rem, 4vw, 2.5rem);
+      --_edge: max(var(--_g), calc((100% - var(--vc-container-wide)) / 2));
+    }
+    .vc-header__brand > svg { height: 1.75rem; }
+    .deck-tracker a { text-decoration: none; }
+    .deck-page {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(var(--vc-space-4), 2.5vh, var(--vc-space-8));
+      min-height: calc(100dvh - var(--vc-scroll-offset, var(--vc-band-height)));
+      padding: clamp(1.5rem, 0.5rem + 2.5vh, 3rem) var(--_edge);
+      border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle);
+    }
+    .deck-page:focus { outline: none; }   /* a page takes the focus only so the keys and a screen reader start there */
+    .deck-page__claim { margin: 0; max-width: 32ch; font-size: var(--vc-font-size-4xl); line-height: 1.1; }
+    .deck-page__account { max-width: 70ch; margin: var(--vc-space-3) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-lg); }
+    .deck-page__body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-8); align-items: start; }
+    .deck-page__body > .vc-exhibit { margin: 0; }
+    .deck-page__no { display: none; }   /* the tracker shows the page on screen; the number prints at the sheet's foot */
+
+    /* The cover and the close stand on the merlot ground, like a deck's title slide and its last word. */
+    .deck-page--ground { justify-content: center; align-items: flex-start; gap: var(--vc-space-8); border-top: 0; }
+    .deck-page--ground .vc-claim { margin: 0; max-width: 20ch; font-size: var(--vc-font-size-6xl); line-height: 1.04; }
+    .deck-page--ground p { max-width: 48ch; margin: 0; color: var(--vc-on-band-muted); font-size: var(--vc-font-size-lg); }
+    .deck-meta { display: flex; flex-wrap: wrap; gap: var(--vc-space-2) var(--vc-space-8); margin: 0; padding: var(--vc-space-4) 0 0; border-top: var(--vc-stroke-thin) solid var(--_band-rule); }
+    .deck-meta dt { color: var(--vc-on-band-muted); font-size: var(--vc-font-size-sm); }
+    .deck-meta dd { margin: 0; color: var(--vc-on-band); font-weight: var(--vc-weight-semibold); }
+
+    /* The drawer behind Exhibit 2.1's count of icons */
+    .icon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--vc-space-2) var(--vc-space-4); margin: 0; padding: 0; list-style: none; }
+    .icon-list li { display: flex; align-items: center; gap: var(--vc-space-2); margin: 0; font-size: var(--vc-font-size-sm); }
+
+    /* Exhibit 3.1: a screen drawn from Vici's parts, each numbered as the list beside it reads */
+    .anatomy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--vc-space-6); align-items: start; }
+    .screen { margin-inline-start: calc(1.5rem + var(--vc-space-2)); border: var(--vc-stroke-thin) solid var(--vc-border); background: var(--vc-bg); }
+    .screen > * { position: relative; }
+    .screen__band { gap: var(--vc-space-3); min-height: 2.5rem; padding-inline: var(--vc-space-4); font-weight: var(--vc-weight-semibold); }
+    .screen__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--vc-space-4); padding: var(--vc-space-3) var(--vc-space-4); border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); }
+    .screen__head .vc-claim { font-size: var(--vc-font-size-xl); }
+    .screen__figure { display: grid; font-size: var(--vc-font-size-sm); color: var(--vc-text-muted); }
+    .screen__figure strong { color: var(--vc-text); font-family: var(--vc-font-display); font-size: var(--vc-font-size-xl); font-variant-numeric: tabular-nums; }
+    .screen__body { display: grid; gap: var(--vc-space-2); padding: var(--vc-space-3) var(--vc-space-4); font-size: var(--vc-font-size-sm); }
+    .screen__body .vc-exhibit__no { margin: 0; }
+    .screen__turn { display: flex; align-items: center; justify-content: space-between; gap: var(--vc-space-4); padding: var(--vc-space-2) var(--vc-space-4); border-top: var(--vc-stroke-thin) solid var(--vc-border); background: var(--vc-bg-subtle); font-size: var(--vc-font-size-sm); }
+    .screen__foot { padding: var(--vc-space-2) var(--vc-space-4); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    .screen__no { position: absolute; inset-inline-start: calc(-1.5rem - var(--vc-space-2) - var(--vc-stroke-thin)); top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; background: var(--vc-text); color: var(--vc-bg); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); font-variant-numeric: tabular-nums; }
+    .anatomy__side { display: grid; gap: var(--vc-space-6); }
+    .anatomy__key { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: part; }
+    .anatomy__key li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--vc-space-3); align-items: start; margin: 0; padding: var(--vc-space-3) 0; border-bottom: var(--vc-stroke-thin) solid var(--vc-border-subtle); counter-increment: part; }
+    .anatomy__key li::before { content: counter(part); display: grid; place-items: center; width: 1.5rem; height: 1.5rem; background: var(--vc-text); color: var(--vc-bg); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
+    .anatomy__key p { margin: 0; }
+
+    .deck-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--vc-space-6); padding-inline: var(--_edge); border-top: var(--vc-stroke-thin) solid var(--vc-border-subtle); color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+    .deck-foot > * { margin: 0; }
+
+    /* Narrower than 1000 px or lower than 600 px, a deck page flows as one column and grows with what it holds. */
+    @media (max-width: 999.98px), (max-height: 599.98px) {
+      .deck-page { min-height: 0; padding-block: var(--vc-space-12); }
+      .deck-page--ground { min-height: calc(100dvh - var(--vc-scroll-offset, var(--vc-band-height))); }
+      .deck-page__body,
+      .anatomy { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* Printed, each deck page is one A4 landscape sheet in the light theme (the script sets it before printing),
+       the cover and the close included, without the band; the byline ends the last sheet. Margins as the report's. */
+    @page deck { size: A4 landscape; margin: 14mm 16mm 18mm; }
+    @media print {
+      html, body { background: var(--vc-bg); }
+      .vc-header,
+      .vc-skip-link { display: none !important; }
+      main { page: deck; }
+      .deck-page { min-height: 0; height: 176mm; padding: 0; overflow: hidden; break-after: page; border: 0; }
+      .deck-page--ground { padding: 0 12mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .deck-page:last-child { height: auto; min-height: 150mm; break-after: auto; }
+      .deck-page__body { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+      .anatomy { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+      .deck-page__no { display: block; margin: auto 0 0; color: var(--vc-text-muted); font-size: 9pt; }
+      .deck-page--ground .deck-page__no { color: var(--vc-on-band-muted); }
+      .deck-foot { page: deck; break-before: avoid; padding-inline: 0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="vc-skip-link" href="#main">Skip to content</a>
+  <header class="vc-header">
+    <div class="vc-header__inner">
+      <a class="vc-header__brand" href="#cover"><svg xmlns="http://www.w3.org/2000/svg" viewBox="16 -32 230 207.96" width="28.76" height="26" aria-hidden="true" focusable="false" class="vc-logo"><path d="M40.9 31H78.9L128.52 116.96H90.52Z M172.6 38.8H210.6L165.48 116.96H127.48Z M20 -22H64V22H20Z M105 125.96H151V171.96H105Z" style="fill:var(--vc-text)" fill-rule="evenodd"/><path d="M186 -28H242V28H186Z" style="fill:var(--vc-merlot-500)" fill-rule="evenodd"/></svg>Vici in eight pages</a>
+      <!-- The tracker: one step for each deck page; the script marks the page in view and moves the fragment with it -->
+      <ol class="vc-stepper deck-tracker" aria-label="Deck pages">
+        <li class="vc-step vc-step--current"><a class="vc-step__button" href="#cover" aria-current="step"><span class="vc-step__marker">1</span><span class="vc-step__label">Promise</span></a></li>
+        <li class="vc-step"><a class="vc-step__button" href="#inventory"><span class="vc-step__marker">2</span><span class="vc-step__label">Inventory</span></a></li>
+        <li class="vc-step"><a class="vc-step__button" href="#exhibit"><span class="vc-step__marker">3</span><span class="vc-step__label">Exhibit</span></a></li>
+        <li class="vc-step"><a class="vc-step__button" href="#rules"><span class="vc-step__marker">4</span><span class="vc-step__label">Rules</span></a></li>
+        <li class="vc-step"><a class="vc-step__button" href="#checks"><span class="vc-step__marker">5</span><span class="vc-step__label">Checks</span></a></li>
+        <li class="vc-step"><a class="vc-step__button" href="#themes"><span class="vc-step__marker">6</span><span class="vc-step__label">Themes</span></a></li>
+        <li class="vc-step"><a class="vc-step__button" href="#reach"><span class="vc-step__marker">7</span><span class="vc-step__label">Reach</span></a></li>
+        <li class="vc-step"><a class="vc-step__button" href="#start"><span class="vc-step__marker">8</span><span class="vc-step__label">Start</span></a></li>
+      </ol>
+      <div class="vc-header__actions">
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme">Dark theme</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Example text: replace the pages with your own, one claim a page. Keep the cover and the close on the merlot ground. -->
+    <section class="deck-page deck-page--ground vc-band" id="cover" tabindex="-1" aria-labelledby="cover-claim">
+      <h1 class="vc-claim" id="cover-claim">Vici is built so that a cold start reaches a page that is visibly Victor's in <mark>five minutes</mark>.</h1>
+      <p>Eight pages on Victor Pflüger's design system: what it holds, the rules it keeps and the checks that hold it to them.</p>
+      <dl class="deck-meta">
+        <div><dt>Present</dt><dd>Arrow keys, Page Down or a clicker</dd></div>
+        <div><dt>Hand out</dt><dd>Print: one A4 sheet a page</dd></div>
+        <div><dt>As of</dt><dd>9 December 2026</dd></div>
+      </dl>
+    </section>
+
+    <section class="deck-page" id="inventory" tabindex="-1" aria-labelledby="inventory-claim">
+      <div>
+        <h2 class="vc-claim deck-page__claim" id="inventory-claim">One stylesheet styles <mark>151 blocks</mark>, from the button to the risk matrix.</h2>
+        <p class="deck-page__account">A page copies one starter and the <code>vici/</code> folder beside it, and has everything it needs from there, offline and from no other host.</p>
+      </div>
+      <div class="deck-page__body">
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 2.1</span> What a page gets from Vici, counted in the repository</figcaption>
+          <div class="vc-table-wrap">
+            <table class="vc-table">
+              <thead><tr><th scope="col">Part</th><th scope="col" class="vc-num">Count</th></tr></thead>
+              <tbody>
+                <tr class="is-point"><th scope="row">Blocks the stylesheet styles</th><td class="vc-num">151 blocks</td></tr>
+                <tr><th scope="row">Icons</th><td class="vc-num"><button type="button" class="vc-count" data-vc-open="icons" aria-haspopup="dialog">86 icons</button></td></tr>
+                <tr><th scope="row">Documentation pages</th><td class="vc-num">32 pages</td></tr>
+                <tr><th scope="row">Integrations</th><td class="vc-num">6 integrations</td></tr>
+                <tr><th scope="row">Starters</th><td class="vc-num">5 starters</td></tr>
+                <tr><th scope="row">Themes</th><td class="vc-num">2 themes</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="vc-exhibit__source">Source: the ViciDesign repository on 9 December 2026: Blocks in <code>DESIGN.md</code>, <code>src/icons/</code>, <code>src/docs/pages/</code> without the home page, <code>integrations/</code>, <code>src/starters/</code> and the themes in <code>src/tokens/tokens.json</code>.</p>
+        </figure>
+        <figure class="vc-exhibit">
+          <figcaption><span class="vc-exhibit__no">Exhibit 2.2</span> What <code>vici/</code> holds for a page, in kilobytes (kB)</figcaption>
+          <div class="vc-bars" style="--vc-bars-ticks: 5" role="img" aria-label="What vici/ holds: fonts 456 kB, the stylesheet 202 kB minified, the script 65 kB, the theme script 1 kB">
+            <div class="vc-bars__row"><span class="vc-bars__label">Fonts<small>8 files, 3 faces</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 91.2"></span></span><span class="vc-bars__value">456 kB</span></div>
+            <div class="vc-bars__row is-point"><span class="vc-bars__label">Stylesheet<small>Minified</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 40.4"></span></span><span class="vc-bars__value">202 kB</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Script<small>Optional</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 13"></span></span><span class="vc-bars__value">65 kB</span></div>
+            <div class="vc-bars__row"><span class="vc-bars__label">Theme script<small>Before the first paint</small></span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 0.2"></span></span><span class="vc-bars__value">1 kB</span></div>
+            <div class="vc-bars__axis" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span></div>
+          </div>
+          <p class="vc-exhibit__source">Source: <code>dist/vici.min.css</code>, <code>dist/vici.js</code>, <code>dist/vici-theme.js</code> and the WOFF2 files in <code>assets/fonts/</code>, 1 kB = 1,000 bytes.</p>
+        </figure>
+      </div>
+      <p class="deck-page__no">2 of 8</p>
+    </section>
+
+    <section class="deck-page" id="exhibit" tabindex="-1" aria-labelledby="exhibit-claim">
+      <div>
+        <h2 class="vc-claim deck-page__claim" id="exhibit-claim">Every screen makes <mark>one claim</mark> and proves it with at most two exhibits.</h2>
+        <p class="deck-page__account">A partner presents it on a projector in a lit room, so the claim and its marked figure have to read from across the room.</p>
+      </div>
+      <figure class="vc-exhibit">
+        <figcaption><span class="vc-exhibit__no">Exhibit 3.1</span> A prototype's screen, read from top to bottom</figcaption>
+        <div class="anatomy">
+          <div class="screen" aria-hidden="true">
+            <div><span class="screen__no">1</span><div class="vc-band screen__band">Freight audit<span class="vc-tag">SIMULATION</span></div></div>
+            <div class="screen__head">
+              <span class="screen__no">2</span>
+              <p class="vc-claim">Fuel surcharges make up <mark>€21,300</mark>.</p>
+              <span class="screen__figure">Recovered<strong>€12,400</strong></span>
+            </div>
+            <div class="screen__body">
+              <span class="screen__no">3</span>
+              <p class="vc-exhibit__no">Exhibit 2.1 Overcharges by kind</p>
+              <div class="vc-bars">
+                <div class="vc-bars__row is-point"><span class="vc-bars__label">Fuel</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 71"></span></span><span class="vc-bars__value">€21,300</span></div>
+                <div class="vc-bars__row"><span class="vc-bars__label">Waiting</span><span class="vc-bars__track"><span class="vc-bars__bar" style="--value: 50"></span></span><span class="vc-bars__value">€14,900</span></div>
+              </div>
+            </div>
+            <div class="screen__turn"><span class="screen__no">4</span><span><strong>Your turn</strong> Dispute the fuel surcharges?</span><span class="vc-button vc-button--sm">Dispute</span></div>
+            <div class="screen__foot"><span class="screen__no">5</span>Built by Victor Pflüger</div>
+          </div>
+          <div class="anatomy__side">
+          <ol class="anatomy__key">
+            <li><p><strong>The band</strong> with the name, SIMULATION or LIVE and the steps</p></li>
+            <li><p><strong>The claim</strong>, its figure under the highlighter, and two to four key figures beside it</p></li>
+            <li><p><strong>The exhibits</strong>, numbered, one point each, a source line under each</p></li>
+            <li><p><strong>The decision bar</strong>: what to decide, and the one filled button</p></li>
+            <li><p><strong>The byline</strong>: who built it, at the end</p></li>
+          </ol>
+          <div class="vc-accordion">
+            <details>
+              <summary>Source and method</summary>
+              <div class="vc-accordion__content"><p>The screen is drawn with Vici's own band, claim, tag, bars, exhibit and button, at a smaller size than a prototype shows them. Its figures come from the app starter's sample case, 312 synthetic carrier invoices; they illustrate the layout and measure nothing. The order of the parts is the one <code>DESIGN.md</code> sets under Layout.</p></div>
+            </details>
+          </div>
+          </div>
+        </div>
+        <p class="vc-exhibit__source">Source: <code>DESIGN.md</code>, Overview and Layout, drawn with the classes a prototype uses.</p>
+      </figure>
+      <p class="deck-page__no">3 of 8</p>
+    </section>
+
+    <!-- Pages 4 to 7 follow after Stop 2 -->
+    <section class="deck-page" id="rules" tabindex="-1" aria-labelledby="rules-claim"><h2 class="vc-claim deck-page__claim" id="rules-claim">Rules from reviews</h2><p class="deck-page__no">4 of 8</p></section>
+    <section class="deck-page" id="checks" tabindex="-1" aria-labelledby="checks-claim"><h2 class="vc-claim deck-page__claim" id="checks-claim">The checks</h2><p class="deck-page__no">5 of 8</p></section>
+    <section class="deck-page" id="themes" tabindex="-1" aria-labelledby="themes-claim"><h2 class="vc-claim deck-page__claim" id="themes-claim">Two themes</h2><p class="deck-page__no">6 of 8</p></section>
+    <section class="deck-page" id="reach" tabindex="-1" aria-labelledby="reach-claim"><h2 class="vc-claim deck-page__claim" id="reach-claim">Where Vici travels</h2><p class="deck-page__no">7 of 8</p></section>
+
+    <section class="deck-page deck-page--ground vc-band" id="start" tabindex="-1" aria-labelledby="start-claim">
+      <h2 class="vc-claim" id="start-claim">Start your next deck from the <mark>deck starter</mark>.</h2>
+      <p>Copy it beside a <code>vici/</code> folder, replace the pages with your own claims, and run the vici skill's check with <code>--website</code>.</p>
+      <div class="vc-cluster">
+        <a class="vc-button vc-button--lg" href="https://victorpflueger.github.io/ViciDesign/start/presentations.html">Read Build a presentation</a>
+      </div>
+      <p class="deck-page__no">8 of 8</p>
+    </section>
+  </main>
+
+  <footer class="deck-foot">
+    <p class="vc-byline">
+  <span class="vc-byline__label">Built by</span>
+  <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author">
+    <span class="vc-avatar vc-avatar--xs"><img src="../assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+    <span class="vc-byline__name">Victor Pflüger</span>
+    <img class="vc-platform-mark" src="../assets/marks/linkedin.png" alt="" width="840" height="779">
+    <span class="vc-visually-hidden"> on LinkedIn</span>
+  </a>
+  <span class="vc-tooltip-anchor">
+    <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author" aria-label="Victor Pflüger's website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+    <span class="vc-tooltip" aria-hidden="true">Website</span>
+  </span>
+</p>
+    <span>© Victor Pflüger</span>
+  </footer>
+
+  <dialog class="vc-dialog vc-dialog--drawer" id="icons" aria-labelledby="icons-title">
+    <header class="vc-dialog__header">
+      <h2 class="vc-dialog__title" id="icons-title">86 icons</h2>
+      <button type="button" class="vc-icon-button" data-vc-close aria-label="Close the icons"><span class="vc-icon vc-icon--close" aria-hidden="true"></span></button>
+    </header>
+    <div class="vc-dialog__body">
+      <ul class="icon-list">
+        <li><span class="vc-icon vc-icon--accessibility" aria-hidden="true"></span>accessibility</li>
+        <li><span class="vc-icon vc-icon--arrow-down" aria-hidden="true"></span>arrow-down</li>
+        <li><span class="vc-icon vc-icon--arrow-left" aria-hidden="true"></span>arrow-left</li>
+        <li><span class="vc-icon vc-icon--arrow-right" aria-hidden="true"></span>arrow-right</li>
+        <li><span class="vc-icon vc-icon--arrow-up" aria-hidden="true"></span>arrow-up</li>
+        <li><span class="vc-icon vc-icon--bell" aria-hidden="true"></span>bell</li>
+        <li><span class="vc-icon vc-icon--book" aria-hidden="true"></span>book</li>
+        <li><span class="vc-icon vc-icon--briefcase" aria-hidden="true"></span>briefcase</li>
+        <li><span class="vc-icon vc-icon--building" aria-hidden="true"></span>building</li>
+        <li><span class="vc-icon vc-icon--calendar" aria-hidden="true"></span>calendar</li>
+        <li><span class="vc-icon vc-icon--camera" aria-hidden="true"></span>camera</li>
+        <li><span class="vc-icon vc-icon--chart-bar" aria-hidden="true"></span>chart-bar</li>
+        <li><span class="vc-icon vc-icon--chart-line" aria-hidden="true"></span>chart-line</li>
+        <li><span class="vc-icon vc-icon--check" aria-hidden="true"></span>check</li>
+        <li><span class="vc-icon vc-icon--chevron-down" aria-hidden="true"></span>chevron-down</li>
+        <li><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span>chevron-left</li>
+        <li><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span>chevron-right</li>
+        <li><span class="vc-icon vc-icon--chevron-up" aria-hidden="true"></span>chevron-up</li>
+        <li><span class="vc-icon vc-icon--clock" aria-hidden="true"></span>clock</li>
+        <li><span class="vc-icon vc-icon--close" aria-hidden="true"></span>close</li>
+        <li><span class="vc-icon vc-icon--code" aria-hidden="true"></span>code</li>
+        <li><span class="vc-icon vc-icon--copy" aria-hidden="true"></span>copy</li>
+        <li><span class="vc-icon vc-icon--cube" aria-hidden="true"></span>cube</li>
+        <li><span class="vc-icon vc-icon--download" aria-hidden="true"></span>download</li>
+        <li><span class="vc-icon vc-icon--drop" aria-hidden="true"></span>drop</li>
+        <li><span class="vc-icon vc-icon--edit" aria-hidden="true"></span>edit</li>
+        <li><span class="vc-icon vc-icon--error" aria-hidden="true"></span>error</li>
+        <li><span class="vc-icon vc-icon--external" aria-hidden="true"></span>external</li>
+        <li><span class="vc-icon vc-icon--eye" aria-hidden="true"></span>eye</li>
+        <li><span class="vc-icon vc-icon--eye-off" aria-hidden="true"></span>eye-off</li>
+        <li><span class="vc-icon vc-icon--factory" aria-hidden="true"></span>factory</li>
+        <li><span class="vc-icon vc-icon--filter" aria-hidden="true"></span>filter</li>
+        <li><span class="vc-icon vc-icon--flag" aria-hidden="true"></span>flag</li>
+        <li><span class="vc-icon vc-icon--globe" aria-hidden="true"></span>globe</li>
+        <li><span class="vc-icon vc-icon--grid" aria-hidden="true"></span>grid</li>
+        <li><span class="vc-icon vc-icon--grip" aria-hidden="true"></span>grip</li>
+        <li><span class="vc-icon vc-icon--gripper" aria-hidden="true"></span>gripper</li>
+        <li><span class="vc-icon vc-icon--hand" aria-hidden="true"></span>hand</li>
+        <li><span class="vc-icon vc-icon--help" aria-hidden="true"></span>help</li>
+        <li><span class="vc-icon vc-icon--home" aria-hidden="true"></span>home</li>
+        <li><span class="vc-icon vc-icon--info" aria-hidden="true"></span>info</li>
+        <li><span class="vc-icon vc-icon--key" aria-hidden="true"></span>key</li>
+        <li><span class="vc-icon vc-icon--layers" aria-hidden="true"></span>layers</li>
+        <li><span class="vc-icon vc-icon--layout" aria-hidden="true"></span>layout</li>
+        <li><span class="vc-icon vc-icon--link" aria-hidden="true"></span>link</li>
+        <li><span class="vc-icon vc-icon--list" aria-hidden="true"></span>list</li>
+        <li><span class="vc-icon vc-icon--lock" aria-hidden="true"></span>lock</li>
+        <li><span class="vc-icon vc-icon--mail" aria-hidden="true"></span>mail</li>
+        <li><span class="vc-icon vc-icon--megaphone" aria-hidden="true"></span>megaphone</li>
+        <li><span class="vc-icon vc-icon--memo" aria-hidden="true"></span>memo</li>
+        <li><span class="vc-icon vc-icon--menu" aria-hidden="true"></span>menu</li>
+        <li><span class="vc-icon vc-icon--minus" aria-hidden="true"></span>minus</li>
+        <li><span class="vc-icon vc-icon--moon" aria-hidden="true"></span>moon</li>
+        <li><span class="vc-icon vc-icon--more" aria-hidden="true"></span>more</li>
+        <li><span class="vc-icon vc-icon--pallet" aria-hidden="true"></span>pallet</li>
+        <li><span class="vc-icon vc-icon--pause" aria-hidden="true"></span>pause</li>
+        <li><span class="vc-icon vc-icon--pin" aria-hidden="true"></span>pin</li>
+        <li><span class="vc-icon vc-icon--play" aria-hidden="true"></span>play</li>
+        <li><span class="vc-icon vc-icon--plus" aria-hidden="true"></span>plus</li>
+        <li><span class="vc-icon vc-icon--pulse" aria-hidden="true"></span>pulse</li>
+        <li><span class="vc-icon vc-icon--radar" aria-hidden="true"></span>radar</li>
+        <li><span class="vc-icon vc-icon--receipt" aria-hidden="true"></span>receipt</li>
+        <li><span class="vc-icon vc-icon--refresh" aria-hidden="true"></span>refresh</li>
+        <li><span class="vc-icon vc-icon--scale" aria-hidden="true"></span>scale</li>
+        <li><span class="vc-icon vc-icon--search" aria-hidden="true"></span>search</li>
+        <li><span class="vc-icon vc-icon--settings" aria-hidden="true"></span>settings</li>
+        <li><span class="vc-icon vc-icon--shield" aria-hidden="true"></span>shield</li>
+        <li><span class="vc-icon vc-icon--sort" aria-hidden="true"></span>sort</li>
+        <li><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>sparkle</li>
+        <li><span class="vc-icon vc-icon--square" aria-hidden="true"></span>square</li>
+        <li><span class="vc-icon vc-icon--stop" aria-hidden="true"></span>stop</li>
+        <li><span class="vc-icon vc-icon--success" aria-hidden="true"></span>success</li>
+        <li><span class="vc-icon vc-icon--sun" aria-hidden="true"></span>sun</li>
+        <li><span class="vc-icon vc-icon--swap" aria-hidden="true"></span>swap</li>
+        <li><span class="vc-icon vc-icon--timetable" aria-hidden="true"></span>timetable</li>
+        <li><span class="vc-icon vc-icon--tote" aria-hidden="true"></span>tote</li>
+        <li><span class="vc-icon vc-icon--trash" aria-hidden="true"></span>trash</li>
+        <li><span class="vc-icon vc-icon--trend-down" aria-hidden="true"></span>trend-down</li>
+        <li><span class="vc-icon vc-icon--trend-up" aria-hidden="true"></span>trend-up</li>
+        <li><span class="vc-icon vc-icon--truck" aria-hidden="true"></span>truck</li>
+        <li><span class="vc-icon vc-icon--type" aria-hidden="true"></span>type</li>
+        <li><span class="vc-icon vc-icon--upload" aria-hidden="true"></span>upload</li>
+        <li><span class="vc-icon vc-icon--user" aria-hidden="true"></span>user</li>
+        <li><span class="vc-icon vc-icon--users" aria-hidden="true"></span>users</li>
+        <li><span class="vc-icon vc-icon--warning" aria-hidden="true"></span>warning</li>
+        <li><span class="vc-icon vc-icon--zap" aria-hidden="true"></span>zap</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script>
+    // The deck's keys, tracker and fragment, and printing in the light theme. No timers: nothing moves without a
+    // key, a click or a clicker (which sends the same keys). Jumps are instant.
+    (() => {
+      const pages = [...document.querySelectorAll('.deck-page')];
+      const steps = [...document.querySelectorAll('.deck-tracker .vc-step__button')];
+      const band = () => document.querySelector('.vc-header').offsetHeight;
+      // A jump lands each page right under the band, however many rows the band takes (Vici's --vc-scroll-offset).
+      const offset = () => document.documentElement.style.setProperty('--vc-scroll-offset', `${band()}px`);
+      offset();
+      let current = -1;
+
+      // The page in view is the last one whose top has passed a line a third of the way down the window.
+      const inView = () => {
+        const line = band() + (innerHeight - band()) / 3;
+        let i = 0;
+        pages.forEach((p, n) => { if (p.getBoundingClientRect().top <= line) i = n; });
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) i = pages.length - 1;
+        return i;
+      };
+      const mark = (i) => {
+        if (i === current) return;
+        current = i;
+        steps.forEach((a, n) => {
+          a.parentElement.classList.toggle('vc-step--current', n === i);
+          if (n === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+        });
+        history.replaceState(null, '', `#${pages[i].id}`);
+      };
+      const go = (i, focus) => {
+        const n = Math.max(0, Math.min(pages.length - 1, i));
+        pages[n].scrollIntoView({ block: 'start', behavior: 'instant' });
+        if (focus) pages[n].focus({ preventScroll: true });
+        mark(n);
+      };
+
+      const FORWARD = ['ArrowDown', 'ArrowRight', 'PageDown', ' '];
+      const BACK = ['ArrowUp', 'ArrowLeft', 'PageUp'];
+      const CONTROL = 'a[href], button, input, select, textarea, summary, [role="tab"], [role="radio"], [contenteditable], dialog[open]';
+      addEventListener('keydown', (e) => {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.target.closest?.(CONTROL) || document.querySelector('dialog[open]')) return;   // a control keeps its keys
+        let to = null;
+        if (e.key === ' ' && e.shiftKey) to = current - 1;
+        else if (FORWARD.includes(e.key)) to = current + 1;
+        else if (BACK.includes(e.key)) to = current - 1;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = pages.length - 1;
+        if (to === null) return;
+        e.preventDefault();
+        go(to);
+      });
+      steps.forEach((a, n) => a.addEventListener('click', (e) => { e.preventDefault(); go(n, true); }));
+      addEventListener('scroll', () => mark(inView()), { passive: true });
+      addEventListener('resize', () => { offset(); mark(inView()); });
+
+      const start = pages.findIndex((p) => `#${p.id}` === location.hash);
+      if (start > 0) go(start); else mark(inView());
+
+      // Paper is light: print in the light theme, then give the reader's theme back.
+      let theme = null;
+      addEventListener('beforeprint', () => { theme = document.documentElement.dataset.theme; document.documentElement.dataset.theme = 'light'; });
+      addEventListener('afterprint', () => { if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme; });
+    })();
+  </script>
+</body>
+</html>
